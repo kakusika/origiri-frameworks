@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    ".editorconfig": {
+      "sha256": "9f9dfef3bb43136f1f2bedbc5590feb3ba13a4576ca28d7793c6f50cf7a48283",
+      "source": {
+        "git": "https://github.com/kakusika/commonfiles.git",
+        "rev": "main",
+        "path": "origiri/.editorconfig"
+      },
+      "commit": "d003aa917ae712d6dd16f470a5c15c7bb2f68e22"
+    },
+    ".envrc": {
+      "sha256": "3c8bdb9d52dd4e7440a504e0f43bb3a1929c06f8f4f2d4d7ef41baab974e39e2",
+      "source": {
+        "git": "https://github.com/kakusika/commonfiles.git",
+        "rev": "main",
+        "path": "origiri/.envrc"
+      },
+      "commit": "d003aa917ae712d6dd16f470a5c15c7bb2f68e22"
+    },
+    ".gitattributes": {
+      "sha256": "2c4d2530e6c2f455de09b135a57ea1ec71790ccffaa4eadcdd4643ee466d76c3",
+      "source": {
+        "git": "https://github.com/kakusika/commonfiles.git",
+        "rev": "main",
+        "path": "origiri/.gitattributes"
+      },
+      "commit": "d003aa917ae712d6dd16f470a5c15c7bb2f68e22"
+    },
+    ".gitignore": {
+      "sha256": "4a964d6d630b05e0d548bce0e085e614db8692b77aa4166238da9ac570042ec5",
+      "source": {
+        "git": "https://github.com/kakusika/commonfiles.git",
+        "rev": "main",
+        "path": "base/.gitignore"
+      },
+      "commit": "d003aa917ae712d6dd16f470a5c15c7bb2f68e22"
+    },
+    "CLAUDE.md": {
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "source": {
+        "git": "https://github.com/kakusika/commonfiles.git",
+        "rev": "main",
+        "path": "origiri/CLAUDE.md"
+      },
+      "commit": "d003aa917ae712d6dd16f470a5c15c7bb2f68e22"
+    },
+    "default.config.tmt": {
+      "sha256": "f38ac78e91ea89c32432651902113e963db2f563ad1ded007077d69a5d465423",
+      "source": {
+        "git": "https://github.com/kakusika/commonfiles.git",
+        "rev": "main",
+        "path": "origiri/default.config.tmt"
+      },
+      "commit": "d003aa917ae712d6dd16f470a5c15c7bb2f68e22"
+    },
+    "nix/formatter.nix": {
+      "sha256": "3bf2e922a4c17db4a6e082e77d3cce3b64e7d200950b649f656dfb0491a87803",
+      "source": {
+        "git": "https://github.com/kakusika/commonfiles.git",
+        "rev": "main",
+        "path": "origiri/nix/formatter.nix"
+      },
+      "commit": "d003aa917ae712d6dd16f470a5c15c7bb2f68e22"
+    }
+  }
+}

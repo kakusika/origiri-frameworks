@@ -1,0 +1,29 @@
+// The files catasto manages in this workspace. Each key is a path here;
+// `source` is where its canonical content comes from.
+
+::upstreams{
+  origiri: { git: "https://github.com/kakusika/commonfiles.git", rev: main, root: origiri }
+  base: { git: "https://github.com/kakusika/commonfiles.git", rev: main, root: base }
+}
+
+".envrc": {
+  source: { upstream: origiri, path: ".envrc" }
+}
+"CLAUDE.md": {
+  source: { upstream: origiri, path: "CLAUDE.md" }
+}
+"default.config.tmt": {
+  source: { upstream: origiri, path: "default.config.tmt" }
+}
+".gitattributes": {
+  source: { upstream: origiri, path: ".gitattributes" }
+}
+".editorconfig": {
+  source: { upstream: origiri, path: ".editorconfig" }
+}
+".gitignore": {
+  source: { upstream: base, path: ".gitignore" }
+}
+"nix/formatter.nix": {
+  source: { upstream: origiri, path: "nix/formatter.nix" }
+}

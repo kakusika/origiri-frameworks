@@ -52,21 +52,5 @@
     rustfmt = {
       includes = [ "*.rs" ];
     };
-
-    prettier = {
-      includes = [
-        "*.svelte"
-      ];
-    };
-
-    biome = {
-      includes = [
-        "*.js"
-        "*.ts"
-        "*.jsx"
-        "*.tsx"
-        "*.json"
-      ];
-    };
   };
 }
