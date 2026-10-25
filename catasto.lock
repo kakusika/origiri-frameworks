@@ -55,6 +55,33 @@
       },
       "commit": "d003aa917ae712d6dd16f470a5c15c7bb2f68e22"
     },
+    "flake.nix": {
+      "sha256": "89dd2c70b8c02886e03d7a9e29779a3ae15e836761be6d07c01239f2291927d2",
+      "source": {
+        "git": "https://github.com/kakusika/commonfiles.git",
+        "rev": "main",
+        "path": "origiri/flake.nix"
+      },
+      "commit": "b67ea7fc01d342a6f40bc067e154bd371b956f99"
+    },
+    "nix/base.nix": {
+      "sha256": "370d6d3db459ca243ce6916496fb057b3fc8bb23dc96b2f219127827275d0426",
+      "source": {
+        "git": "https://github.com/kakusika/commonfiles.git",
+        "rev": "main",
+        "path": "origiri/nix/base.nix"
+      },
+      "commit": "d417ba89a25a15ad8592c8ba6e43bc8686a64312"
+    },
+    "nix/dev.nix": {
+      "sha256": "8e2271d3854edc01cf087d35733e6fb5bdbcd3ecabb6aa4455ce410ccd90feeb",
+      "source": {
+        "git": "https://github.com/kakusika/commonfiles.git",
+        "rev": "main",
+        "path": "origiri/nix/dev.nix"
+      },
+      "commit": "d417ba89a25a15ad8592c8ba6e43bc8686a64312"
+    },
     "nix/formatter.nix": {
       "sha256": "3bf2e922a4c17db4a6e082e77d3cce3b64e7d200950b649f656dfb0491a87803",
       "source": {

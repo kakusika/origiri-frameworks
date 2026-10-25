@@ -1,5 +1,5 @@
 {
-  description = "Origiri Frameworks - Cross-platform UI toolkit and components for Cettila";
+  description = "Origiri workspace - Rust, Slint, and Tomet";
 
   nixConfig = {
     extra-substituters = [ "https://tomet.cachix.org" ];
@@ -19,14 +19,10 @@
       url = "github:nix-community/fenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    crane = {
-      url = "github:ipetkov/crane";
-    };
+    crane.url = "github:ipetkov/crane";
 
     #= Tool
-    tomet.url = "github:tomet-lang/tomet";
-    twrit.url = "github:tomet-lang/tomet-writ";
-    tomet-book.url = "github:tomet-lang/tomet-book";
+    sisho.url = "github:tomet-lang/sisho";
   };
 
   outputs = inputs: import ./nix inputs;

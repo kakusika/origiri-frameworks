@@ -1,6 +1,3 @@
-// The files catasto manages in this workspace. Each key is a path here;
-// `source` is where its canonical content comes from.
-
 ::upstreams{
   origiri: { git: "https://github.com/kakusika/commonfiles.git", rev: main, root: origiri }
   base: { git: "https://github.com/kakusika/commonfiles.git", rev: main, root: base }
@@ -26,4 +23,13 @@
 }
 "nix/formatter.nix": {
   source: { upstream: origiri, path: "nix/formatter.nix" }
+}
+"flake.nix": {
+  source: { upstream: origiri, path: "flake.nix" }
+}
+"nix/base.nix": {
+  source: { upstream: origiri, path: "nix/base.nix" }
+}
+"nix/dev.nix": {
+  source: { upstream: origiri, path: "nix/dev.nix" }
 }
