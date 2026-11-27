@@ -21,7 +21,7 @@ default-members = ["origiri-gallery"]
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.95"
 
 [workspace.dependencies]
 origiri = { path = "crates/origiri" }
@@ -48,13 +48,13 @@ notify = "8.2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 serde_yaml = "0.9"
-slint = { version = "1.18", default-features = false, features = [
+slint = { version = "1.19", default-features = false, features = [
   "backend-winit-wayland",
   "compat-1-2",
   "renderer-skia",
   "unstable-wgpu-30",
 ] }
-slint-build = "1.18"
+slint-build = "1.19"
 sysinfo = "0.39"
 time = "0.3"
 toml = "0.8"
