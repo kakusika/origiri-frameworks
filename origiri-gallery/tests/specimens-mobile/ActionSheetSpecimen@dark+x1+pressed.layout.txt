@@ -4,13 +4,13 @@ ActionSheet#1 ActionSheet (0, 0) 360x560
 ModalShell#1 ModalShell (0, 0) 360x560
 Rectangle#1 Rectangle (0, 0) 360x560
 ModalShell::scrim-touch TouchArea (0, 0) 360x560 pressed
-#3  (12, 389) 336x159
-ModalShell::card Rectangle (12, 389) 336x159
-ModalShell::content-layout VerticalLayout (12, 389) 336x159 layout=VerticalLayout
-DragHandle#1 DragHandle (22, 403) 316x4
-Rectangle#2 Rectangle (162, 403) 36x4
-HorizontalLayout#1 HorizontalLayout (22, 409) 316x27 layout=HorizontalLayout
-Text#1 Text (34, 409) 292x21 role=Text label="notes.md"
+#3  (12, 391) 336x157
+ModalShell::card Rectangle (12, 391) 336x157
+ModalShell::content-layout VerticalLayout (12, 391) 336x157 layout=VerticalLayout
+DragHandle#1 DragHandle (22, 405) 316x4
+Rectangle#2 Rectangle (162, 405) 36x4
+HorizontalLayout#1 HorizontalLayout (22, 411) 316x25 layout=HorizontalLayout
+Text#1 Text (34, 411) 292x21 role=Text label="notes.md"
 ActionRow#1 ActionRow (22, 438) 316x48 role=Button label="Rename"
 Text#2 Text (38, 438) 284x48 role=Text label="Rename"
 ActionRow::touch PressTarget (22, 438) 316x48

@@ -29,7 +29,6 @@ export component UndoRedoBubble inherits Rectangle {
             spacing: 0px;
 
             undo-box := Rectangle {
-                height: Metrics.bubble-button-size;
                 horizontal-stretch: 1;
                 border-top-left-radius: self.height / 2;
                 border-bottom-left-radius: self.height / 2;
@@ -60,7 +59,6 @@ export component UndoRedoBubble inherits Rectangle {
             }
 
             redo-box := Rectangle {
-                height: Metrics.bubble-button-size;
                 horizontal-stretch: 1;
                 border-top-right-radius: self.height / 2;
                 border-bottom-right-radius: self.height / 2;

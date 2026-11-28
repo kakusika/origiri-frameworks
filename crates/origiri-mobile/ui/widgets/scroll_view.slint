@@ -36,7 +36,7 @@ export component AppScrollView inherits Rectangle {
         y: min(max(2px, root.thumb-y), root.track-height - root.thumb-height - 2px);
         width: 3px;
         height: root.thumb-height;
-        border-radius: 1.5px;
+        border-radius: self.width / 2;
         background: Colors.foreground.with-alpha(0.28);
     }
 }

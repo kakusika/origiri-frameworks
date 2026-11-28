@@ -4,20 +4,20 @@ ActionSheet#1 ActionSheet (0, 0) 360x560
 ModalShell#1 ModalShell (0, 0) 360x560
 Rectangle#1 Rectangle (0, 0) 360x560
 ModalShell::scrim-touch TouchArea (0, 0) 360x560
-#3  (16, 204) 328x153
-ModalShell::card Rectangle (16, 204) 328x153
-ModalShell::content-layout VerticalLayout (16, 204) 328x153 layout=VerticalLayout
-HorizontalLayout#1 HorizontalLayout (26, 218) 308x27 layout=HorizontalLayout
-Text#1 Text (38, 218) 284x21 role=Text label="notes.md"
-ActionRow#1 ActionRow (26, 247) 308x48 role=Button label="Rename"
-Text#2 Text (42, 247) 276x48 role=Text label="Rename"
-ActionRow::touch PressTarget (26, 247) 308x48
-PressTarget::touch TouchArea (26, 247) 308x48
-PressTarget::fs FocusScope (26, 247) 308x48
-#4  (26, 247) 0x0
-ActionRow#2 ActionRow (26, 297) 308x48 role=Button label="Delete"
-Text#3 Text (42, 297) 276x48 role=Text label="Delete"
-ActionRow::touch PressTarget (26, 297) 308x48
-PressTarget::touch TouchArea (26, 297) 308x48
-PressTarget::fs FocusScope (26, 297) 308x48
-#5  (26, 297) 0x0
+#3  (16, 205) 328x151
+ModalShell::card Rectangle (16, 205) 328x151
+ModalShell::content-layout VerticalLayout (16, 205) 328x151 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (26, 219) 308x25 layout=HorizontalLayout
+Text#1 Text (38, 219) 284x21 role=Text label="notes.md"
+ActionRow#1 ActionRow (26, 246) 308x48 role=Button label="Rename"
+Text#2 Text (42, 246) 276x48 role=Text label="Rename"
+ActionRow::touch PressTarget (26, 246) 308x48
+PressTarget::touch TouchArea (26, 246) 308x48
+PressTarget::fs FocusScope (26, 246) 308x48
+#4  (26, 246) 0x0
+ActionRow#2 ActionRow (26, 296) 308x48 role=Button label="Delete"
+Text#3 Text (42, 296) 276x48 role=Text label="Delete"
+ActionRow::touch PressTarget (26, 296) 308x48
+PressTarget::touch TouchArea (26, 296) 308x48
+PressTarget::fs FocusScope (26, 296) 308x48
+#5  (26, 296) 0x0

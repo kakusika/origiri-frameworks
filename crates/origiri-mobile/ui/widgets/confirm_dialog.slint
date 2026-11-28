@@ -43,14 +43,19 @@ export component ConfirmDialog inherits Rectangle {
         HorizontalLayout {
             height: Metrics.touch;
             alignment: end;
-            spacing: 10px;
+            // Between actions: 8dp, as Material dialogs.
+            spacing: Metrics.spacing-sm;
 
             Button {
+                // Fills the touch-tall row.
+                vertical-stretch: 1;
                 text: @tr("Cancel");
                 clicked => { root.cancel(); }
             }
 
             Button {
+                // Fills the touch-tall row.
+                vertical-stretch: 1;
                 text: root.confirm-text;
                 primary: true;
                 clicked => { root.confirm(); }

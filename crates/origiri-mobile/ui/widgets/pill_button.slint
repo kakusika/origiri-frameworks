@@ -35,8 +35,8 @@ export component PillButton inherits Rectangle {
         background: touch.pressed ? root.pressed-fill : root.fill;
 
         label := HorizontalLayout {
-            padding-left: 8px * Metrics.ui-scale;
-            padding-right: 8px * Metrics.ui-scale;
+            padding-left: Metrics.spacing-sm;
+            padding-right: Metrics.spacing-sm;
 
             Text {
                 text: root.text;

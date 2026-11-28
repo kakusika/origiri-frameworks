@@ -61,9 +61,11 @@ export component IconTile inherits Rectangle {
         alignment: center;
         spacing: Metrics.spacing-xs;
 
-        HorizontalLayout {
-            alignment: center;
+        Rectangle {
+            height: Metrics.icon-lg;
+
             Icon {
+                x: round((parent.width - self.width) / 2 / 1px) * 1px;
                 source: root.icon;
                 width: Metrics.icon-lg;
                 height: Metrics.icon-lg;

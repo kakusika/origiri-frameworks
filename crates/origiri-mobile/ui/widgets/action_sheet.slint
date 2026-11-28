@@ -1,4 +1,4 @@
-import { Colors } from "@origiri-mobile/tokens.slint";
+import { Colors, Metrics } from "@origiri-mobile/tokens.slint";
 import { ModalShell, DragHandle } from "@origiri-mobile/impl/modal_shell.slint";
 
 // Action sheet / context menu for long-press actions.
@@ -28,9 +28,9 @@ export component ActionSheet inherits Rectangle {
         if root.narrow: DragHandle { }
 
         if root.title != "": HorizontalLayout {
-            padding-left: 12px;
-            padding-right: 12px;
-            padding-bottom: 6px;
+            padding-left: Metrics.spacing-md;
+            padding-right: Metrics.spacing-md;
+            padding-bottom: Metrics.spacing-xs;
             Text {
                 text: root.title;
                 font-size: 15px;

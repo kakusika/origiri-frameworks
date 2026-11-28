@@ -30,7 +30,7 @@ export component SelectableRow inherits Rectangle {
 
     highlight := Rectangle {
         x: Metrics.spacing-sm;
-        y: Metrics.spacing-xs / 2;
+        y: round(Metrics.spacing-xs / 2 / 1px) * 1px;
         width: parent.width - Metrics.spacing-lg;
         height: parent.height - Metrics.spacing-xs;
         border-radius: Metrics.radius-lg;
@@ -74,7 +74,7 @@ export component SelectableRow inherits Rectangle {
             if root.show-dot: Rectangle {
                 width: Metrics.spacing-sm;
                 height: Metrics.spacing-sm;
-                y: (parent.height - self.height) / 2;
+                y: round((parent.height - self.height) / 2 / 1px) * 1px;
                 border-radius: Metrics.spacing-sm / 2;
                 background: Colors.warning;
             }

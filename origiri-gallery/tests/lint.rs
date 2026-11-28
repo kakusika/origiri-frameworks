@@ -50,3 +50,35 @@ fn slint_sources() {
         .run()
         .assert_clean();
 }
+
+/// The same checks over origiri-mobile's widget library, with its own
+/// tokens (`Metrics`; it has no border-width token).
+#[test]
+fn mobile_slint_sources() {
+    let workspace_root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..");
+    Lint::new(workspace_root)
+        .sources(["crates/origiri-mobile/ui"])
+        .rule(
+            rules::LengthLiterals::new(
+                "spacing-tokens",
+                [
+                    "padding",
+                    "padding-left",
+                    "padding-right",
+                    "padding-top",
+                    "padding-bottom",
+                    "spacing",
+                ],
+            )
+            .hint("use `Metrics.spacing-*`"),
+        )
+        .rule(rules::FractionalPx)
+        .rule(rules::RoundedCentering)
+        .rule(rules::ParentSizeInPaddedLayout)
+        .rule(rules::HorizontalLayoutCentering::default())
+        .rule(rules::ClippedTextElides)
+        .rule(rules::CenteredTextHeight)
+        .rule(rules::ForbiddenGlyphs::new(UI_CONTROL_GLYPHS))
+        .run()
+        .assert_clean();
+}

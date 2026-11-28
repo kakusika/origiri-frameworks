@@ -2,9 +2,11 @@ import { Palette } from "std-widgets.slint";
 import { Colors } from "@origiri-mobile/tokens.slint";
 
 // The narrow-screen "grabber" pill shown at the top of a bottom sheet.
-export component DragHandle inherits HorizontalLayout {
-    alignment: center;
+export component DragHandle inherits Rectangle {
+    height: 4px;
+
     Rectangle {
+        x: round((parent.width - self.width) / 2 / 1px) * 1px;
         width: 36px;
         height: 4px;
         border-radius: 2px;

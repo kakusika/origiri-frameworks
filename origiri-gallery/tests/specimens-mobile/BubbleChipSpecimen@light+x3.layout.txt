@@ -1,12 +1,12 @@
 VerticalLayout#1 VerticalLayout (0, 0) 360x80 layout=VerticalLayout
 HorizontalLayout#1 HorizontalLayout (16, 16) 328x48 layout=HorizontalLayout
-BubbleChip#1 BubbleChip (16, 16) 78x48 role=Button label="Files"
-BubbleChip::chip Rectangle (16, 22) 78x36
-BubbleChip::content HorizontalLayout (16, 22) 78x36 layout=HorizontalLayout
+BubbleChip#1 BubbleChip (16, 16) 80x48 role=Button label="Files"
+BubbleChip::chip Rectangle (16, 22) 80x36
+BubbleChip::content HorizontalLayout (16, 22) 80x36 layout=HorizontalLayout
 Rectangle#1 Rectangle (28, 22) 16x36
 Icon#1 Icon (28, 32) 16x16 role=Image
-Text#1 Text (50, 22) 32x36 role=Text label="Files"
+Text#1 Text (52, 22) 32x36 role=Text label="Files"
 #1  (16, 22) 0x0
-BubbleChip::touch PressTarget (16, 16) 78x48
-PressTarget::touch TouchArea (16, 16) 78x48
-PressTarget::fs FocusScope (16, 16) 78x48
+BubbleChip::touch PressTarget (16, 16) 80x48
+PressTarget::touch TouchArea (16, 16) 80x48
+PressTarget::fs FocusScope (16, 16) 80x48

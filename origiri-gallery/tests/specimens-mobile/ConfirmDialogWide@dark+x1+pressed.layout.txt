@@ -10,13 +10,13 @@ ModalShell::content-layout VerticalLayout (16, 198) 328x164 layout=VerticalLayou
 Text#1 Text (36, 214) 288x28 role=Text label="Delete note?"
 Text#2 Text (36, 258) 288x20 role=Text label="This cannot be undone."
 HorizontalLayout#1 HorizontalLayout (36, 294) 288x48 layout=HorizontalLayout
-Button#1 Button (182, 294) 62x48 role=Button label="Cancel"
-Button::i-background Rectangle (182, 294) 62x48
-Button::i-border Rectangle (182, 294) 62x48
-Button::i-layout HorizontalLayout (182, 294) 62x48 layout=HorizontalLayout
-Text#3 Text (194, 299) 38x38
-Button::i-touch-area TouchArea (182, 294) 62x48
-Button::i-focus-scope FocusScope (182, 294) 0x48
+Button#1 Button (184, 294) 62x48 role=Button label="Cancel"
+Button::i-background Rectangle (184, 294) 62x48
+Button::i-border Rectangle (184, 294) 62x48
+Button::i-layout HorizontalLayout (184, 294) 62x48 layout=HorizontalLayout
+Text#3 Text (196, 299) 38x38
+Button::i-touch-area TouchArea (184, 294) 62x48
+Button::i-focus-scope FocusScope (184, 294) 0x48
 Button#2 Button (254, 294) 70x48 role=Button label="Confirm"
 Button::i-background Rectangle (254, 294) 70x48
 Button::i-border Rectangle (254, 294) 70x48

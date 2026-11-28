@@ -12,13 +12,13 @@ Rectangle#2 Rectangle (162, 380) 36x4
 Text#1 Text (32, 400) 296x28 role=Text label="Delete note?"
 Text#2 Text (32, 444) 296x20 role=Text label="This cannot be undone."
 HorizontalLayout#1 HorizontalLayout (32, 480) 296x48 layout=HorizontalLayout
-Button#1 Button (186, 480) 62x48 role=Button label="Cancel"
-Button::i-background Rectangle (186, 480) 62x48
-Button::i-border Rectangle (186, 480) 62x48
-Button::i-layout HorizontalLayout (186, 480) 62x48 layout=HorizontalLayout
-Text#3 Text (198, 485) 38x38
-Button::i-touch-area TouchArea (186, 480) 62x48
-Button::i-focus-scope FocusScope (186, 480) 0x48
+Button#1 Button (188, 480) 62x48 role=Button label="Cancel"
+Button::i-background Rectangle (188, 480) 62x48
+Button::i-border Rectangle (188, 480) 62x48
+Button::i-layout HorizontalLayout (188, 480) 62x48 layout=HorizontalLayout
+Text#3 Text (200, 485) 38x38
+Button::i-touch-area TouchArea (188, 480) 62x48
+Button::i-focus-scope FocusScope (188, 480) 0x48
 Button#2 Button (258, 480) 70x48 role=Button label="Confirm"
 Button::i-background Rectangle (258, 480) 70x48
 Button::i-border Rectangle (258, 480) 70x48

@@ -20,13 +20,13 @@ LineEditClearIcon#1 LineEditClearIcon (296, 244) 16x48 role=Image
 TouchArea#1 TouchArea (296, 244) 16x48
 LineEdit::focus-border Rectangle (40, 290) 280x2
 HorizontalLayout#1 HorizontalLayout (36, 308) 288x48 layout=HorizontalLayout
-Button#1 Button (201, 308) 62x48 role=Button label="Cancel"
-Button::i-background Rectangle (201, 308) 62x48
-Button::i-border Rectangle (201, 308) 62x48
-Button::i-layout HorizontalLayout (201, 308) 62x48 layout=HorizontalLayout
-Text#2 Text (213, 313) 38x38
-Button::i-touch-area TouchArea (201, 308) 62x48
-Button::i-focus-scope FocusScope (201, 308) 0x48
+Button#1 Button (203, 308) 62x48 role=Button label="Cancel"
+Button::i-background Rectangle (203, 308) 62x48
+Button::i-border Rectangle (203, 308) 62x48
+Button::i-layout HorizontalLayout (203, 308) 62x48 layout=HorizontalLayout
+Text#2 Text (215, 313) 38x38
+Button::i-touch-area TouchArea (203, 308) 62x48
+Button::i-focus-scope FocusScope (203, 308) 0x48
 Button#2 Button (273, 308) 51x48 role=Button label="Save"
 Button::i-background Rectangle (273, 308) 51x48
 Button::i-border Rectangle (273, 308) 51x48

@@ -43,7 +43,8 @@ export component BubbleChip inherits Rectangle {
         content := HorizontalLayout {
             padding-left: Metrics.spacing-md;
             padding-right: Metrics.spacing-md;
-            spacing: Metrics.spacing-xs + 2px * Metrics.ui-scale;
+            // Icon to label: 8dp, as Material chips.
+            spacing: Metrics.spacing-sm;
             alignment: center;
 
             if root.icon.width > 0: Rectangle {
