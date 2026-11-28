@@ -14,9 +14,6 @@ export { ThemeColors, Theme } from "@origiri-mobile/tokens.slint";
 import { IconButton } from "@origiri-mobile/widgets/icon_button.slint";
 
 export component TopBarSpecimen inherits Window {
-    in property <string> heading: "Settings";
-    in property <string> subtitle: "General";
-
     preferred-width: 360px;
     background: Colors.page-background;
 
@@ -24,9 +21,6 @@ export component TopBarSpecimen inherits Window {
         alignment: start;
 
         TopBar {
-            title: root.heading;
-            subtitle: root.subtitle;
-
             IconButton {
                 icon: TablerIcons.chevron-left;
                 accessible-label: "Back";

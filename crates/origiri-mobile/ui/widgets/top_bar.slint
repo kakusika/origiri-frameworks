@@ -1,11 +1,10 @@
 import { Metrics, Colors } from "@origiri-mobile/tokens.slint";
 
+// The app's top bar: its children (back button, heading, actions) are laid
+// out in one row. The caller places the heading itself, as a child.
 export component TopBar inherits Rectangle {
     in property <length> inset-top: 0px;
-    in property <string> title;
-    in property <string> subtitle;
     in property <brush> bar-background: Colors.surface;
-    // Slots for the buttons at either end.
     height: root.inset-top + Metrics.bar-height;
     background: root.bar-background;
 
