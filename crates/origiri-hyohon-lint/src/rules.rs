@@ -208,8 +208,8 @@ impl Rule for ParentSizeInPaddedLayout {
 }
 
 /// Children of a `HorizontalLayout` must fill its height (so their own
-/// content can center) or be wrapped in a centering layout: a fixed-height
-/// child sticks to the top. `y:` is ignored by the layout.
+/// content can center), be placed with `y:` (which the layout honors), or
+/// be wrapped in a centering layout: a fixed-height child sticks to the top.
 ///
 /// [`fixed_widgets_in`](Self::fixed_widgets_in) adds slot-like components
 /// (which lay their children out horizontally) and fixed-height widgets
@@ -241,15 +241,7 @@ impl Rule for HorizontalLayoutCentering {
         file.walk(|element, _| {
             if element.is("HorizontalLayout") {
                 for child in &element.children {
-                    if let Some(y) = child.binding("y") {
-                        findings.push(Finding::new(
-                            self,
-                            file,
-                            y.line,
-                            format!("`{}` sets `y:` inside `HorizontalLayout` (the layout overrides it)", child.label()),
-                        ));
-                    }
-                    if !stretches_vertically(child) {
+                    if !stretches_vertically(child) && child.binding("y").is_none() {
                         findings.push(Finding::new(
                             self,
                             file,

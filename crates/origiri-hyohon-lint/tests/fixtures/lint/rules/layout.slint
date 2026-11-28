@@ -38,9 +38,10 @@ export component Layout inherits Rectangle {
             alignment: center;
             DragHandle { }
         }
-        Text {
-            y: 4px; // expect: hl-centering
-            text: "a";
+        // Placed by hand: the layout honors `y:`.
+        Rectangle {
+            height: 24px;
+            y: 4px;
         }
         DragHandle {
             vertical-stretch: 1;
