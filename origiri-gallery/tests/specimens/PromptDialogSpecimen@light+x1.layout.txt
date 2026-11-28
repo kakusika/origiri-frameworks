@@ -1,4 +1,5 @@
 VerticalLayout#1 VerticalLayout (0, 0) 320x272 layout=VerticalLayout
+ModalDialog::keys FocusScope (0, 0) 320x204 role=Groupbox label="New folder"
 Rectangle#1 Rectangle (0, 0) 320x204
 VerticalLayout#2 VerticalLayout (0, 0) 320x204 layout=VerticalLayout
 Text#1 Text (16, 16) 288x24 role=Text label="New folder"

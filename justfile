@@ -39,7 +39,7 @@ update-specimen-baseline:
 
 # Run UI hygiene lint/layout tests and workspace typecheck.
 ui-check:
-    cargo test -p origiri-gallery --test lint --test ui_hygiene
+    cargo test -p origiri-gallery --test lint --test ui_hygiene --test dialogs
     cargo test -p origiri-gallery --test hyohon
     cargo test -p origiri-hyohon -p origiri-hyohon-lint
     cargo check --workspace

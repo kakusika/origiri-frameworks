@@ -13,37 +13,68 @@ import { Tokens } from "@origiri/tokens.slint";
 // spirit as the QML original. No separate footer/button-row slot either
 // -- composing dialogs (`ConfirmDialog`) declare their own button row as
 // part of `@children`, same as the QML original's composing dialogs did.
+//
+// Modal: a click outside neither closes it nor reaches what is behind it
+// (the desktop convention). Escape cancels: it calls `cancelled()` and
+// closes, so the caller always learns that the dialog went away.
 export component ModalDialog inherits PopupWindow {
     in property <string> title: "";
     in property <length> dialog-width: 260px;
-    close-policy: PopupClosePolicy.close-on-click-outside;
+    // Escape, or a composing dialog's cancel button (via `cancel()`).
+    callback cancelled();
+    close-policy: PopupClosePolicy.no-auto-close;
+    // Focus starts on the dialog, so Escape works before anything inside
+    // is focused; composing dialogs move it to their default control.
+    forward-focus: keys;
     // The popup is exactly the card: sized to `dialog-width` here, the card
     // fills it. (A card of `dialog-width` inside a content-sized popup was
     // centered on the popup and hung off its edge, so a dialog placed at
     // x: 0 appeared shifted.) Positioning is the consumer's `x`/`y`.
     width: root.dialog-width;
 
-    Rectangle {
-        background: Tokens.surface-raised;
-        border-width: Tokens.border-width;
-        border-color: Tokens.border-on-raised;
-        border-radius: Tokens.corner-radius;
+    public function cancel() {
+        root.cancelled();
+        root.close();
+    }
 
-        VerticalLayout {
-            padding: Tokens.spacing-large;
-            spacing: Tokens.spacing-large;
-
-            Text {
-                text: root.title;
-                font-weight: 700;
-                font-size: Tokens.font-size-large;
-                color: Tokens.text-primary;
-                overflow: elide;
+    // Keys the focused control inside does not take bubble up to here.
+    keys := FocusScope {
+        focus-on-click: false;
+        // Not a stop of its own: Tab moves between the controls inside.
+        focus-on-tab-navigation: false;
+        // Slint has no dialog role: a titled group is the closest.
+        accessible-role: groupbox;
+        accessible-label: root.title;
+        key-pressed(event) => {
+            if (event.text == Key.Escape) {
+                root.cancel();
+                return accept;
             }
+            reject
+        }
+
+        Rectangle {
+            background: Tokens.surface-raised;
+            border-width: Tokens.border-width;
+            border-color: Tokens.border-on-raised;
+            border-radius: Tokens.corner-radius;
 
             VerticalLayout {
+                padding: Tokens.spacing-large;
                 spacing: Tokens.spacing-large;
-                @children
+
+                Text {
+                    text: root.title;
+                    font-weight: 700;
+                    font-size: Tokens.font-size-large;
+                    color: Tokens.text-primary;
+                    overflow: elide;
+                }
+
+                VerticalLayout {
+                    spacing: Tokens.spacing-large;
+                    @children
+                }
             }
         }
     }

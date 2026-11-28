@@ -12,6 +12,8 @@ export component AppButton {
     in property <bool> enabled: true;
     callback clicked();
 
+    // `focus()` on the button focuses its key scope.
+    forward-focus: fs;
     accessible-role: button;
     accessible-label: root.text;
     accessible-enabled: root.enabled;

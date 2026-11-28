@@ -1,4 +1,5 @@
 VerticalLayout#1 VerticalLayout (0, 0) 320x252 layout=VerticalLayout
+ModalDialog::keys FocusScope (16, 16) 260x156 role=Groupbox label="Confirm"
 Rectangle#1 Rectangle (16, 16) 260x156
 VerticalLayout#2 VerticalLayout (16, 16) 260x156 layout=VerticalLayout
 Text#1 Text (32, 32) 228x24 role=Text label="Confirm"
@@ -11,8 +12,9 @@ AppButton#1 AppButton (120, 126) 72x30 role=Button label="Cancel"
 AppButton::frame Rectangle (120, 126) 72x30
 AppButton::label Text (120, 126) 72x30 role=Text label="Cancel"
 AppButton::area TouchArea (120, 126) 72x30
-AppButton::fs KeyFocusScope (120, 126) 72x30
+AppButton::fs KeyFocusScope (120, 126) 72x30 focused
 #1  (120, 126) 0x0
+FocusRing#1 FocusRing (120, 126) 72x30
 VerticalLayout#5 VerticalLayout (196, 126) 64x30 layout=VerticalLayout
 AppButton#2 AppButton (196, 126) 64x30 role=Button label="OK"
 AppButton::frame Rectangle (196, 126) 64x30

@@ -13,7 +13,6 @@ export component PromptDialog inherits ModalDialog {
     in property <bool> show-cancel: true;
 
     callback confirmed(string);
-    callback cancelled();
 
     forward-focus: text-field;
 
@@ -92,10 +91,7 @@ export component PromptDialog inherits ModalDialog {
             alignment: center;
             AppButton {
                 text: root.cancel-text;
-                clicked => {
-                    root.cancelled();
-                    root.close();
-                }
+                clicked => { root.cancel(); }
             }
         }
 

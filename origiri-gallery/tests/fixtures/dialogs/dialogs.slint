@@ -1,0 +1,88 @@
+// Dialogs over a window, for `tests/dialogs.rs`: each records the callbacks
+// it receives in `log` (shown as text, so frames can read it), and the
+// button behind reopens the dialog.
+
+import { Tokens } from "@origiri/tokens.slint";
+import { AppButton } from "@origiri/widgets/app_button.slint";
+import { ConfirmDialog } from "@origiri/widgets/confirm_dialog.slint";
+import { PromptDialog } from "@origiri/widgets/prompt_dialog.slint";
+
+export { Tokens }
+
+export component Confirm inherits Window {
+    in property <bool> is-destructive;
+    in-out property <string> log: "log:";
+
+    preferred-width: 320px;
+    preferred-height: 300px;
+    background: Tokens.background;
+    init => { dialog.show(); }
+
+    VerticalLayout {
+        alignment: start;
+
+        AppButton {
+            text: "Behind";
+            clicked => {
+                root.log += " behind";
+                dialog.show();
+            }
+        }
+
+        Text { text: root.log; }
+
+        Rectangle {
+            height: 200px;
+
+            dialog := ConfirmDialog {
+                x: 0px;
+                y: 0px;
+                title: "Confirm";
+                message: "Delete?";
+                is-destructive: root.is-destructive;
+                confirmed => { root.log += " confirmed"; }
+                cancelled => { root.log += " cancelled"; }
+            }
+        }
+    }
+}
+
+export component Destructive inherits Confirm {
+    is-destructive: true;
+}
+
+export component Prompt inherits Window {
+    in-out property <string> log: "log:";
+
+    preferred-width: 360px;
+    preferred-height: 300px;
+    background: Tokens.background;
+    init => { dialog.show(); }
+
+    VerticalLayout {
+        alignment: start;
+
+        AppButton {
+            text: "Behind";
+            clicked => {
+                root.log += " behind";
+                dialog.show();
+            }
+        }
+
+        Text { text: root.log; }
+
+        Rectangle {
+            height: 200px;
+
+            dialog := PromptDialog {
+                x: 0px;
+                y: 0px;
+                title: "Rename";
+                value: "abc";
+                confirmed(value) => { root.log += " confirmed(" + value + ")"; }
+                cancelled => { root.log += " cancelled"; }
+            }
+        }
+    }
+}

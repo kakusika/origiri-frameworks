@@ -16,6 +16,10 @@ import { ModalDialog } from "modal_dialog.slint";
 // default from within a derived component while still letting an outer
 // instantiator override it further is not a pattern this port relies on;
 // pass `title:` explicitly at each call site instead.
+//
+// Opens with the confirm button focused, so Enter confirms -- except for a
+// destructive action, which opens on Cancel (a stray Enter must not
+// delete). Escape cancels (see `ModalDialog`).
 export component ConfirmDialog inherits ModalDialog {
     in property <string> message: "Are you sure you want to proceed?";
     in property <string> confirm-text: "OK";
@@ -24,7 +28,11 @@ export component ConfirmDialog inherits ModalDialog {
     in property <bool> show-cancel: true;
 
     callback confirmed();
-    callback cancelled();
+
+    // Bumped on each show to focus the cancel button. It lives in an `if`,
+    // and `focus()` from its own `init` does not take (it runs before the
+    // element can hold focus), so the confirm button's `init` asks instead.
+    property <int> cancel-focus-requests;
 
     Text {
         text: root.message;
@@ -46,10 +54,9 @@ export component ConfirmDialog inherits ModalDialog {
             alignment: center;
             AppButton {
                 text: root.cancel-text;
-                clicked => {
-                    root.cancelled();
-                    root.close();
-                }
+                property <int> focus-requests: root.cancel-focus-requests;
+                changed focus-requests => { self.focus(); }
+                clicked => { root.cancel(); }
             }
         }
 
@@ -59,6 +66,14 @@ export component ConfirmDialog inherits ModalDialog {
                 text: root.confirm-text;
                 primary: !root.is-destructive;
                 destructive: root.is-destructive;
+                // Elements inside a popup are created on each `show()`.
+                init => {
+                    if (root.is-destructive && root.show-cancel) {
+                        root.cancel-focus-requests += 1;
+                    } else {
+                        self.focus();
+                    }
+                }
                 clicked => {
                     root.confirmed();
                     root.close();
