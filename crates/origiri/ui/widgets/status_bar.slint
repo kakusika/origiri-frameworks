@@ -18,21 +18,24 @@ export component StatusBar inherits Rectangle {
         padding-left: Tokens.spacing-medium;
         padding-right: Tokens.spacing-medium;
         spacing: Tokens.spacing-medium;
-        alignment: center;
 
         // Left status indicator + text
         HorizontalLayout {
+            horizontal-stretch: 0;
             spacing: Tokens.spacing-small;
-            alignment: center;
 
-            Rectangle {
-                width: 8px;
-                height: 8px;
-                border-radius: 4px;
-                background: root.status-type == "busy" ? Tokens.warning :
-                    root.status-type == "error" ? Tokens.destructive :
-                    root.status-type == "success" ? Tokens.success :
-                    Tokens.accent;
+            VerticalLayout {
+                alignment: center;
+
+                Rectangle {
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 4px;
+                    background: root.status-type == "busy" ? Tokens.warning :
+                        root.status-type == "error" ? Tokens.destructive :
+                        root.status-type == "success" ? Tokens.success :
+                        Tokens.accent;
+                }
             }
 
             Text {
@@ -40,28 +43,36 @@ export component StatusBar inherits Rectangle {
                 color: Tokens.text-primary;
                 font-size: Tokens.font-size-small;
                 vertical-alignment: center;
+                overflow: elide;
             }
         }
 
         // Center space / text
         Rectangle {
             horizontal-stretch: 1;
+            min-width: 0px;
+            clip: true;
 
             if root.center-text != "": Text {
+                width: 100%;
+                height: 100%;
                 text: root.center-text;
                 color: Tokens.text-secondary-on-raised;
                 font-size: Tokens.font-size-small;
                 horizontal-alignment: center;
                 vertical-alignment: center;
+                overflow: elide;
             }
         }
 
         // Right info text
         if root.right-info-text != "": Text {
+            horizontal-stretch: 0;
             text: root.right-info-text;
             color: Tokens.text-secondary-on-raised;
             font-size: Tokens.font-size-small;
             vertical-alignment: center;
+            overflow: elide;
         }
 
         // Slot for custom right-side elements

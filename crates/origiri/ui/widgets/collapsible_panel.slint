@@ -54,9 +54,11 @@ export component CollapsiblePanel inherits Rectangle {
         visible: root.expanded;
         background: root.panel-color;
         border-radius: Tokens.corner-radius;
+        border-width: Tokens.border-width;
+        border-color: Tokens.border;
 
         body := VerticalLayout {
-            padding: Tokens.spacing-small;
+            padding: Tokens.spacing-medium;
             spacing: Tokens.spacing-small;
 
             HorizontalLayout {

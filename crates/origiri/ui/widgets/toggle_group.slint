@@ -40,7 +40,7 @@ export component ToggleGroup inherits Rectangle {
     }
 
     HorizontalLayout {
-        padding: 3px;
+        padding: 3px; // lint-allow: 3px inset inside pill track
         spacing: 0px;
 
         for item[i] in root.items: item-btn := Rectangle {

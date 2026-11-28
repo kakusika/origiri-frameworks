@@ -61,6 +61,7 @@ export component PaneHost inherits Rectangle {
     in property <[MenuEntry]> picker-items: [];
     callback picker-picked(string, int, string);
 
+    init => { root.relayout(root.width, root.height); }
     changed width => { root.relayout(root.width, root.height); }
     changed height => { root.relayout(root.width, root.height); }
 
@@ -504,12 +505,26 @@ export component PaneHost inherits Rectangle {
 
         if cell.kind == "drawer-rail": Rectangle {
             background: rail-touch.has-hover ? Tokens.surface-raised : Tokens.background;
-            Text {
+            clip: true;
+
+            if cell.width >= cell.height: Text {
+                width: 100%;
+                height: 100%;
                 text: cell.title;
                 color: Tokens.text-secondary-on-raised;
+                font-size: Tokens.font-size-small;
                 horizontal-alignment: center;
                 vertical-alignment: center;
-                wrap: word-wrap;
+                overflow: elide;
+            }
+
+            if cell.width < cell.height: Icon {
+                source: cell.view-type == "file-grid" || cell.title == "Explorer" ? TablerIcons.folder : TablerIcons.file;
+                color: Tokens.text-secondary-on-raised;
+                width: 16px;
+                height: 16px;
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
             }
 
             rail-touch := TouchArea {

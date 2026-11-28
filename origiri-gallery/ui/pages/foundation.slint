@@ -23,6 +23,7 @@ import {
     ToolTip,
     TabBar,
     TabItem,
+    StatusBar,
 } from "@origiri/widgets.slint";
 
 // Live showcase of every basic design-system component grouped into collapsible sections.
@@ -41,17 +42,24 @@ export component FoundationPage inherits Rectangle {
     property <int> demo-tab: 0;
     property <int> demo-sidebar-idx: 0;
 
-    Flickable {
+    VerticalLayout {
         x: 0px;
         y: 0px;
-        width: parent.width;
-        height: parent.height - 34px;
-        content-height: content.preferred-height + 24px;
+        width: 100%;
+        height: 100%;
 
-        content := VerticalLayout {
-            width: parent.width;
-            padding: Tokens.spacing-large;
-            spacing: Tokens.spacing-large;
+        flick := Flickable {
+            width: 100%;
+            vertical-stretch: 1;
+            content-width: self.width;
+            content-height: content.preferred-height + Tokens.spacing-large;
+
+            content := VerticalLayout {
+                x: 0px;
+                y: 0px;
+                width: flick.width;
+                padding: Tokens.spacing-large;
+                spacing: Tokens.spacing-large;
 
             // Page Header Card
             Rectangle {
@@ -506,37 +514,10 @@ export component FoundationPage inherits Rectangle {
                 }
             }
         }
-    }
+        }
 
-    // Status bar at bottom
-    Rectangle {
-        y: parent.height - 34px;
-        width: parent.width;
-        height: 34px;
-        background: Tokens.surface-raised;
-        border-width: Tokens.border-width;
-        border-color: Tokens.border-on-raised;
-
-        HorizontalLayout {
-            padding-left: Tokens.spacing-large;
-            padding-right: Tokens.spacing-large;
-            spacing: Tokens.spacing-medium;
-            alignment: center;
-
-            Rectangle {
-                width: 8px;
-                height: 8px;
-                border-radius: 4px;
-                background: Tokens.accent;
-            }
-
-            Text {
-                text: root.status;
-                color: Tokens.text-primary;
-                font-size: Tokens.font-size-small;
-                vertical-alignment: center;
-                horizontal-stretch: 1;
-            }
+        StatusBar {
+            status-text: root.status;
         }
     }
 }

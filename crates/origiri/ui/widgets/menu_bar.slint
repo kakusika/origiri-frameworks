@@ -63,7 +63,7 @@ component MenuColumn inherits Rectangle {
         content-height: list.preferred-height + 8px;
 
         list := VerticalLayout {
-            padding: 4px;
+            padding: Tokens.spacing-small;
             spacing: 0px;
             alignment: start;
 
@@ -82,9 +82,9 @@ component MenuColumn inherits Rectangle {
                 // A layout directly in the entry, so the entry reports its
                 // text width and the popover can size to the widest one.
                 HorizontalLayout {
-                    padding-left: 8px;
-                    padding-right: 8px;
-                    spacing: 6px;
+                    padding-left: Tokens.spacing-medium;
+                    padding-right: Tokens.spacing-medium;
+                    spacing: Tokens.spacing-small * 1.5;
 
                     Text {
                         text: entry.separator ? "" : entry.label;
@@ -165,7 +165,7 @@ export component MenuBar inherits Rectangle {
     }
 
     HorizontalLayout {
-        spacing: 2px;
+        spacing: Tokens.spacing-small / 2;
         // Buttons keep their natural width instead of stretching to fill.
         alignment: start;
 
@@ -176,9 +176,9 @@ export component MenuBar inherits Rectangle {
             background: btn.open ? Tokens.selected : (touch.has-hover ? Tokens.hover : transparent);
 
             HorizontalLayout {
-                padding-left: 6px;
-                padding-right: 6px;
-                spacing: 4px;
+                padding-left: Tokens.spacing-small * 1.5;
+                padding-right: Tokens.spacing-small * 1.5;
+                spacing: Tokens.spacing-small;
                 alignment: center;
 
                 if menu.has-icon: Rectangle {

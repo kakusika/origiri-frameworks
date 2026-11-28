@@ -20,6 +20,69 @@ export {
     EditableListEntry,
 }
 
+component NavTab inherits Rectangle {
+    in property <string> label;
+    in property <bool> active: false;
+    in property <bool> compact: false;
+    callback clicked();
+
+    border-radius: Tokens.corner-radius;
+    background: root.active ? Tokens.accent : (touch.has-hover ? Tokens.hover-on-raised : transparent);
+    animate background { duration: Tokens.anim-very-short * 1ms; }
+
+    HorizontalLayout {
+        padding-left: root.compact ? Tokens.spacing-small : Tokens.spacing-medium;
+        padding-right: root.compact ? Tokens.spacing-small : Tokens.spacing-medium;
+        padding-top: Tokens.spacing-small;
+        padding-bottom: Tokens.spacing-small;
+
+        Text {
+            text: root.label;
+            color: root.active ? Tokens.text-on-accent : Tokens.text-secondary-on-raised;
+            font-size: Tokens.font-size-normal;
+            font-weight: root.active ? 600 : 400;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+    }
+
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+}
+
+component NavTabBar inherits Rectangle {
+    in-out property <int> current-tab: 0;
+    in property <bool> compact: false;
+
+    height: 38px;
+    background: Tokens.surface-raised;
+    border-radius: Tokens.corner-radius + 2px;
+    border-width: Tokens.border-width;
+    border-color: Tokens.border-on-raised;
+
+    HorizontalLayout {
+        padding: 3px; // lint-allow: 3px inset inside 38px pill track
+        spacing: root.compact ? Tokens.spacing-small / 2 : Tokens.spacing-small;
+
+        for tab[idx] in [
+            "Widgets",
+            "Regions & Shell",
+            "Pane System",
+            "Foundation",
+            "Viewport",
+            "Mobile",
+            "Settings",
+        ]: NavTab {
+            label: tab;
+            active: root.current-tab == idx;
+            compact: root.compact;
+            clicked => { root.current-tab = idx; }
+        }
+    }
+}
+
 // Slint Component Gallery showcasing Origiri widget libraries.
 export component AppWindow inherits Window {
     title: "Origiri Slint Component Showcase";
@@ -95,221 +158,86 @@ export component AppWindow inherits Window {
     callback set-anim-speed(string);
     callback reset-settings-defaults();
 
+    property <bool> compact-header: root.width < 920px;
+
     VerticalLayout {
         // Top navigation bar
         Rectangle {
-            height: 56px;
+            height: header-layout.preferred-height;
             background: Tokens.surface;
             border-width: Tokens.border-width;
             border-color: Tokens.border-on-surface;
 
-            HorizontalLayout {
+            header-layout := VerticalLayout {
+                x: 0px;
+                y: 0px;
+                width: parent.width;
                 padding-left: Tokens.spacing-large;
                 padding-right: Tokens.spacing-large;
-                spacing: Tokens.spacing-medium;
+                padding-top: Tokens.spacing-medium;
+                padding-bottom: Tokens.spacing-medium;
+                spacing: Tokens.spacing-small;
 
                 HorizontalLayout {
                     spacing: Tokens.spacing-medium;
 
-                    Rectangle {
-                        y: (parent.height - self.height) / 2;
-                        width: 28px;
-                        height: 28px;
-                        border-radius: 6px;
-                        background: Tokens.accent;
+                    HorizontalLayout {
+                        spacing: Tokens.spacing-medium;
+
+                        VerticalLayout {
+                            alignment: center;
+
+                            Rectangle {
+                                width: 28px;
+                                height: 28px;
+                                border-radius: 6px;
+                                background: Tokens.accent;
+
+                                Text {
+                                    width: 100%;
+                                    height: 100%;
+                                    text: "O";
+                                    color: Tokens.text-on-accent;
+                                    font-size: 15px;
+                                    font-weight: 800;
+                                    horizontal-alignment: center;
+                                    vertical-alignment: center;
+                                }
+                            }
+                        }
 
                         Text {
-                            width: 100%;
-                            height: 100%;
-                            text: "O";
-                            color: Tokens.text-on-accent;
-                            font-size: 15px;
-                            font-weight: 800;
-                            horizontal-alignment: center;
+                            text: "Origiri Gallery";
+                            font-weight: 700;
+                            font-size: Tokens.font-size-large;
+                            color: Tokens.text-primary;
                             vertical-alignment: center;
                         }
                     }
 
-                    Text {
-                        height: 100%;
-                        text: "Origiri Gallery";
-                        font-weight: 700;
-                        font-size: Tokens.font-size-large;
-                        color: Tokens.text-primary;
-                        vertical-alignment: center;
+                    Rectangle {
+                        horizontal-stretch: 1;
+                    }
+
+                    if !root.compact-header: VerticalLayout {
+                        alignment: center;
+
+                        NavTabBar {
+                            current-tab <=> root.current-tab;
+                        }
                     }
                 }
 
-                Rectangle {
-                    horizontal-stretch: 1;
-                }
-
-                // Segmented Tab Bar (4 Tabs)
-                Rectangle {
-                    y: (parent.height - self.height) / 2;
+                if root.compact-header: Flickable {
                     height: 38px;
-                    background: Tokens.surface-raised;
-                    border-radius: Tokens.corner-radius + 2px;
-                    border-width: Tokens.border-width;
-                    border-color: Tokens.border-on-raised;
+                    width: 100%;
+                    interactive: true;
+                    content-width: narrow-tabs.preferred-width;
+                    content-height: 38px;
 
-                    HorizontalLayout {
-                        padding: 3px;
-                        spacing: 2px;
-
-                        tab0 := Rectangle {
-                            border-radius: Tokens.corner-radius;
-                            background: root.current-tab == 0 ? Tokens.accent : (tab0-touch.has-hover ? Tokens.hover-on-raised : transparent);
-                            animate background { duration: 100ms; }
-
-                            Text {
-                                width: 100%;
-                                height: 100%;
-                                text: "Widgets";
-                                color: root.current-tab == 0 ? Tokens.text-on-accent : Tokens.text-secondary-on-raised;
-                                font-size: Tokens.font-size-normal;
-                                font-weight: root.current-tab == 0 ? 600 : 400;
-                                horizontal-alignment: center;
-                                vertical-alignment: center;
-                            }
-
-                            tab0-touch := TouchArea {
-                                mouse-cursor: pointer;
-                                clicked => { root.current-tab = 0; }
-                            }
-                        }
-
-                        tab1 := Rectangle {
-                            border-radius: Tokens.corner-radius;
-                            background: root.current-tab == 1 ? Tokens.accent : (tab1-touch.has-hover ? Tokens.hover-on-raised : transparent);
-                            animate background { duration: 100ms; }
-
-                            Text {
-                                width: 100%;
-                                height: 100%;
-                                text: "Regions & Shell";
-                                color: root.current-tab == 1 ? Tokens.text-on-accent : Tokens.text-secondary-on-raised;
-                                font-size: Tokens.font-size-normal;
-                                font-weight: root.current-tab == 1 ? 600 : 400;
-                                horizontal-alignment: center;
-                                vertical-alignment: center;
-                            }
-
-                            tab1-touch := TouchArea {
-                                mouse-cursor: pointer;
-                                clicked => { root.current-tab = 1; }
-                            }
-                        }
-
-                        tab2 := Rectangle {
-                            border-radius: Tokens.corner-radius;
-                            background: root.current-tab == 2 ? Tokens.accent : (tab2-touch.has-hover ? Tokens.hover-on-raised : transparent);
-                            animate background { duration: 100ms; }
-
-                            Text {
-                                width: 100%;
-                                height: 100%;
-                                text: "Pane System";
-                                color: root.current-tab == 2 ? Tokens.text-on-accent : Tokens.text-secondary-on-raised;
-                                font-size: Tokens.font-size-normal;
-                                font-weight: root.current-tab == 2 ? 600 : 400;
-                                horizontal-alignment: center;
-                                vertical-alignment: center;
-                            }
-
-                            tab2-touch := TouchArea {
-                                mouse-cursor: pointer;
-                                clicked => { root.current-tab = 2; }
-                            }
-                        }
-
-                        tab3 := Rectangle {
-                            border-radius: Tokens.corner-radius;
-                            background: root.current-tab == 3 ? Tokens.accent : (tab3-touch.has-hover ? Tokens.hover-on-raised : transparent);
-                            animate background { duration: 100ms; }
-
-                            Text {
-                                width: 100%;
-                                height: 100%;
-                                text: "Foundation";
-                                color: root.current-tab == 3 ? Tokens.text-on-accent : Tokens.text-secondary-on-raised;
-                                font-size: Tokens.font-size-normal;
-                                font-weight: root.current-tab == 3 ? 600 : 400;
-                                horizontal-alignment: center;
-                                vertical-alignment: center;
-                            }
-
-                            tab3-touch := TouchArea {
-                                mouse-cursor: pointer;
-                                clicked => { root.current-tab = 3; }
-                            }
-                        }
-
-                        tab4 := Rectangle {
-                            border-radius: Tokens.corner-radius;
-                            background: root.current-tab == 4 ? Tokens.accent : (tab4-touch.has-hover ? Tokens.hover-on-raised : transparent);
-                            animate background { duration: 100ms; }
-
-                            Text {
-                                width: 100%;
-                                height: 100%;
-                                text: "Viewport";
-                                color: root.current-tab == 4 ? Tokens.text-on-accent : Tokens.text-secondary-on-raised;
-                                font-size: Tokens.font-size-normal;
-                                font-weight: root.current-tab == 4 ? 600 : 400;
-                                horizontal-alignment: center;
-                                vertical-alignment: center;
-                            }
-
-                            tab4-touch := TouchArea {
-                                mouse-cursor: pointer;
-                                clicked => { root.current-tab = 4; }
-                            }
-                        }
-
-                        tab5 := Rectangle {
-                            border-radius: Tokens.corner-radius;
-                            background: root.current-tab == 5 ? Tokens.accent : (tab5-touch.has-hover ? Tokens.hover-on-raised : transparent);
-                            animate background { duration: 100ms; }
-
-                            Text {
-                                width: 100%;
-                                height: 100%;
-                                text: "Mobile";
-                                color: root.current-tab == 5 ? Tokens.text-on-accent : Tokens.text-secondary-on-raised;
-                                font-size: Tokens.font-size-normal;
-                                font-weight: root.current-tab == 5 ? 600 : 400;
-                                horizontal-alignment: center;
-                                vertical-alignment: center;
-                            }
-
-                            tab5-touch := TouchArea {
-                                mouse-cursor: pointer;
-                                clicked => { root.current-tab = 5; }
-                            }
-                        }
-
-                        tab6 := Rectangle {
-                            border-radius: Tokens.corner-radius;
-                            background: root.current-tab == 6 ? Tokens.accent : (tab6-touch.has-hover ? Tokens.hover-on-raised : transparent);
-                            animate background { duration: 100ms; }
-
-                            Text {
-                                width: 100%;
-                                height: 100%;
-                                text: "Settings";
-                                color: root.current-tab == 6 ? Tokens.text-on-accent : Tokens.text-secondary-on-raised;
-                                font-size: Tokens.font-size-normal;
-                                font-weight: root.current-tab == 6 ? 600 : 400;
-                                horizontal-alignment: center;
-                                vertical-alignment: center;
-                            }
-
-                            tab6-touch := TouchArea {
-                                mouse-cursor: pointer;
-                                clicked => { root.current-tab = 6; }
-                            }
-                        }
+                    narrow-tabs := NavTabBar {
+                        current-tab <=> root.current-tab;
+                        compact: true;
                     }
                 }
             }

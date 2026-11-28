@@ -16,8 +16,9 @@ origiri-theme = { workspace = true, features = ["os"] }
 origiri-viewport = { workspace = true }
 
 #= Crates.io
+png = { workspace = true }
 serde_json = { workspace = true }
-slint = { workspace = true }
+slint = { workspace = true, features = ["renderer-software"] }
 wgpu = { workspace = true }
 
 [build-dependencies]

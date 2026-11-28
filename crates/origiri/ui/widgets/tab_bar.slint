@@ -40,7 +40,7 @@ export component TabBar inherits Rectangle {
     }
 
     HorizontalLayout {
-        padding: root.pill-style ? 3px : 0px;
+        padding: root.pill-style ? 3px : 0px; // lint-allow: 3px inset inside pill track
         spacing: 0px;
 
         for tab[i] in root.tabs: Rectangle {

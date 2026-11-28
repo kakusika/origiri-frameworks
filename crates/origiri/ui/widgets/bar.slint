@@ -35,6 +35,10 @@ component BarSlot inherits Rectangle {
     in property <length> padding-y: 2px;
 
     HorizontalLayout {
+        x: 0px;
+        y: 0px;
+        width: parent.width;
+        height: parent.height;
         padding-left: Tokens.spacing-small;
         padding-right: Tokens.spacing-small;
         padding-top: root.padding-y;

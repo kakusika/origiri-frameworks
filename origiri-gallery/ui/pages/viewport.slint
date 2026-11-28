@@ -39,7 +39,7 @@ export component ViewportPage inherits Rectangle {
 
                 VerticalLayout {
                     alignment: center;
-                    spacing: 2px;
+                    spacing: Tokens.spacing-small / 2;
 
                     Text {
                         text: "Viewport Integration (origiri-viewport)";
@@ -114,16 +114,21 @@ export component ViewportPage inherits Rectangle {
 
                 // Overlay Controls & Stats
                 Rectangle {
-                    x: 12px;
-                    y: 12px;
+                    x: Tokens.spacing-medium;
+                    y: Tokens.spacing-medium;
+                    width: fps-layout.preferred-width;
+                    height: fps-layout.preferred-height;
                     background: #14161fcc;
                     border-radius: Tokens.corner-radius;
                     border-width: 1px;
                     border-color: #ffffff18;
 
-                    HorizontalLayout {
-                        padding: 8px;
-                        spacing: 12px;
+                    fps-layout := HorizontalLayout {
+                        padding-left: Tokens.spacing-medium;
+                        padding-right: Tokens.spacing-medium;
+                        padding-top: Tokens.spacing-small;
+                        padding-bottom: Tokens.spacing-small;
+                        spacing: Tokens.spacing-medium;
 
                         Text {
                             text: Math.round(root.fps * 10) / 10 + " FPS";
@@ -159,6 +164,7 @@ export component ViewportPage inherits Rectangle {
                     Divider { }
 
                     HorizontalLayout {
+                        vertical-stretch: 0;
                         alignment: space-between;
                         Text {
                             text: "Animation";
@@ -174,6 +180,7 @@ export component ViewportPage inherits Rectangle {
                     }
 
                     VerticalLayout {
+                        vertical-stretch: 0;
                         spacing: Tokens.spacing-small;
                         Text {
                             text: "Rotation Speed (" + (Math.round(root.rotation-speed * 10) / 10) + "x)";

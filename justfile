@@ -17,3 +17,14 @@ docs-check:
     @if [ -f .writ.tmt ] && command -v twrit >/dev/null 2>&1; then \
         twrit check .; \
     fi
+
+#[ UI & Gallery ]
+
+# Render offscreen PNG snapshots of all gallery tabs.
+gallery-snapshots out_dir="/tmp/origiri-gallery-snapshots":
+    cargo run -p origiri-gallery -- --snapshot {{out_dir}}
+
+# Run UI hygiene lint/layout tests and workspace typecheck.
+ui-check:
+    cargo test -p origiri-gallery --test ui_hygiene
+    cargo check --workspace

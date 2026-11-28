@@ -7,8 +7,13 @@ export component ToolBar inherits Rectangle {
     background: Tokens.surface;
     border-width: Tokens.border-width;
     border-color: Tokens.border-on-surface;
+    clip: true;
 
     HorizontalLayout {
+        x: 0px;
+        y: 0px;
+        width: parent.width;
+        height: parent.height;
         padding-left: Tokens.spacing-medium;
         padding-right: Tokens.spacing-medium;
         spacing: Tokens.spacing-small;

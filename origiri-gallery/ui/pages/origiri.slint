@@ -36,6 +36,7 @@ import {
     CollapsibleSection,
     TableView,
     TableRow,
+    StatusBar,
 } from "@origiri/widgets.slint";
 
 // Live, interactive showcase of every `origiri-slint` widget grouped into collapsible sections.
@@ -88,17 +89,24 @@ export component OrigiriPage inherits Rectangle {
         { is-header: false, label: "File Browser", view-type: "file-grid" },
     ];
 
-    Flickable {
+    VerticalLayout {
         x: 0px;
         y: 0px;
-        width: parent.width;
-        height: parent.height - 34px;
-        content-height: content.preferred-height + 24px;
+        width: 100%;
+        height: 100%;
 
-        content := VerticalLayout {
-            width: parent.width;
-            padding: Tokens.spacing-large;
-            spacing: Tokens.spacing-large;
+        flick := Flickable {
+            width: 100%;
+            vertical-stretch: 1;
+            content-width: self.width;
+            content-height: content.preferred-height + Tokens.spacing-large;
+
+            content := VerticalLayout {
+                x: 0px;
+                y: 0px;
+                width: flick.width;
+                padding: Tokens.spacing-large;
+                spacing: Tokens.spacing-large;
 
             // Page Header Card
             Rectangle {
@@ -538,7 +546,6 @@ export component OrigiriPage inherits Rectangle {
 
                         Breadcrumb {
                             height: 34px;
-                            width: parent.width;
                             segments: [
                                 { label: "vault", path: "/vault" },
                                 { label: "Projects", path: "/vault/Projects" },
@@ -731,7 +738,6 @@ export component OrigiriPage inherits Rectangle {
                         }
 
                         banner := IoErrorBanner {
-                            width: parent.width;
                             dismissed => { banner.message = ""; }
                         }
                     }
@@ -879,37 +885,10 @@ export component OrigiriPage inherits Rectangle {
                 }
             }
         }
-    }
+        }
 
-    // Status bar at bottom
-    Rectangle {
-        y: parent.height - 34px;
-        width: parent.width;
-        height: 34px;
-        background: Tokens.surface-raised;
-        border-width: Tokens.border-width;
-        border-color: Tokens.border-on-raised;
-
-        HorizontalLayout {
-            padding-left: Tokens.spacing-large;
-            padding-right: Tokens.spacing-large;
-            spacing: Tokens.spacing-medium;
-            alignment: center;
-
-            Rectangle {
-                width: 8px;
-                height: 8px;
-                border-radius: 4px;
-                background: Tokens.accent;
-            }
-
-            Text {
-                text: root.status;
-                color: Tokens.text-primary;
-                font-size: Tokens.font-size-small;
-                vertical-alignment: center;
-                horizontal-stretch: 1;
-            }
+        StatusBar {
+            status-text: root.status;
         }
     }
 }

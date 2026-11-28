@@ -21,7 +21,7 @@ export component HeaderMenuBar inherits Rectangle {
     HorizontalLayout {
         padding-left: Tokens.spacing-small;
         padding-right: Tokens.spacing-small;
-        spacing: 2px;
+        spacing: Tokens.spacing-small / 2;
         alignment: start;
 
         for item[i] in root.items: item-rect := Rectangle {

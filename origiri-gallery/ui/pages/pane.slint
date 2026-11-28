@@ -6,6 +6,7 @@ import {
     PaneManager,
     PaneOutlineRow,
     CollapsiblePanel,
+    StatusBar,
 } from "@origiri/widgets.slint";
 
 // Live showcase of Origiri Pane Layout System (PaneHost, split panes, tabs, drawer).
@@ -140,8 +141,8 @@ export component PanePage inherits Rectangle {
 
             // Structure viewer: flat outline of the pane tree
             CollapsiblePanel {
-                x: parent.width - self.width - 12px;
-                y: 12px;
+                x: parent.width - self.width - Tokens.spacing-medium;
+                y: 44px;
                 panel-width: 260px;
                 panel-color: Tokens.surface-raised;
 
@@ -160,32 +161,8 @@ export component PanePage inherits Rectangle {
         }
 
         // Status bar
-        Rectangle {
-            height: 28px;
-            background: Tokens.surface-raised;
-            border-width: Tokens.border-width;
-            border-color: Tokens.border-on-raised;
-
-            HorizontalLayout {
-                padding-left: Tokens.spacing-large;
-                padding-right: Tokens.spacing-large;
-                spacing: Tokens.spacing-medium;
-                alignment: center;
-
-                Rectangle {
-                    width: 8px;
-                    height: 8px;
-                    border-radius: 4px;
-                    background: Tokens.accent;
-                }
-
-                Text {
-                    text: root.status;
-                    color: Tokens.text-primary;
-                    font-size: Tokens.font-size-small;
-                    vertical-alignment: center;
-                }
-            }
+        StatusBar {
+            status-text: root.status;
         }
     }
 }

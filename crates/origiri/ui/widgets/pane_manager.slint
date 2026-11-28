@@ -58,7 +58,7 @@ export component PaneManager inherits Rectangle {
 
         list := VerticalLayout {
             padding: Tokens.spacing-small;
-            spacing: 1px;
+            spacing: 1px; // lint-allow: 1px hairline list item gap
             alignment: start;
 
             for row in root.rows: Rectangle {

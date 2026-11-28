@@ -31,11 +31,11 @@ export component Breadcrumb inherits Rectangle {
         content-width: max(parent.width, layout.preferred-width);
 
         layout := HorizontalLayout {
-            spacing: 2px;
+            spacing: Tokens.spacing-small / 2;
             alignment: start;
 
             for seg[i] in root.segments: HorizontalLayout {
-                spacing: 2px;
+                spacing: Tokens.spacing-small / 2;
                 alignment: center;
 
                 crumb-drop := DropArea {

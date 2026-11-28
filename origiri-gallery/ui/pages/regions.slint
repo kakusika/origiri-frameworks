@@ -144,7 +144,7 @@ export component RegionsPage inherits Rectangle {
                 horizontal-stretch: 1;
             }
 
-            Text {
+            if root.width >= 820px: Text {
                 text: "Interactive Desktop Shell Canvas";
                 color: Tokens.text-disabled;
                 font-size: Tokens.font-size-small;
@@ -157,6 +157,7 @@ export component RegionsPage inherits Rectangle {
         Rectangle {
             height: 32px;
             background: Tokens.surface-raised;
+            clip: true;
 
             Bar {
                 BarStart {
@@ -194,7 +195,7 @@ export component RegionsPage inherits Rectangle {
                         icons: [TablerIcons.file, TablerIcons.folder, TablerIcons.plus];
                     }
 
-                    IconStack {
+                    if root.width >= 760px: IconStack {
                         icons: [
                             TablerIcons.file,
                             TablerIcons.folder,
@@ -209,7 +210,7 @@ export component RegionsPage inherits Rectangle {
                         text: "Start A";
                     }
 
-                    ActionButton {
+                    if root.width >= 760px: ActionButton {
                         text: "Start B";
                     }
                 }
@@ -232,26 +233,13 @@ export component RegionsPage inherits Rectangle {
             }
         }
 
-        // 3. Desktop Work Area (Houses FloatingWindows)
-        desktop := Rectangle {
+        // 3. Desktop Work Area (SideTitleBar + Canvas housing FloatingWindows)
+        HorizontalLayout {
             vertical-stretch: 1;
-            background: Tokens.background;
-            clip: true;
 
-            // Background Grid Pattern Hint
-            Text {
-                text: "Drag the title bar of the floating window to move, or drag the bottom-right corner to resize.";
-                color: Tokens.text-disabled;
-                font-size: Tokens.font-size-normal;
-                x: 20px;
-                y: 20px;
-            }
-
-            // Side title bar (icon-only vertical menu; hover shows all names)
+            // Side title bar (reserves its own rail width so canvas content never clips)
             SideTitleBar {
-                x: 0px;
-                y: 0px;
-                height: parent.height;
+                height: 100%;
                 menus: [
                     {
                         text: "File",
@@ -311,115 +299,132 @@ export component RegionsPage inherits Rectangle {
                 triggered(m, i) => { root.status = "SideTitleBar: menu " + m + " item " + i; }
             }
 
-            // Collapsible side panel (docked right) and bottom panel
-            CollapsiblePanel {
-                x: parent.width - self.width - 12px;
-                y: 12px;
+            desktop := Rectangle {
+                horizontal-stretch: 1;
+                background: Tokens.background;
+                clip: true;
+
+                // Background Hint
                 Text {
-                    text: "Right panel";
-                    color: Tokens.text-primary;
+                    x: Tokens.spacing-large;
+                    y: Tokens.spacing-large;
+                    width: parent.width - Tokens.spacing-large * 2;
+                    text: "Drag the title bar of the floating window to move, or drag the bottom-right corner to resize.";
+                    color: Tokens.text-disabled;
+                    font-size: Tokens.font-size-normal;
+                    wrap: word-wrap;
                 }
 
-                Text {
-                    text: "Collapse with the arrow";
-                    color: Tokens.text-secondary;
-                    font-size: Tokens.font-size-small;
-                }
-            }
-
-            BottomPanel {
-                x: 12px;
-                y: parent.height - self.height - 12px;
-                Text {
-                    text: "Bottom panel";
-                    color: Tokens.text-primary;
-                }
-
-                Text {
-                    text: "Toggle with the arrow above the body";
-                    color: Tokens.text-secondary;
-                    font-size: Tokens.font-size-small;
-                }
-            }
-
-            // Floating Window 1 (Inspector)
-            fw1 := FloatingWindow {
-                title: "Property Inspector";
-                host-width: desktop.width;
-                host-height: desktop.height;
-                window-x: 80px;
-                window-y: 60px;
-                window-width: 340px;
-                window-height: 260px;
-                is-open: true;
-                closed => { root.status = "FloatingWindow: closed"; }
-
-                VerticalLayout {
-                    padding: Tokens.spacing-large;
-                    spacing: Tokens.spacing-medium;
-
+                // Collapsible side panel (docked right) and bottom panel
+                CollapsiblePanel {
+                    x: parent.width - self.width - Tokens.spacing-medium;
+                    y: Tokens.spacing-medium;
                     Text {
-                        text: "Floating Window Inspector";
-                        font-weight: 700;
+                        text: "Right panel";
                         color: Tokens.text-primary;
                     }
 
                     Text {
-                        text: "This virtual window floats above the workspace. It supports live dragging, smooth resizing, maximize toggle, and minimization.";
+                        text: "Collapse with the arrow";
                         color: Tokens.text-secondary;
                         font-size: Tokens.font-size-small;
-                        wrap: word-wrap;
-                    }
-
-                    HorizontalLayout {
-                        spacing: Tokens.spacing-small;
-                        AppButton {
-                            text: "Action 1";
-                            clicked => { root.status = "Inspector: Action 1 executed"; }
-                        }
-
-                        AppButton {
-                            text: "Action 2";
-                            primary: true;
-                            clicked => { root.status = "Inspector: Action 2 executed"; }
-                        }
                     }
                 }
-            }
 
-            // Floating Window 2 (Log Console)
-            fw2 := FloatingWindow {
-                title: "Live Event Console";
-                host-width: desktop.width;
-                host-height: desktop.height;
-                window-x: 440px;
-                window-y: 100px;
-                window-width: 320px;
-                window-height: 200px;
-                is-open: true;
-
-                VerticalLayout {
-                    padding: Tokens.spacing-large;
-                    spacing: Tokens.spacing-small;
-
+                BottomPanel {
+                    x: Tokens.spacing-medium;
+                    y: parent.height - self.height - Tokens.spacing-medium;
                     Text {
-                        text: "Console Stream";
-                        font-weight: 700;
+                        text: "Bottom panel";
                         color: Tokens.text-primary;
                     }
 
-                    Rectangle {
-                        background: Tokens.background;
-                        border-radius: Tokens.corner-radius;
-                        vertical-stretch: 1;
+                    Text {
+                        text: "Toggle with the arrow above the body";
+                        color: Tokens.text-secondary;
+                        font-size: Tokens.font-size-small;
+                    }
+                }
+
+                // Floating Window 1 (Inspector)
+                fw1 := FloatingWindow {
+                    title: "Property Inspector";
+                    host-width: desktop.width;
+                    host-height: desktop.height;
+                    window-x: 40px;
+                    window-y: 60px;
+                    window-width: 340px;
+                    window-height: 260px;
+                    is-open: true;
+                    closed => { root.status = "FloatingWindow: closed"; }
+
+                    VerticalLayout {
+                        padding: Tokens.spacing-large;
+                        spacing: Tokens.spacing-medium;
 
                         Text {
-                            text: "> " + root.status;
-                            color: #10b981;
+                            text: "Floating Window Inspector";
+                            font-weight: 700;
+                            color: Tokens.text-primary;
+                        }
+
+                        Text {
+                            text: "This virtual window floats above the workspace. It supports live dragging, smooth resizing, maximize toggle, and minimization.";
+                            color: Tokens.text-secondary;
                             font-size: Tokens.font-size-small;
-                            font-family: "monospace";
-                            x: Tokens.spacing-small;
-                            y: Tokens.spacing-small;
+                            wrap: word-wrap;
+                        }
+
+                        HorizontalLayout {
+                            spacing: Tokens.spacing-small;
+                            AppButton {
+                                text: "Action 1";
+                                clicked => { root.status = "Inspector: Action 1 executed"; }
+                            }
+
+                            AppButton {
+                                text: "Action 2";
+                                primary: true;
+                                clicked => { root.status = "Inspector: Action 2 executed"; }
+                            }
+                        }
+                    }
+                }
+
+                // Floating Window 2 (Log Console)
+                fw2 := FloatingWindow {
+                    title: "Live Event Console";
+                    host-width: desktop.width;
+                    host-height: desktop.height;
+                    window-x: 400px;
+                    window-y: 100px;
+                    window-width: 320px;
+                    window-height: 200px;
+                    is-open: true;
+
+                    VerticalLayout {
+                        padding: Tokens.spacing-large;
+                        spacing: Tokens.spacing-small;
+
+                        Text {
+                            text: "Console Stream";
+                            font-weight: 700;
+                            color: Tokens.text-primary;
+                        }
+
+                        Rectangle {
+                            background: Tokens.background;
+                            border-radius: Tokens.corner-radius;
+                            vertical-stretch: 1;
+
+                            Text {
+                                text: "> " + root.status;
+                                color: #10b981;
+                                font-size: Tokens.font-size-small;
+                                font-family: "monospace";
+                                x: Tokens.spacing-small;
+                                y: Tokens.spacing-small;
+                            }
                         }
                     }
                 }

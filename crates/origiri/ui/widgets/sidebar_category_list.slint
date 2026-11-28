@@ -15,7 +15,7 @@ export component SidebarCategoryList inherits Rectangle {
     // Single continuous sliding indicator
     if root.current-index >= 0 && root.current-index < root.categories.length: pill := Rectangle {
         x: Tokens.spacing-small;
-        y: Tokens.spacing-small + root.current-index * (32px + 2px);
+        y: Tokens.spacing-small + root.current-index * (32px + Tokens.spacing-small / 2);
         width: parent.width - Tokens.spacing-small * 2;
         height: 32px;
         border-radius: Tokens.corner-radius;
@@ -28,7 +28,7 @@ export component SidebarCategoryList inherits Rectangle {
 
     VerticalLayout {
         padding: Tokens.spacing-small;
-        spacing: 2px;
+        spacing: Tokens.spacing-small / 2;
 
         for cat[i] in root.categories: Rectangle {
             height: 32px;

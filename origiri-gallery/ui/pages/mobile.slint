@@ -1,4 +1,5 @@
 import { Tokens } from "@origiri/tokens.slint";
+import { StatusBar } from "@origiri/widgets.slint";
 import { Metrics, Colors as MobileColors } from "@origiri-mobile/tokens.slint";
 import { TablerIcons } from "@origiri-icons/icons.slint";
 import {
@@ -24,56 +25,66 @@ export component MobilePage inherits Rectangle {
     property <bool> can-redo: false;
     property <int> segment-selected: 0;
 
-    Flickable {
+    VerticalLayout {
         x: 0px;
         y: 0px;
-        width: parent.width;
-        height: parent.height - 34px;
-        content-height: max(self.height, phone.y + phone.height + Tokens.spacing-large);
+        width: 100%;
+        height: 100%;
 
-        // Page header card, in the desktop gallery's own style -- only the
-        // phone frame below switches to origiri-mobile's tokens.
-        Rectangle {
-            x: Tokens.spacing-large;
-            y: Tokens.spacing-large;
-            width: parent.width - 2 * Tokens.spacing-large;
-            background: Tokens.surface;
-            border-radius: Tokens.corner-radius + 2px;
-            border-width: Tokens.border-width;
-            border-color: Tokens.border-on-surface;
+        flick := Flickable {
+            width: 100%;
+            vertical-stretch: 1;
+            content-width: self.width;
+            content-height: content.preferred-height;
 
-            VerticalLayout {
+            content := VerticalLayout {
+                x: 0px;
+                y: 0px;
+                width: flick.width;
                 padding: Tokens.spacing-large;
-                spacing: Tokens.spacing-small;
+                spacing: Tokens.spacing-large;
 
-                Text {
-                    text: "Mobile Components";
-                    font-weight: 700;
-                    font-size: Tokens.font-size-large + 2px;
-                    color: Tokens.text-primary;
+                // Page header card, in the desktop gallery's own style -- only the
+                // phone frame below switches to origiri-mobile's tokens.
+                Rectangle {
+                    background: Tokens.surface;
+                    border-radius: Tokens.corner-radius + 2px;
+                    border-width: Tokens.border-width;
+                    border-color: Tokens.border-on-surface;
+
+                    VerticalLayout {
+                        padding: Tokens.spacing-large;
+                        spacing: Tokens.spacing-small;
+
+                        Text {
+                            text: "Mobile Components";
+                            font-weight: 700;
+                            font-size: Tokens.font-size-large + 2px;
+                            color: Tokens.text-primary;
+                        }
+
+                        Text {
+                            text: "origiri-mobile's touch-first widgets (IconButton, TopBar, BubbleButton/Chip, PillButton, UndoRedoBubble, ActionRow, SegmentedControl, Fab, AppScrollView), framed at phone width. Colors here follow the OS palette (Theme.use-custom: false) unless pushed from origiri-theme.";
+                            color: Tokens.text-secondary-on-surface;
+                            font-size: Tokens.font-size-normal;
+                            wrap: word-wrap;
+                        }
+                    }
                 }
 
-                Text {
-                    text: "origiri-mobile's touch-first widgets (IconButton, TopBar, BubbleButton/Chip, PillButton, UndoRedoBubble, ActionRow, SegmentedControl, Fab, AppScrollView), framed at phone width. Colors here follow the OS palette (Theme.use-custom: false) unless pushed from origiri-theme.";
-                    color: Tokens.text-secondary-on-surface;
-                    font-size: Tokens.font-size-normal;
-                    wrap: word-wrap;
-                }
-            }
-        }
+                HorizontalLayout {
+                    alignment: center;
 
-        phone := Rectangle {
-            x: (parent.width - self.width) / 2;
-            y: 128px;
-            width: 380px;
-            height: 680px;
-            clip: true;
-            border-radius: 24px;
-            border-width: 1px;
-            border-color: MobileColors.card-border;
-            background: MobileColors.page-background;
-            drop-shadow-blur: 16px;
-            drop-shadow-color: #00000055;
+                    phone := Rectangle {
+                        width: min(380px, root.width - 2 * Tokens.spacing-large);
+                        height: 680px;
+                        clip: true;
+                        border-radius: 24px;
+                        border-width: 1px;
+                        border-color: MobileColors.card-border;
+                        background: MobileColors.page-background;
+                        drop-shadow-blur: 16px;
+                        drop-shadow-color: #00000055;
 
             VerticalLayout {
                 TopBar {
@@ -113,6 +124,7 @@ export component MobilePage inherits Rectangle {
                             spacing: Metrics.spacing-lg;
 
                             HorizontalLayout {
+                                vertical-stretch: 0;
                                 spacing: Metrics.spacing-sm;
                                 BubbleChip {
                                     text: "Vault";
@@ -128,6 +140,7 @@ export component MobilePage inherits Rectangle {
                             }
 
                             HorizontalLayout {
+                                vertical-stretch: 0;
                                 spacing: Metrics.spacing-sm;
                                 PillButton {
                                     text: "Keep Mine";
@@ -144,6 +157,7 @@ export component MobilePage inherits Rectangle {
                             }
 
                             SegmentedControl {
+                                vertical-stretch: 0;
                                 options: ["Light", "Dark", "System"];
                                 selected: root.segment-selected;
                                 changed(i) => {
@@ -153,6 +167,7 @@ export component MobilePage inherits Rectangle {
                             }
 
                             VerticalLayout {
+                                vertical-stretch: 0;
                                 ActionRow {
                                     text: "Settings";
                                     clicked => { root.status = "ActionRow: Settings"; }
@@ -169,6 +184,10 @@ export component MobilePage inherits Rectangle {
                                     clicked => { root.status = "ActionRow: Delete"; }
                                 }
                             }
+
+                            Rectangle {
+                                vertical-stretch: 1;
+                            }
                         }
                     }
 
@@ -180,37 +199,12 @@ export component MobilePage inherits Rectangle {
                 }
             }
         }
-    }
-
-    // Status bar at bottom, matching the other gallery pages.
-    Rectangle {
-        y: parent.height - 34px;
-        width: parent.width;
-        height: 34px;
-        background: Tokens.surface-raised;
-        border-width: Tokens.border-width;
-        border-color: Tokens.border-on-raised;
-
-        HorizontalLayout {
-            padding-left: Tokens.spacing-large;
-            padding-right: Tokens.spacing-large;
-            spacing: Tokens.spacing-medium;
-            alignment: center;
-
-            Rectangle {
-                width: 8px;
-                height: 8px;
-                border-radius: 4px;
-                background: Tokens.accent;
+                }
             }
+        }
 
-            Text {
-                text: root.status;
-                color: Tokens.text-primary;
-                font-size: Tokens.font-size-small;
-                vertical-alignment: center;
-                horizontal-stretch: 1;
-            }
+        StatusBar {
+            status-text: root.status;
         }
     }
 }

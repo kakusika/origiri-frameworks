@@ -69,7 +69,7 @@ export component ViewTypePicker inherits PopupWindow {
 
                 VerticalLayout {
                     width: parent.width;
-                    spacing: 2px;
+                    spacing: Tokens.spacing-small / 2;
 
                     for row in root.rows: Rectangle {
                         height: row.is-header ? 24px : 30px;
