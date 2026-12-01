@@ -1,5 +1,5 @@
-import { Palette, LineEdit, Button } from "std-widgets.slint";
-import { Metrics } from "@origiri-mobile/tokens.slint";
+import { LineEdit, Button } from "std-widgets.slint";
+import { Metrics, Colors } from "@origiri-mobile/tokens.slint";
 import { ModalShell, DragHandle } from "@origiri-mobile/impl/modal_shell.slint";
 
 // Modern responsive text input dialog / bottom sheet.
@@ -28,11 +28,12 @@ export component TextInputDialog inherits Rectangle {
             text: root.title;
             font-size: 20px;
             font-weight: 600;
-            color: Palette.foreground;
+            color: Colors.foreground;
         }
 
         text-field := LineEdit {
             height: Metrics.touch;
+            accessible-label: root.title;
             text <=> root.text-draft;
             accepted => {
                 if (root.text-draft != "") {
@@ -41,8 +42,9 @@ export component TextInputDialog inherits Rectangle {
             }
         }
 
+        // Buttons at least a touch target tall.
         HorizontalLayout {
-            height: 40px;
+            height: Metrics.touch;
             alignment: end;
             spacing: 10px;
 

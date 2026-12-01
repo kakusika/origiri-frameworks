@@ -1,35 +1,62 @@
-import { Palette } from "std-widgets.slint";
-import { Metrics } from "@origiri-mobile/tokens.slint";
+import { Metrics, Colors } from "@origiri-mobile/tokens.slint";
+import { FocusRing, PressTarget } from "@origiri-mobile/impl/press_target.slint";
 
 // A small text-only pill button with a caller-chosen color (the editor's
 // conflict bar needs "Keep Mine" in warning-orange next to "Next" in a
 // neutral tone, which BubbleChip's fixed neutral background can't do).
+// The pill is small; its touch target is a full `Metrics.touch` around it.
+// A narrower slot shrinks it and elides the label.
 export component PillButton inherits Rectangle {
     in property <string> text;
-    in property <color> fill: Palette.foreground.with-alpha(0.08);
-    in property <color> pressed-fill: Palette.foreground.with-alpha(0.18);
-    in property <color> text-color: Palette.foreground;
+    in property <color> fill: Colors.foreground.with-alpha(0.08);
+    in property <color> pressed-fill: Colors.foreground.with-alpha(0.18);
+    in property <color> text-color: Colors.foreground;
     in property <bool> bold: false;
     callback clicked();
 
-    height: 28px * Metrics.ui-scale;
-    width: label.preferred-width + 16px * Metrics.ui-scale;
-    border-radius: self.height / 2;
-    background: touch.pressed ? root.pressed-fill : root.fill;
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-action-default => { root.clicked(); }
 
-    label := HorizontalLayout {
-        padding-left: 8px * Metrics.ui-scale;
-        padding-right: 8px * Metrics.ui-scale;
-        Text {
-            text: root.text;
-            font-size: Metrics.font-sm;
-            font-weight: root.bold ? 700 : 600;
-            color: root.text-color;
-            vertical-alignment: center;
+    min-height: Metrics.touch;
+    preferred-height: Metrics.touch;
+    min-width: Metrics.touch;
+    // The pill as before: its label plus 8px on each side.
+    property <length> pill-width: label.preferred-width + 16px * Metrics.ui-scale;
+    preferred-width: max(Metrics.touch, root.pill-width);
+    max-width: self.preferred-width;
+
+    pill := Rectangle {
+        height: 28px * Metrics.ui-scale;
+        width: min(parent.width, root.pill-width);
+        x: round((parent.width - self.width) / 2 / 1px) * 1px;
+        y: round((parent.height - self.height) / 2 / 1px) * 1px;
+        border-radius: self.height / 2;
+        background: touch.pressed ? root.pressed-fill : root.fill;
+
+        label := HorizontalLayout {
+            padding-left: 8px * Metrics.ui-scale;
+            padding-right: 8px * Metrics.ui-scale;
+
+            Text {
+                text: root.text;
+                font-size: Metrics.font-sm;
+                font-weight: root.bold ? 700 : 600;
+                color: root.text-color;
+                vertical-alignment: center;
+                horizontal-alignment: center;
+                overflow: elide;
+                min-width: 0px;
+            }
+        }
+
+        FocusRing {
+            focused: touch.has-focus;
+            radius: self.height / 2;
         }
     }
 
-    touch := TouchArea {
-        clicked => { root.clicked(); }
+    touch := PressTarget {
+        activated => { root.clicked(); }
     }
 }

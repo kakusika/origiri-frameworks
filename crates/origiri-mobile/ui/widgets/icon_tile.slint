@@ -1,6 +1,6 @@
-import { Palette } from "std-widgets.slint";
 import { Metrics, Colors } from "@origiri-mobile/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
+import { FocusRing, PressTarget } from "@origiri-mobile/impl/press_target.slint";
 
 // Square icon-over-label tile for a grid of actions/sections/entries
 // (Home's Quick Actions, the Library hub's section picker, a Directory
@@ -17,13 +17,24 @@ import { Icon } from "@origiri-icons/icons.slint";
 export component IconTile inherits Rectangle {
     in property <image> icon;
     in property <string> label-text;
-    in property <color> tint: Palette.foreground;
+    in property <color> tint: Colors.foreground;
     in property <bool> enabled: true;
     in property <bool> highlighted: false;
     in property <length> tile-height: 76px * Metrics.ui-scale;
     in property <bool> long-press-enabled: false;
     callback clicked();
     callback long-pressed();
+
+    // An icon-only tile (empty `label-text`) needs `accessible-label` from
+    // the caller.
+    accessible-role: button;
+    accessible-label: root.label-text;
+    accessible-enabled: root.enabled;
+    accessible-action-default => {
+        if (root.enabled) {
+            root.clicked();
+        }
+    }
 
     property <color> effective-tint: !root.enabled
         ? Colors.muted
@@ -39,7 +50,7 @@ export component IconTile inherits Rectangle {
     border-radius: Metrics.radius-md;
     opacity: root.enabled ? 1.0 : 0.5;
     background: touch.pressed && root.enabled
-        ? Palette.foreground.with-alpha(0.12)
+        ? Colors.foreground.with-alpha(0.12)
         : (root.highlighted ? Colors.primary-container : Colors.surface-elevated);
     animate background {
         duration: 150ms;
@@ -107,15 +118,20 @@ export component IconTile inherits Rectangle {
 
     property <bool> long-press-fired: false;
 
-    touch := TouchArea {
+    touch := PressTarget {
         enabled: root.enabled;
-        clicked => {
+        activated => {
             if (root.long-press-fired) {
                 root.long-press-fired = false;
             } else {
                 root.clicked();
             }
         }
+    }
+
+    FocusRing {
+        focused: touch.has-focus;
+        radius: root.border-radius;
     }
 
     Timer {

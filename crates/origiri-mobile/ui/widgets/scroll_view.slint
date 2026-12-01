@@ -1,4 +1,4 @@
-import { Palette } from "std-widgets.slint";
+import { Colors } from "@origiri-mobile/tokens.slint";
 
 // Clean mobile scroll view with a modern floating translucent pill scroll indicator,
 // replacing the wireframe outline scrollbar in standard widgets.
@@ -37,6 +37,6 @@ export component AppScrollView inherits Rectangle {
         width: 3px;
         height: root.thumb-height;
         border-radius: 1.5px;
-        background: Palette.foreground.with-alpha(0.28);
+        background: Colors.foreground.with-alpha(0.28);
     }
 }

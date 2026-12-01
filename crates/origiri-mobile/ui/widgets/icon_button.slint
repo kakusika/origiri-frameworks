@@ -1,35 +1,57 @@
-import { Palette } from "std-widgets.slint";
 import { Metrics, Colors } from "@origiri-mobile/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
+import { FocusRing, PressTarget } from "@origiri-mobile/impl/press_target.slint";
 
+// Icon-only: callers set `accessible-label` (what the icon means).
 export component IconButton inherits Rectangle {
     in property <image> icon;
     in property <bool> enabled: true;
-    in property <color> tint: Palette.foreground;
+    in property <color> tint: Colors.foreground;
     callback clicked();
 
+    accessible-role: button;
+    accessible-enabled: root.enabled;
+    accessible-action-default => { root.activate(); }
+
+    function activate() {
+        if (root.enabled) {
+            root.clicked();
+        }
+    }
+
     width: Metrics.touch;
-    height: 100%;
+    // Fills a bar's height (the circle stays centered), never below a
+    // touch target.
     min-height: Metrics.touch;
+    preferred-height: Metrics.touch;
 
     circle := Rectangle {
         width: Metrics.touch;
         height: Metrics.touch;
-        x: (parent.width - self.width) / 2;
-        y: (parent.height - self.height) / 2;
+        x: round((parent.width - self.width) / 2 / 1px) * 1px;
+        y: round((parent.height - self.height) / 2 / 1px) * 1px;
         border-radius: self.width / 2;
-        background: touch.pressed && root.enabled ? Palette.foreground.with-alpha(0.14) : transparent;
+        background: touch.pressed && root.enabled ? Colors.foreground.with-alpha(0.14) : transparent;
 
         Icon {
             source: root.icon;
             color: root.enabled ? root.tint : Colors.muted.with-alpha(0.35);
-            x: (parent.width - self.width) / 2;
-            y: (parent.height - self.height) / 2;
+            x: round((parent.width - self.width) / 2 / 1px) * 1px;
+            y: round((parent.height - self.height) / 2 / 1px) * 1px;
+        }
+
+        FocusRing {
+            focused: touch.has-focus;
+            radius: self.width / 2;
         }
     }
 
-    touch := TouchArea {
+    touch := PressTarget {
+        x: circle.x;
+        y: circle.y;
+        width: circle.width;
+        height: circle.height;
         enabled: root.enabled;
-        clicked => { root.clicked(); }
+        activated => { root.activate(); }
     }
 }

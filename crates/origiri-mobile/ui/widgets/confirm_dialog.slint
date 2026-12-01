@@ -1,5 +1,5 @@
-import { Palette, Button } from "std-widgets.slint";
-import { Colors } from "@origiri-mobile/tokens.slint";
+import { Button } from "std-widgets.slint";
+import { Colors, Metrics } from "@origiri-mobile/tokens.slint";
 import { ModalShell, DragHandle } from "@origiri-mobile/impl/modal_shell.slint";
 
 // Modern responsive confirmation dialog / bottom sheet.
@@ -29,7 +29,7 @@ export component ConfirmDialog inherits Rectangle {
             text: root.title;
             font-size: 20px;
             font-weight: 600;
-            color: Palette.foreground;
+            color: Colors.foreground;
         }
 
         if root.body != "": Text {
@@ -39,8 +39,9 @@ export component ConfirmDialog inherits Rectangle {
             wrap: word-wrap;
         }
 
+        // Buttons at least a touch target tall.
         HorizontalLayout {
-            height: 40px;
+            height: Metrics.touch;
             alignment: end;
             spacing: 10px;
 

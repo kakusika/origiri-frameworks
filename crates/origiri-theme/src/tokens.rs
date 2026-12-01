@@ -767,7 +767,8 @@ mod tests {
             })
         };
         let c = resolve(&ThemeSettings::default()).colors;
-        let mapping: [(&str, Rgba); 32] = [
+        let mapping: [(&str, Rgba); 33] = [
+            ("foreground", c.text_primary),
             ("danger", c.destructive),
             ("success", c.success),
             ("warning", c.warning),

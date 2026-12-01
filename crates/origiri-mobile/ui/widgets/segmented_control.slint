@@ -1,5 +1,5 @@
-import { Palette } from "std-widgets.slint";
 import { Metrics, Colors } from "@origiri-mobile/tokens.slint";
+import { FocusRing, PressTarget } from "@origiri-mobile/impl/press_target.slint";
 
 // A row of equal-width pill segments, exactly one selected at a time
 // (Settings' Theme/Font Size/UI Scale pickers all share this shape).
@@ -10,6 +10,9 @@ import { Metrics, Colors } from "@origiri-mobile/tokens.slint";
 // the caller to feed the new value back in, so callers whose index
 // isn't a simple stored int (UI Scale's is derived from a continuous
 // `Metrics.ui-scale`) work the same way as ones where it is.
+//
+// For a handful of options (like any segmented control: it cannot wrap or
+// scroll); use a list for more. Each pill sits in a full touch target.
 export component SegmentedControl inherits HorizontalLayout {
     in property <[string]> options;
     in property <int> selected: 0;
@@ -19,23 +22,38 @@ export component SegmentedControl inherits HorizontalLayout {
 
     for opt[i] in root.options: Rectangle {
         horizontal-stretch: 1;
-        height: Metrics.bubble-chip-height;
-        border-radius: self.height / 2;
-        background: i == root.selected ? Colors.primary : Palette.foreground.with-alpha(0.08);
+        height: Metrics.touch;
+        accessible-role: radio-button;
+        accessible-label: opt;
+        accessible-checked: i == root.selected;
+        accessible-item-index: i;
+        accessible-item-count: root.options.length;
+        accessible-action-default => { root.changed(i); }
 
-        Text {
-            text: opt;
-            font-size: Metrics.font-sub;
-            font-weight: i == root.selected ? 600 : 400;
-            color: i == root.selected ? Colors.on-primary : Palette.foreground;
-            horizontal-alignment: center;
-            vertical-alignment: center;
+        pill := Rectangle {
+            height: Metrics.bubble-chip-height;
+            y: round((parent.height - self.height) / 2 / 1px) * 1px;
+            border-radius: self.height / 2;
+            background: i == root.selected ? Colors.primary : Colors.foreground.with-alpha(0.08);
+
+            Text {
+                text: opt;
+                font-size: Metrics.font-sub;
+                font-weight: i == root.selected ? 600 : 400;
+                color: i == root.selected ? Colors.on-primary : Colors.foreground;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+                overflow: elide;
+            }
+
+            FocusRing {
+                focused: target.has-focus;
+                radius: self.height / 2;
+            }
         }
 
-        TouchArea {
-            clicked => {
-                root.changed(i);
-            }
+        target := PressTarget {
+            activated => { root.changed(i); }
         }
     }
 }

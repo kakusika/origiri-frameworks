@@ -1,30 +1,42 @@
-import { Palette } from "std-widgets.slint";
 import { Metrics, Colors } from "@origiri-mobile/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
+import { FocusRing, PressTarget } from "@origiri-mobile/impl/press_target.slint";
 
-// Circular bubble button for headers
+// Circular bubble button for headers. Icon-only: callers set
+// `accessible-label`. The bubble is `bubble-button-size`; the touch target
+// around it is a full `Metrics.touch`.
 export component BubbleButton inherits Rectangle {
     in property <image> icon;
     in property <bool> enabled: true;
-    in property <color> tint: Palette.foreground;
+    in property <color> tint: Colors.foreground;
     in property <bool> spinning: false;
     callback clicked();
 
+    accessible-role: button;
+    accessible-enabled: root.enabled;
+    accessible-action-default => { root.activate(); }
+
+    function activate() {
+        if (root.enabled) {
+            root.clicked();
+        }
+    }
+
     property <angle> spin-angle: root.spinning ? mod(animation-tick(), 1s) / 1s * 360deg : 0deg;
 
-    width: Metrics.bubble-button-size;
-    height: 100%;
+    width: max(Metrics.bubble-button-size, Metrics.touch);
     min-height: Metrics.touch;
+    preferred-height: Metrics.touch;
 
     bubble := Rectangle {
         width: Metrics.bubble-button-size;
         height: Metrics.bubble-button-size;
-        x: (parent.width - self.width) / 2;
-        y: (parent.height - self.height) / 2;
+        x: round((parent.width - self.width) / 2 / 1px) * 1px;
+        y: round((parent.height - self.height) / 2 / 1px) * 1px;
         border-radius: self.width / 2;
         background: touch.pressed && root.enabled
-            ? Palette.foreground.with-alpha(0.16)
-            : Palette.foreground.with-alpha(0.08);
+            ? Colors.foreground.with-alpha(0.16)
+            : Colors.foreground.with-alpha(0.08);
         animate background {
             duration: 120ms;
             easing: ease-out;
@@ -35,18 +47,25 @@ export component BubbleButton inherits Rectangle {
             color: root.enabled ? root.tint : Colors.muted.with-alpha(0.35);
             width: Metrics.icon-md;
             height: Metrics.icon-md;
-            x: (parent.width - self.width) / 2;
-            y: (parent.height - self.height) / 2;
+            x: round((parent.width - self.width) / 2 / 1px) * 1px;
+            y: round((parent.height - self.height) / 2 / 1px) * 1px;
             transform-rotation: root.spin-angle;
             animate color {
                 duration: 120ms;
                 easing: ease-out;
             }
         }
+
+        FocusRing {
+            focused: touch.has-focus;
+            radius: self.width / 2;
+        }
     }
 
-    touch := TouchArea {
+    touch := PressTarget {
+        y: round((parent.height - self.height) / 2 / 1px) * 1px;
+        height: Metrics.touch;
         enabled: root.enabled;
-        clicked => { root.clicked(); }
+        activated => { root.activate(); }
     }
 }

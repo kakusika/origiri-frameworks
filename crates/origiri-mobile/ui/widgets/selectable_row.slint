@@ -1,6 +1,6 @@
-import { Palette } from "std-widgets.slint";
 import { Metrics, Colors } from "@origiri-mobile/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
+import { FocusRing, PressTarget } from "@origiri-mobile/impl/press_target.slint";
 
 // A tappable row inside a scrollable list -- an inset rounded highlight
 // so it reads as "selectable" without the row owning its own card chrome
@@ -21,9 +21,14 @@ export component SelectableRow inherits Rectangle {
     callback clicked();
     callback long-pressed();
 
+    accessible-role: list-item;
+    accessible-label: root.label-text;
+    accessible-item-selected: root.highlighted;
+    accessible-action-default => { root.clicked(); }
+
     height: Metrics.row-height;
 
-    Rectangle {
+    highlight := Rectangle {
         x: Metrics.spacing-sm;
         y: Metrics.spacing-xs / 2;
         width: parent.width - Metrics.spacing-lg;
@@ -31,7 +36,7 @@ export component SelectableRow inherits Rectangle {
         border-radius: Metrics.radius-lg;
         background: root.highlighted
             ? Colors.primary-container
-            : (touch.pressed ? Palette.foreground.with-alpha(0.08) : transparent);
+            : (touch.pressed ? Colors.foreground.with-alpha(0.08) : transparent);
         animate background {
             duration: 150ms;
             easing: ease-out;
@@ -60,7 +65,7 @@ export component SelectableRow inherits Rectangle {
                     text: root.label-text;
                     font-size: Metrics.font-body;
                     font-weight: (root.bold || root.highlighted) ? 600 : 400;
-                    color: root.highlighted ? Colors.primary : Palette.foreground;
+                    color: root.highlighted ? Colors.primary : Colors.foreground;
                     vertical-alignment: center;
                     overflow: elide;
                 }
@@ -84,12 +89,21 @@ export component SelectableRow inherits Rectangle {
                 }
             }
         }
+
+        FocusRing {
+            focused: touch.has-focus;
+            radius: Metrics.radius-lg;
+        }
     }
 
     property <bool> long-press-fired: false;
 
-    touch := TouchArea {
-        clicked => {
+    touch := PressTarget {
+        x: highlight.x;
+        y: highlight.y;
+        width: highlight.width;
+        height: highlight.height;
+        activated => {
             if (root.long-press-fired) {
                 root.long-press-fired = false;
             } else {

@@ -1,15 +1,29 @@
-import { Palette } from "std-widgets.slint";
 import { Metrics, Colors } from "@origiri-mobile/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
+import { FocusRing, PressTarget } from "@origiri-mobile/impl/press_target.slint";
 
+// Floating action button ("+"). Its accessible label defaults to "Add";
+// callers set `accessible-label` when the action is more specific.
 export component Fab inherits Rectangle {
     in property <bool> enabled: true;
     callback clicked();
+
+    accessible-role: button;
+    accessible-label: @tr("Add");
+    accessible-enabled: root.enabled;
+    accessible-action-default => { root.activate(); }
+
+    function activate() {
+        if (root.enabled) {
+            root.clicked();
+        }
+    }
 
     width: Metrics.fab;
     height: Metrics.fab;
     border-radius: self.width / 2;
     background: Colors.primary;
+    opacity: root.enabled ? 1.0 : 0.5;
     drop-shadow-blur: 8px;
     drop-shadow-offset-y: 2px;
     drop-shadow-color: #00000055;
@@ -17,11 +31,17 @@ export component Fab inherits Rectangle {
     Icon {
         source: TablerIcons.plus;
         color: Colors.on-primary;
-        x: (parent.width - self.width) / 2;
-        y: (parent.height - self.height) / 2;
+        x: round((parent.width - self.width) / 2 / 1px) * 1px;
+        y: round((parent.height - self.height) / 2 / 1px) * 1px;
     }
 
-    TouchArea {
-        clicked => { root.clicked(); }
+    touch := PressTarget {
+        enabled: root.enabled;
+        activated => { root.activate(); }
+    }
+
+    FocusRing {
+        focused: touch.has-focus;
+        radius: root.border-radius;
     }
 }

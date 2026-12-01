@@ -1,49 +1,53 @@
-import { Palette } from "std-widgets.slint";
 import { Metrics, Colors } from "@origiri-mobile/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
+import { FocusRing, PressTarget } from "@origiri-mobile/impl/press_target.slint";
 
-// Capsule-grouped undo/redo bubble
+// Capsule-grouped undo/redo bubble. The capsule is two bubbles wide; each
+// half's touch target is a full `Metrics.touch` square around it.
 export component UndoRedoBubble inherits Rectangle {
     in property <bool> can-undo: false;
     in property <bool> can-redo: false;
     callback undo();
     callback redo();
 
-    width: Metrics.bubble-button-size * 2 + 2px * Metrics.ui-scale;
-    height: 100%;
+    property <length> capsule-width: Metrics.bubble-button-size * 2 + 2px * Metrics.ui-scale;
+
+    width: max(root.capsule-width, Metrics.touch * 2);
     min-height: Metrics.touch;
+    preferred-height: Metrics.touch;
 
     capsule := Rectangle {
-        width: Metrics.bubble-button-size * 2 + 2px * Metrics.ui-scale;
+        width: root.capsule-width;
         height: Metrics.bubble-button-size;
-        x: (parent.width - self.width) / 2;
-        y: (parent.height - self.height) / 2;
+        x: round((parent.width - self.width) / 2 / 1px) * 1px;
+        y: round((parent.height - self.height) / 2 / 1px) * 1px;
         border-radius: self.height / 2;
-        background: Palette.foreground.with-alpha(0.08);
+        background: Colors.foreground.with-alpha(0.08);
 
         HorizontalLayout {
             padding: 0px;
             spacing: 0px;
 
             undo-box := Rectangle {
-                width: (parent.width - 1px) / 2;
                 height: Metrics.bubble-button-size;
+                horizontal-stretch: 1;
                 border-top-left-radius: self.height / 2;
                 border-bottom-left-radius: self.height / 2;
-                background: undo-touch.pressed && root.can-undo ? Palette.foreground.with-alpha(0.14) : transparent;
+                background: undo-touch.pressed && root.can-undo ? Colors.foreground.with-alpha(0.14) : transparent;
 
                 Icon {
                     source: TablerIcons.arrow-back-up;
-                    color: root.can-undo ? Palette.foreground : Colors.muted.with-alpha(0.3);
+                    color: root.can-undo ? Colors.foreground : Colors.muted.with-alpha(0.3);
                     width: Metrics.icon-md;
                     height: Metrics.icon-md;
-                    x: (parent.width - self.width) / 2;
-                    y: (parent.height - self.height) / 2;
+                    x: round((parent.width - self.width) / 2 / 1px) * 1px;
+                    y: round((parent.height - self.height) / 2 / 1px) * 1px;
                 }
 
-                undo-touch := TouchArea {
-                    enabled: root.can-undo;
-                    clicked => { root.undo(); }
+                FocusRing {
+                    focused: undo-touch.has-focus;
+                    left-radius: Metrics.bubble-button-size / 2;
+                    right-radius: 0px;
                 }
             }
 
@@ -51,31 +55,73 @@ export component UndoRedoBubble inherits Rectangle {
             Rectangle {
                 width: 1px;
                 height: Metrics.icon-md;
-                y: (parent.height - self.height) / 2;
+                y: round((parent.height - self.height) / 2 / 1px) * 1px;
                 background: Colors.separator;
             }
 
             redo-box := Rectangle {
-                width: (parent.width - 1px) / 2;
                 height: Metrics.bubble-button-size;
+                horizontal-stretch: 1;
                 border-top-right-radius: self.height / 2;
                 border-bottom-right-radius: self.height / 2;
-                background: redo-touch.pressed && root.can-redo ? Palette.foreground.with-alpha(0.14) : transparent;
+                background: redo-touch.pressed && root.can-redo ? Colors.foreground.with-alpha(0.14) : transparent;
 
                 Icon {
                     source: TablerIcons.arrow-forward-up;
-                    color: root.can-redo ? Palette.foreground : Colors.muted.with-alpha(0.3);
+                    color: root.can-redo ? Colors.foreground : Colors.muted.with-alpha(0.3);
                     width: Metrics.icon-md;
                     height: Metrics.icon-md;
-                    x: (parent.width - self.width) / 2;
-                    y: (parent.height - self.height) / 2;
+                    x: round((parent.width - self.width) / 2 / 1px) * 1px;
+                    y: round((parent.height - self.height) / 2 / 1px) * 1px;
                 }
 
-                redo-touch := TouchArea {
-                    enabled: root.can-redo;
-                    clicked => { root.redo(); }
+                FocusRing {
+                    focused: redo-touch.has-focus;
+                    left-radius: 0px;
+                    right-radius: Metrics.bubble-button-size / 2;
                 }
             }
+        }
+    }
+
+    // Each half of the bubble, a full touch target tall.
+    Rectangle {
+        x: 0px;
+        y: round((parent.height - self.height) / 2 / 1px) * 1px;
+        width: round(parent.width / 2 / 1px) * 1px;
+        height: Metrics.touch;
+        accessible-role: button;
+        accessible-label: @tr("Undo");
+        accessible-enabled: root.can-undo;
+        accessible-action-default => {
+            if (root.can-undo) {
+                root.undo();
+            }
+        }
+
+        undo-touch := PressTarget {
+            enabled: root.can-undo;
+            activated => { root.undo(); }
+        }
+    }
+
+    Rectangle {
+        x: round(parent.width / 2 / 1px) * 1px;
+        y: round((parent.height - self.height) / 2 / 1px) * 1px;
+        width: parent.width - self.x;
+        height: Metrics.touch;
+        accessible-role: button;
+        accessible-label: @tr("Redo");
+        accessible-enabled: root.can-redo;
+        accessible-action-default => {
+            if (root.can-redo) {
+                root.redo();
+            }
+        }
+
+        redo-touch := PressTarget {
+            enabled: root.can-redo;
+            activated => { root.redo(); }
         }
     }
 }

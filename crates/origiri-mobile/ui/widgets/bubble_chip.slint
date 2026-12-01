@@ -1,41 +1,61 @@
-import { Palette } from "std-widgets.slint";
 import { Metrics, Colors } from "@origiri-mobile/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
+import { FocusRing, PressTarget } from "@origiri-mobile/impl/press_target.slint";
 
-// Pill-shaped bubble button with text (e.g. Vault switcher, actions)
+// Pill-shaped bubble button with text (e.g. Vault switcher, actions).
+// Stretches in a row like any layout item; a narrower slot shrinks it and
+// elides the text.
 export component BubbleChip inherits Rectangle {
     in property <string> text;
     in property <image> icon;
     in property <bool> enabled: true;
-    in property <color> tint: Palette.foreground;
+    in property <color> tint: Colors.foreground;
     callback clicked();
 
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-enabled: root.enabled;
+    accessible-action-default => { root.activate(); }
+
+    function activate() {
+        if (root.enabled) {
+            root.clicked();
+        }
+    }
+
+    min-height: Metrics.touch;
     preferred-height: Metrics.touch;
+    min-width: Metrics.touch;
+    preferred-width: content.preferred-width;
 
     chip := Rectangle {
         height: Metrics.bubble-chip-height;
-        y: (parent.height - self.height) / 2;
+        y: round((parent.height - self.height) / 2 / 1px) * 1px;
         border-radius: self.height / 2;
         background: touch.pressed && root.enabled
-            ? Palette.foreground.with-alpha(0.16)
-            : Palette.foreground.with-alpha(0.08);
+            ? Colors.foreground.with-alpha(0.16)
+            : Colors.foreground.with-alpha(0.08);
         animate background {
             duration: 120ms;
             easing: ease-out;
         }
 
-        HorizontalLayout {
+        content := HorizontalLayout {
             padding-left: Metrics.spacing-md;
             padding-right: Metrics.spacing-md;
             spacing: Metrics.spacing-xs + 2px * Metrics.ui-scale;
             alignment: center;
 
-            if root.icon.width > 0: Icon {
-                source: root.icon;
-                color: root.enabled ? root.tint : Colors.muted.with-alpha(0.35);
+            if root.icon.width > 0: Rectangle {
                 width: Metrics.icon-sm;
-                height: Metrics.icon-sm;
-                y: (parent.height - self.height) / 2;
+
+                Icon {
+                    source: root.icon;
+                    color: root.enabled ? root.tint : Colors.muted.with-alpha(0.35);
+                    width: Metrics.icon-sm;
+                    height: Metrics.icon-sm;
+                    y: round((parent.height - self.height) / 2 / 1px) * 1px;
+                }
             }
 
             Text {
@@ -44,12 +64,20 @@ export component BubbleChip inherits Rectangle {
                 font-weight: 600;
                 color: root.enabled ? root.tint : Colors.muted.with-alpha(0.35);
                 vertical-alignment: center;
+                overflow: elide;
+                min-width: 0px;
+                horizontal-stretch: 1;
             }
+        }
+
+        FocusRing {
+            focused: touch.has-focus;
+            radius: self.height / 2;
         }
     }
 
-    touch := TouchArea {
+    touch := PressTarget {
         enabled: root.enabled;
-        clicked => { root.clicked(); }
+        activated => { root.activate(); }
     }
 }

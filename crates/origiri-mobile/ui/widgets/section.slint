@@ -1,5 +1,6 @@
 import { Metrics, Colors } from "@origiri-mobile/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
+import { FocusRing, PressTarget } from "@origiri-mobile/impl/press_target.slint";
 
 // A titled group: a small muted caption header (optionally with one
 // trailing icon action, e.g. Home's "Sync Status" -> history button)
@@ -10,6 +11,9 @@ import { Icon } from "@origiri-icons/icons.slint";
 export component Section inherits VerticalLayout {
     in property <string> title;
     in property <image> action-icon;
+    // What the action does, for screen readers (the icon alone says
+    // nothing to them).
+    in property <string> action-label;
     in property <color> title-color: Colors.muted;
     callback action();
 
@@ -20,6 +24,8 @@ export component Section inherits VerticalLayout {
 
         Text {
             horizontal-stretch: 1;
+            min-width: 0px;
+            overflow: elide;
             text: root.title;
             font-size: Metrics.font-caption;
             font-weight: 700;
@@ -48,16 +54,32 @@ export component Section inherits VerticalLayout {
                     width: Metrics.icon-sm;
                     height: Metrics.icon-sm;
                     color: Colors.muted;
-                    x: (parent.width - self.width) / 2;
-                    y: (parent.height - self.height) / 2;
+                    x: round((parent.width - self.width) / 2 / 1px) * 1px;
+                    y: round((parent.height - self.height) / 2 / 1px) * 1px;
                 }
 
-                TouchArea {
+                // The icon has no shape of its own: ring a circle around it.
+                FocusRing {
+                    focused: action-touch.has-focus;
+                    x: round((parent.width - self.width) / 2 / 1px) * 1px;
+                    y: round((parent.height - self.height) / 2 / 1px) * 1px;
+                    width: Metrics.icon-sm + Metrics.spacing-sm;
+                    height: self.width;
+                    radius: self.width / 2;
+                }
+
+                Rectangle {
                     x: 0px;
-                    y: (parent.height - Metrics.touch) / 2;
+                    y: round((parent.height - Metrics.touch) / 2 / 1px) * 1px;
                     width: Metrics.touch;
                     height: Metrics.touch;
-                    clicked => { root.action(); }
+                    accessible-role: button;
+                    accessible-label: root.action-label;
+                    accessible-action-default => { root.action(); }
+
+                    action-touch := PressTarget {
+                        activated => { root.action(); }
+                    }
                 }
             }
         }

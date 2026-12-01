@@ -70,6 +70,8 @@ export global Theme {
 // `origiri-theme/src/tokens.rs`'s `mobile_theme_colors_defaults_match_the_resolved_default_theme`
 // test, which keeps them in sync with `resolve(&ThemeSettings::default())`.
 export global ThemeColors {
+    // Text and icons on the page and surfaces.
+    in-out property <color> foreground: #f4f5f3;
     in-out property <color> danger: #da4453;
     in-out property <color> success: #10b981;
     in-out property <color> warning: #f59e0b;
@@ -115,6 +117,7 @@ export global ThemeColors {
 // always-available color source. `Colors` below picks between this and
 // `ThemeColors` depending on `Theme.use-custom`.
 export global SystemColors {
+    out property <color> foreground: Palette.foreground;
     out property <color> warning: #d9822b;
     out property <color> danger: #d9302f;
     out property <color> success: #2e7d32;
@@ -169,6 +172,9 @@ export global SystemColors {
 // `Theme.use-custom`. Every call site in `icons.slint`/`components.slint`
 // only ever reads `Colors.*`, so this is the only place that branches.
 export global Colors {
+    // Text and icons (widgets use this, never `Palette.foreground`: the
+    // std-widgets palette follows the OS even under a custom theme).
+    out property <color> foreground: Theme.use-custom ? ThemeColors.foreground : SystemColors.foreground;
     out property <color> warning: Theme.use-custom ? ThemeColors.warning : SystemColors.warning;
     out property <color> danger: Theme.use-custom ? ThemeColors.danger : SystemColors.danger;
     out property <color> success: Theme.use-custom ? ThemeColors.success : SystemColors.success;

@@ -1,16 +1,20 @@
-import { Palette } from "std-widgets.slint";
-import { Metrics } from "@origiri-mobile/tokens.slint";
+import { Metrics, Colors } from "@origiri-mobile/tokens.slint";
+import { FocusRing, PressTarget } from "@origiri-mobile/impl/press_target.slint";
 
 // A tappable text row for an action sheet or menu -- not a list row (no
 // separator, no selection highlight of its own).
 export component ActionRow inherits Rectangle {
     in property <string> text;
-    in property <color> tint: Palette.foreground;
+    in property <color> tint: Colors.foreground;
     callback clicked();
+
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-action-default => { root.clicked(); }
 
     height: Metrics.touch;
     border-radius: Metrics.radius-sm + 2px * Metrics.ui-scale;
-    background: touch.pressed ? Palette.foreground.with-alpha(0.08) : transparent;
+    background: touch.pressed ? Colors.foreground.with-alpha(0.08) : transparent;
     animate background {
         duration: 150ms;
         easing: ease-out;
@@ -18,14 +22,21 @@ export component ActionRow inherits Rectangle {
 
     Text {
         x: Metrics.gutter;
+        width: parent.width - Metrics.gutter * 2;
         text: root.text;
         color: root.tint;
         font-size: Metrics.font-body + 1px * Metrics.ui-scale;
         vertical-alignment: center;
+        overflow: elide;
         height: 100%;
     }
 
-    touch := TouchArea {
-        clicked => { root.clicked(); }
+    touch := PressTarget {
+        activated => { root.clicked(); }
+    }
+
+    FocusRing {
+        focused: touch.has-focus;
+        radius: root.border-radius;
     }
 }

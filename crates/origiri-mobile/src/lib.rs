@@ -4,6 +4,55 @@
 //! `links` + `cargo:UI_DIR=...` build-script convention and `ui/` file
 //! split.
 
+/// The single list of mobile color tokens: each `ThemeColors` setter and
+/// the `origiri_theme::ColorTokens` field it takes. Keep it in step with
+/// `ui/tokens.slint`'s `ThemeColors`. The Slint property name is the setter
+/// name without `set_` and with `_` as `-`.
+///
+/// Invokes `$crate::$callback! { $($prefix)* ; <entries> }`; consumers use
+/// [`push_mobile_color_tokens!`] or [`mobile_color_tokens_by_name!`].
+#[doc(hidden)]
+#[macro_export]
+macro_rules! mobile_color_token_table {
+    ($callback:ident { $($prefix:tt)* }) => {
+        $crate::$callback! { $($prefix)* ;
+            set_foreground => text_primary;
+            set_danger => destructive;
+            set_success => success;
+            set_warning => warning;
+            set_separator => on_background.divider;
+            set_muted => on_background.text_secondary;
+            set_page_background => background;
+            set_surface => surface;
+            set_surface_elevated => surface_raised;
+            set_card_border => on_raised.border;
+            set_primary => primary;
+            set_on_primary => on_primary;
+            set_primary_container => primary_container;
+            set_on_primary_container => on_primary_container;
+            set_secondary => secondary;
+            set_on_secondary => on_secondary;
+            set_secondary_container => secondary_container;
+            set_on_secondary_container => on_secondary_container;
+            set_tertiary => tertiary;
+            set_on_tertiary => on_tertiary;
+            set_tertiary_container => tertiary_container;
+            set_on_tertiary_container => on_tertiary_container;
+            set_error => error;
+            set_on_error => on_error;
+            set_error_container => error_container;
+            set_on_error_container => on_error_container;
+            set_surface_container_lowest => surface_container_lowest;
+            set_surface_container_low => surface_container_low;
+            set_surface_container => surface_container;
+            set_surface_container_high => surface_container_high;
+            set_surface_container_highest => surface_container_highest;
+            set_outline => outline;
+            set_outline_variant => outline_variant;
+        }
+    };
+}
+
 /// Pushes every color of an `origiri_theme::ColorTokens` onto an app's
 /// generated `ThemeColors` global and flips `Theme.use-custom` to `true`
 /// in the same call -- unlike `origiri::push_color_tokens!`, which only
@@ -24,48 +73,52 @@
 #[macro_export]
 macro_rules! push_mobile_color_tokens {
     ($theme_colors:expr, $theme_flag:expr, $colors:expr, $color:expr) => {{
-        let tokens = $theme_colors;
-        let c = &$colors;
-        tokens.set_danger($color(c.destructive));
-        tokens.set_success($color(c.success));
-        tokens.set_warning($color(c.warning));
-        tokens.set_separator($color(c.on_background.divider));
-        tokens.set_muted($color(c.on_background.text_secondary));
-        tokens.set_page_background($color(c.background));
-        tokens.set_surface($color(c.surface));
-        tokens.set_surface_elevated($color(c.surface_raised));
-        tokens.set_card_border($color(c.on_raised.border));
-
-        // M3 Semantic Roles
-        tokens.set_primary($color(c.primary));
-        tokens.set_on_primary($color(c.on_primary));
-        tokens.set_primary_container($color(c.primary_container));
-        tokens.set_on_primary_container($color(c.on_primary_container));
-
-        tokens.set_secondary($color(c.secondary));
-        tokens.set_on_secondary($color(c.on_secondary));
-        tokens.set_secondary_container($color(c.secondary_container));
-        tokens.set_on_secondary_container($color(c.on_secondary_container));
-
-        tokens.set_tertiary($color(c.tertiary));
-        tokens.set_on_tertiary($color(c.on_tertiary));
-        tokens.set_tertiary_container($color(c.tertiary_container));
-        tokens.set_on_tertiary_container($color(c.on_tertiary_container));
-
-        tokens.set_error($color(c.error));
-        tokens.set_on_error($color(c.on_error));
-        tokens.set_error_container($color(c.error_container));
-        tokens.set_on_error_container($color(c.on_error_container));
-
-        tokens.set_surface_container_lowest($color(c.surface_container_lowest));
-        tokens.set_surface_container_low($color(c.surface_container_low));
-        tokens.set_surface_container($color(c.surface_container));
-        tokens.set_surface_container_high($color(c.surface_container_high));
-        tokens.set_surface_container_highest($color(c.surface_container_highest));
-
-        tokens.set_outline($color(c.outline));
-        tokens.set_outline_variant($color(c.outline_variant));
-
+        $crate::mobile_color_token_table!(__push_mobile_color_tokens { ($theme_colors) ($colors) ($color) });
         $theme_flag.set_use_custom(true);
     }};
+}
+
+#[doc(hidden)]
+#[macro_export]
+macro_rules! __push_mobile_color_tokens {
+    (($tokens:expr) ($colors:expr) ($color:expr) ; $($setter:ident => $($field:ident).+ ;)*) => {{
+        let tokens = $tokens;
+        let c = &$colors;
+        $( tokens.$setter($color(c.$($field).+)); )*
+    }};
+}
+
+/// Every mobile color of an `origiri_theme::ColorTokens` as
+/// `[(slint_property_name, value); N]`, for name-based consumers such as
+/// `slint-interpreter` (`set_global_property("ThemeColors", name, ...)`).
+/// Like [`push_mobile_color_tokens!`], a consumer must also set
+/// `Theme.use-custom` to `true` for the colors to apply.
+///
+/// ```ignore
+/// for (name, rgba) in origiri_mobile::mobile_color_tokens_by_name!(theme.colors) { /* ... */ }
+/// ```
+#[macro_export]
+macro_rules! mobile_color_tokens_by_name {
+    ($colors:expr) => {
+        $crate::mobile_color_token_table!(__mobile_color_tokens_by_name { ($colors) })
+    };
+}
+
+#[doc(hidden)]
+#[macro_export]
+macro_rules! __mobile_color_tokens_by_name {
+    (($colors:expr) ; $($setter:ident => $($field:ident).+ ;)*) => {{
+        let c = &$colors;
+        [$( ($crate::slint_property_name(stringify!($setter)), c.$($field).+) ),*]
+    }};
+}
+
+/// Maps a generated setter name (`set_page_background`) to its Slint
+/// property name (`page-background`).
+#[doc(hidden)]
+pub fn slint_property_name(setter: &str) -> String {
+    setter
+        .strip_prefix("set_")
+        .unwrap_or(setter)
+        .replace('_', "-")
 }

@@ -8,7 +8,7 @@ export component DragHandle inherits HorizontalLayout {
         width: 36px;
         height: 4px;
         border-radius: 2px;
-        background: Palette.foreground.with-alpha(0.2);
+        background: Colors.foreground.with-alpha(0.2);
     }
 }
 
@@ -44,7 +44,9 @@ export component ModalShell inherits Rectangle {
         height: 100%;
         background: #000000.with-alpha(0.45);
 
-        TouchArea {
+        // Tap outside to dismiss (the dialog's own Cancel does it from the
+        // keyboard).
+        scrim-touch := TouchArea {
             enabled: root.open;
             clicked => { root.cancel(); }
         }
@@ -54,10 +56,11 @@ export component ModalShell inherits Rectangle {
     card := Rectangle {
         width: root.narrow ? (parent.width - 24px) : min(root.card-max-width, parent.width - 32px);
         height: content-layout.preferred-height;
-        x: (parent.width - self.width) / 2;
+        // Whole pixels, so the card's edges stay sharp.
+        x: round((parent.width - self.width) / 2 / 1px) * 1px;
         y: root.narrow
             ? (root.open ? parent.height - self.height - 12px - root.inset-bottom : parent.height)
-            : ((parent.height - self.height) / 2 + (root.open ? 0px : 24px));
+            : (round((parent.height - self.height) / 2 / 1px) * 1px + (root.open ? 0px : 24px));
         animate y {
             duration: 160ms;
             easing: ease-out;
