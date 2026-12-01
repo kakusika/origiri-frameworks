@@ -1,6 +1,7 @@
 use std::collections::HashSet;
+use std::sync::Mutex;
 
-use super::{Findings, Observation, Suite};
+use super::{Findings, Observation, Suite, lock};
 use crate::frame::Frame;
 
 /// Reports required components that no specimen frame renders.
@@ -10,14 +11,14 @@ use crate::frame::Frame;
 /// runs, where most components are legitimately absent.
 pub struct Coverage {
     required: Vec<String>,
-    seen: HashSet<String>,
+    seen: Mutex<HashSet<String>>,
 }
 
 impl Coverage {
     pub fn new(required: impl IntoIterator<Item = impl Into<String>>) -> Self {
         Self {
             required: required.into_iter().map(Into::into).collect(),
-            seen: HashSet::new(),
+            seen: Mutex::new(HashSet::new()),
         }
     }
 }
@@ -27,17 +28,17 @@ impl Observation for Coverage {
         "coverage"
     }
 
-    fn observe(&mut self, frame: &Frame<'_>, _findings: &mut Findings<'_>) {
-        self.seen
-            .extend(frame.elements.iter().map(|e| e.type_name.clone()));
+    fn observe(&self, frame: &Frame<'_>, _findings: &mut Findings<'_>) {
+        lock(&self.seen).extend(frame.elements.iter().map(|e| e.type_name.clone()));
     }
 
     fn finish(&mut self, suite: &Suite<'_>, findings: &mut Findings<'_>) {
         if suite.filtered {
             return;
         }
+        let seen = lock(&self.seen);
         for name in &self.required {
-            if !self.seen.contains(name) {
+            if !seen.contains(name) {
                 findings.report(name.clone(), format!("no specimen renders `{name}`"));
             }
         }

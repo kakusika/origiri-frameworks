@@ -20,7 +20,7 @@ impl Observation for Recorder {
         "recorder"
     }
 
-    fn observe(&mut self, frame: &Frame<'_>, _findings: &mut Findings<'_>) {
+    fn observe(&self, frame: &Frame<'_>, _findings: &mut Findings<'_>) {
         self.0
             .lock()
             .unwrap()

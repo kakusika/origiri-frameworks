@@ -24,7 +24,7 @@ impl Observation for PressReaches {
         "press-reaches"
     }
 
-    fn observe(&mut self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
+    fn observe(&self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
         if frame.probe.as_deref() != Some(Interaction::Pressed.label().as_str()) {
             return;
         }

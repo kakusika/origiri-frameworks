@@ -36,12 +36,15 @@ use crate::specimen::{DiagnosticRecord, Specimen};
 
 /// A check over frames and/or the whole suite. Observations travel to the
 /// per-file worker threads, hence `Send`.
-pub trait Observation: Send {
+pub trait Observation: Send + Sync {
     /// Rule name, used as the finding's rule and in baselines.
     fn rule(&self) -> &'static str;
 
-    /// Called once per captured frame.
-    fn observe(&mut self, _frame: &Frame<'_>, _findings: &mut Findings<'_>) {}
+    /// Called once per captured frame. Specimen files run in parallel, so
+    /// frames of different files arrive from different threads (frames of
+    /// one file arrive in order, on one thread): keep state behind atomics
+    /// or locks.
+    fn observe(&self, _frame: &Frame<'_>, _findings: &mut Findings<'_>) {}
 
     /// Called once after every frame was observed.
     fn finish(&mut self, _suite: &Suite<'_>, _findings: &mut Findings<'_>) {}
@@ -140,4 +143,10 @@ pub struct Suite<'a> {
     /// True when `HYOHON_FILTER` restricted the run: suite-wide conclusions
     /// (stale goldens, coverage) must not be drawn from a partial run.
     pub filtered: bool,
+}
+
+/// Locks `m`, ignoring poisoning: a panicking frame is reported as such,
+/// and the state it may have half-written is plain bookkeeping.
+pub(crate) fn lock<T>(m: &std::sync::Mutex<T>) -> std::sync::MutexGuard<'_, T> {
+    m.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
 }

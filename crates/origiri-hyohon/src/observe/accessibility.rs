@@ -61,7 +61,7 @@ impl Observation for Accessibility {
         "accessibility"
     }
 
-    fn observe(&mut self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
+    fn observe(&self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
         if !frame.primary {
             return;
         }

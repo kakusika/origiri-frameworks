@@ -26,6 +26,10 @@
 //! - **probes** (e.g. [`Interaction`]): one condition at a time on top of
 //!   the first combination; golden-snapshotted.
 //!
+//! Specimen files run in parallel (`HYOHON_THREADS`, default: the number of
+//! CPUs), each on a fresh thread; frames of one file run in order on its
+//! thread. Observations are therefore shared across threads (`Sync`).
+//!
 //! The first combination with nothing on top is the *primary* frame:
 //! combination-independent checks (accessibility, hit targets, focus order)
 //! read it alone.
@@ -82,6 +86,10 @@ pub use stage::Stage;
 /// its value (like opening a single story).
 pub const FILTER_ENV: &str = "HYOHON_FILTER";
 
+/// Environment variable setting how many specimen files run at once
+/// (default: the number of CPUs).
+pub const THREADS_ENV: &str = "HYOHON_THREADS";
+
 type ParityCapture = Box<dyn Fn() -> Result<(Pixels, Vec<ElementSnapshot>), String> + Send + Sync>;
 
 /// A specimen suite: where specimens live, what to observe, and under which
@@ -97,6 +105,7 @@ pub struct Hyohon {
     edge_cases: Option<EdgeCases>,
     probes: Vec<Arc<dyn Condition>>,
     filter: Option<String>,
+    threads: Option<usize>,
 }
 
 impl Hyohon {
@@ -114,6 +123,7 @@ impl Hyohon {
             edge_cases: None,
             probes: Vec::new(),
             filter: None,
+            threads: None,
         }
     }
 
@@ -150,6 +160,13 @@ impl Hyohon {
     /// opening a single story). Defaults to `HYOHON_FILTER`.
     pub fn filter(mut self, filter: impl Into<String>) -> Self {
         self.filter = Some(filter.into());
+        self
+    }
+
+    /// How many specimen files run at once (each on a fresh thread).
+    /// Defaults to `HYOHON_THREADS`, else the number of CPUs.
+    pub fn threads(mut self, threads: usize) -> Self {
+        self.threads = Some(threads.max(1));
         self
     }
 
@@ -246,26 +263,14 @@ impl Hyohon {
         let mut frame_keys = Vec::new();
         let mut parity_seen = Vec::<String>::new();
 
-        for file in &files {
-            let job = FileJob {
-                root: &self.root,
-                file,
-                library_paths: &self.library_paths,
-                filter: filter.as_deref(),
-                combinations: &combinations,
-                observations: &mut self.observations,
-                parity: &self.parity,
-                edge_cases: self.edge_cases.as_ref(),
-                probes: &self.probes,
-            };
-            let outcome = std::thread::scope(|scope| {
-                std::thread::Builder::new()
-                    .name(format!("hyohon {}", file.display()))
-                    .spawn_scoped(scope, move || job.run())
-                    .map_err(|e| e.to_string())?
-                    .join()
-                    .map_err(|p| panic_message(&*p))
-            });
+        let threads = self
+            .threads
+            .or_else(|| std::env::var(THREADS_ENV).ok()?.parse().ok())
+            .unwrap_or_else(|| std::thread::available_parallelism().map_or(1, |n| n.get()))
+            .clamp(1, files.len().max(1));
+        let outcomes = self.run_files(&files, filter.as_deref(), &combinations, threads);
+
+        for (file, outcome) in files.iter().zip(outcomes) {
             match outcome {
                 Ok(out) => {
                     for s in &out.specimens {
@@ -330,6 +335,66 @@ impl Hyohon {
     }
 }
 
+impl Hyohon {
+    /// Runs every file, `threads` at a time, each on a fresh thread (a
+    /// panic leaves Slint's thread state untrusted, so no thread is reused).
+    /// Outcomes come back in file order, so reports do not depend on timing.
+    fn run_files(
+        &self,
+        files: &[PathBuf],
+        filter: Option<&str>,
+        combinations: &[Vec<Arc<dyn Condition>>],
+        threads: usize,
+    ) -> Vec<Result<FileOutcome, String>> {
+        use std::sync::Mutex;
+        use std::sync::atomic::{AtomicUsize, Ordering};
+
+        let next = AtomicUsize::new(0);
+        let slots: Vec<Mutex<Option<Result<FileOutcome, String>>>> =
+            files.iter().map(|_| Mutex::new(None)).collect();
+        std::thread::scope(|scope| {
+            for _ in 0..threads {
+                scope.spawn(|| {
+                    loop {
+                        let i = next.fetch_add(1, Ordering::Relaxed);
+                        let Some(file) = files.get(i) else {
+                            break;
+                        };
+                        let job = FileJob {
+                            root: &self.root,
+                            file,
+                            library_paths: &self.library_paths,
+                            filter,
+                            combinations,
+                            observations: &self.observations,
+                            parity: &self.parity,
+                            edge_cases: self.edge_cases.as_ref(),
+                            probes: &self.probes,
+                        };
+                        let outcome = std::thread::scope(|inner| {
+                            std::thread::Builder::new()
+                                .name(format!("hyohon {}", file.display()))
+                                .spawn_scoped(inner, move || job.run())
+                                .map_err(|e| e.to_string())?
+                                .join()
+                                .map_err(|p| panic_message(&*p))
+                        });
+                        *observe::lock(&slots[i]) = Some(outcome);
+                    }
+                });
+            }
+        });
+        slots
+            .into_iter()
+            .map(|slot| {
+                slot.into_inner()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner)
+                    .unwrap_or_else(|| Err("not run".to_string()))
+            })
+            .collect()
+    }
+}
+
 /// Everything one specimen file's worker thread needs.
 struct FileJob<'a> {
     root: &'a Path,
@@ -337,7 +402,7 @@ struct FileJob<'a> {
     library_paths: &'a HashMap<String, PathBuf>,
     filter: Option<&'a str>,
     combinations: &'a [Vec<Arc<dyn Condition>>],
-    observations: &'a mut Vec<Box<dyn Observation>>,
+    observations: &'a [Box<dyn Observation>],
     parity: &'a [(String, ParityCapture)],
     edge_cases: Option<&'a EdgeCases>,
     probes: &'a [Arc<dyn Condition>],
@@ -447,7 +512,7 @@ impl FileJob<'_> {
                     );
                     continue;
                 }
-                let observations = &mut *self.observations;
+                let observations = self.observations;
                 let findings = &mut out.findings;
                 let outcome = catch_panic(|| -> Result<bool, String> {
                     let Some(stage) = capture_frame(&specimen.definition, &shot)? else {
@@ -473,7 +538,7 @@ impl FileJob<'_> {
                         elements: stage.elements(),
                         stage: &stage,
                     };
-                    for observation in observations.iter_mut() {
+                    for observation in observations {
                         let mut sink = observe::Findings::new(observation.rule(), findings);
                         observation.observe(&frame, &mut sink);
                     }

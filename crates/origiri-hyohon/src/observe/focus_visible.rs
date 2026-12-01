@@ -1,6 +1,7 @@
 use std::collections::HashMap;
+use std::sync::Mutex;
 
-use super::{Findings, Observation};
+use super::{Findings, Observation, lock};
 use crate::frame::{Frame, Pixels};
 
 /// On `focus` probe frames (see `Interaction::Focused`): when Tab moved
@@ -11,7 +12,7 @@ use crate::frame::{Frame, Pixels};
 /// widgets, and not knowable as a defect from pixels alone.
 #[derive(Default)]
 pub struct FocusVisible {
-    bases: HashMap<String, Pixels>,
+    bases: Mutex<HashMap<String, Pixels>>,
 }
 
 impl Observation for FocusVisible {
@@ -19,9 +20,9 @@ impl Observation for FocusVisible {
         "focus-visible"
     }
 
-    fn observe(&mut self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
+    fn observe(&self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
         if frame.probe.is_none() && frame.edge_case.is_none() {
-            self.bases.insert(frame.key.clone(), frame.pixels.clone());
+            lock(&self.bases).insert(frame.key.clone(), frame.pixels.clone());
             return;
         }
         if frame.probe.as_deref() != Some("focus") {
@@ -30,7 +31,7 @@ impl Observation for FocusVisible {
         let Some(focused) = frame.elements.iter().find(|e| e.focused) else {
             return;
         };
-        if self.bases.get(&frame.base_key) == Some(&frame.pixels) {
+        if lock(&self.bases).get(&frame.base_key) == Some(&frame.pixels) {
             findings.report(
                 frame.specimen.name.clone(),
                 format!(

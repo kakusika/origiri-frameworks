@@ -1,5 +1,6 @@
 use super::{Findings, Observation, Suite};
 use crate::frame::Frame;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 /// Declared containment: in every frame, each element matching an item
 /// selector that shares a row with an element matching its container
@@ -28,7 +29,7 @@ struct Rule {
     items: Vec<String>,
     horizontal: f32,
     vertical: f32,
-    matched: usize,
+    matched: AtomicUsize,
 }
 
 impl Contained {
@@ -55,7 +56,7 @@ impl Contained {
             items: items.into_iter().map(Into::into).collect(),
             horizontal,
             vertical,
-            matched: 0,
+            matched: AtomicUsize::new(0),
         });
         self
     }
@@ -66,10 +67,10 @@ impl Observation for Contained {
         "contained"
     }
 
-    fn observe(&mut self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
+    fn observe(&self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
         const EPS: f32 = 0.5;
         let shown = |e: &&crate::ElementSnapshot| !e.is_empty() && e.opacity > 0.0;
-        for rule in &mut self.rules {
+        for rule in &self.rules {
             let containers = frame
                 .elements
                 .iter()
@@ -91,7 +92,7 @@ impl Observation for Contained {
                         && e.bottom() > container.y
                 });
                 for item in items {
-                    rule.matched += 1;
+                    rule.matched.fetch_add(1, Ordering::Relaxed);
                     let outside = item.x < left - EPS
                         || item.right() > right + EPS
                         || item.y < top - EPS
@@ -114,7 +115,11 @@ impl Observation for Contained {
         if suite.filtered {
             return;
         }
-        for rule in self.rules.iter().filter(|r| r.matched == 0) {
+        for rule in self
+            .rules
+            .iter()
+            .filter(|r| r.matched.load(Ordering::Relaxed) == 0)
+        {
             let items = rule.items.join(", ");
             findings.report(
                 format!("unmatched/{} > {items}", rule.container),

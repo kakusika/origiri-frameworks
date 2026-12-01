@@ -37,7 +37,7 @@ impl Observation for HitTarget {
         "hit-target"
     }
 
-    fn observe(&mut self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
+    fn observe(&self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
         if !frame.primary {
             return;
         }

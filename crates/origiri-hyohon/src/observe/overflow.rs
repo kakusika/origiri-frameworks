@@ -28,7 +28,7 @@ impl Observation for Overflow {
         "overflow"
     }
 
-    fn observe(&mut self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
+    fn observe(&self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
         let (w, h) = (frame.size.width, frame.size.height);
         let t = self.tolerance;
         let overflowing: Vec<String> = frame

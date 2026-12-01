@@ -1,8 +1,10 @@
 use std::collections::HashMap;
+use std::sync::Mutex;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 use slint::LogicalSize;
 
-use super::{Findings, Observation, Suite};
+use super::{Findings, Observation, Suite, lock};
 use crate::frame::Frame;
 
 /// Declared layout neutrality: an arg that must not change how much room
@@ -28,13 +30,13 @@ pub struct LayoutNeutral {
     pub tolerance: f32,
     rules: Vec<Rule>,
     /// Natural size of each matrix frame, by key.
-    base: HashMap<String, LogicalSize>,
+    base: Mutex<HashMap<String, LogicalSize>>,
 }
 
 struct Rule {
     specimen: String,
     arg: String,
-    matched: usize,
+    matched: AtomicUsize,
 }
 
 impl LayoutNeutral {
@@ -44,7 +46,7 @@ impl LayoutNeutral {
         self.rules.push(Rule {
             specimen: specimen.into(),
             arg: arg.into(),
-            matched: 0,
+            matched: AtomicUsize::new(0),
         });
         self
     }
@@ -55,26 +57,26 @@ impl Observation for LayoutNeutral {
         "layout-neutral"
     }
 
-    fn observe(&mut self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
+    fn observe(&self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
         let natural = frame.stage().natural_size();
         let Some(edge) = &frame.edge_case else {
             if frame.probe.is_none() {
-                self.base.insert(frame.key.clone(), natural);
+                lock(&self.base).insert(frame.key.clone(), natural);
             }
             return;
         };
         let specimen = &frame.specimen.name;
         let Some(rule) = self
             .rules
-            .iter_mut()
+            .iter()
             .find(|r| specimen.starts_with(r.specimen.as_str()) && r.arg == edge.arg)
         else {
             return;
         };
-        let Some(base) = self.base.get(&frame.base_key) else {
+        let Some(base) = lock(&self.base).get(&frame.base_key).copied() else {
             return;
         };
-        rule.matched += 1;
+        rule.matched.fetch_add(1, Ordering::Relaxed);
         let tolerance = self.tolerance.max(0.01);
         if (natural.width - base.width).abs() > tolerance
             || (natural.height - base.height).abs() > tolerance
@@ -93,7 +95,11 @@ impl Observation for LayoutNeutral {
         if suite.filtered {
             return;
         }
-        for rule in self.rules.iter().filter(|r| r.matched == 0) {
+        for rule in self
+            .rules
+            .iter()
+            .filter(|r| r.matched.load(Ordering::Relaxed) == 0)
+        {
             findings.report(
                 format!("unmatched/{}/{}", rule.specimen, rule.arg),
                 format!(

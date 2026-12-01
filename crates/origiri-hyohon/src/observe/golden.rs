@@ -1,8 +1,9 @@
 use std::collections::HashSet;
 use std::fs;
 use std::path::PathBuf;
+use std::sync::Mutex;
 
-use super::{Findings, Observation, Suite};
+use super::{Findings, Observation, Suite, lock};
 use crate::element;
 use crate::frame::{Frame, Pixels};
 
@@ -16,7 +17,7 @@ struct GoldenDir {
     /// File suffix including the dot, e.g. `.png`.
     suffix: &'static str,
     update: bool,
-    seen: HashSet<String>,
+    seen: Mutex<HashSet<String>>,
 }
 
 enum Slot {
@@ -36,7 +37,7 @@ impl GoldenDir {
             dir,
             suffix,
             update: std::env::var(UPDATE_ENV).as_deref() == Ok("1"),
-            seen: HashSet::new(),
+            seen: Mutex::new(HashSet::new()),
         }
     }
 
@@ -54,13 +55,13 @@ impl GoldenDir {
         format!("{safe}{}", self.suffix)
     }
 
-    fn slot(&mut self, frame: &Frame<'_>, findings: &mut Findings<'_>) -> Slot {
+    fn slot(&self, frame: &Frame<'_>, findings: &mut Findings<'_>) -> Slot {
         if frame.edge_case.is_some() {
             return Slot::Skip;
         }
         let name = self.file_name(&frame.key);
         let path = self.dir.join(&name);
-        self.seen.insert(name);
+        lock(&self.seen).insert(name);
         if self.update {
             if let Err(e) = fs::create_dir_all(&self.dir) {
                 findings.report(frame.key.clone(), format!("cannot create golden dir: {e}"));
@@ -90,12 +91,12 @@ impl GoldenDir {
         let Ok(entries) = fs::read_dir(&self.dir) else {
             return;
         };
+        let seen = lock(&self.seen);
         let mut stale: Vec<(String, PathBuf)> = entries
             .filter_map(Result::ok)
             .filter_map(|e| {
                 let name = e.file_name().to_str()?.to_string();
-                (name.ends_with(self.suffix) && !self.seen.contains(&name))
-                    .then(|| (name, e.path()))
+                (name.ends_with(self.suffix) && !seen.contains(&name)).then(|| (name, e.path()))
             })
             .collect();
         stale.sort();
@@ -165,7 +166,7 @@ impl Observation for PixelGolden {
         "pixel-golden"
     }
 
-    fn observe(&mut self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
+    fn observe(&self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
         let path = match self.goldens.slot(frame, findings) {
             Slot::Write(path) => {
                 if let Err(e) = frame.pixels.write_png(&path) {
@@ -233,7 +234,7 @@ impl Observation for GeometryGolden {
         "geometry-golden"
     }
 
-    fn observe(&mut self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
+    fn observe(&self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
         let mut actual = element::to_text(&frame.elements);
         if frame.primary {
             match frame.stage().focus_order(FOCUS_ORDER_MAX) {

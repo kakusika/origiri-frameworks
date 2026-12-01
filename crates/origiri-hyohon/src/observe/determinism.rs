@@ -70,7 +70,7 @@ impl Observation for Determinism {
         "determinism"
     }
 
-    fn observe(&mut self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
+    fn observe(&self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
         let again = frame.stage().render();
         if (again.width, again.height) != (frame.pixels.width, frame.pixels.height) {
             findings.report(frame.key.clone(), "a second render changed the frame size");

@@ -1,6 +1,7 @@
 use std::collections::BTreeSet;
+use std::sync::Mutex;
 
-use super::{Findings, Observation};
+use super::{Findings, Observation, lock};
 use crate::frame::Frame;
 
 /// Borders render sharp: at whole-number scale factors, every element that
@@ -13,7 +14,7 @@ use crate::frame::Frame;
 /// so are edge-case frames. One finding per specimen and element.
 #[derive(Default)]
 pub struct CrispBorders {
-    reported: BTreeSet<String>,
+    reported: Mutex<BTreeSet<String>>,
 }
 
 /// Distance from the nearest whole number.
@@ -26,7 +27,7 @@ impl Observation for CrispBorders {
         "crisp-borders"
     }
 
-    fn observe(&mut self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
+    fn observe(&self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
         const EPS: f32 = 0.01;
         let scale = frame.scale;
         if off_grid(scale) > EPS || frame.edge_case.is_some() {
@@ -50,7 +51,7 @@ impl Observation for CrispBorders {
                 continue;
             }
             let key = format!("{}/{}", frame.specimen.name, e.label);
-            if self.reported.insert(key.clone()) {
+            if lock(&self.reported).insert(key.clone()) {
                 findings.report(
                     key,
                     format!(
