@@ -1,0 +1,21 @@
+component Hint inherits PopupWindow {
+    // Positioned: a child of an unsized popup is otherwise centered on the
+    // popup's origin.
+    Rectangle {
+        x: 0px;
+        y: 0px;
+        width: 80px;
+        height: 30px;
+        background: #ffcc00;
+    }
+}
+
+export component PopupSpecimen inherits Window {
+    width: 200px;
+    height: 100px;
+    hint := Hint {
+        x: 10px;
+        y: 10px;
+    }
+    init => { hint.show(); }
+}

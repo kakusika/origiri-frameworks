@@ -1,0 +1,16 @@
+export component LabelSpecimen inherits Window {
+    in property <string> text: "Hi";
+    HorizontalLayout {
+        padding: 4px;
+        Text {
+            text: root.text;
+        }
+    }
+}
+
+export component OtherSpecimen inherits Window {
+    Rectangle {
+        preferred-width: 20px;
+        preferred-height: 20px;
+    }
+}

@@ -5,6 +5,7 @@ members = [
   "crates/origiri",
   "crates/origiri-build",
   "crates/origiri-config",
+  "crates/origiri-hyohon",
   "crates/origiri-icons",
   "crates/origiri-mobile",
   "crates/origiri-panes",
@@ -27,6 +28,7 @@ rust-version = "1.95"
 origiri = { path = "crates/origiri" }
 origiri-build = { path = "crates/origiri-build" }
 origiri-config = { path = "crates/origiri-config" }
+origiri-hyohon = { path = "crates/origiri-hyohon" }
 origiri-icons = { path = "crates/origiri-icons" }
 origiri-mobile = { path = "crates/origiri-mobile" }
 origiri-panes = { path = "crates/origiri-panes" }
@@ -56,6 +58,15 @@ slint = { version = "1.19", default-features = false, features = [
   "unstable-wgpu-30",
 ] }
 slint-build = "1.19"
+# These must match the resolved `slint` version exactly: the testing crate and
+# the compiler are internal (no semver), and the interpreter pins Slint's
+# internals with `=`. Bump them together with `slint` / `slint-build`.
+i-slint-backend-testing = "=1.19.1"
+i-slint-core = "=1.19.1"
+slint-interpreter = { version = "=1.19.1", default-features = false, features = [
+  "compat-1-2",
+  "std",
+] }
 sysinfo = "0.39"
 time = "0.3"
 toml = "0.8"

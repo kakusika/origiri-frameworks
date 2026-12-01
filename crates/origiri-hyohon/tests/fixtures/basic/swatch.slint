@@ -1,0 +1,16 @@
+export component SwatchSpecimen inherits Window {
+    in property <string> label: "swatch";
+    in property <bool> wide;
+    VerticalLayout {
+        padding: 10px;
+        Rectangle {
+            preferred-width: root.wide ? 200px : 100px;
+            preferred-height: 40px;
+            background: #3366cc;
+        }
+    }
+}
+
+export component SwatchWide inherits SwatchSpecimen {
+    wide: true;
+}

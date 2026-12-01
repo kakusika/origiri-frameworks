@@ -1,0 +1,29 @@
+component Row inherits Rectangle {
+    height: 40px;
+    width: 120px;
+    border-width: 1px;
+    border-color: black;
+
+    centered := Rectangle {
+        x: 4px;
+        y: 10px;
+        width: 20px;
+        height: 20px;
+        background: green;
+    }
+
+    // Stuck to the top.
+    top := Rectangle {
+        x: 40px;
+        y: 0px;
+        width: 20px;
+        height: 20px;
+        background: red;
+    }
+}
+
+export component RowSpecimen inherits Window {
+    VerticalLayout {
+        Row { }
+    }
+}

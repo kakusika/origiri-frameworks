@@ -1,0 +1,82 @@
+// A small target with no role.
+export component BareButtonSpecimen inherits Window {
+    VerticalLayout {
+        padding: 4px;
+        Rectangle {
+            width: 16px;
+            height: 16px;
+            background: #888888;
+            area := TouchArea { }
+        }
+    }
+}
+
+// Role + label; hover and focus change the color.
+export component GoodButtonSpecimen inherits Window {
+    VerticalLayout {
+        padding: 4px;
+        Rectangle {
+            accessible-role: button;
+            accessible-label: "OK";
+            preferred-width: 60px;
+            preferred-height: 30px;
+            background: fs.has-focus ? #0000ff : (ta.has-hover ? #00ff00 : #888888);
+            ta := TouchArea { }
+            fs := FocusScope { }
+        }
+    }
+}
+
+// A role without a label, and focus that changes nothing.
+export component SilentFocusSpecimen inherits Window {
+    VerticalLayout {
+        padding: 4px;
+        Rectangle {
+            accessible-role: button;
+            preferred-width: 60px;
+            preferred-height: 30px;
+            background: #888888;
+            fs := FocusScope { }
+        }
+    }
+}
+
+// A spinbox: one focusable, step arrows inside the role element.
+export component SpinboxSpecimen inherits Window {
+    VerticalLayout {
+        padding: 4px;
+        Rectangle {
+            accessible-role: spinbox;
+            accessible-label: "Size";
+            preferred-width: 120px;
+            preferred-height: 30px;
+            fs := FocusScope { }
+            HorizontalLayout {
+                down := TouchArea { width: 30px; }
+                Rectangle { }
+                up := TouchArea { width: 30px; }
+            }
+        }
+    }
+}
+
+// Step arrows next to (not inside) a focusable field: still unreachable.
+export component LooseArrowsSpecimen inherits Window {
+    HorizontalLayout {
+        padding: 4px;
+        spacing: 4px;
+        Rectangle {
+            accessible-role: spinbox;
+            accessible-label: "Size";
+            preferred-width: 60px;
+            preferred-height: 30px;
+            FocusScope { }
+        }
+        Rectangle {
+            accessible-role: button;
+            accessible-label: "More";
+            width: 30px;
+            arrow := TouchArea { }
+        }
+    }
+}
