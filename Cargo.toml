@@ -6,6 +6,7 @@ members = [
   "crates/origiri-build",
   "crates/origiri-config",
   "crates/origiri-hyohon",
+  "crates/origiri-hyohon-lint",
   "crates/origiri-icons",
   "crates/origiri-mobile",
   "crates/origiri-panes",
@@ -29,6 +30,7 @@ origiri = { path = "crates/origiri" }
 origiri-build = { path = "crates/origiri-build" }
 origiri-config = { path = "crates/origiri-config" }
 origiri-hyohon = { path = "crates/origiri-hyohon" }
+origiri-hyohon-lint = { path = "crates/origiri-hyohon-lint" }
 origiri-icons = { path = "crates/origiri-icons" }
 origiri-mobile = { path = "crates/origiri-mobile" }
 origiri-panes = { path = "crates/origiri-panes" }
@@ -62,6 +64,7 @@ slint-build = "1.19"
 # the compiler are internal (no semver), and the interpreter pins Slint's
 # internals with `=`. Bump them together with `slint` / `slint-build`.
 i-slint-backend-testing = "=1.19.1"
+i-slint-compiler = "=1.19.1"
 i-slint-core = "=1.19.1"
 slint-interpreter = { version = "=1.19.1", default-features = false, features = [
   "compat-1-2",

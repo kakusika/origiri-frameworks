@@ -1,0 +1,12 @@
+[package]
+name = "origiri-hyohon-lint"
+version.workspace = true
+edition.workspace = true
+description = "Source-level checks for Slint files, companion to origiri-hyohon."
+
+# Depends on Slint's internal compiler (no semver, pinned with `=`). Every use
+# of it lives in `src/compiler.rs`, so a Slint upgrade breaks one file.
+# Like origiri-hyohon, it must not depend on any `origiri-*` crate.
+
+[dependencies]
+i-slint-compiler = { workspace = true }

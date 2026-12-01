@@ -1,0 +1,82 @@
+// Fixture for `tests/lint.rs` (see spacing.slint).
+
+global Tokens {
+    out property <length> spacing: 8px;
+}
+
+component BarStart inherits HorizontalLayout {
+    @children
+}
+
+component DragHandle inherits Rectangle {
+    height: 16px;
+}
+
+export component Layout inherits Rectangle {
+    HorizontalLayout {
+        padding: Tokens.spacing;
+        Rectangle {
+            width: parent.width; // expect: parent-size-in-padded-layout
+        }
+        if true: Rectangle {
+            height: parent.height - 4px; // expect: parent-size-in-padded-layout
+        }
+    }
+
+    VerticalLayout {
+        Rectangle {
+            width: parent.width;
+        }
+    }
+
+    HorizontalLayout {
+        Rectangle { }
+        Rectangle { height: 100%; }
+        Rectangle { height: 24px; } // expect: hl-centering
+        DragHandle { } // expect: hl-centering
+        VerticalLayout {
+            alignment: center;
+            DragHandle { }
+        }
+        Text {
+            y: 4px; // expect: hl-centering
+            text: "a";
+        }
+        DragHandle {
+            vertical-stretch: 1;
+        }
+        for i in 3: DragHandle { // expect: hl-centering
+        }
+    }
+
+    BarStart {
+        DragHandle { } // expect: hl-centering
+        DragHandle { y: 0px; }
+    }
+
+    Rectangle {
+        Text { // expect: centered-text-height
+            vertical-alignment: center;
+            text: "a";
+        }
+        Text {
+            x: 4px;
+            height: 100%;
+            text: "b";
+        }
+        Text {
+            width: 40px;
+            y: 2px;
+            text: "c";
+        }
+        Text {
+            text: "d";
+        }
+    }
+
+    TouchArea {
+        label := TextInput { // expect: centered-text-height
+            x: 2px;
+        }
+    }
+}

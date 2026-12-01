@@ -1,0 +1,9 @@
+export struct ButtonItem {
+    label: string,
+}
+
+export component Button inherits Rectangle {
+    in property <ButtonItem> item;
+}
+
+export component InternalHelper inherits Rectangle { }

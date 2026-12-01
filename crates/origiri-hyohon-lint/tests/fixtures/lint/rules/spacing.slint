@@ -1,0 +1,46 @@
+// Fixture for `tests/lint.rs`: an `expect:` comment marks every line a rule
+// must report; any other finding fails the test.
+
+global Tokens {
+    out property <length> spacing: 8px;
+}
+
+export component Spacing inherits Rectangle {
+    in property <length> gap: 4px;
+    in property <length> padding-top: 4px; // expect: spacing-tokens
+    border-width: 1px; // expect: border-width-tokens
+    in property <length> border-width: 2px;
+
+    VerticalLayout {
+        padding: 8px; // expect: spacing-tokens
+        spacing: Tokens.spacing;
+        padding-left: 0px;
+        padding-right: 2px + Tokens.spacing; // expect: spacing-tokens
+        padding-bottom: 3px; // lint-allow: hairline inset
+    }
+
+    Rectangle {
+        x: 0.5px; // expect: fractional-px
+        width: 10px;
+        // 0.5px in a comment is fine, and "0.5px" in a string too.
+        accessible-label: "0.5px";
+    }
+
+    Rectangle {
+        x: (parent.width - self.width) / 2; // expect: rounded-centering
+        y: round((parent.height - self.height) / 2 / 1px) * 1px;
+        width: parent.width / 2;
+    }
+
+    Rectangle {
+        x: round(a / 2) + b / 2; // expect: rounded-centering
+        y: floor((parent.height - self.height) / 2.0);
+        property <length> a;
+        property <length> b;
+    }
+
+    Rectangle {
+        /* lint-allow: */ // expect: lint-allow
+        x: 1px;
+    }
+}

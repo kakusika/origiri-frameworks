@@ -1,0 +1,10 @@
+export { Button, ButtonItem } from "parts/button.slint";
+export { InternalHelper as Helper } from "parts/button.slint";
+
+export global Settings {
+    in-out property <bool> dense;
+}
+
+export enum Mode { compact, comfortable }
+
+export component Card inherits Rectangle { }
