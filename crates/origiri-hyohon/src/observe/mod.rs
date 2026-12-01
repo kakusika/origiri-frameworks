@@ -3,25 +3,33 @@
 
 mod accessibility;
 mod centered;
+mod contained;
 mod coverage;
+mod crisp_borders;
 mod determinism;
 mod diagnostics;
 mod focus_visible;
 mod golden;
 mod hit_target;
+mod layout_neutral;
 mod overflow;
+mod press;
 
 use std::path::Path;
 
 pub use accessibility::Accessibility;
 pub use centered::Centered;
+pub use contained::Contained;
 pub use coverage::Coverage;
+pub use crisp_borders::CrispBorders;
 pub use determinism::Determinism;
 pub use diagnostics::Diagnostics;
 pub use focus_visible::FocusVisible;
 pub use golden::{GeometryGolden, PixelGolden, UPDATE_ENV as UPDATE_GOLDEN_ENV};
 pub use hit_target::HitTarget;
+pub use layout_neutral::LayoutNeutral;
 pub use overflow::Overflow;
+pub use press::PressReaches;
 
 use crate::frame::Frame;
 use crate::specimen::{DiagnosticRecord, Specimen};
@@ -41,22 +49,53 @@ pub trait Observation: Send {
 
 /// The observations every suite should run: compiler diagnostics, overflow
 /// out of the window, render determinism, accessibility basics, hit-target
-/// size, and visible focus (the last needs the `Interaction::Focused` probe).
-pub fn standard() -> Vec<Box<dyn Observation>> {
-    standard_with(Accessibility::default())
+/// size, visible focus (needs the `Interaction::Focused` probe), and presses
+/// reaching their target (needs `Interaction::Pressed`), and sharp borders.
+///
+/// Each is configurable with struct update syntax:
+///
+/// ```
+/// use origiri_hyohon::observe::{self, Standard};
+///
+/// let observations = Standard {
+///     hit_target: observe::HitTarget::default().exempt(["ResizeEdges"]),
+///     ..Standard::default()
+/// };
+/// ```
+#[derive(Default)]
+pub struct Standard {
+    pub diagnostics: Diagnostics,
+    pub overflow: Overflow,
+    pub determinism: Determinism,
+    pub accessibility: Accessibility,
+    pub hit_target: HitTarget,
+    pub focus_visible: FocusVisible,
+    pub press_reaches: PressReaches,
+    pub crisp_borders: CrispBorders,
 }
 
-/// [`standard`] with a configured accessibility check (e.g. pointer-only
-/// affordances declared).
-pub fn standard_with(accessibility: Accessibility) -> Vec<Box<dyn Observation>> {
-    vec![
-        Box::new(Diagnostics),
-        Box::new(Overflow::default()),
-        Box::new(Determinism),
-        Box::new(accessibility),
-        Box::new(HitTarget::default()),
-        Box::new(FocusVisible::default()),
-    ]
+impl IntoIterator for Standard {
+    type Item = Box<dyn Observation>;
+    type IntoIter = std::vec::IntoIter<Box<dyn Observation>>;
+
+    fn into_iter(self) -> Self::IntoIter {
+        let observations: Vec<Box<dyn Observation>> = vec![
+            Box::new(self.diagnostics),
+            Box::new(self.overflow),
+            Box::new(self.determinism),
+            Box::new(self.accessibility),
+            Box::new(self.hit_target),
+            Box::new(self.focus_visible),
+            Box::new(self.press_reaches),
+            Box::new(self.crisp_borders),
+        ];
+        observations.into_iter()
+    }
+}
+
+/// [`Standard`] with every observation at its defaults.
+pub fn standard() -> Standard {
+    Standard::default()
 }
 
 /// One problem found by an observation.

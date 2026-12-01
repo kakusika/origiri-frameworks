@@ -63,11 +63,13 @@ use std::sync::Arc;
 use slint::ComponentHandle;
 
 pub use baseline::UPDATE_BASELINE_ENV;
-pub use condition::{Condition, Matrix, Scale, Size};
+pub use condition::{Condition, Matrix, Only, Scale, Size};
 pub use edge::{EdgeCaseInfo, EdgeCases};
-pub use element::{ElementSnapshot, FOCUSABLE_TYPES, POINTER_TYPES, to_text as elements_to_text};
+pub use element::{
+    ElementSnapshot, FOCUSABLE_TYPES, POINTER_TYPES, TouchState, to_text as elements_to_text,
+};
 pub use frame::{Frame, PixelDiff, Pixels};
-pub use interaction::Interaction;
+pub use interaction::{Interaction, Keys};
 pub use observe::UPDATE_GOLDEN_ENV;
 pub use observe::{Finding, Findings, Observation, Suite};
 pub use report::Report;
@@ -376,7 +378,11 @@ impl FileJob<'_> {
             let edge_cases = match self.edge_cases {
                 Some(cases) if poisoned_by.is_none() => {
                     match catch_panic(|| {
-                        cases.for_specimen(&specimen.definition, &specimen.info.args)
+                        cases.for_specimen(
+                            &specimen.info.name,
+                            &specimen.definition,
+                            &specimen.info.args,
+                        )
                     }) {
                         Ok(Ok(cases)) => cases,
                         Ok(Err(e)) => {
@@ -409,11 +415,16 @@ impl FileJob<'_> {
                     extra: Extra::Edge(e),
                     primary: false,
                 }))
-                .chain(self.probes.iter().map(|p| Shot {
-                    combination: first,
-                    extra: Extra::Probe(p),
-                    primary: false,
-                }));
+                .chain(
+                    self.probes
+                        .iter()
+                        .filter(|p| p.selects(&specimen.info.name))
+                        .map(|p| Shot {
+                            combination: first,
+                            extra: Extra::Probe(p),
+                            primary: false,
+                        }),
+                );
             for shot in shots {
                 let base_labels: Vec<String> = shot
                     .combination

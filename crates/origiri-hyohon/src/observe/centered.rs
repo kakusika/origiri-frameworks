@@ -72,10 +72,6 @@ impl Centered {
     }
 }
 
-fn matches(element: &ElementSnapshot, selector: &str) -> bool {
-    element.id.as_deref() == Some(selector) || element.is_a(selector)
-}
-
 fn shown(element: &ElementSnapshot) -> bool {
     !element.is_empty() && element.opacity > 0.0
 }
@@ -91,12 +87,12 @@ impl Observation for Centered {
             let containers = frame
                 .elements
                 .iter()
-                .filter(|e| shown(e) && matches(e, &rule.container));
+                .filter(|e| shown(e) && e.matches(&rule.container));
             for container in containers {
                 let items = frame.elements.iter().filter(|e| {
                     !std::ptr::eq(*e, container)
                         && shown(e)
-                        && rule.items.iter().any(|s| matches(e, s))
+                        && rule.items.iter().any(|s| e.matches(s))
                         && e.x >= container.x - EPS
                         && e.right() <= container.right() + EPS
                         && e.y < container.bottom()

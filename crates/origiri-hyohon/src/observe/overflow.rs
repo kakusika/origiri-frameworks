@@ -4,9 +4,14 @@ use crate::frame::Frame;
 /// How many overflowing elements a finding lists by name.
 const LISTED: usize = 5;
 
+/// Item types that only take input and draw nothing.
+const INPUT_ONLY: &[&str] = &["TouchArea", "FocusScope"];
+
 /// Reports frames whose visible elements extend outside the window: one
 /// finding per frame (keyed by the frame), listing the elements. Parts that
-/// a clipping ancestor (`clip: true`, a Flickable) hides do not count.
+/// a clipping ancestor (`clip: true`, a Flickable) hides do not count, nor
+/// do input-only items that draw nothing (`TouchArea`, `FocusScope`): a
+/// click-away layer is meant to cover more than the window.
 pub struct Overflow {
     /// Allowed overshoot in logical px (absorbs float noise).
     pub tolerance: f32,
@@ -30,6 +35,7 @@ impl Observation for Overflow {
             .elements
             .iter()
             .filter(|e| !e.is_empty() && e.opacity > 0.0)
+            .filter(|e| !INPUT_ONLY.iter().any(|t| e.type_name == *t))
             // Only what clipping ancestors leave visible can overflow.
             .filter(|e| {
                 let (x, y, vw, vh) = e.visible_rect();

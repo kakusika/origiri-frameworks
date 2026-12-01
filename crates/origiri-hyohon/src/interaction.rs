@@ -21,6 +21,14 @@ pub enum Interaction {
     Focused,
 }
 
+/// The element `Hover` and `Pressed` aim at (at its center): the first
+/// visible pointer-reactive element.
+pub(crate) fn pointer_target(elements: &[ElementSnapshot]) -> Option<&ElementSnapshot> {
+    elements
+        .iter()
+        .find(|e| !e.is_empty() && POINTER_TYPES.iter().any(|t| e.is_a(t)))
+}
+
 impl Interaction {
     pub fn all() -> [Interaction; 3] {
         [
@@ -31,10 +39,7 @@ impl Interaction {
     }
 
     fn pointer_target(stage: &Stage) -> Option<ElementSnapshot> {
-        stage
-            .elements()
-            .into_iter()
-            .find(|e| !e.is_empty() && POINTER_TYPES.iter().any(|t| e.is_a(t)))
+        pointer_target(&stage.elements()).cloned()
     }
 
     fn has_focusable(stage: &Stage) -> bool {
@@ -42,6 +47,58 @@ impl Interaction {
             .elements()
             .iter()
             .any(|e| !e.is_empty() && FOCUSABLE_TYPES.iter().any(|t| e.is_a(t)))
+    }
+}
+
+/// A keyboard sequence: each key pressed and released in turn, with a frame's
+/// worth of time between keys (so timers and change handlers run as they
+/// would between real key presses). Start with `Key::Tab` to focus the
+/// widget. Does not apply to specimens without a focusable element.
+///
+/// ```
+/// use origiri_hyohon::Keys;
+/// use slint::platform::Key;
+///
+/// let open_submenu = Keys::new("keys-down-right", [Key::Tab, Key::DownArrow, Key::RightArrow]);
+/// ```
+#[derive(Debug, Clone)]
+pub struct Keys {
+    label: String,
+    keys: Vec<slint::SharedString>,
+}
+
+impl Keys {
+    pub fn new(
+        label: impl Into<String>,
+        keys: impl IntoIterator<Item = impl Into<slint::SharedString>>,
+    ) -> Self {
+        Self {
+            label: label.into(),
+            keys: keys.into_iter().map(Into::into).collect(),
+        }
+    }
+}
+
+/// Time between two keys of a [`Keys`] sequence, ms.
+const KEY_INTERVAL_MS: u64 = 16;
+
+impl Condition for Keys {
+    fn label(&self) -> String {
+        self.label.clone()
+    }
+
+    fn applies(&self, stage: &Stage) -> bool {
+        Interaction::has_focusable(stage)
+    }
+
+    fn act(&self, stage: &Stage) -> Result<(), String> {
+        let window = stage.window();
+        for key in &self.keys {
+            window.dispatch_event(WindowEvent::KeyPressed { text: key.clone() });
+            window.dispatch_event(WindowEvent::KeyReleased { text: key.clone() });
+            stage.advance(KEY_INTERVAL_MS);
+        }
+        Ok(())
     }
 }
 

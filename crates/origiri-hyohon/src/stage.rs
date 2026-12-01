@@ -25,6 +25,7 @@ const SETTLE_PASSES: usize = 3;
 /// [`Condition::prepare`]: crate::Condition::prepare
 /// [`Condition::act`]: crate::Condition::act
 pub struct Stage {
+    specimen: String,
     instance: ComponentInstance,
     window: Rc<HeadlessWindow>,
     width: Option<f32>,
@@ -39,12 +40,18 @@ impl Stage {
         let window = platform::take_created_window()
             .ok_or("specimen instance did not create a hyohon window")?;
         Ok(Self {
+            specimen: instance.definition().name().to_string(),
             instance,
             window,
             width: None,
             height: None,
             scale: 1.0,
         })
+    }
+
+    /// The specimen's name (its component name).
+    pub fn specimen(&self) -> &str {
+        &self.specimen
     }
 
     /// The interpreter instance (for args, callbacks, and globals).
@@ -90,6 +97,12 @@ impl Stage {
                 "cannot set `{global}.{property}`: {e} (does the specimen file export `{global}`?)"
             )
         })
+    }
+
+    /// The size the content asks for: its preferred size within its min
+    /// and max, as Slint last reported it to the window.
+    pub fn natural_size(&self) -> LogicalSize {
+        self.window.natural_size()
     }
 
     /// The window's logical size.

@@ -1,7 +1,9 @@
 //! The only module that reaches into `i-slint-core` (internal, pinned with
 //! `=`): things neither the public API nor `ElementHandle` expose.
 
-use i_slint_core::items::{FocusScope, TextInput};
+use i_slint_core::items::{
+    BasicBorderRectangle, BorderRectangle, FocusScope, TextInput, TouchArea,
+};
 use i_slint_core::window::WindowInner;
 
 /// The item holding keyboard focus.
@@ -65,6 +67,10 @@ pub(crate) struct ItemClip {
     /// Added to `rect`/`clip` to get window coordinates: zero for the
     /// window's own tree, the popup's position for items inside a popup.
     pub offset: (f32, f32),
+    /// `(enabled, pressed)` when the item is a `TouchArea`.
+    pub touch: Option<(bool, bool)>,
+    /// Border width when the item draws a border (a visible color).
+    pub border: Option<f32>,
 }
 
 /// Clips for every visible item of the window's component and of every
@@ -120,11 +126,32 @@ fn walk_tree(root: i_slint_core::item_tree::ItemRc, offset: (f32, f32), out: &mu
             .filter_map(|i| item.element_type_names_and_ids(i)?.into_iter().next())
             .map(|(t, id)| (t.to_string(), id.to_string()))
             .collect();
+        let touch = item.downcast::<TouchArea>().map(|t| {
+            let t = t.as_pin_ref();
+            (t.enabled(), t.pressed())
+        });
+        let visible = |b: i_slint_core::Brush| !b.is_transparent();
+        let border = item
+            .downcast::<BorderRectangle>()
+            .map(|r| {
+                let r = r.as_pin_ref();
+                (r.border_width().get(), visible(r.border_color()))
+            })
+            .or_else(|| {
+                item.downcast::<BasicBorderRectangle>().map(|r| {
+                    let r = r.as_pin_ref();
+                    (r.border_width().get(), visible(r.border_color()))
+                })
+            })
+            .filter(|&(width, shown)| width > 0.0 && shown)
+            .map(|(width, _)| width);
         out.push(ItemClip {
             rect: absolute(item),
             elements,
             clip,
             offset,
+            touch,
+            border,
         });
         ControlFlow::Continue(())
     };

@@ -1,5 +1,5 @@
 use super::{Findings, Observation};
-use crate::element::{FOCUSABLE_TYPES, POINTER_TYPES};
+use crate::element::{ElementSnapshot, FOCUSABLE_TYPES, POINTER_TYPES};
 use crate::frame::Frame;
 
 /// Roles a user operates; they need an `accessible-label` to be announced.
@@ -49,13 +49,10 @@ impl Accessibility {
         self
     }
 
-    fn is_pointer_only(&self, label: &str) -> bool {
-        self.pointer_only.iter().any(|entry| {
-            label == entry
-                || label
-                    .strip_prefix(entry.as_str())
-                    .is_some_and(|rest| rest.starts_with("::"))
-        })
+    fn is_pointer_only(&self, element: &ElementSnapshot) -> bool {
+        self.pointer_only
+            .iter()
+            .any(|entry| element.is_part_of(entry))
     }
 }
 
@@ -89,7 +86,7 @@ impl Observation for Accessibility {
         let is_focusable = |e: &&crate::ElementSnapshot| FOCUSABLE_TYPES.iter().any(|t| e.is_a(t));
         for e in visible()
             .filter(|e| e.is_interactive())
-            .filter(|e| !self.is_pointer_only(&e.label))
+            .filter(|e| !self.is_pointer_only(e))
         {
             let has_role = visible().any(|o| {
                 o.accessible_role.as_deref().is_some_and(|r| r != "Text") && contains(o, e)
@@ -109,7 +106,7 @@ impl Observation for Accessibility {
         }
         for e in visible()
             .filter(|e| POINTER_TYPES.iter().any(|t| e.is_a(t)))
-            .filter(|e| !self.is_pointer_only(&e.label))
+            .filter(|e| !self.is_pointer_only(e))
         {
             let overlaps_focusable = visible()
                 .filter(is_focusable)

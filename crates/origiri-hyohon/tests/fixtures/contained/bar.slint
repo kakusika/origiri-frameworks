@@ -1,0 +1,29 @@
+// A clipping bar whose second item does not fit: it is cut off at the bar's
+// edge (no overflow out of the window), and must still be reported.
+export component BarSpecimen inherits Window {
+    width: 200px;
+    height: 48px;
+
+    bar := Rectangle {
+        x: 8px;
+        y: 8px;
+        width: 120px;
+        height: 32px;
+        clip: true;
+
+        HorizontalLayout {
+            padding: 4px;
+            spacing: 4px;
+
+            fits := Rectangle {
+                width: 40px;
+                background: green;
+            }
+
+            spills := Rectangle {
+                width: 100px;
+                background: red;
+            }
+        }
+    }
+}

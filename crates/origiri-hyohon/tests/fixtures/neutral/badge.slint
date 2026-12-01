@@ -1,0 +1,32 @@
+// A button with an overlay badge (layout neutral) and a label inside its
+// layout (not neutral).
+export component BadgeSpecimen inherits Window {
+    in property <string> badge;
+    in property <string> label: "Go";
+
+    VerticalLayout {
+        padding: 8px;
+
+        HorizontalLayout {
+            alignment: start;
+
+            Rectangle {
+                background: #336;
+
+                HorizontalLayout {
+                    padding: 4px;
+
+                    Text {
+                        text: root.label;
+                    }
+                }
+
+                if root.badge != "": Text {
+                    x: parent.width - 4px;
+                    y: -4px;
+                    text: root.badge;
+                }
+            }
+        }
+    }
+}

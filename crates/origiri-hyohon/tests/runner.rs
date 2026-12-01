@@ -115,6 +115,64 @@ fn baseline_accepts_known_findings_and_reports_stale_entries() {
 }
 
 #[test]
+fn layout_neutral_compares_natural_sizes_across_edge_values() {
+    let report = Hyohon::new(fixtures())
+        .specimens("neutral")
+        .edge_cases(EdgeCases::default())
+        .observe(
+            observe::LayoutNeutral::default()
+                .arg("Badge", "badge")
+                .arg("Badge", "label")
+                .arg("Badge", "missing"),
+        )
+        .run();
+    assert!(report.errors.is_empty(), "{:?}", report.errors);
+    let keys: Vec<_> = report.findings.iter().map(|f| f.key.as_str()).collect();
+    // Empty and short labels may keep the size; long ones must not.
+    assert!(keys.contains(&"BadgeSpecimen@label=long"), "{keys:?}");
+    assert!(keys.contains(&"unmatched/Badge/missing"), "{keys:?}");
+    assert!(!keys.iter().any(|k| k.contains("badge=")), "{keys:?}");
+}
+
+#[test]
+fn press_reaches_reports_a_focus_scope_swallowing_the_press() {
+    let report = Hyohon::new(fixtures())
+        .specimens("press")
+        .probes([Interaction::Pressed])
+        .observe(observe::PressReaches)
+        .run();
+    assert!(report.errors.is_empty(), "{:?}", report.errors);
+    let keys: Vec<_> = report.findings.iter().map(|f| f.key.as_str()).collect();
+    assert_eq!(keys, vec!["SwallowSpecimen@pressed/SwallowSpecimen::touch"]);
+}
+
+#[test]
+fn contained_reports_items_leaving_a_clipping_container() {
+    let report = Hyohon::new(fixtures())
+        .specimens("contained")
+        .observe(
+            observe::Contained::default()
+                .within_padding(
+                    "BarSpecimen::bar",
+                    4.0,
+                    4.0,
+                    ["BarSpecimen::fits", "BarSpecimen::spills"],
+                )
+                .within("BarSpecimen::bar", ["Nothing"]),
+        )
+        .run();
+    assert!(report.errors.is_empty(), "{:?}", report.errors);
+    let keys: Vec<_> = report.findings.iter().map(|f| f.key.as_str()).collect();
+    assert_eq!(
+        keys,
+        vec![
+            "BarSpecimen/BarSpecimen::bar > BarSpecimen::spills",
+            "unmatched/BarSpecimen::bar > Nothing",
+        ]
+    );
+}
+
+#[test]
 fn edge_values_land_in_the_default_slot() {
     let report = Hyohon::new(fixtures())
         .specimens("edge")

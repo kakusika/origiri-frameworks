@@ -1,0 +1,53 @@
+// A FocusScope laid over a TouchArea: with `focus-on-click` (the default)
+// it takes the first press, which never reaches the TouchArea.
+export component SwallowSpecimen inherits Window {
+    VerticalLayout {
+        padding: 8px;
+
+        Rectangle {
+            width: 64px;
+            height: 32px;
+
+            touch := TouchArea { }
+
+            FocusScope { }
+        }
+    }
+}
+
+// The same with `focus-on-click: false`: the press reaches the TouchArea.
+export component ReachSpecimen inherits Window {
+    VerticalLayout {
+        padding: 8px;
+
+        Rectangle {
+            width: 64px;
+            height: 32px;
+
+            touch := TouchArea { }
+
+            FocusScope {
+                focus-on-click: false;
+            }
+        }
+    }
+}
+
+// A field: a background TouchArea under a TextInput, which takes the press
+// itself (focus, cursor) -- not a swallowed press.
+export component FieldSpecimen inherits Window {
+    VerticalLayout {
+        padding: 8px;
+
+        Rectangle {
+            width: 120px;
+            height: 32px;
+
+            touch := TouchArea { }
+
+            TextInput {
+                text: "text";
+            }
+        }
+    }
+}

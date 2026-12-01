@@ -14,10 +14,12 @@ use std::path::PathBuf;
 
 use origiri_gallery::theme;
 use origiri_hyohon::{
-    Condition, EdgeCases, Hyohon, Interaction, Matrix, Scale, Stage, Value, observe,
+    Condition, EdgeCases, Hyohon, Interaction, Keys, Matrix, Only, Scale, Size, Stage, Value,
+    observe,
 };
 use origiri_theme::ThemeSettings;
 use slint::Brush;
+use slint::platform::Key;
 
 mod compiled {
     pub mod action_button {
@@ -88,6 +90,109 @@ const POINTER_ONLY: &[&str] = &[
     // Slint's own std-widgets ScrollBar (the list scrolls with keys).
     "ScrollBar",
 ];
+
+/// Pointer targets thinner than the 24px minimum by design: they sit on a
+/// border, where a wider target would steal clicks from the content next
+/// to it. Their function stays reachable (window commands, column menus,
+/// list keys).
+const THIN_BY_DESIGN: &[&str] = &[
+    // Window edge / corner resize handles (6px).
+    "ResizeEdges",
+    // Column-resize handle on a header cell's right border.
+    "TableView::grip",
+    // Slint's own std-widgets ScrollBar: not an origiri part.
+    "ScrollBar",
+];
+
+/// Elements that animate for as long as they are shown.
+const ALWAYS_ANIMATED: &[&str] = &[
+    // The indeterminate fill sweeps forever.
+    "ProgressBar",
+];
+
+/// Widgets that must shrink (elide, wrap) into a narrow slot, or stretch
+/// into a wide one, without spilling out: probed at these widths.
+fn slot_widths() -> Vec<Only<Size>> {
+    const SHRINKING: &[&str] = &[
+        "ActionButton",
+        "ButtonGroup",
+        "ColorSwatchRow",
+        "DetailToggleButton",
+        "OptionSlider",
+        "ToggleGroup",
+        "ValueSlider",
+    ];
+    [240.0, 480.0]
+        .into_iter()
+        .map(|w| Only::specimens(SHRINKING.iter().copied(), Size::Width(w)))
+        .collect()
+}
+
+/// An app toolbar at narrow and wide window widths (820px is natural).
+fn toolbar_widths() -> Vec<Only<Size>> {
+    [640.0, 1040.0]
+        .into_iter()
+        .map(|w| Only::specimens(["ToolBarFit"], Size::Width(w)))
+        .collect()
+}
+
+/// Content that must stay inside its container's padding, in every frame.
+fn containment() -> observe::Contained {
+    observe::Contained::default()
+        // ToolBar padding: `Tokens.spacing-medium` left/right,
+        // `Tokens.spacing-small` top/bottom. It clips, so an item that does
+        // not fit would be cut off silently.
+        .within_padding(
+            "ToolBar",
+            8.0,
+            4.0,
+            ["ActionButton", "IconButton", "ToolBarSeparator", "Text"],
+        )
+}
+
+/// Keyboard walks through menus (WAI-ARIA menubar keys).
+fn menu_keys() -> Vec<Only<Keys>> {
+    use Key::{DownArrow, RightArrow, Tab};
+    vec![
+        // The open menu has focus; walking past the cap scrolls the cursor
+        // into view.
+        Only::specimens(["ThemedMenuLong"], Keys::new("keys-scroll", [DownArrow; 8])),
+        // Down opens the focused menu on its first entry, Down moves on,
+        // Right opens the submenu on its first entry.
+        Only::specimens(
+            ["MenuBarNested"],
+            Keys::new("keys-submenu", [Tab, DownArrow, DownArrow, RightArrow]),
+        ),
+        // Right on an entry without a submenu opens the next menu.
+        Only::specimens(
+            ["MenuBarNested"],
+            Keys::new("keys-next-menu", [Tab, DownArrow, RightArrow]),
+        ),
+        // Right walks the titles onto "..." (and stops there), Down opens
+        // its list on the first hidden title.
+        Only::specimens(
+            ["HeaderMenuBarOverflow"],
+            Keys::new(
+                "keys-overflow",
+                [
+                    Tab, RightArrow, RightArrow, RightArrow, RightArrow, RightArrow, RightArrow,
+                    DownArrow,
+                ],
+            ),
+        ),
+        // Right walks the bar onto "...", Down opens it on the first hidden
+        // menu, Right opens that menu's entries.
+        Only::specimens(
+            ["MenuBarOverflow"],
+            Keys::new(
+                "keys-overflow",
+                [
+                    Tab, RightArrow, RightArrow, RightArrow, DownArrow, RightArrow,
+                ],
+            ),
+        ),
+    ]
+}
 
 /// Parts that must sit vertically centered in their container (and clear
 /// of its border, where an inset is given), in every frame.
@@ -167,12 +272,27 @@ fn specimens() {
                 .axis(OrigiriTheme::light_and_dark())
                 .axis(Scale::of([1.0, 1.25, 1.5, 2.0])),
         )
-        .edge_cases(EdgeCases::default())
+        // A segmented control holds a handful of options by contract (see
+        // the ButtonGroup docs): thirty segments cannot fit any row.
+        .edge_cases(EdgeCases::default().unsupported("ButtonGroup", "items=x10"))
         .probes(Interaction::all())
-        .observe_all(observe::standard_with(
-            observe::Accessibility::default().pointer_only(POINTER_ONLY),
-        ))
+        .probes(slot_widths())
+        .probes(toolbar_widths())
+        .probes(menu_keys())
+        .observe_all(observe::Standard {
+            accessibility: observe::Accessibility::default().pointer_only(POINTER_ONLY),
+            hit_target: observe::HitTarget::default().exempt(THIN_BY_DESIGN.iter().copied()),
+            determinism: observe::Determinism::default().animated(ALWAYS_ANIMATED.iter().copied()),
+            ..observe::Standard::default()
+        })
         .observe(centering())
+        .observe(containment())
+        // Overlays and states that must not move what is around them.
+        .observe(
+            observe::LayoutNeutral::default()
+                .arg("ActionButton", "badge-text")
+                .arg("DetailToggleButton", "checked"),
+        )
         .observe(observe::Coverage::new(widgets))
         .golden(
             "origiri-gallery/tests/specimens",

@@ -8,6 +8,7 @@ use super::{Findings, Observation, Suite};
 /// Keys are `<file>: <first message line>` without the line number, so
 /// baselines survive unrelated edits; repeated messages in one file get a
 /// ` (#n)` suffix.
+#[derive(Default)]
 pub struct Diagnostics;
 
 impl Observation for Diagnostics {

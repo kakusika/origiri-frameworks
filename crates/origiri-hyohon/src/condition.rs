@@ -11,6 +11,13 @@ pub trait Condition: Send + Sync {
     /// marks the neutral value of an axis and is omitted from keys.
     fn label(&self) -> String;
 
+    /// Whether the condition is meant for the specimen named `specimen` at
+    /// all; checked before anything is instantiated (cheaper than
+    /// [`applies`](Self::applies), and leaves the clock untouched).
+    fn selects(&self, _specimen: &str) -> bool {
+        true
+    }
+
     /// Runs before the window is shown: set globals, args, size, scale.
     fn prepare(&self, _stage: &mut Stage) -> Result<(), String> {
         Ok(())
@@ -69,6 +76,54 @@ impl Matrix {
                 .collect();
         }
         out
+    }
+}
+
+/// A condition limited to specimens whose name starts with one of the given
+/// prefixes (e.g. narrow widths for the widgets that must shrink): as a
+/// probe, it is skipped for the others.
+///
+/// ```
+/// use origiri_hyohon::{Only, Size};
+///
+/// let narrow = Only::specimens(["ToggleGroup", "ButtonGroup"], Size::Width(240.0));
+/// ```
+pub struct Only<C> {
+    prefixes: Vec<String>,
+    condition: C,
+}
+
+impl<C: Condition> Only<C> {
+    pub fn specimens(prefixes: impl IntoIterator<Item = impl Into<String>>, condition: C) -> Self {
+        Self {
+            prefixes: prefixes.into_iter().map(Into::into).collect(),
+            condition,
+        }
+    }
+}
+
+impl<C: Condition> Condition for Only<C> {
+    fn label(&self) -> String {
+        self.condition.label()
+    }
+
+    fn selects(&self, specimen: &str) -> bool {
+        self.prefixes
+            .iter()
+            .any(|p| specimen.starts_with(p.as_str()))
+            && self.condition.selects(specimen)
+    }
+
+    fn prepare(&self, stage: &mut Stage) -> Result<(), String> {
+        self.condition.prepare(stage)
+    }
+
+    fn applies(&self, stage: &Stage) -> bool {
+        self.condition.applies(stage)
+    }
+
+    fn act(&self, stage: &Stage) -> Result<(), String> {
+        self.condition.act(stage)
     }
 }
 

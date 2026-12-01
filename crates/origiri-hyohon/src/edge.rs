@@ -29,6 +29,11 @@ pub struct EdgeCases {
     pub numbers: Vec<f64>,
     /// Models: tried empty, and with the default rows repeated this often.
     pub model_repeat: usize,
+    /// Edge cases outside a widget's contract, skipped: `(specimen prefix,
+    /// key segment)`, e.g. `("ButtonGroup", "items=x10")` for a segmented
+    /// control documented to hold a handful of options. See
+    /// [`EdgeCases::unsupported`].
+    pub unsupported: Vec<(String, String)>,
 }
 
 impl Default for EdgeCases {
@@ -47,6 +52,7 @@ impl Default for EdgeCases {
             ],
             numbers: vec![-1.0, 0.0, 9999.0],
             model_repeat: 10,
+            unsupported: Vec::new(),
         }
     }
 }
@@ -73,10 +79,26 @@ pub(crate) struct EdgeCase {
 }
 
 impl EdgeCases {
+    /// Declares an edge case the widget does not support (state the reason
+    /// in its docs): no frame is made for it in specimens whose name starts
+    /// with `specimen`. `segment` is the frame-key segment, `arg=label`.
+    pub fn unsupported(mut self, specimen: impl Into<String>, segment: impl Into<String>) -> Self {
+        self.unsupported.push((specimen.into(), segment.into()));
+        self
+    }
+
+    fn is_unsupported(&self, specimen: &str, info: &EdgeCaseInfo) -> bool {
+        let segment = info.key_segment();
+        self.unsupported
+            .iter()
+            .any(|(prefix, s)| specimen.starts_with(prefix.as_str()) && *s == segment)
+    }
+
     /// Edge cases for every arg of a specimen, reading defaults from a
     /// throwaway instance. Must run on the specimen's worker thread.
     pub(crate) fn for_specimen(
         &self,
+        specimen: &str,
         definition: &ComponentDefinition,
         args: &[Arg],
     ) -> Result<Vec<EdgeCase>, String> {
@@ -95,14 +117,12 @@ impl EdgeCases {
                 continue;
             };
             let mut push = |label: &str, value: Value| {
-                if value != default {
-                    out.push(EdgeCase {
-                        info: EdgeCaseInfo {
-                            arg: arg.name.clone(),
-                            label: label.to_string(),
-                        },
-                        value,
-                    });
+                let info = EdgeCaseInfo {
+                    arg: arg.name.clone(),
+                    label: label.to_string(),
+                };
+                if value != default && !self.is_unsupported(specimen, &info) {
+                    out.push(EdgeCase { info, value });
                 }
             };
             match arg.ty {

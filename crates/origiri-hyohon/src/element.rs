@@ -36,6 +36,18 @@ pub struct ElementSnapshot {
     /// The area clipping ancestors leave visible (window coordinates),
     /// `None` when nothing clips the element.
     pub clip: Option<(f32, f32, f32, f32)>,
+    /// Pointer state, for `TouchArea`s.
+    pub touch: Option<TouchState>,
+    /// Border width (logical px), when the element draws a border.
+    pub border_width: Option<f32>,
+}
+
+/// A `TouchArea`'s state.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct TouchState {
+    pub enabled: bool,
+    /// A press landed on it and has not been released.
+    pub pressed: bool,
 }
 
 /// Whether rect `inner` lies within rect `outer` (inclusive, `(x, y, w, h)`).
@@ -69,6 +81,24 @@ impl ElementSnapshot {
     /// Whether the element is or inherits `type_name`.
     pub fn is_a(&self, type_name: &str) -> bool {
         self.type_name == type_name || self.bases.iter().any(|b| b == type_name)
+    }
+
+    /// Whether the element is what `selector` names: its qualified id
+    /// (`IoErrorBanner::close-btn`) or its type, inherited types included
+    /// (`ActionButton`).
+    pub fn matches(&self, selector: &str) -> bool {
+        self.id.as_deref() == Some(selector) || self.is_a(selector)
+    }
+
+    /// Whether the element is `entry` or lies inside the component `entry`
+    /// names: an element label (`PaneHost::grip`) matches itself, a
+    /// component name (`ResizeEdges`) every `ResizeEdges::...` element.
+    pub fn is_part_of(&self, entry: &str) -> bool {
+        self.label == entry
+            || self
+                .label
+                .strip_prefix(entry)
+                .is_some_and(|rest| rest.starts_with("::"))
     }
 
     /// Whether the element can take keyboard focus or react to the pointer.
@@ -144,6 +174,8 @@ pub(crate) fn snapshot<C: ComponentHandle>(root: &C) -> Vec<ElementSnapshot> {
                 .filter(|s| !s.is_empty()),
             focused: false,
             clip: None,
+            touch: None,
+            border_width: None,
         });
         ControlFlow::<()>::Continue(())
     });
@@ -172,6 +204,8 @@ pub(crate) fn snapshot<C: ComponentHandle>(root: &C) -> Vec<ElementSnapshot> {
             accessible_label: None,
             focused: false,
             clip: None,
+            touch: None,
+            border_width: None,
         });
     }
     mark_focused(&mut out, internals::focused_item(root.window()));
@@ -205,6 +239,10 @@ fn attach_clips(elements: &mut [ElementSnapshot], items: &[internals::ItemClip])
         e.x += dx;
         e.y += dy;
         e.clip = item.clip.map(|(cx, cy, cw, ch)| (cx + dx, cy + dy, cw, ch));
+        e.touch = item
+            .touch
+            .map(|(enabled, pressed)| TouchState { enabled, pressed });
+        e.border_width = item.border;
     }
 }
 
@@ -250,6 +288,9 @@ pub fn to_text(elements: &[ElementSnapshot]) -> String {
         }
         if e.focused {
             s.push_str(" focused");
+        }
+        if e.touch.is_some_and(|t| t.pressed) {
+            s.push_str(" pressed");
         }
         if e.opacity < 1.0 {
             let _ = write!(s, " opacity={}", e.opacity);
