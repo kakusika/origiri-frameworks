@@ -1,7 +1,17 @@
 import { Tokens } from "@origiri/tokens.slint";
 
-export component ToolBarSeparator inherits Rectangle {
+// Vertical rule between toolbar groups. The root fills the row's height and
+// centers the 18px line itself, so it can be placed directly in a ToolBar
+// (or any HorizontalLayout) without a centering wrapper.
+export component ToolBarSeparator {
     width: Tokens.border-width;
-    height: 18px;
-    background: Tokens.border;
+    min-height: 18px;
+    preferred-height: 18px;
+
+    line := Rectangle {
+        width: 100%;
+        height: 18px;
+        y: floor((parent.height - self.height) / 2 / 1px) * 1px;
+        background: Tokens.border;
+    }
 }

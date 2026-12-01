@@ -1,0 +1,8 @@
+VerticalLayout#1 VerticalLayout (0, 0) 240x56 layout=VerticalLayout
+ValueSlider#1 ValueSlider (16, 16) 208x24 role=Slider label="Strength"
+#1  (16, 16) 208x24
+Rectangle#1 Rectangle (16, 16) 52x24
+Text#1 Text (16, 16) 208x24
+ValueSlider::touch TouchArea (16, 16) 208x24
+ValueSlider::fs FocusScope (16, 16) 208x24
+#2  (16, 16) 0x0

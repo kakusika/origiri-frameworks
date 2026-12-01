@@ -1,5 +1,6 @@
 import { Tokens } from "@origiri/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 // Collapsible icon + text field (e.g. a search box or address entry) --
 // ported from origiri/qml/views/CollapsibleTextField.qml. Collapses to
@@ -12,6 +13,14 @@ export component CollapsibleTextField inherits Rectangle {
     in-out property <string> text: "";
     callback accepted();
     callback edited(string);
+
+
+    function open-popup() {
+        if (root.collapsed) {
+            collapsed-popup.show();
+        }
+    }
+
 
     property <length> square-size: 32px;
     property <length> comfortable-width: 96px;
@@ -32,16 +41,21 @@ export component CollapsibleTextField inherits Rectangle {
         padding-right: Tokens.spacing-medium;
         spacing: Tokens.spacing-small;
 
-        if root.icon.width > 0: Icon {
-            source: root.icon;
-            color: input.has-focus ? Tokens.accent : Tokens.text-secondary;
-            width: 16px;
-            height: 16px;
-            vertical-alignment: center;
+        if root.icon.width > 0: VerticalLayout {
+            alignment: center;
+            Icon {
+                source: root.icon;
+                color: input.has-focus ? Tokens.accent : Tokens.text-secondary;
+                width: 16px;
+                height: 16px;
+                vertical-alignment: center;
+            }
         }
 
         Rectangle {
             horizontal-stretch: 1;
+            // The text input inside would otherwise set the minimum to its text width.
+            min-width: 0px;
 
             if root.text == "" && root.placeholder-text != "": Text {
                 text: root.placeholder-text;
@@ -49,9 +63,11 @@ export component CollapsibleTextField inherits Rectangle {
                 font-size: Tokens.font-size-normal;
                 vertical-alignment: center;
                 width: parent.width;
+                height: 100%;
             }
 
             input := TextInput {
+                accessible-label: root.placeholder-text;
                 width: parent.width;
                 height: parent.height;
                 text: root.text;
@@ -71,18 +87,28 @@ export component CollapsibleTextField inherits Rectangle {
         visible: root.collapsed;
         source: root.icon;
         color: collapsed-touch.has-hover ? Tokens.accent : Tokens.text-primary;
-        x: (parent.width - self.width) / 2;
-        y: (parent.height - self.height) / 2;
+        x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
         width: 16px;
         height: 16px;
     }
 
+    // Collapsed to an icon, the field is a button that opens it in a popup.
     collapsed-touch := TouchArea {
+        visible: root.collapsed;
+        accessible-role: button;
+        accessible-label: root.placeholder-text;
+        accessible-action-default => { root.open-popup(); }
+        pointer-event(event) => {
+            if (event.kind == PointerEventKind.down && root.collapsed) {
+                fs.focus();
+            }
+        }
         width: parent.width;
         height: parent.height;
         enabled: root.collapsed;
         mouse-cursor: pointer;
-        clicked => { collapsed-popup.show(); }
+        clicked => { root.open-popup(); }
     }
 
     collapsed-popup := PopupWindow {
@@ -109,9 +135,11 @@ export component CollapsibleTextField inherits Rectangle {
                     font-size: Tokens.font-size-normal;
                     vertical-alignment: center;
                     width: parent.width;
+                    height: 100%;
                 }
 
                 popup-input := TextInput {
+                    accessible-label: root.placeholder-text;
                     width: parent.width;
                     height: parent.height;
                     text: root.text;
@@ -129,5 +157,21 @@ export component CollapsibleTextField inherits Rectangle {
                 }
             }
         }
+    }
+
+    fs := FocusScope {
+        enabled: root.collapsed;
+        key-pressed(event) => {
+            if (event.text == Key.Space || event.text == Key.Return) {
+                root.open-popup();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: root.border-radius;
     }
 }

@@ -1,5 +1,7 @@
 import { ListView } from "std-widgets.slint";
 import { Tokens } from "@origiri/tokens.slint";
+import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 export struct TableRow {
     cells: [string],
@@ -43,6 +45,9 @@ export component TableView inherits Rectangle {
                 height: root.header-height;
 
                 for name[i] in root.columns: Rectangle {
+    accessible-role: button;
+    accessible-label: "Sort by " + name;
+    accessible-action-default => { root.sort-requested(i); }
                     width: root.widths[i];
                     background: head-touch.has-hover ? Tokens.hover-on-surface : Tokens.surface-raised;
 
@@ -56,20 +61,46 @@ export component TableView inherits Rectangle {
                     head-touch := TouchArea {
                         mouse-cursor: pointer;
                         clicked => { root.sort-requested(i); }
+
+                        head-fs := FocusScope {
+                            key-pressed(event) => {
+                                if (event.text == Key.Space || event.text == Key.Return) {
+                                    root.sort-requested(i);
+                                    return accept;
+                                }
+                                reject
+                            }
+                        }
+
+                        FocusRing {
+                            shown: head-fs.has-focus;
+                        }
                     }
 
                     HorizontalLayout {
                         padding-left: Tokens.spacing-small;
                         padding-right: Tokens.spacing-small;
+                        spacing: Tokens.spacing-small / 2;
 
                         Text {
-                            text: name + (root.sort-column == i ? (root.sort-descending ? " ▼" : " ▲") : "");
+                            text: name;
                             color: Tokens.text-primary;
                             font-weight: 700;
                             font-size: Tokens.font-size-small;
                             overflow: elide;
                             vertical-alignment: center;
                             horizontal-alignment: left;
+                            horizontal-stretch: 1;
+                        }
+
+                        if root.sort-column == i: VerticalLayout {
+                            alignment: center;
+                            Icon {
+                                source: root.sort-descending ? TablerIcons.chevron-down : TablerIcons.chevron-up;
+                                color: Tokens.text-primary;
+                                width: 12px;
+                                height: 12px;
+                            }
                         }
                     }
 
@@ -96,10 +127,22 @@ export component TableView inherits Rectangle {
                 vertical-stretch: 1;
 
                 for row[r] in root.rows: Rectangle {
+    accessible-role: list-item;
+    accessible-label: row.cells.length > 0 ? row.cells[0] : "";
+    accessible-item-selectable: true;
+    accessible-item-selected: r == root.selected-row;
+    accessible-item-index: r;
+    accessible-item-count: root.rows.length;
+    accessible-action-default => { root.row-clicked(r); }
                     height: root.row-height;
                     background: r == root.selected-row ? Tokens.selected : (row-touch.has-hover ? Tokens.hover-on-surface : (mod(r, 2) == 1 ? Tokens.surface-raised : transparent));
 
                     row-touch := TouchArea {
+                        pointer-event(event) => {
+                            if (event.kind == PointerEventKind.down) {
+                                rows-fs.focus();
+                            }
+                        }
                         clicked => { root.row-clicked(r); }
                         double-clicked => { root.row-double-clicked(r); }
                     }
@@ -112,6 +155,7 @@ export component TableView inherits Rectangle {
                             Text {
                                 x: Tokens.spacing-small;
                                 width: parent.width - Tokens.spacing-small * 2;
+                                height: 100%;
                                 text: cell;
                                 color: r == root.selected-row ? Tokens.accent : Tokens.text-primary;
                                 font-size: Tokens.font-size-small;
@@ -124,5 +168,30 @@ export component TableView inherits Rectangle {
                 }
             }
         }
+    }
+
+    // Rows: one Tab stop. The consumer owns `selected-row`, so keys ask for a
+    // row the same way a click does.
+    rows-fs := FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.UpArrow && root.selected-row > 0) {
+                root.row-clicked(root.selected-row - 1);
+                return accept;
+            }
+            if (event.text == Key.DownArrow && root.selected-row < root.rows.length - 1) {
+                root.row-clicked(root.selected-row + 1);
+                return accept;
+            }
+            if (event.text == Key.Return && root.selected-row >= 0) {
+                root.row-double-clicked(root.selected-row);
+                return accept;
+            }
+            reject
+        }
+    }
+
+    FocusRing {
+        shown: rows-fs.has-focus;
+        border-radius: Tokens.corner-radius;
     }
 }

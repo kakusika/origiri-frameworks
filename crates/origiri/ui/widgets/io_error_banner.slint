@@ -1,4 +1,6 @@
 import { Tokens } from "@origiri/tokens.slint";
+import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
+import { InlineIconButton } from "@origiri/impl/inline_icon_button.slint";
 
 // A dismissible strip for a failed save/load's error text -- ported from
 // origiri/qml/widgets/popups/IoErrorBanner.qml. Positioning (an anchored
@@ -40,20 +42,22 @@ export component IoErrorBanner inherits Rectangle {
         alignment: center;
 
         // Error icon badge
-        Rectangle {
-            width: 18px;
-            height: 18px;
-            border-radius: 9px;
-            background: Tokens.destructive;
-            y: (parent.height - self.height) / 2;
+        VerticalLayout {
+            alignment: center;
+            badge := Rectangle {
+                width: 18px;
+                height: 18px;
+                border-radius: 9px;
+                background: Tokens.destructive;
 
-            Text {
-                text: "!";
-                color: Tokens.text-on-destructive;
-                font-size: 11px;
-                font-weight: 700;
-                horizontal-alignment: center;
-                vertical-alignment: center;
+                badge-text := Icon {
+                    source: TablerIcons.exclamation-mark;
+                    color: Tokens.text-on-destructive;
+                    width: 12px;
+                    height: 12px;
+                    x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                    y: round(((parent.height - self.height) / 2) / 1px) * 1px;
+                }
             }
         }
 
@@ -66,27 +70,15 @@ export component IoErrorBanner inherits Rectangle {
             wrap: word-wrap;
         }
 
-        close-touch := TouchArea {
-            width: 24px;
-            height: 24px;
-            mouse-cursor: pointer;
-            clicked => { root.dismissed(); }
-
-            Rectangle {
-                width: parent.width;
-                height: parent.height;
-                background: close-touch.has-hover ? Tokens.destructive-soft : transparent;
-                border-radius: Tokens.corner-radius;
-
-                animate background { duration: 100ms; }
-
-                Text {
-                    text: "✕";
-                    color: close-touch.has-hover ? Tokens.text-on-destructive : Tokens.destructive;
-                    font-size: 12px;
-                    horizontal-alignment: center;
-                    vertical-alignment: center;
-                }
+        VerticalLayout {
+            alignment: center;
+            close-btn := InlineIconButton {
+                icon: TablerIcons.x;
+                icon-color: Tokens.destructive;
+                icon-hover-color: Tokens.text-on-destructive;
+                hover-background: Tokens.destructive-soft;
+                accessible-label: "Dismiss error";
+                clicked => { root.dismissed(); }
             }
         }
     }

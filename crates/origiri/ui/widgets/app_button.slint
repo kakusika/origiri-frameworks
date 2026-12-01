@@ -1,26 +1,47 @@
 import { Tokens } from "@origiri/tokens.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
-export component AppButton inherits Rectangle {
+// No base type: outside a layout it takes its preferred size, inside one it
+// can shrink (eliding its text) -- a Rectangle base would stretch to the
+// parent when positioned freely, which is what a fixed `width` worked around.
+export component AppButton {
     in property <string> text;
     in property <bool> destructive: false;
     in property <bool> primary: false;
     in property <bool> enabled: true;
     callback clicked();
 
-    height: 30px;
-    width: max(64px, label.preferred-width + Tokens.spacing-large * 1.5);
-    border-radius: Tokens.corner-radius;
-    border-width: Tokens.border-width;
-    border-color: !root.enabled ? Tokens.border-on-surface : root.destructive ? (area.has-hover ? Tokens.destructive-hover : Tokens.destructive) : root.primary ? (area.has-hover ? Tokens.accent-hover : Tokens.accent) : area.has-hover ? Tokens.accent : Tokens.border-on-surface;
-    background: !root.enabled ? Tokens.surface : root.destructive ? (area.pressed ? Tokens.destructive-pressed : area.has-hover ? Tokens.destructive-hover : Tokens.destructive) : root.primary ? (area.pressed ? Tokens.accent-pressed : area.has-hover ? Tokens.accent-hover : Tokens.accent) : area.pressed ? Tokens.pressed-on-surface : area.has-hover ? Tokens.hover-on-surface : Tokens.surface;
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-enabled: root.enabled;
+    accessible-action-default => { root.activate(); }
 
-    animate background {
-        duration: Tokens.anim-very-short * 1ms;
-        easing: ease-out;
+    function activate() {
+        if (root.enabled) {
+            root.clicked();
+        }
     }
-    animate border-color {
-        duration: Tokens.anim-very-short * 1ms;
-        easing: ease-out;
+
+
+    height: 30px;
+    preferred-width: max(64px, label.preferred-width + Tokens.spacing-large * 1.5);
+    // Never wider than its content (buttons do not stretch to fill a row);
+    // narrower slots shrink it and elide.
+    max-width: max(64px, label.preferred-width + Tokens.spacing-large * 1.5);
+
+    frame := Rectangle {
+        border-radius: Tokens.corner-radius;
+        border-width: Tokens.border-width;
+        border-color: !root.enabled ? Tokens.border-on-surface : root.destructive ? (area.has-hover ? Tokens.destructive-hover : Tokens.destructive) : root.primary ? (area.has-hover ? Tokens.accent-hover : Tokens.accent) : area.has-hover ? Tokens.accent : Tokens.border-on-surface;
+        background: !root.enabled ? Tokens.surface : root.destructive ? (area.pressed ? Tokens.destructive-pressed : area.has-hover ? Tokens.destructive-hover : Tokens.destructive) : root.primary ? (area.pressed ? Tokens.accent-pressed : area.has-hover ? Tokens.accent-hover : Tokens.accent) : area.pressed ? Tokens.pressed-on-surface : area.has-hover ? Tokens.hover-on-surface : Tokens.surface;
+        animate background {
+            duration: Tokens.anim-very-short * 1ms;
+            easing: ease-out;
+        }
+        animate border-color {
+            duration: Tokens.anim-very-short * 1ms;
+            easing: ease-out;
+        }
     }
 
     label := Text {
@@ -32,11 +53,33 @@ export component AppButton inherits Rectangle {
         font-weight: (root.primary || root.destructive) ? 600 : 400;
         horizontal-alignment: center;
         vertical-alignment: center;
+        overflow: elide;
     }
 
     area := TouchArea {
+        pointer-event(event) => {
+            if (event.kind == PointerEventKind.down && root.enabled) {
+                fs.focus();
+            }
+        }
         enabled: root.enabled;
         mouse-cursor: root.enabled ? pointer : default;
-        clicked => { root.clicked(); }
+        clicked => { root.activate(); }
+    }
+
+    fs := FocusScope {
+        enabled: root.enabled;
+        key-pressed(event) => {
+            if (event.text == Key.Space || event.text == Key.Return) {
+                root.activate();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: frame.border-radius;
     }
 }

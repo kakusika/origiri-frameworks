@@ -69,13 +69,10 @@ export global Theme {
 // `origiri`'s own `Tokens` global convention) -- see
 // `origiri-theme/src/tokens.rs`'s `mobile_theme_colors_defaults_match_the_resolved_default_theme`
 // test, which keeps them in sync with `resolve(&ThemeSettings::default())`.
-// `warning` has no entry here: `origiri-theme` has no equivalent role
-// (its own `destructive`/`success` are likewise fixed constants,
-// independent of the active preset), so it stays a `SystemColors`-only,
-// never-themed literal below.
 export global ThemeColors {
     in-out property <color> danger: #da4453;
     in-out property <color> success: #10b981;
+    in-out property <color> warning: #f59e0b;
     in-out property <color> separator: #363837;
     in-out property <color> muted: #a1a2a1;
     in-out property <color> page-background: #070908;
@@ -172,7 +169,7 @@ export global SystemColors {
 // `Theme.use-custom`. Every call site in `icons.slint`/`components.slint`
 // only ever reads `Colors.*`, so this is the only place that branches.
 export global Colors {
-    out property <color> warning: SystemColors.warning; // always fixed, never themed
+    out property <color> warning: Theme.use-custom ? ThemeColors.warning : SystemColors.warning;
     out property <color> danger: Theme.use-custom ? ThemeColors.danger : SystemColors.danger;
     out property <color> success: Theme.use-custom ? ThemeColors.success : SystemColors.success;
     out property <color> separator: Theme.use-custom ? ThemeColors.separator : SystemColors.separator;

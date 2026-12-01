@@ -1,0 +1,31 @@
+// Specimens for SectionLabel (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { SectionLabel } from "@origiri/widgets/section_label.slint";
+
+export { Tokens }
+
+export component SectionLabelSpecimen inherits Window {
+    in property <string> text: "Appearance";
+    in property <bool> secondary;
+
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+
+            SectionLabel {
+                text: root.text;
+                secondary: root.secondary;
+            }
+        }
+    }
+}
+
+export component SectionLabelSecondary inherits SectionLabelSpecimen {
+    secondary: true;
+}

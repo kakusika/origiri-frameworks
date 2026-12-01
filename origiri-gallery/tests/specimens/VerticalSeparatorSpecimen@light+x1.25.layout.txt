@@ -1,0 +1,5 @@
+VerticalLayout#1 VerticalLayout (0, 0) 85.6x49.6 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 53.6x17 layout=HorizontalLayout
+Text#1 Text (16, 16) 22x17 role=Text label="Left"
+VerticalSeparator#1 VerticalSeparator (38, 16) 1x17
+Text#2 Text (39, 16) 30x17 role=Text label="Right"

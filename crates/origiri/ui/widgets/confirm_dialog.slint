@@ -42,21 +42,27 @@ export component ConfirmDialog inherits ModalDialog {
         alignment: end;
         spacing: Tokens.spacing-small;
 
-        if root.show-cancel: AppButton {
-            text: root.cancel-text;
-            clicked => {
-                root.cancelled();
-                root.close();
+        if root.show-cancel: VerticalLayout {
+            alignment: center;
+            AppButton {
+                text: root.cancel-text;
+                clicked => {
+                    root.cancelled();
+                    root.close();
+                }
             }
         }
 
-        AppButton {
-            text: root.confirm-text;
-            primary: !root.is-destructive;
-            destructive: root.is-destructive;
-            clicked => {
-                root.confirmed();
-                root.close();
+        VerticalLayout {
+            alignment: center;
+            AppButton {
+                text: root.confirm-text;
+                primary: !root.is-destructive;
+                destructive: root.is-destructive;
+                clicked => {
+                    root.confirmed();
+                    root.close();
+                }
             }
         }
     }

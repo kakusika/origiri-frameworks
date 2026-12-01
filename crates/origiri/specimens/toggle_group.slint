@@ -1,0 +1,35 @@
+// Specimens for ToggleGroup (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { ToggleGroup, ToggleItem } from "@origiri/widgets/toggle_group.slint";
+
+export { Tokens }
+
+export component ToggleGroupSpecimen inherits Window {
+    in property <[ToggleItem]> items: [
+        { id: "a", label: "Alpha", has-icon: false },
+        { id: "b", label: "Beta", has-icon: false },
+        { id: "c", label: "Gamma", has-icon: false },
+    ];
+    in property <int> selected-index: 0;
+
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+
+            ToggleGroup {
+                items: root.items;
+                selected-index: root.selected-index;
+            }
+        }
+    }
+}
+
+export component ToggleGroupLastSelected inherits ToggleGroupSpecimen {
+    selected-index: 2;
+}

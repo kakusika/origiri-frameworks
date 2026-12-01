@@ -15,9 +15,9 @@ import { Tokens } from "@origiri/tokens.slint";
 //       BarEnd { IconButton { ... } }
 //   }
 //
-// Slots inset their content 2px top and bottom by default (`padding-y`), so
-// bordered or backgrounded children stretched to the slot's height don't
-// touch the bar's edges.
+// Slots do not add vertical padding by default so 32px controls fit cleanly;
+// callers wrap smaller fixed-height children in `VerticalLayout { alignment: center; }`
+// to center them vertically within the bar.
 //
 // For a multi-row bar, stack Bars in a VerticalLayout (the old
 // MultiRowBar.qml did no more than that).
@@ -29,10 +29,6 @@ export component Bar inherits Rectangle {
 
 component BarSlot inherits Rectangle {
     in property <LayoutAlignment> slot-alignment: start;
-    // Space above and below the content. Fixed-height children sit at the
-    // top of the slot, so a bar taller than its content sets this to
-    // (bar height - content height) / 2 to center them.
-    in property <length> padding-y: 2px;
 
     HorizontalLayout {
         x: 0px;
@@ -41,8 +37,6 @@ component BarSlot inherits Rectangle {
         height: parent.height;
         padding-left: Tokens.spacing-small;
         padding-right: Tokens.spacing-small;
-        padding-top: root.padding-y;
-        padding-bottom: root.padding-y;
         spacing: Tokens.spacing-small;
         alignment: root.slot-alignment;
 

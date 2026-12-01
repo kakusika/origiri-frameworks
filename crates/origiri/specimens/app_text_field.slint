@@ -1,0 +1,37 @@
+// Specimens for AppTextField (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { AppTextField } from "@origiri/widgets/app_text_field.slint";
+
+export { Tokens }
+
+export component AppTextFieldSpecimen inherits Window {
+    in property <string> text;
+    in property <string> placeholder-text: "Type here";
+    in property <bool> enabled: true;
+    in property <bool> read-only;
+
+    preferred-width: 240px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        AppTextField {
+            text: root.text;
+            placeholder-text: root.placeholder-text;
+            enabled: root.enabled;
+            read-only: root.read-only;
+        }
+    }
+}
+
+export component AppTextFieldFilled inherits AppTextFieldSpecimen {
+    text: "Hello, origiri";
+}
+
+export component AppTextFieldDisabled inherits AppTextFieldSpecimen {
+    text: "Read me";
+    enabled: false;
+}

@@ -1,0 +1,30 @@
+// Specimens for ValueSlider (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { ValueSlider } from "@origiri/widgets/value_slider.slint";
+
+export { Tokens }
+
+export component ValueSliderSpecimen inherits Window {
+    in property <string> label: "Strength";
+    in property <float> value: 0.25;
+    in property <bool> enabled: true;
+
+    preferred-width: 240px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        ValueSlider {
+            label: root.label;
+            value: root.value;
+            enabled: root.enabled;
+        }
+    }
+}
+
+export component ValueSliderDisabled inherits ValueSliderSpecimen {
+    enabled: false;
+}

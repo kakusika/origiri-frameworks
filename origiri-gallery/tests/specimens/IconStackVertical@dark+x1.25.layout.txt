@@ -1,0 +1,6 @@
+VerticalLayout#1 VerticalLayout (0, 0) 48x82.4 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 16x50 layout=HorizontalLayout
+IconStack#1 IconStack (16, 16) 16x50
+Icon#1 Icon (16, 16) 16x16 role=Image
+Icon#2 Icon (16, 33) 16x16 role=Image
+Icon#3 Icon (16, 50) 16x16 role=Image

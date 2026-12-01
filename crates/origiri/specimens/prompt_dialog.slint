@@ -1,0 +1,32 @@
+// Specimens for PromptDialog (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { PromptDialog } from "@origiri/widgets/prompt_dialog.slint";
+
+export { Tokens }
+
+export component PromptDialogSpecimen inherits Window {
+    in property <string> message: "Name the new folder";
+    in property <string> placeholder-text: "Folder name";
+
+    preferred-width: 320px;
+    background: Tokens.background;
+    init => { dialog.show(); }
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        Rectangle {
+            height: 240px;
+
+            dialog := PromptDialog {
+                x: 0px;
+                y: 0px;
+                title: "New folder";
+                message: root.message;
+                placeholder-text: root.placeholder-text;
+            }
+        }
+    }
+}

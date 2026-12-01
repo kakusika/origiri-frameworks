@@ -26,6 +26,8 @@ Origiri Frameworks provides a composable, high-performance UI foundation designe
 -| **`crates/origiri-mobile`**: Touch-first Slint widgets, icons, and tokens for mobile apps -- `.slint` source only, no consumer in this repo yet.
 -| **`crates/origiri-panes`**: Headless workspace layout engine supporting nested splits, tabs, drawers, floating windows, and drag-and-drop docking geometry.
 -| **`crates/origiri-theme`**: Design tokens, color palettes, and theme mode resolvers.
+-| **`crates/origiri-hyohon`**: Storybook-style specimen runner for Slint: runs every observation (overflow, determinism, compiler diagnostics, accessibility, hit-target size, visible focus, declared vertical centering, pixel and layout goldens with focus order, coverage, interpreter/compiled parity) over every specimen under every condition (theme, scale factor, edge-case args, hover/pressed/focus probes), with a ratcheting baseline. Specimens for `crates/origiri` live in `crates/origiri/specimens/`.
+-| **`crates/origiri-hyohon-lint`**: Source-level companion to `origiri-hyohon`: lints `.slint` files on Slint's own syntax tree (design-token use, whole and rounded pixels, layout and text-fit rules, with `// lint-allow: <reason>` suppressions) and lists the components a library exports; the only crate that touches Slint's internal compiler.
 -| **`crates/origiri-config`**: Application settings, session state, and vault workspace persistence.
 -| **`crates/origiri-viewport`**: Hardware-accelerated offscreen Vulkan context and image rendering bridge for Slint viewports.
 -| **`crates/views/richtext-flow` (`origiri-richtext-flow`)**: Pure-Rust document model (blocks of styled text runs and atomic embedded elements) and line-breaking engine for mixed text + element content.

@@ -75,11 +75,14 @@ export component SettingsPage inherits Rectangle {
                             horizontal-stretch: 1;
                         }
 
-                        AppButton {
-                            text: "デフォルトに戻す";
-                            clicked => {
-                                root.reset-defaults();
-                                root.status = "Reset to defaults";
+                        VerticalLayout {
+                            alignment: center;
+                            AppButton {
+                                text: "デフォルトに戻す";
+                                clicked => {
+                                    root.reset-defaults();
+                                    root.status = "Reset to defaults";
+                                }
                             }
                         }
                     }
@@ -101,57 +104,75 @@ export component SettingsPage inherits Rectangle {
                 HorizontalLayout {
                     spacing: Tokens.spacing-small;
 
-                    if root.system-scheme-available: AppButton {
-                        text: "システム (System)";
-                        primary: root.current-scheme == "system";
-                        clicked => {
-                            root.set-scheme("system");
-                            root.status = "Scheme: System";
+                    if root.system-scheme-available: VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "システム (System)";
+                            primary: root.current-scheme == "system";
+                            clicked => {
+                                root.set-scheme("system");
+                                root.status = "Scheme: System";
+                            }
                         }
                     }
 
-                    AppButton {
-                        text: "Origiri";
-                        primary: root.current-scheme == "origiri";
-                        clicked => {
-                            root.set-scheme("origiri");
-                            root.status = "Scheme: Origiri";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "Origiri";
+                            primary: root.current-scheme == "origiri";
+                            clicked => {
+                                root.set-scheme("origiri");
+                                root.status = "Scheme: Origiri";
+                            }
                         }
                     }
 
-                    AppButton {
-                        text: "Blender";
-                        primary: root.current-scheme == "blender";
-                        clicked => {
-                            root.set-scheme("blender");
-                            root.status = "Scheme: Blender";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "Blender";
+                            primary: root.current-scheme == "blender";
+                            clicked => {
+                                root.set-scheme("blender");
+                                root.status = "Scheme: Blender";
+                            }
                         }
                     }
 
-                    AppButton {
-                        text: "TokyoNight";
-                        primary: root.current-scheme == "tokyonight";
-                        clicked => {
-                            root.set-scheme("tokyonight");
-                            root.status = "Scheme: TokyoNight";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "TokyoNight";
+                            primary: root.current-scheme == "tokyonight";
+                            clicked => {
+                                root.set-scheme("tokyonight");
+                                root.status = "Scheme: TokyoNight";
+                            }
                         }
                     }
 
-                    AppButton {
-                        text: "Catppuccin";
-                        primary: root.current-scheme == "catppuccin";
-                        clicked => {
-                            root.set-scheme("catppuccin");
-                            root.status = "Scheme: Catppuccin";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "Catppuccin";
+                            primary: root.current-scheme == "catppuccin";
+                            clicked => {
+                                root.set-scheme("catppuccin");
+                                root.status = "Scheme: Catppuccin";
+                            }
                         }
                     }
 
-                    AppButton {
-                        text: "Flexoki";
-                        primary: root.current-scheme == "flexoki";
-                        clicked => {
-                            root.set-scheme("flexoki");
-                            root.status = "Scheme: Flexoki";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "Flexoki";
+                            primary: root.current-scheme == "flexoki";
+                            clicked => {
+                                root.set-scheme("flexoki");
+                                root.status = "Scheme: Flexoki";
+                            }
                         }
                     }
                 }
@@ -197,30 +218,39 @@ export component SettingsPage inherits Rectangle {
                 HorizontalLayout {
                     spacing: Tokens.spacing-small;
 
-                    AppButton {
-                        text: root.current-scheme == "origiri" ? "海苔むすび (ダーク)" : "ダーク (Dark)";
-                        primary: root.current-variant == "dark";
-                        clicked => {
-                            root.set-variant("dark");
-                            root.status = "Variant: Dark";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: root.current-scheme == "origiri" ? "海苔むすび (ダーク)" : "ダーク (Dark)";
+                            primary: root.current-variant == "dark";
+                            clicked => {
+                                root.set-variant("dark");
+                                root.status = "Variant: Dark";
+                            }
                         }
                     }
 
-                    if root.current-scheme == "origiri": AppButton {
-                        text: "海苔むすび (白米カード)";
-                        primary: root.current-variant == "origiri-rice-card";
-                        clicked => {
-                            root.set-variant("origiri-rice-card");
-                            root.status = "Variant: 海苔むすび (白米カード)";
+                    if root.current-scheme == "origiri": VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "海苔むすび (白米カード)";
+                            primary: root.current-variant == "origiri-rice-card";
+                            clicked => {
+                                root.set-variant("origiri-rice-card");
+                                root.status = "Variant: 海苔むすび (白米カード)";
+                            }
                         }
                     }
 
-                    AppButton {
-                        text: root.current-scheme == "origiri" ? "塩むすび (ライト)" : "ライト (Light)";
-                        primary: root.current-variant == "light";
-                        clicked => {
-                            root.set-variant("light");
-                            root.status = "Variant: Light";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: root.current-scheme == "origiri" ? "塩むすび (ライト)" : "ライト (Light)";
+                            primary: root.current-variant == "light";
+                            clicked => {
+                                root.set-variant("light");
+                                root.status = "Variant: Light";
+                            }
                         }
                     }
                 }
@@ -235,35 +265,44 @@ export component SettingsPage inherits Rectangle {
                     spacing: Tokens.spacing-medium;
                     alignment: start;
 
-                    AppButton {
-                        text: "システム (System)";
-                        primary: root.current-accent-is-system;
-                        clicked => {
-                            root.set-accent-system();
-                            root.status = "Accent: System";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "システム (System)";
+                            primary: root.current-accent-is-system;
+                            clicked => {
+                                root.set-accent-system();
+                                root.status = "Accent: System";
+                            }
                         }
                     }
 
-                    AppButton {
-                        text: "テーマ標準";
-                        primary: !root.current-accent-is-system && root.current-accent == "";
-                        clicked => {
-                            root.set-accent("");
-                            root.status = "Accent: theme default";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "テーマ標準";
+                            primary: !root.current-accent-is-system && root.current-accent == "";
+                            clicked => {
+                                root.set-accent("");
+                                root.status = "Accent: theme default";
+                            }
                         }
                     }
 
-                    ColorSwatchRow {
-                        swatches: root.accent-colors;
-                        selected-index: root.current-accent-is-system ? -1
-                            : root.accent-hexes[0] == root.current-accent ? 0
-                            : root.accent-hexes[1] == root.current-accent ? 1
-                            : root.accent-hexes[2] == root.current-accent ? 2
-                            : root.accent-hexes[3] == root.current-accent ? 3
-                            : -1;
-                        picked(i) => {
-                            root.set-accent(root.accent-hexes[i]);
-                            root.status = "Accent: " + root.accent-hexes[i];
+                    VerticalLayout {
+                        alignment: center;
+                        ColorSwatchRow {
+                            swatches: root.accent-colors;
+                            selected-index: root.current-accent-is-system ? -1
+                                : root.accent-hexes[0] == root.current-accent ? 0
+                                : root.accent-hexes[1] == root.current-accent ? 1
+                                : root.accent-hexes[2] == root.current-accent ? 2
+                                : root.accent-hexes[3] == root.current-accent ? 3
+                                : -1;
+                            picked(i) => {
+                                root.set-accent(root.accent-hexes[i]);
+                                root.status = "Accent: " + root.accent-hexes[i];
+                            }
                         }
                     }
                 }
@@ -283,48 +322,63 @@ export component SettingsPage inherits Rectangle {
                 HorizontalLayout {
                     spacing: Tokens.spacing-small;
 
-                    AppButton {
-                        text: "なし (0px)";
-                        primary: root.current-corner-radius == "none";
-                        clicked => {
-                            root.set-corner-radius("none");
-                            root.status = "Corner Radius: none (0px)";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "なし (0px)";
+                            primary: root.current-corner-radius == "none";
+                            clicked => {
+                                root.set-corner-radius("none");
+                                root.status = "Corner Radius: none (0px)";
+                            }
                         }
                     }
 
-                    AppButton {
-                        text: "小 (4px)";
-                        primary: root.current-corner-radius == "small";
-                        clicked => {
-                            root.set-corner-radius("small");
-                            root.status = "Corner Radius: small (4px)";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "小 (4px)";
+                            primary: root.current-corner-radius == "small";
+                            clicked => {
+                                root.set-corner-radius("small");
+                                root.status = "Corner Radius: small (4px)";
+                            }
                         }
                     }
 
-                    AppButton {
-                        text: "中 (8px)";
-                        primary: root.current-corner-radius == "medium";
-                        clicked => {
-                            root.set-corner-radius("medium");
-                            root.status = "Corner Radius: medium (8px)";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "中 (8px)";
+                            primary: root.current-corner-radius == "medium";
+                            clicked => {
+                                root.set-corner-radius("medium");
+                                root.status = "Corner Radius: medium (8px)";
+                            }
                         }
                     }
 
-                    AppButton {
-                        text: "大 (12px)";
-                        primary: root.current-corner-radius == "large";
-                        clicked => {
-                            root.set-corner-radius("large");
-                            root.status = "Corner Radius: large (12px)";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "大 (12px)";
+                            primary: root.current-corner-radius == "large";
+                            clicked => {
+                                root.set-corner-radius("large");
+                                root.status = "Corner Radius: large (12px)";
+                            }
                         }
                     }
 
-                    AppButton {
-                        text: "円 (Full)";
-                        primary: root.current-corner-radius == "full";
-                        clicked => {
-                            root.set-corner-radius("full");
-                            root.status = "Corner Radius: full";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "円 (Full)";
+                            primary: root.current-corner-radius == "full";
+                            clicked => {
+                                root.set-corner-radius("full");
+                                root.status = "Corner Radius: full";
+                            }
                         }
                     }
                 }
@@ -344,39 +398,51 @@ export component SettingsPage inherits Rectangle {
                 HorizontalLayout {
                     spacing: Tokens.spacing-small;
 
-                    AppButton {
-                        text: "なし (0px)";
-                        primary: root.current-border-width == "none";
-                        clicked => {
-                            root.set-border-width("none");
-                            root.status = "Border Width: none (0px)";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "なし (0px)";
+                            primary: root.current-border-width == "none";
+                            clicked => {
+                                root.set-border-width("none");
+                                root.status = "Border Width: none (0px)";
+                            }
                         }
                     }
 
-                    AppButton {
-                        text: "細 (0.5px)";
-                        primary: root.current-border-width == "thin";
-                        clicked => {
-                            root.set-border-width("thin");
-                            root.status = "Border Width: thin (0.5px)";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "細 (0.5px)";
+                            primary: root.current-border-width == "thin";
+                            clicked => {
+                                root.set-border-width("thin");
+                                root.status = "Border Width: thin (0.5px)";
+                            }
                         }
                     }
 
-                    AppButton {
-                        text: "標準 (1px)";
-                        primary: root.current-border-width == "default";
-                        clicked => {
-                            root.set-border-width("default");
-                            root.status = "Border Width: default (1px)";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "標準 (1px)";
+                            primary: root.current-border-width == "default";
+                            clicked => {
+                                root.set-border-width("default");
+                                root.status = "Border Width: default (1px)";
+                            }
                         }
                     }
 
-                    AppButton {
-                        text: "太 (2px)";
-                        primary: root.current-border-width == "thick";
-                        clicked => {
-                            root.set-border-width("thick");
-                            root.status = "Border Width: thick (2px)";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "太 (2px)";
+                            primary: root.current-border-width == "thick";
+                            clicked => {
+                                root.set-border-width("thick");
+                                root.status = "Border Width: thick (2px)";
+                            }
                         }
                     }
                 }
@@ -390,39 +456,51 @@ export component SettingsPage inherits Rectangle {
                 HorizontalLayout {
                     spacing: Tokens.spacing-small;
 
-                    AppButton {
-                        text: "0.8x";
-                        primary: root.current-ui-scale == 0.8;
-                        clicked => {
-                            root.set-ui-scale(0.8);
-                            root.status = "UI Scale: 0.8x (Compact)";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "0.8x";
+                            primary: root.current-ui-scale == 0.8;
+                            clicked => {
+                                root.set-ui-scale(0.8);
+                                root.status = "UI Scale: 0.8x (Compact)";
+                            }
                         }
                     }
 
-                    AppButton {
-                        text: "1.0x";
-                        primary: root.current-ui-scale == 1.0;
-                        clicked => {
-                            root.set-ui-scale(1.0);
-                            root.status = "UI Scale: 1.0x (Standard)";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "1.0x";
+                            primary: root.current-ui-scale == 1.0;
+                            clicked => {
+                                root.set-ui-scale(1.0);
+                                root.status = "UI Scale: 1.0x (Standard)";
+                            }
                         }
                     }
 
-                    AppButton {
-                        text: "1.2x";
-                        primary: root.current-ui-scale == 1.2;
-                        clicked => {
-                            root.set-ui-scale(1.2);
-                            root.status = "UI Scale: 1.2x (Spacious)";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "1.2x";
+                            primary: root.current-ui-scale == 1.2;
+                            clicked => {
+                                root.set-ui-scale(1.2);
+                                root.status = "UI Scale: 1.2x (Spacious)";
+                            }
                         }
                     }
 
-                    AppButton {
-                        text: "1.5x";
-                        primary: root.current-ui-scale == 1.5;
-                        clicked => {
-                            root.set-ui-scale(1.5);
-                            root.status = "UI Scale: 1.5x (Large)";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "1.5x";
+                            primary: root.current-ui-scale == 1.5;
+                            clicked => {
+                                root.set-ui-scale(1.5);
+                                root.status = "UI Scale: 1.5x (Large)";
+                            }
                         }
                     }
                 }
@@ -436,39 +514,51 @@ export component SettingsPage inherits Rectangle {
                 HorizontalLayout {
                     spacing: Tokens.spacing-small;
 
-                    AppButton {
-                        text: "なし (0ms)";
-                        primary: root.current-anim-speed == "none";
-                        clicked => {
-                            root.set-anim-speed("none");
-                            root.status = "Animation Speed: none (0ms)";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "なし (0ms)";
+                            primary: root.current-anim-speed == "none";
+                            clicked => {
+                                root.set-anim-speed("none");
+                                root.status = "Animation Speed: none (0ms)";
+                            }
                         }
                     }
 
-                    AppButton {
-                        text: "速い (Fast)";
-                        primary: root.current-anim-speed == "fast";
-                        clicked => {
-                            root.set-anim-speed("fast");
-                            root.status = "Animation Speed: fast";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "速い (Fast)";
+                            primary: root.current-anim-speed == "fast";
+                            clicked => {
+                                root.set-anim-speed("fast");
+                                root.status = "Animation Speed: fast";
+                            }
                         }
                     }
 
-                    AppButton {
-                        text: "標準 (Normal)";
-                        primary: root.current-anim-speed == "normal";
-                        clicked => {
-                            root.set-anim-speed("normal");
-                            root.status = "Animation Speed: normal";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "標準 (Normal)";
+                            primary: root.current-anim-speed == "normal";
+                            clicked => {
+                                root.set-anim-speed("normal");
+                                root.status = "Animation Speed: normal";
+                            }
                         }
                     }
 
-                    AppButton {
-                        text: "遅い (Slow)";
-                        primary: root.current-anim-speed == "slow";
-                        clicked => {
-                            root.set-anim-speed("slow");
-                            root.status = "Animation Speed: slow";
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "遅い (Slow)";
+                            primary: root.current-anim-speed == "slow";
+                            clicked => {
+                                root.set-anim-speed("slow");
+                                root.status = "Animation Speed: slow";
+                            }
                         }
                     }
                 }
@@ -483,39 +573,51 @@ export component SettingsPage inherits Rectangle {
                     spacing: Tokens.spacing-medium;
                     alignment: start;
 
-                    AppButton {
-                        text: "Primary Button";
-                        primary: true;
-                        clicked => { root.status = "Preview: Primary Button clicked"; }
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "Primary Button";
+                            primary: true;
+                            clicked => { root.status = "Preview: Primary Button clicked"; }
+                        }
                     }
 
-                    AppButton {
-                        text: "Secondary Button";
-                        clicked => { root.status = "Preview: Secondary Button clicked"; }
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "Secondary Button";
+                            clicked => { root.status = "Preview: Secondary Button clicked"; }
+                        }
                     }
 
-                    AppButton {
-                        text: "Destructive Button";
-                        destructive: true;
-                        clicked => { root.status = "Preview: Destructive Button clicked"; }
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "Destructive Button";
+                            destructive: true;
+                            clicked => { root.status = "Preview: Destructive Button clicked"; }
+                        }
                     }
 
-                    Rectangle {
-                        width: 120px;
-                        height: 32px;
-                        border-radius: Tokens.corner-radius;
-                        background: Tokens.surface-raised;
-                        border-width: Tokens.border-width;
-                        border-color: Tokens.border-on-raised;
+                    VerticalLayout {
+                        alignment: center;
+                        Rectangle {
+                            width: 120px;
+                            height: 32px;
+                            border-radius: Tokens.corner-radius;
+                            background: Tokens.surface-raised;
+                            border-width: Tokens.border-width;
+                            border-color: Tokens.border-on-raised;
 
-                        Text {
-                            width: 100%;
-                            height: 100%;
-                            text: "Surface-Raised";
-                            color: Tokens.text-primary;
-                            font-size: Tokens.font-size-small;
-                            horizontal-alignment: center;
-                            vertical-alignment: center;
+                            Text {
+                                width: 100%;
+                                height: 100%;
+                                text: "Surface-Raised";
+                                color: Tokens.text-primary;
+                                font-size: Tokens.font-size-small;
+                                horizontal-alignment: center;
+                                vertical-alignment: center;
+                            }
                         }
                     }
                 }

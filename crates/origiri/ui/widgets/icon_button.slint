@@ -1,5 +1,6 @@
 import { Tokens } from "@origiri/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 // Slint port of origiri/qml/widgets/buttons/IconButton.qml.
 // Compact icon-only button commonly used in toolbars, headers, and floating panes.
@@ -12,6 +13,20 @@ export component IconButton inherits Rectangle {
     in property <angle> icon-rotation: 0deg;
     in property <color> icon-color: root.active ? Tokens.accent : (touch.has-hover ? Tokens.text-primary : Tokens.text-secondary);
     callback clicked();
+
+    // Icon-only: consumers name it with `accessible-label`.
+    accessible-role: button;
+    accessible-enabled: root.enabled;
+    accessible-checkable: root.active;
+    accessible-checked: root.active;
+    accessible-action-default => { root.activate(); }
+
+    function activate() {
+        if (root.enabled) {
+            root.clicked();
+        }
+    }
+
 
     width: 30px;
     height: 30px;
@@ -35,13 +50,34 @@ export component IconButton inherits Rectangle {
         width: root.icon-size;
         height: root.icon-size;
         transform-rotation: root.icon-rotation;
-        x: (parent.width - self.width) / 2;
-        y: (parent.height - self.height) / 2;
+        x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
     }
 
     touch := TouchArea {
+        pointer-event(event) => {
+            if (event.kind == PointerEventKind.down && root.enabled) {
+                fs.focus();
+            }
+        }
         enabled: root.enabled;
         mouse-cursor: root.enabled ? pointer : default;
-        clicked => { root.clicked(); }
+        clicked => { root.activate(); }
+    }
+
+    fs := FocusScope {
+        enabled: root.enabled;
+        key-pressed(event) => {
+            if (event.text == Key.Space || event.text == Key.Return) {
+                root.activate();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: root.border-radius;
     }
 }

@@ -1,4 +1,5 @@
 import { Tokens } from "@origiri/tokens.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 export struct HeaderMenuItem {
     id: string,
@@ -13,6 +14,25 @@ export component HeaderMenuBar inherits Rectangle {
     in-out property <int> active-index: -1;
     callback menu-clicked(int, string, length, length);
 
+    accessible-role: tab-list;
+
+    // Keyboard cursor over the items (arrow keys), drawn like hover.
+    property <int> cursor: 0;
+
+    function move-cursor(index: int) {
+        if (index >= 0 && index < root.items.length) {
+            root.cursor = index;
+        }
+    }
+
+    function activate(index: int) {
+        if (true && index >= 0 && index < root.items.length) {
+            root.active-index = index;
+            root.menu-clicked(index, root.items[index].id, 0px, root.height);
+        }
+    }
+
+
     height: 30px;
     background: Tokens.surface;
     border-width: Tokens.border-width;
@@ -21,20 +41,29 @@ export component HeaderMenuBar inherits Rectangle {
     HorizontalLayout {
         padding-left: Tokens.spacing-small;
         padding-right: Tokens.spacing-small;
+        padding-top: Tokens.spacing-small / 2;
+        padding-bottom: Tokens.spacing-small / 2;
         spacing: Tokens.spacing-small / 2;
         alignment: start;
 
         for item[i] in root.items: item-rect := Rectangle {
-            height: parent.height - 4px;
+            accessible-role: button;
+            accessible-label: item.label;
+            accessible-item-index: i;
+            accessible-item-count: root.items.length;
+            accessible-enabled: item.enabled;
+            accessible-action-default => { root.activate(i); }
             width: item-label.preferred-width + Tokens.spacing-medium * 2;
             border-radius: Tokens.corner-radius;
-            background: root.active-index == i ? Tokens.selected-on-surface : (item-touch.has-hover ? Tokens.hover-on-surface : transparent);
+            background: root.active-index == i ? Tokens.selected-on-surface : ((item-touch.has-hover || (fs.has-focus && i == root.cursor)) ? Tokens.hover-on-surface : transparent);
 
             animate background { duration: 80ms; }
 
             item-label := Text {
+                width: 100%;
+                height: 100%;
                 text: item.label;
-                color: !item.enabled ? Tokens.text-disabled-on-surface : (root.active-index == i ? Tokens.accent : (item-touch.has-hover ? Tokens.text-primary : Tokens.text-secondary-on-surface));
+                color: !item.enabled ? Tokens.text-disabled-on-surface : (root.active-index == i ? Tokens.accent : ((item-touch.has-hover || (fs.has-focus && i == root.cursor)) ? Tokens.text-primary : Tokens.text-secondary-on-surface));
                 font-size: Tokens.font-size-normal;
                 font-weight: 500;
                 horizontal-alignment: center;
@@ -44,11 +73,40 @@ export component HeaderMenuBar inherits Rectangle {
             item-touch := TouchArea {
                 enabled: item.enabled;
                 mouse-cursor: item.enabled ? pointer : default;
+                pointer-event(event) => {
+                    if (event.kind == PointerEventKind.down) {
+                        fs.focus();
+                    }
+                }
                 clicked => {
                     root.active-index = i;
                     root.menu-clicked(i, item.id, item-rect.x, item-rect.y + item-rect.height);
                 }
             }
         }
+    }
+
+    fs := FocusScope {
+        enabled: true;
+        key-pressed(event) => {
+            if (event.text == Key.LeftArrow) {
+                root.move-cursor(root.cursor - 1);
+                return accept;
+            }
+            if (event.text == Key.RightArrow) {
+                root.move-cursor(root.cursor + 1);
+                return accept;
+            }
+            if (event.text == Key.Return || event.text == Key.Space) {
+                root.activate(root.cursor);
+                return accept;
+            }
+            reject
+        }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: Tokens.corner-radius;
     }
 }

@@ -8,7 +8,7 @@ use slint::{Color, ComponentHandle};
 
 use crate::{AppWindow, Tokens};
 
-fn color(rgba: Rgba) -> Color {
+pub fn color(rgba: Rgba) -> Color {
     Color::from_argb_u8(rgba.a, rgba.r, rgba.g, rgba.b)
 }
 
@@ -28,6 +28,22 @@ fn apply(app: &AppWindow, theme: &ResolvedTheme) {
     tokens.set_anim_short(theme.animation.short_ms);
     tokens.set_anim_long(theme.animation.long_ms);
     tokens.set_anim_very_long(theme.animation.very_long_ms);
+}
+
+/// The non-color tokens by Slint property name, for name-based consumers
+/// (the hyohon specimen theme). Keep in step with `apply` above.
+pub fn scalar_tokens(theme: &ResolvedTheme) -> [(&'static str, f32); 9] {
+    [
+        ("corner-radius", theme.shape.corner_radius_px),
+        ("border-width", theme.shape.border_width_px),
+        ("spacing-small", theme.spacing.small_px),
+        ("spacing-medium", theme.spacing.medium_px),
+        ("spacing-large", theme.spacing.large_px),
+        ("anim-very-short", theme.animation.very_short_ms as f32),
+        ("anim-short", theme.animation.short_ms as f32),
+        ("anim-long", theme.animation.long_ms as f32),
+        ("anim-very-long", theme.animation.very_long_ms as f32),
+    ]
 }
 
 pub fn apply_settings(app: &AppWindow, settings: &ThemeSettings) {

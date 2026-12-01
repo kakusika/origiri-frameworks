@@ -6,78 +6,136 @@
 //! plain Slint structs and have no Rust-level dependency on
 //! `origiri-panes`.
 
+/// The single list of color tokens: each `Tokens` setter and the
+/// `origiri_theme::ColorTokens` field it takes. Keep it in step with
+/// `ui/tokens.slint`. The Slint property name is the setter name without
+/// `set_` and with `_` as `-` (the inverse of Slint's own naming rule).
+///
+/// Invokes `$crate::$callback! { $($prefix)* ; <entries> }`; consumers use
+/// [`push_color_tokens!`] or [`color_tokens_by_name!`] instead.
+#[doc(hidden)]
+#[macro_export]
+macro_rules! color_token_table {
+    ($callback:ident { $($prefix:tt)* }) => {
+        $crate::$callback! { $($prefix)* ;
+            set_background => background;
+            set_surface => surface;
+            set_surface_raised => surface_raised;
+            set_accent => accent;
+            set_text_on_accent => text_on_accent;
+            set_text_on_destructive => text_on_destructive;
+            set_text_primary => text_primary;
+            set_destructive => destructive;
+            set_accent_hover => accent_hover;
+            set_accent_pressed => accent_pressed;
+            set_destructive_hover => destructive_hover;
+            set_destructive_pressed => destructive_pressed;
+            set_success => success;
+            set_warning => warning;
+
+            set_border => on_background.border;
+            set_divider => on_background.divider;
+            set_hover => on_background.hover;
+            set_pressed => on_background.pressed;
+            set_selected => on_background.selected;
+            set_text_secondary => on_background.text_secondary;
+            set_text_disabled => on_background.text_disabled;
+            set_accent_soft => on_background.accent_soft;
+            set_accent_strong => on_background.accent_strong;
+            set_border_hover => on_background.border_hover;
+            set_destructive_soft => on_background.destructive_soft;
+            set_destructive_border => on_background.destructive_border;
+            set_success_soft => on_background.success_soft;
+            set_success_border => on_background.success_border;
+
+            set_border_on_surface => on_surface.border;
+            set_divider_on_surface => on_surface.divider;
+            set_hover_on_surface => on_surface.hover;
+            set_pressed_on_surface => on_surface.pressed;
+            set_selected_on_surface => on_surface.selected;
+            set_text_secondary_on_surface => on_surface.text_secondary;
+            set_text_disabled_on_surface => on_surface.text_disabled;
+            set_accent_soft_on_surface => on_surface.accent_soft;
+            set_accent_strong_on_surface => on_surface.accent_strong;
+            set_border_hover_on_surface => on_surface.border_hover;
+            set_destructive_soft_on_surface => on_surface.destructive_soft;
+            set_destructive_border_on_surface => on_surface.destructive_border;
+            set_success_soft_on_surface => on_surface.success_soft;
+            set_success_border_on_surface => on_surface.success_border;
+
+            set_border_on_raised => on_raised.border;
+            set_divider_on_raised => on_raised.divider;
+            set_hover_on_raised => on_raised.hover;
+            set_pressed_on_raised => on_raised.pressed;
+            set_selected_on_raised => on_raised.selected;
+            set_text_secondary_on_raised => on_raised.text_secondary;
+            set_text_disabled_on_raised => on_raised.text_disabled;
+            set_accent_soft_on_raised => on_raised.accent_soft;
+            set_accent_strong_on_raised => on_raised.accent_strong;
+            set_border_hover_on_raised => on_raised.border_hover;
+            set_destructive_soft_on_raised => on_raised.destructive_soft;
+            set_destructive_border_on_raised => on_raised.destructive_border;
+            set_success_soft_on_raised => on_raised.success_soft;
+            set_success_border_on_raised => on_raised.success_border;
+        }
+    };
+}
+
 /// Pushes every color of an `origiri_theme::ColorTokens` onto an app's
 /// generated `Tokens` global. The global's setters are generated per app
 /// (`slint::include_modules!`), so this expands at the call site:
 ///
 /// ```ignore
-/// origiri_slint::push_color_tokens!(app.global::<Tokens>(), theme.colors, color);
+/// origiri::push_color_tokens!(app.global::<Tokens>(), theme.colors, color);
 /// ```
 ///
-/// where `color` turns an `origiri_theme::Rgba` into a `slint::Color`. Keep
-/// the list in step with `ui/tokens.slint`.
+/// where `color` turns an `origiri_theme::Rgba` into a `slint::Color`.
 #[macro_export]
 macro_rules! push_color_tokens {
-    ($tokens:expr, $colors:expr, $color:expr) => {{
+    ($tokens:expr, $colors:expr, $color:expr) => {
+        $crate::color_token_table!(__push_color_tokens { ($tokens) ($colors) ($color) })
+    };
+}
+
+#[doc(hidden)]
+#[macro_export]
+macro_rules! __push_color_tokens {
+    (($tokens:expr) ($colors:expr) ($color:expr) ; $($setter:ident => $($field:ident).+ ;)*) => {{
         let tokens = $tokens;
         let c = &$colors;
-        tokens.set_background($color(c.background));
-        tokens.set_surface($color(c.surface));
-        tokens.set_surface_raised($color(c.surface_raised));
-        tokens.set_accent($color(c.accent));
-        tokens.set_text_on_accent($color(c.text_on_accent));
-        tokens.set_text_on_destructive($color(c.text_on_destructive));
-        tokens.set_text_primary($color(c.text_primary));
-        tokens.set_destructive($color(c.destructive));
-        tokens.set_accent_hover($color(c.accent_hover));
-        tokens.set_accent_pressed($color(c.accent_pressed));
-        tokens.set_destructive_hover($color(c.destructive_hover));
-        tokens.set_destructive_pressed($color(c.destructive_pressed));
-        tokens.set_success($color(c.success));
-
-        tokens.set_border($color(c.on_background.border));
-        tokens.set_divider($color(c.on_background.divider));
-        tokens.set_hover($color(c.on_background.hover));
-        tokens.set_pressed($color(c.on_background.pressed));
-        tokens.set_selected($color(c.on_background.selected));
-        tokens.set_text_secondary($color(c.on_background.text_secondary));
-        tokens.set_text_disabled($color(c.on_background.text_disabled));
-        tokens.set_accent_soft($color(c.on_background.accent_soft));
-        tokens.set_accent_strong($color(c.on_background.accent_strong));
-        tokens.set_border_hover($color(c.on_background.border_hover));
-        tokens.set_destructive_soft($color(c.on_background.destructive_soft));
-        tokens.set_destructive_border($color(c.on_background.destructive_border));
-        tokens.set_success_soft($color(c.on_background.success_soft));
-        tokens.set_success_border($color(c.on_background.success_border));
-
-        tokens.set_border_on_surface($color(c.on_surface.border));
-        tokens.set_divider_on_surface($color(c.on_surface.divider));
-        tokens.set_hover_on_surface($color(c.on_surface.hover));
-        tokens.set_pressed_on_surface($color(c.on_surface.pressed));
-        tokens.set_selected_on_surface($color(c.on_surface.selected));
-        tokens.set_text_secondary_on_surface($color(c.on_surface.text_secondary));
-        tokens.set_text_disabled_on_surface($color(c.on_surface.text_disabled));
-        tokens.set_accent_soft_on_surface($color(c.on_surface.accent_soft));
-        tokens.set_accent_strong_on_surface($color(c.on_surface.accent_strong));
-        tokens.set_border_hover_on_surface($color(c.on_surface.border_hover));
-        tokens.set_destructive_soft_on_surface($color(c.on_surface.destructive_soft));
-        tokens.set_destructive_border_on_surface($color(c.on_surface.destructive_border));
-        tokens.set_success_soft_on_surface($color(c.on_surface.success_soft));
-        tokens.set_success_border_on_surface($color(c.on_surface.success_border));
-
-        tokens.set_border_on_raised($color(c.on_raised.border));
-        tokens.set_divider_on_raised($color(c.on_raised.divider));
-        tokens.set_hover_on_raised($color(c.on_raised.hover));
-        tokens.set_pressed_on_raised($color(c.on_raised.pressed));
-        tokens.set_selected_on_raised($color(c.on_raised.selected));
-        tokens.set_text_secondary_on_raised($color(c.on_raised.text_secondary));
-        tokens.set_text_disabled_on_raised($color(c.on_raised.text_disabled));
-        tokens.set_accent_soft_on_raised($color(c.on_raised.accent_soft));
-        tokens.set_accent_strong_on_raised($color(c.on_raised.accent_strong));
-        tokens.set_border_hover_on_raised($color(c.on_raised.border_hover));
-        tokens.set_destructive_soft_on_raised($color(c.on_raised.destructive_soft));
-        tokens.set_destructive_border_on_raised($color(c.on_raised.destructive_border));
-        tokens.set_success_soft_on_raised($color(c.on_raised.success_soft));
-        tokens.set_success_border_on_raised($color(c.on_raised.success_border));
+        $( tokens.$setter($color(c.$($field).+)); )*
     }};
+}
+
+/// Every color of an `origiri_theme::ColorTokens` as
+/// `[(slint_property_name, value); N]`, for name-based consumers such as
+/// `slint-interpreter` (`set_global_property("Tokens", name, ...)`).
+///
+/// ```ignore
+/// for (name, rgba) in origiri::color_tokens_by_name!(theme.colors) { /* ... */ }
+/// ```
+#[macro_export]
+macro_rules! color_tokens_by_name {
+    ($colors:expr) => {
+        $crate::color_token_table!(__color_tokens_by_name { ($colors) })
+    };
+}
+
+#[doc(hidden)]
+#[macro_export]
+macro_rules! __color_tokens_by_name {
+    (($colors:expr) ; $($setter:ident => $($field:ident).+ ;)*) => {{
+        let c = &$colors;
+        [$( ($crate::slint_property_name(stringify!($setter)), c.$($field).+) ),*]
+    }};
+}
+
+/// Maps a generated setter name (`set_text_on_accent`) to its Slint
+/// property name (`text-on-accent`).
+#[doc(hidden)]
+pub fn slint_property_name(setter: &str) -> String {
+    setter
+        .strip_prefix("set_")
+        .unwrap_or(setter)
+        .replace('_', "-")
 }

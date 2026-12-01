@@ -1,0 +1,27 @@
+// Specimens for DropdownButton (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { DropdownButton } from "@origiri/widgets/dropdown_button.slint";
+
+export { Tokens }
+
+export component DropdownButtonSpecimen inherits Window {
+    in property <string> text: "Choose a theme";
+    in property <[string]> options: ["Light", "Dark", "System"];
+
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+
+            DropdownButton {
+                text: root.text;
+                options: root.options;
+            }
+        }
+    }
+}

@@ -1,0 +1,24 @@
+// Specimens for OptionSlider (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { OptionSlider } from "@origiri/widgets/option_slider.slint";
+
+export { Tokens }
+
+export component OptionSliderSpecimen inherits Window {
+    in property <string> label: "Opacity";
+    in property <float> value: 0.4;
+
+    preferred-width: 240px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        OptionSlider {
+            label: root.label;
+            value: root.value;
+        }
+    }
+}

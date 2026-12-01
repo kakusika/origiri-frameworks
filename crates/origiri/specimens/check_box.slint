@@ -1,0 +1,37 @@
+// Specimens for CheckBox (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { CheckBox } from "@origiri/widgets/check_box.slint";
+
+export { Tokens }
+
+export component CheckBoxSpecimen inherits Window {
+    in property <string> text: "Show hidden files";
+    in property <bool> checked;
+    in property <bool> enabled: true;
+
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+
+            CheckBox {
+                text: root.text;
+                checked: root.checked;
+                enabled: root.enabled;
+            }
+        }
+    }
+}
+
+export component CheckBoxChecked inherits CheckBoxSpecimen {
+    checked: true;
+}
+
+export component CheckBoxDisabled inherits CheckBoxSpecimen {
+    enabled: false;
+}

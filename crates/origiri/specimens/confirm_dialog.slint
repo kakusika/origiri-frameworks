@@ -1,0 +1,38 @@
+// Specimens for ConfirmDialog (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { ConfirmDialog } from "@origiri/widgets/confirm_dialog.slint";
+
+export { Tokens }
+
+export component ConfirmDialogSpecimen inherits Window {
+    in property <string> message: "Delete 3 files permanently?";
+    in property <bool> is-destructive;
+    in property <bool> show-cancel: true;
+
+    preferred-width: 320px;
+    background: Tokens.background;
+    init => { dialog.show(); }
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        Rectangle {
+            height: 220px;
+
+            dialog := ConfirmDialog {
+                x: 0px;
+                y: 0px;
+                title: "Confirm";
+                message: root.message;
+                is-destructive: root.is-destructive;
+                show-cancel: root.show-cancel;
+            }
+        }
+    }
+}
+
+export component ConfirmDialogDestructive inherits ConfirmDialogSpecimen {
+    is-destructive: true;
+}

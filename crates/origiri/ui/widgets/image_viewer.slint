@@ -1,4 +1,5 @@
 import { Tokens } from "@origiri/tokens.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 // ImageViewer: pan-and-zoom image viewer with mouse drag panning, wheel zooming,
 // double-click to fit, and programmatic zoom controls.
@@ -8,6 +9,10 @@ export component ImageViewer inherits Rectangle {
     in property <float> max-zoom: 16.0;
     in property <float> zoom-factor: 1.15;
     in-out property <float> zoom: 1.0;
+    // What is rendered: `zoom` clamped to [min-zoom, max-zoom]. The wheel and
+    // zoom-in/out already clamp, but a consumer may set `zoom` directly, and
+    // an unclamped huge value rasterizes an image of terabytes.
+    property <float> shown-zoom: max(root.min-zoom, min(root.max-zoom, root.zoom));
     in-out property <length> pan-x: 0px;
     in-out property <length> pan-y: 0px;
 
@@ -48,10 +53,10 @@ export component ImageViewer inherits Rectangle {
     img := Image {
         source: root.source;
         image-fit: contain;
-        width: parent.width * root.zoom;
-        height: parent.height * root.zoom;
-        x: (parent.width - self.width) / 2 + root.pan-x;
-        y: (parent.height - self.height) / 2 + root.pan-y;
+        width: parent.width * root.shown-zoom;
+        height: parent.height * root.shown-zoom;
+        x: round(((parent.width - self.width) / 2 + root.pan-x) / 1px) * 1px;
+        y: round(((parent.height - self.height) / 2 + root.pan-y) / 1px) * 1px;
     }
 
     property <length> press-x;
@@ -60,7 +65,7 @@ export component ImageViewer inherits Rectangle {
     property <length> start-pan-y;
 
     touch := TouchArea {
-        mouse-cursor: root.zoom > 1.0 ? (self.pressed ? MouseCursor.grabbing : MouseCursor.grab) : MouseCursor.default;
+        mouse-cursor: root.shown-zoom > 1.0 ? (self.pressed ? MouseCursor.grabbing : MouseCursor.grab) : MouseCursor.default;
 
         double-clicked => {
             root.fit();
@@ -68,6 +73,7 @@ export component ImageViewer inherits Rectangle {
 
         pointer-event(event) => {
             if event.kind == PointerEventKind.down && event.button == PointerEventButton.left {
+                fs.focus();
                 root.press-x = self.mouse-x;
                 root.press-y = self.mouse-y;
                 root.start-pan-x = root.pan-x;
@@ -76,7 +82,7 @@ export component ImageViewer inherits Rectangle {
         }
 
         moved => {
-            if self.pressed && root.zoom > 1.0 {
+            if self.pressed && root.shown-zoom > 1.0 {
                 root.pan-x = root.start-pan-x + (self.mouse-x - root.press-x);
                 root.pan-y = root.start-pan-y + (self.mouse-y - root.press-y);
                 root.panned(root.pan-x, root.pan-y);
@@ -97,5 +103,46 @@ export component ImageViewer inherits Rectangle {
             root.zoom-changed(root.zoom);
             return accept;
         }
+    }
+
+    // Keyboard: +/- zoom, arrows pan (when zoomed in), 0 fits.
+    property <length> pan-step: 40px;
+
+    fs := FocusScope {
+        key-pressed(event) => {
+            if (event.text == "+" || event.text == "=") {
+                root.zoom-in();
+                return accept;
+            }
+            if (event.text == "-") {
+                root.zoom-out();
+                return accept;
+            }
+            if (event.text == "0") {
+                root.fit();
+                return accept;
+            }
+            if (root.shown-zoom > 1.0) {
+                if (event.text == Key.LeftArrow) {
+                    root.pan-x += root.pan-step;
+                } else if (event.text == Key.RightArrow) {
+                    root.pan-x -= root.pan-step;
+                } else if (event.text == Key.UpArrow) {
+                    root.pan-y += root.pan-step;
+                } else if (event.text == Key.DownArrow) {
+                    root.pan-y -= root.pan-step;
+                } else {
+                    return reject;
+                }
+                root.panned(root.pan-x, root.pan-y);
+                return accept;
+            }
+            reject
+        }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: Tokens.corner-radius;
     }
 }

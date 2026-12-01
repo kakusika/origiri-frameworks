@@ -1,0 +1,58 @@
+VerticalLayout#1 VerticalLayout (0, 0) 432x192 layout=VerticalLayout
+PaneHost#1 PaneHost (16, 16) 400x160
+Rectangle#1 Rectangle (16, 48) 400x128
+Rectangle#2 Rectangle (16, 16) 400x32
+Rectangle#3 Rectangle (16, 16) 400x32
+Separator#1 Separator (16, 47) 400x1
+PaneHost::header-click TouchArea (16, 16) 400x32
+Bar#1 Bar (16, 16) 400x32
+BarStart#1 BarStart (16, 16) 400x32
+HorizontalLayout#1 HorizontalLayout (16, 16) 400x32 layout=HorizontalLayout
+PaneHost::grip TouchArea (20, 16) 16x32
+Icon#1 Icon (20, 24) 16x16 role=Image
+VerticalLayout#2 VerticalLayout (40, 16) 227x32 layout=VerticalLayout
+MenuBar#1 MenuBar (40, 20) 227x24 role=TabList
+HorizontalLayout#2 HorizontalLayout (40, 20) 227x24 layout=HorizontalLayout
+MenuBar::btn Rectangle (40, 20) 81x24 role=Button label="Board"
+HorizontalLayout#3 HorizontalLayout (40, 20) 81x24 layout=HorizontalLayout
+Rectangle#4 Rectangle (46, 20) 13x24
+Icon#2 Icon (46, 26) 13x13 role=Image
+Text#1 Text (63, 20) 38x24 role=Text label="Board"
+Rectangle#5 Rectangle (105, 20) 10x24
+Icon#3 Icon (105, 27) 10x10 role=Image
+MenuBar::touch TouchArea (40, 20) 81x24
+MenuBar::btn Rectangle (123, 20) 64x24 role=Button label="ファイル"
+HorizontalLayout#4 HorizontalLayout (123, 20) 64x24 layout=HorizontalLayout
+Text#2 Text (129, 20) 52x24 role=Text label="ファイル"
+MenuBar::touch TouchArea (123, 20) 64x24
+MenuBar::btn Rectangle (189, 20) 38x24 role=Button label="追加"
+HorizontalLayout#5 HorizontalLayout (189, 20) 38x24 layout=HorizontalLayout
+Text#3 Text (195, 20) 26x24 role=Text label="追加"
+MenuBar::touch TouchArea (189, 20) 38x24
+MenuBar::btn Rectangle (229, 20) 38x24 role=Button label="表示"
+HorizontalLayout#6 HorizontalLayout (229, 20) 38x24 layout=HorizontalLayout
+Text#4 Text (235, 20) 26x24 role=Text label="表示"
+MenuBar::touch TouchArea (229, 20) 38x24
+MenuBar::fs FocusScope (40, 20) 227x24
+#1  (40, 20) 0x0
+BarEnd#1 BarEnd (16, 16) 400x32
+HorizontalLayout#7 HorizontalLayout (16, 16) 400x32 layout=HorizontalLayout
+PaneHost::maximize-btn InlineIconButton (332, 16) 24x24 role=Button label="Maximize pane"
+Rectangle#6 Rectangle (332, 16) 24x24
+InlineIconButton::glyph Icon (337, 21) 14x14 role=Image
+InlineIconButton::fs FocusScope (332, 16) 24x24
+InlineIconButton::touch TouchArea (332, 16) 24x24
+#2  (332, 16) 0x0
+PaneHost::detach-btn InlineIconButton (360, 16) 24x24 role=Button label="Detach pane"
+Rectangle#7 Rectangle (360, 16) 24x24
+InlineIconButton::glyph Icon (365, 21) 14x14 role=Image
+InlineIconButton::fs FocusScope (360, 16) 24x24
+InlineIconButton::touch TouchArea (360, 16) 24x24
+#3  (360, 16) 0x0
+PaneHost::close-leaf-btn InlineIconButton (388, 16) 24x24 role=Button label="Close pane"
+Rectangle#8 Rectangle (388, 16) 24x24
+InlineIconButton::glyph Icon (393, 21) 14x14 role=Image
+InlineIconButton::fs FocusScope (388, 16) 24x24
+InlineIconButton::touch TouchArea (388, 16) 24x24
+#4  (388, 16) 0x0
+Rectangle#9 Rectangle (16, 46) 400x2

@@ -1,0 +1,5 @@
+VerticalLayout#1 VerticalLayout (0, 0) 63.2x52 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 31.2x20 layout=HorizontalLayout
+Badge#1 Badge (16, 16) 31x20
+Badge::frame Rectangle (16, 16) 31x20
+Badge::label Text (16, 16) 31x20 role=Text label="OK"

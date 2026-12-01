@@ -1,13 +1,55 @@
 import { Tokens } from "@origiri/tokens.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 export component OptionSlider inherits Rectangle {
     in property <string> label;
     in property <float> minimum: 0;
     in property <float> maximum: 1;
     in-out property <float> value: 0;
+    out property <bool> has-focus: fs.has-focus;
     callback value-changed(float);
 
-    height: (root.label == "" ? 0px : 18px) + 24px;
+    // Keyboard: Left/Down and Right/Up move by a twentieth of the range.
+    property <float> key-step: (root.maximum - root.minimum) / 20;
+
+    accessible-role: slider;
+    accessible-label: root.label;
+    accessible-value: Math.round(root.value * 100) / 100;
+    accessible-value-minimum: root.minimum;
+    accessible-value-maximum: root.maximum;
+    accessible-value-step: root.key-step;
+    accessible-action-increment => { root.step-by(root.key-step); }
+    accessible-action-decrement => { root.step-by(-root.key-step); }
+    accessible-action-set-value(text) => {
+        if (text.is-float()) {
+            root.step-by(text.to-float() - root.value);
+        }
+    }
+
+    function step-by(delta: float) {
+        root.value = max(root.minimum, min(root.maximum, root.value + delta));
+        root.value-changed(root.value);
+    }
+
+    // Label row + the layout's spacing + track (the spacing was missing, so
+    // the track hung 4px below the widget).
+    height: (root.label == "" ? 0px : 18px + Tokens.spacing-small) + 24px;
+
+    fs := FocusScope {
+        width: 100%;
+        height: 100%;
+        key-pressed(event) => {
+            if (event.text == Key.LeftArrow || event.text == Key.DownArrow) {
+                root.step-by(-root.key-step);
+                return accept;
+            }
+            if (event.text == Key.RightArrow || event.text == Key.UpArrow) {
+                root.step-by(root.key-step);
+                return accept;
+            }
+            reject
+        }
+    }
 
     VerticalLayout {
         spacing: Tokens.spacing-small;
@@ -19,6 +61,7 @@ export component OptionSlider inherits Rectangle {
                 font-size: Tokens.font-size-small;
                 font-weight: 600;
                 horizontal-stretch: 1;
+                overflow: elide;
             }
 
             Text {
@@ -35,7 +78,7 @@ export component OptionSlider inherits Rectangle {
 
             // Background track
             Rectangle {
-                y: (parent.height - self.height) / 2;
+                y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                 height: 6px;
                 width: parent.width;
                 border-radius: 3px;
@@ -46,7 +89,7 @@ export component OptionSlider inherits Rectangle {
 
             // Filled active track from left edge to handle center
             Rectangle {
-                y: (parent.height - self.height) / 2;
+                y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                 height: 6px;
                 x: 0px;
                 width: handle.x + handle.width / 2;
@@ -60,9 +103,9 @@ export component OptionSlider inherits Rectangle {
                 height: slider-touch.pressed ? 20px : (slider-touch.has-hover ? 18px : 16px);
                 border-radius: self.height / 2;
                 background: slider-touch.pressed ? Tokens.accent-hover : white;
-                border-width: slider-touch.pressed ? 3px : (slider-touch.has-hover ? 2px : 1px);
+                border-width: slider-touch.pressed ? Tokens.border-width * 3 : (slider-touch.has-hover ? Tokens.border-width * 2 : Tokens.border-width);
                 border-color: slider-touch.pressed ? Tokens.accent : Tokens.border;
-                y: (parent.height - self.height) / 2;
+                y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                 x: (parent.width - self.width) * track.progress;
                 animate width {
                     duration: Tokens.anim-very-short * 1ms;
@@ -78,6 +121,11 @@ export component OptionSlider inherits Rectangle {
 
             slider-touch := TouchArea {
                 mouse-cursor: pointer;
+                pointer-event(event) => {
+                    if (event.kind == PointerEventKind.down) {
+                        fs.focus();
+                    }
+                }
                 moved => {
                     if (self.pressed && track.width > 0px) {
                         root.value = max(root.minimum, min(root.maximum, root.minimum + (self.mouse-x / track.width) * (root.maximum - root.minimum)));
@@ -92,5 +140,10 @@ export component OptionSlider inherits Rectangle {
                 }
             }
         }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: Tokens.corner-radius;
     }
 }

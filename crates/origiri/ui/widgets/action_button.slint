@@ -1,9 +1,14 @@
 import { Tokens } from "@origiri/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
+import { CornerBadge } from "@origiri/widgets/badge.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 // Slint port of origiri/qml/widgets/buttons/ActionButton.qml.
 // Extended action button with icon, title label, keyboard shortcut hint, and badge support.
-export component ActionButton inherits Rectangle {
+// No base type: outside a layout the button takes its preferred size, inside
+// one it can shrink (eliding its labels) -- a Rectangle base would instead
+// stretch to the parent when positioned freely.
+export component ActionButton {
     in property <image> icon;
     in property <bool> has-icon: root.icon.width > 0;
     in property <string> text: "";
@@ -15,29 +20,45 @@ export component ActionButton inherits Rectangle {
     in property <bool> destructive: false;
     callback clicked();
 
-    height: 32px;
-    width: layout.preferred-width + Tokens.spacing-medium * 2;
-    border-radius: Tokens.corner-radius;
-    border-width: Tokens.border-width;
-    border-color: !root.enabled ? Tokens.border-on-surface :
-        root.destructive ? (touch.has-hover ? Tokens.destructive-hover : Tokens.destructive) :
-        root.primary ? (touch.has-hover ? Tokens.accent-hover : Tokens.accent) :
-        root.active ? Tokens.accent :
-        (touch.has-hover ? Tokens.accent : Tokens.border-on-surface);
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-enabled: root.enabled;
+    accessible-action-default => { root.activate(); }
 
-    background: !root.enabled ? Tokens.surface :
-        root.destructive ? (touch.has-hover ? Tokens.destructive-hover : Tokens.destructive) :
-        root.primary ? (touch.has-hover ? Tokens.accent-hover : Tokens.accent) :
-        root.active ? Tokens.selected-on-surface :
-        (touch.has-hover ? Tokens.hover-on-surface : Tokens.surface);
-
-    animate background {
-        duration: Tokens.anim-very-short * 1ms;
-        easing: ease-out;
+    function activate() {
+        if (root.enabled) {
+            root.clicked();
+        }
     }
-    animate border-color {
-        duration: Tokens.anim-very-short * 1ms;
-        easing: ease-out;
+
+    height: 32px;
+    // Never wider than its content (buttons do not stretch to fill a row);
+    // narrower slots shrink it and elide.
+    max-width: layout.preferred-width;
+
+    frame := Rectangle {
+        border-radius: Tokens.corner-radius;
+        border-width: Tokens.border-width;
+        border-color: !root.enabled ? Tokens.border-on-surface :
+            root.destructive ? (touch.has-hover ? Tokens.destructive-hover : Tokens.destructive) :
+            root.primary ? (touch.has-hover ? Tokens.accent-hover : Tokens.accent) :
+            root.active ? Tokens.accent :
+            (touch.has-hover ? Tokens.accent : Tokens.border-on-surface);
+
+        background: !root.enabled ? Tokens.surface :
+            root.destructive ? (touch.has-hover ? Tokens.destructive-hover : Tokens.destructive) :
+            root.primary ? (touch.has-hover ? Tokens.accent-hover : Tokens.accent) :
+            root.active ? Tokens.selected-on-surface :
+            (touch.has-hover ? Tokens.hover-on-surface : Tokens.surface);
+
+        animate background {
+            duration: Tokens.anim-very-short * 1ms;
+            easing: ease-out;
+        }
+        animate border-color {
+            duration: Tokens.anim-very-short * 1ms;
+            easing: ease-out;
+        }
     }
 
     layout := HorizontalLayout {
@@ -46,12 +67,15 @@ export component ActionButton inherits Rectangle {
         spacing: Tokens.spacing-small;
         alignment: center;
 
-        if root.has-icon: Icon {
-            source: root.icon;
-            color: !root.enabled ? Tokens.text-disabled-on-surface : (root.destructive ? Tokens.text-on-destructive : root.primary ? Tokens.text-on-accent : (root.active ? Tokens.accent : Tokens.text-primary));
-            width: 16px;
-            height: 16px;
-            vertical-alignment: center;
+        if root.has-icon: VerticalLayout {
+            alignment: center;
+            Icon {
+                source: root.icon;
+                color: !root.enabled ? Tokens.text-disabled-on-surface : (root.destructive ? Tokens.text-on-destructive : root.primary ? Tokens.text-on-accent : (root.active ? Tokens.accent : Tokens.text-primary));
+                width: 16px;
+                height: 16px;
+                vertical-alignment: center;
+            }
         }
 
         if root.text != "": Text {
@@ -60,6 +84,7 @@ export component ActionButton inherits Rectangle {
             font-size: Tokens.font-size-normal;
             font-weight: (root.primary || root.active) ? 600 : 400;
             vertical-alignment: center;
+            overflow: elide;
         }
 
         if root.shortcut-text != "": Text {
@@ -67,28 +92,41 @@ export component ActionButton inherits Rectangle {
             color: !root.enabled ? Tokens.text-disabled-on-surface : (root.primary || root.destructive ? Tokens.text-on-accent : Tokens.text-secondary-on-surface);
             font-size: Tokens.font-size-small;
             vertical-alignment: center;
+            overflow: elide;
         }
+    }
 
-        if root.badge-text != "": Rectangle {
-            background: Tokens.accent;
-            border-radius: 6px;
-            height: 16px;
-            width: max(16px, badge-label.preferred-width + 6px);
-
-            badge-label := Text {
-                text: root.badge-text;
-                color: Tokens.text-on-accent;
-                font-size: 10px;
-                font-weight: 700;
-                horizontal-alignment: center;
-                vertical-alignment: center;
+    fs := FocusScope {
+        width: 100%;
+        height: 100%;
+        enabled: root.enabled;
+        key-pressed(event) => {
+            if (event.text == Key.Space || event.text == Key.Return) {
+                root.activate();
+                return accept;
             }
+            reject
         }
     }
 
     touch := TouchArea {
         enabled: root.enabled;
         mouse-cursor: root.enabled ? pointer : default;
+        pointer-event(event) => {
+            if (event.kind == PointerEventKind.down && root.enabled) {
+                fs.focus();
+            }
+        }
         clicked => { root.clicked(); }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: Tokens.corner-radius;
+    }
+
+    if root.badge-text != "": CornerBadge {
+        text: root.badge-text;
+        anchor-width: root.width;
     }
 }

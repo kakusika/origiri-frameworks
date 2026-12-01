@@ -1,0 +1,10 @@
+VerticalLayout#1 VerticalLayout (0, 0) 96x56 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 64x24 layout=HorizontalLayout
+Chip#1 Chip (16, 16) 64x24 role=Button label="Filter"
+Chip::frame Rectangle (16, 16) 64x24
+Chip::content HorizontalLayout (16, 16) 64x24 layout=HorizontalLayout
+Chip::label Text (32, 17) 32x22 role=Text label="Filter"
+Chip::fs FocusScope (16, 16) 64x24
+Chip::touch TouchArea (16, 16) 64x24
+#1  (16, 16) 0x0
+focus order: Chip::fs

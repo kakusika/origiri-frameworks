@@ -160,23 +160,32 @@ export component OrigiriPage inherits Rectangle {
                             spacing: Tokens.spacing-medium;
                             alignment: start;
 
-                            ActionButton {
-                                text: "Save File";
-                                shortcut-text: "Ctrl+S";
-                                primary: true;
-                                clicked => { root.status = "ActionButton: Save File clicked"; }
+                            VerticalLayout {
+                                alignment: center;
+                                ActionButton {
+                                    text: "Save File";
+                                    shortcut-text: "Ctrl+S";
+                                    primary: true;
+                                    clicked => { root.status = "ActionButton: Save File clicked"; }
+                                }
                             }
 
-                            ActionButton {
-                                text: "Notifications";
-                                badge-text: "3";
-                                clicked => { root.status = "ActionButton: Notifications clicked"; }
+                            VerticalLayout {
+                                alignment: center;
+                                ActionButton {
+                                    text: "Notifications";
+                                    badge-text: "3";
+                                    clicked => { root.status = "ActionButton: Notifications clicked"; }
+                                }
                             }
 
-                            ActionButton {
-                                text: "Delete Pane";
-                                destructive: true;
-                                clicked => { root.status = "ActionButton: Delete Pane clicked"; }
+                            VerticalLayout {
+                                alignment: center;
+                                ActionButton {
+                                    text: "Delete Pane";
+                                    destructive: true;
+                                    clicked => { root.status = "ActionButton: Delete Pane clicked"; }
+                                }
                             }
                         }
                     }
@@ -195,28 +204,40 @@ export component OrigiriPage inherits Rectangle {
                             spacing: Tokens.spacing-medium;
                             alignment: start;
 
-                            RoundButton {
-                                icon: TablerIcons.plus;
-                                primary: true;
-                                clicked => { root.status = "RoundButton: Add (+) clicked"; }
+                            VerticalLayout {
+                                alignment: center;
+                                RoundButton {
+                                    icon: TablerIcons.plus;
+                                    primary: true;
+                                    clicked => { root.status = "RoundButton: Add (+) clicked"; }
+                                }
                             }
 
-                            RoundButton {
-                                icon: TablerIcons.folder;
-                                clicked => { root.status = "RoundButton: Folder clicked"; }
+                            VerticalLayout {
+                                alignment: center;
+                                RoundButton {
+                                    icon: TablerIcons.folder;
+                                    clicked => { root.status = "RoundButton: Folder clicked"; }
+                                }
                             }
 
-                            RoundButton {
-                                icon: TablerIcons.maximize;
-                                active: true;
-                                clicked => { root.status = "RoundButton: Maximize clicked"; }
+                            VerticalLayout {
+                                alignment: center;
+                                RoundButton {
+                                    icon: TablerIcons.maximize;
+                                    active: true;
+                                    clicked => { root.status = "RoundButton: Maximize clicked"; }
+                                }
                             }
 
-                            ToggleButton {
-                                text: "Pin Header";
-                                checked <=> root.demo-toggle;
-                                toggled(c) => {
-                                    root.status = "ToggleButton: Pin Header = " + (c ? "true" : "false");
+                            VerticalLayout {
+                                alignment: center;
+                                ToggleButton {
+                                    text: "Pin Header";
+                                    checked <=> root.demo-toggle;
+                                    toggled(c) => {
+                                        root.status = "ToggleButton: Pin Header = " + (c ? "true" : "false");
+                                    }
                                 }
                             }
                         }
@@ -224,23 +245,29 @@ export component OrigiriPage inherits Rectangle {
                         HorizontalLayout {
                             spacing: Tokens.spacing-medium;
 
-                            DetailToggleButton {
+                            VerticalLayout {
+                                alignment: center;
                                 horizontal-stretch: 1;
-                                title: "Vulkan Hardware Acceleration";
-                                detail: "Use GPU pipeline for layout & rendering";
-                                checked <=> root.demo-detail-toggle;
-                                toggled(c) => {
-                                    root.status = "DetailToggleButton: Vulkan HW = " + (c ? "true" : "false");
+                                DetailToggleButton {
+                                    title: "Vulkan Hardware Acceleration";
+                                    detail: "Use GPU pipeline for layout & rendering";
+                                    checked <=> root.demo-detail-toggle;
+                                    toggled(c) => {
+                                        root.status = "DetailToggleButton: Vulkan HW = " + (c ? "true" : "false");
+                                    }
                                 }
                             }
 
-                            DetailToggleButton {
+                            VerticalLayout {
+                                alignment: center;
                                 horizontal-stretch: 1;
-                                title: "Real-time File Watcher";
-                                detail: "Auto-sync directory changes from disk";
-                                checked: true;
-                                toggled(c) => {
-                                    root.status = "DetailToggleButton: Watcher = " + (c ? "true" : "false");
+                                DetailToggleButton {
+                                    title: "Real-time File Watcher";
+                                    detail: "Auto-sync directory changes from disk";
+                                    checked: true;
+                                    toggled(c) => {
+                                        root.status = "DetailToggleButton: Watcher = " + (c ? "true" : "false");
+                                    }
                                 }
                             }
                         }
@@ -296,22 +323,28 @@ export component OrigiriPage inherits Rectangle {
                             spacing: Tokens.spacing-large;
                             alignment: start;
 
-                            ValueSlider {
-                                label: "Strength";
-                                width: 200px;
-                                value: 0.5;
-                                value-changed(v) => { root.status = "ValueSlider: strength = " + v; }
+                            VerticalLayout {
+                                alignment: center;
+                                ValueSlider {
+                                    label: "Strength";
+                                    width: 200px;
+                                    value: 0.5;
+                                    value-changed(v) => { root.status = "ValueSlider: strength = " + v; }
+                                }
                             }
 
-                            ValueSlider {
-                                label: "Size";
-                                width: 200px;
-                                value: 24;
-                                minimum: 1;
-                                maximum: 100;
-                                step: 1;
-                                decimals: 0;
-                                value-changed(v) => { root.status = "ValueSlider: size = " + v; }
+                            VerticalLayout {
+                                alignment: center;
+                                ValueSlider {
+                                    label: "Size";
+                                    width: 200px;
+                                    value: 24;
+                                    minimum: 1;
+                                    maximum: 100;
+                                    step: 1;
+                                    decimals: 0;
+                                    value-changed(v) => { root.status = "ValueSlider: size = " + v; }
+                                }
                             }
                         }
                     }
@@ -330,12 +363,15 @@ export component OrigiriPage inherits Rectangle {
                             spacing: Tokens.spacing-large;
                             alignment: start;
 
-                            SearchField {
-                                width: 260px;
-                                placeholder-text: "Search components...";
-                                accepted(q) => { root.status = "SearchField: accepted(" + q + ")"; }
-                                edited(q) => { root.status = "SearchField: edited(" + q + ")"; }
-                                cleared => { root.status = "SearchField: cleared"; }
+                            VerticalLayout {
+                                alignment: center;
+                                SearchField {
+                                    width: 260px;
+                                    placeholder-text: "Search components...";
+                                    accepted(q) => { root.status = "SearchField: accepted(" + q + ")"; }
+                                    edited(q) => { root.status = "SearchField: edited(" + q + ")"; }
+                                    cleared => { root.status = "SearchField: cleared"; }
+                                }
                             }
                         }
                     }
@@ -401,28 +437,34 @@ export component OrigiriPage inherits Rectangle {
                             spacing: Tokens.spacing-large;
                             alignment: start;
 
-                            NumberInput {
-                                label: "Size";
-                                value: root.demo-number;
-                                minimum: 8;
-                                maximum: 72;
-                                step: 2;
-                                suffix: "px";
-                                value-changed(v) => {
-                                    root.demo-number = v;
-                                    root.status = "NumberInput: value = " + v + "px";
+                            VerticalLayout {
+                                alignment: center;
+                                NumberInput {
+                                    label: "Size";
+                                    value: root.demo-number;
+                                    minimum: 8;
+                                    maximum: 72;
+                                    step: 2;
+                                    suffix: "px";
+                                    value-changed(v) => {
+                                        root.demo-number = v;
+                                        root.status = "NumberInput: value = " + v + "px";
+                                    }
                                 }
                             }
 
-                            NumberInput {
-                                label: "Ratio";
-                                value: 1.5;
-                                minimum: 0.1;
-                                maximum: 5.0;
-                                step: 0.1;
-                                decimals: 1;
-                                value-changed(v) => {
-                                    root.status = "NumberInput: ratio = " + v;
+                            VerticalLayout {
+                                alignment: center;
+                                NumberInput {
+                                    label: "Ratio";
+                                    value: 1.5;
+                                    minimum: 0.1;
+                                    maximum: 5.0;
+                                    step: 0.1;
+                                    decimals: 1;
+                                    value-changed(v) => {
+                                        root.status = "NumberInput: ratio = " + v;
+                                    }
                                 }
                             }
                         }
@@ -459,25 +501,31 @@ export component OrigiriPage inherits Rectangle {
                             spacing: Tokens.spacing-medium;
                             alignment: start;
 
-                            open-color-btn := AppButton {
-                                text: "Open color picker";
-                                clicked => { picker2.show(); }
+                            VerticalLayout {
+                                alignment: center;
+                                open-color-btn := AppButton {
+                                    text: "Open color picker";
+                                    clicked => { picker2.show(); }
+                                }
+
+                                picker2 := ColorPickerPopup {
+                                    x: 0px;
+                                    y: open-color-btn.height;
+                                    selected-color <=> root.demo-color;
+                                    color-accepted(c) => { root.status = "ColorPickerPopup: accepted"; }
+                                }
                             }
 
-                            Rectangle {
-                                width: 30px;
-                                height: 30px;
-                                border-radius: Tokens.corner-radius;
-                                background: root.demo-color;
-                                border-width: Tokens.border-width;
-                                border-color: Tokens.border;
-                            }
-
-                            picker2 := ColorPickerPopup {
-                                x: open-color-btn.x;
-                                y: open-color-btn.y + open-color-btn.height;
-                                selected-color <=> root.demo-color;
-                                color-accepted(c) => { root.status = "ColorPickerPopup: accepted"; }
+                            VerticalLayout {
+                                alignment: center;
+                                Rectangle {
+                                    width: 30px;
+                                    height: 30px;
+                                    border-radius: Tokens.corner-radius;
+                                    background: root.demo-color;
+                                    border-width: Tokens.border-width;
+                                    border-color: Tokens.border;
+                                }
                             }
                         }
                     }
@@ -567,17 +615,20 @@ export component OrigiriPage inherits Rectangle {
 
                         HorizontalLayout {
                             spacing: Tokens.spacing-medium;
-                            open-picker-btn := AppButton {
-                                text: "Open ViewTypePicker";
-                                clicked => { picker.show(); }
-                            }
+                            VerticalLayout {
+                                alignment: center;
+                                open-picker-btn := AppButton {
+                                    text: "Open ViewTypePicker";
+                                    clicked => { picker.show(); }
+                                }
 
-                            picker := ViewTypePicker {
-                                x: open-picker-btn.x;
-                                y: open-picker-btn.y + open-picker-btn.height;
-                                rows: root.demo-picker-rows;
-                                picked(vt, label) => {
-                                    root.status = "ViewTypePicker: picked " + label + " (" + vt + ")";
+                                picker := ViewTypePicker {
+                                    x: 0px;
+                                    y: open-picker-btn.height;
+                                    rows: root.demo-picker-rows;
+                                    picked(vt, label) => {
+                                        root.status = "ViewTypePicker: picked " + label + " (" + vt + ")";
+                                    }
                                 }
                             }
                         }
@@ -610,14 +661,16 @@ export component OrigiriPage inherits Rectangle {
                             spacing: Tokens.spacing-medium;
                             alignment: start;
 
-                            open-menu-btn := AppButton {
-                                text: "Open ThemedMenu";
-                                clicked => { menu.show(); }
-                            }
+                            VerticalLayout {
+                                alignment: center;
+                                open-menu-btn := AppButton {
+                                    text: "Open ThemedMenu";
+                                    clicked => { menu.show(); }
+                                }
 
-                            menu := ThemedMenu {
-                                x: open-menu-btn.x;
-                                y: open-menu-btn.y + open-menu-btn.height;
+                                menu := ThemedMenu {
+                                    x: 0px;
+                                    y: open-menu-btn.height;
                                 items: [
                                     {
                                         kind: "item",
@@ -670,52 +723,62 @@ export component OrigiriPage inherits Rectangle {
                                 ];
                                 triggered(i) => { root.status = "ThemedMenu: triggered(" + i + ")"; }
                                 submenu-triggered(i, j) => { root.status = "ThemedMenu: submenu-triggered(" + i + ", " + j + ")"; }
-                            }
-
-                            open-modal-btn := AppButton {
-                                text: "Open ModalDialog";
-                                clicked => { modal.show(); }
-                            }
-
-                            modal := ModalDialog {
-                                x: open-modal-btn.x;
-                                y: open-modal-btn.y + open-modal-btn.height;
-                                title: "Base ModalDialog";
-                                Text {
-                                    text: "Arbitrary @children content goes here.";
-                                    color: Tokens.text-secondary;
                                 }
                             }
 
-                            open-confirm-btn := AppButton {
-                                text: "Open ConfirmDialog";
-                                clicked => { confirm.show(); }
+                            VerticalLayout {
+                                alignment: center;
+                                open-modal-btn := AppButton {
+                                    text: "Open ModalDialog";
+                                    clicked => { modal.show(); }
+                                }
+
+                                modal := ModalDialog {
+                                    x: 0px;
+                                    y: open-modal-btn.height;
+                                    title: "Base ModalDialog";
+                                    Text {
+                                        text: "Arbitrary @children content goes here.";
+                                        color: Tokens.text-secondary;
+                                    }
+                                }
                             }
 
-                            confirm := ConfirmDialog {
-                                x: open-confirm-btn.x;
-                                y: open-confirm-btn.y + open-confirm-btn.height;
-                                title: "Delete this pane?";
-                                message: "This cannot be undone.";
-                                is-destructive: true;
-                                confirmed => { root.status = "ConfirmDialog: confirmed"; }
-                                cancelled => { root.status = "ConfirmDialog: cancelled"; }
+                            VerticalLayout {
+                                alignment: center;
+                                open-confirm-btn := AppButton {
+                                    text: "Open ConfirmDialog";
+                                    clicked => { confirm.show(); }
+                                }
+
+                                confirm := ConfirmDialog {
+                                    x: 0px;
+                                    y: open-confirm-btn.height;
+                                    title: "Delete this pane?";
+                                    message: "This cannot be undone.";
+                                    is-destructive: true;
+                                    confirmed => { root.status = "ConfirmDialog: confirmed"; }
+                                    cancelled => { root.status = "ConfirmDialog: cancelled"; }
+                                }
                             }
 
-                            open-prompt-btn := AppButton {
-                                text: "Open PromptDialog";
-                                clicked => { prompt.show(); }
-                            }
+                            VerticalLayout {
+                                alignment: center;
+                                open-prompt-btn := AppButton {
+                                    text: "Open PromptDialog";
+                                    clicked => { prompt.show(); }
+                                }
 
-                            prompt := PromptDialog {
-                                x: open-prompt-btn.x;
-                                y: open-prompt-btn.y + open-prompt-btn.height;
-                                title: "Rename Item";
-                                message: "Enter a new name for the item:";
-                                placeholder-text: "New name...";
-                                value: "My Item";
-                                confirmed(v) => { root.status = "PromptDialog: confirmed(" + v + ")"; }
-                                cancelled => { root.status = "PromptDialog: cancelled"; }
+                                prompt := PromptDialog {
+                                    x: 0px;
+                                    y: open-prompt-btn.height;
+                                    title: "Rename Item";
+                                    message: "Enter a new name for the item:";
+                                    placeholder-text: "New name...";
+                                    value: "My Item";
+                                    confirmed(v) => { root.status = "PromptDialog: confirmed(" + v + ")"; }
+                                    cancelled => { root.status = "PromptDialog: cancelled"; }
+                                }
                             }
                         }
                     }
@@ -756,29 +819,44 @@ export component OrigiriPage inherits Rectangle {
                         // (ErrorBus/ToastBus equivalent), not the widget directly.
                         HorizontalLayout {
                             spacing: Tokens.spacing-medium;
-                            AppButton {
-                                text: "Info";
-                                clicked => { Notifications.info("Something happened"); }
+                            VerticalLayout {
+                                alignment: center;
+                                AppButton {
+                                    text: "Info";
+                                    clicked => { Notifications.info("Something happened"); }
+                                }
                             }
 
-                            AppButton {
-                                text: "Success";
-                                clicked => { Notifications.success("Saved successfully"); }
+                            VerticalLayout {
+                                alignment: center;
+                                AppButton {
+                                    text: "Success";
+                                    clicked => { Notifications.success("Saved successfully"); }
+                                }
                             }
 
-                            AppButton {
-                                text: "Warning";
-                                clicked => { Notifications.warning("Disk almost full"); }
+                            VerticalLayout {
+                                alignment: center;
+                                AppButton {
+                                    text: "Warning";
+                                    clicked => { Notifications.warning("Disk almost full"); }
+                                }
                             }
 
-                            AppButton {
-                                text: "Failure";
-                                clicked => { Notifications.failure("Something went wrong"); }
+                            VerticalLayout {
+                                alignment: center;
+                                AppButton {
+                                    text: "Failure";
+                                    clicked => { Notifications.failure("Something went wrong"); }
+                                }
                             }
 
-                            AppButton {
-                                text: "Report error";
-                                clicked => { Notifications.report-error("Could not read the vault"); }
+                            VerticalLayout {
+                                alignment: center;
+                                AppButton {
+                                    text: "Report error";
+                                    clicked => { Notifications.report-error("Could not read the vault"); }
+                                }
                             }
                         }
 

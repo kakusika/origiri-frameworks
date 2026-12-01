@@ -24,7 +24,22 @@ docs-check:
 gallery-snapshots out_dir="/tmp/origiri-gallery-snapshots":
     cargo run -p origiri-gallery -- --snapshot {{out_dir}}
 
+# Update golden VRT snapshots (gallery tabs and hyohon specimens).
+update-snapshots:
+    ORIGIRI_UPDATE_SNAPSHOTS=1 cargo test -p origiri-gallery --test ui_hygiene golden_snapshots_match
+    HYOHON_UPDATE=1 cargo test -p origiri-gallery --test hyohon
+
+# Run the hyohon specimen suite; `filter` limits it to matching specimen names.
+specimens filter="":
+    HYOHON_FILTER={{filter}} cargo test -p origiri-gallery --test hyohon
+
+# Accept the current hyohon findings into origiri-gallery/tests/hyohon.baseline.
+update-specimen-baseline:
+    HYOHON_UPDATE_BASELINE=1 cargo test -p origiri-gallery --test hyohon
+
 # Run UI hygiene lint/layout tests and workspace typecheck.
 ui-check:
-    cargo test -p origiri-gallery --test ui_hygiene
+    cargo test -p origiri-gallery --test lint --test ui_hygiene
+    cargo test -p origiri-gallery --test hyohon
+    cargo test -p origiri-hyohon -p origiri-hyohon-lint
     cargo check --workspace

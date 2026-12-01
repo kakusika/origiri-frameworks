@@ -1,0 +1,18 @@
+VerticalLayout#1 VerticalLayout (0, 0) 240x104 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 208x72 layout=HorizontalLayout
+SideTitleBar#1 SideTitleBar (16, 16) 38x72
+VerticalSeparator#1 VerticalSeparator (53, 16) 1x72
+Rectangle#1 Rectangle (20, 20) 30x30 role=Button label="File"
+Icon#1 Icon (25, 25) 20x20 role=Image
+Rectangle#2 Rectangle (20, 54) 30x30 role=Button label="Search"
+Icon#2 Icon (25, 59) 20x20 role=Image
+SideTitleBar::bar-touch TouchArea (16, 16) 38x72
+#1  (58, 22) 0x0
+Rectangle#3 Rectangle (58, 22) 54x26
+SideTitleBar::label Text (74, 26) 22x18 role=Text label="File"
+#2  (58, 56) 0x0
+Rectangle#4 Rectangle (58, 56) 74x26
+SideTitleBar::label Text (74, 60) 42x18 role=Text label="Search"
+SideTitleBar::fs FocusScope (16, 16) 38x72
+#3  (16, 16) 0x0
+Rectangle#5 Rectangle (54, 16) 170x72

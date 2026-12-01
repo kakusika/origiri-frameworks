@@ -1,0 +1,30 @@
+// Specimens for SearchField (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { SearchField } from "@origiri/widgets/search_field.slint";
+
+export { Tokens }
+
+export component SearchFieldSpecimen inherits Window {
+    in property <string> text;
+    in property <string> placeholder-text: "Search...";
+    in property <bool> enabled: true;
+
+    preferred-width: 280px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        SearchField {
+            text: root.text;
+            placeholder-text: root.placeholder-text;
+            enabled: root.enabled;
+        }
+    }
+}
+
+export component SearchFieldFilled inherits SearchFieldSpecimen {
+    text: "pane layout";
+}

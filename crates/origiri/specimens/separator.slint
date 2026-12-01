@@ -1,0 +1,18 @@
+// Specimens for Separator (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { Separator } from "@origiri/widgets/separator.slint";
+
+export { Tokens }
+
+export component SeparatorSpecimen inherits Window {
+    preferred-width: 200px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        Separator { }
+    }
+}

@@ -1,10 +1,23 @@
 import { Tokens } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 export component DropdownButton inherits Rectangle {
     in property <string> text;
     in property <[string]> options: [];
     callback selected(int);
+
+    accessible-role: combobox;
+    accessible-label: root.text;
+    accessible-expandable: true;
+    accessible-action-default => { root.open(); }
+
+    function open() {
+        if (true) {
+            popup.show();
+        }
+    }
+
 
     height: 30px;
     width: 200px;
@@ -28,6 +41,7 @@ export component DropdownButton inherits Rectangle {
             font-size: Tokens.font-size-normal;
             vertical-alignment: center;
             horizontal-stretch: 1;
+            overflow: elide;
         }
 
         Rectangle {
@@ -35,7 +49,7 @@ export component DropdownButton inherits Rectangle {
             height: 100%;
 
             Icon {
-                y: (parent.height - self.height) / 2;
+                y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                 source: TablerIcons.chevron-down;
                 color: Tokens.text-secondary-on-surface;
                 width: 14px;
@@ -45,8 +59,13 @@ export component DropdownButton inherits Rectangle {
     }
 
     area := TouchArea {
+        pointer-event(event) => {
+            if (event.kind == PointerEventKind.down && true) {
+                fs.focus();
+            }
+        }
         mouse-cursor: pointer;
-        clicked => { popup.show(); }
+        clicked => { root.open(); }
     }
 
     popup := PopupWindow {
@@ -77,6 +96,9 @@ export component DropdownButton inherits Rectangle {
                         font-size: Tokens.font-size-normal;
                         vertical-alignment: center;
                         x: Tokens.spacing-medium;
+                        width: parent.width - Tokens.spacing-medium * 2;
+                        height: 100%;
+                        overflow: elide;
                     }
 
                     itemArea := TouchArea {
@@ -86,5 +108,21 @@ export component DropdownButton inherits Rectangle {
                 }
             }
         }
+    }
+
+    fs := FocusScope {
+        enabled: true;
+        key-pressed(event) => {
+            if (event.text == Key.Space || event.text == Key.Return || event.text == Key.DownArrow) {
+                root.open();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: root.border-radius;
     }
 }

@@ -1,0 +1,28 @@
+VerticalLayout#1 VerticalLayout (0, 0) 320x272 layout=VerticalLayout
+Rectangle#1 Rectangle (0, 16) 320x204
+VerticalLayout#2 VerticalLayout (0, 16) 320x204 layout=VerticalLayout
+Text#1 Text (16, 32) 288x24 role=Text label="New folder"
+VerticalLayout#3 VerticalLayout (16, 72) 288x132 layout=VerticalLayout
+Text#2 Text (16, 72) 288x21 role=Text label="Name the new folder"
+Rectangle#2 Rectangle (16, 109) 288x32
+PromptDialog::field-touch TouchArea (16, 109) 288x32
+HorizontalLayout#1 HorizontalLayout (16, 109) 288x32 layout=HorizontalLayout
+PromptDialog::text-field TextInput (24, 109) 272x32 role=TextInput label="Folder name" focused
+Rectangle#3 Rectangle (16, 157) 288x1
+HorizontalLayout#2 HorizontalLayout (16, 174) 288x30 layout=HorizontalLayout
+VerticalLayout#4 VerticalLayout (164, 174) 72x30 layout=VerticalLayout
+AppButton#1 AppButton (164, 174) 72x30 role=Button label="Cancel"
+AppButton::frame Rectangle (164, 174) 72x30
+AppButton::label Text (164, 174) 72x30 role=Text label="Cancel"
+AppButton::area TouchArea (164, 174) 72x30
+AppButton::fs FocusScope (164, 174) 72x30
+#1  (164, 174) 0x0
+VerticalLayout#5 VerticalLayout (240, 174) 64x30 layout=VerticalLayout
+AppButton#2 AppButton (240, 174) 64x30 role=Button label="OK"
+AppButton::frame Rectangle (240, 174) 64x30
+AppButton::label Text (240, 174) 64x30 role=Text label="OK"
+AppButton::area TouchArea (240, 174) 64x30
+AppButton::fs FocusScope (240, 174) 64x30
+#2  (240, 174) 0x0
+Rectangle#4 Rectangle (16, 16) 288x240
+PromptDialogSpecimen::dialog PromptDialog (0, 16) 320x204

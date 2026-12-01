@@ -1,0 +1,31 @@
+// Specimens for IconStack (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { TablerIcons } from "@origiri-icons/icons.slint";
+import { IconStack } from "@origiri/widgets/icon_stack.slint";
+
+export { Tokens }
+
+export component IconStackSpecimen inherits Window {
+    in property <bool> vertical;
+
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+
+            IconStack {
+                icons: [TablerIcons.file, TablerIcons.folder, TablerIcons.plus];
+                vertical: root.vertical;
+            }
+        }
+    }
+}
+
+export component IconStackVertical inherits IconStackSpecimen {
+    vertical: true;
+}

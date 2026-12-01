@@ -1,0 +1,37 @@
+VerticalLayout#1 VerticalLayout (0, 0) 480x64 layout=VerticalLayout
+Bar#1 Bar (16, 16) 448x32
+BarStart#1 BarStart (16, 16) 448x32
+HorizontalLayout#1 HorizontalLayout (16, 16) 448x32 layout=HorizontalLayout
+VerticalLayout#2 VerticalLayout (20, 16) 30x32 layout=VerticalLayout
+HamburgerButton#1 HamburgerButton (20, 17) 30x30
+IconButton#1 IconButton (20, 17) 30x30 role=Button label="Open menu"
+#1  (27, 24) 16x16
+Icon#1 Icon (27, 24) 16x16 role=Image
+IconButton::touch TouchArea (20, 17) 30x30
+IconButton::fs FocusScope (20, 17) 30x30 focused
+#2  (20, 17) 0x0
+FocusRing#1 FocusRing (20, 17) 30x30
+VerticalLayout#3 VerticalLayout (54, 16) 6x32 layout=VerticalLayout
+DragHandle#1 DragHandle (54, 27) 6x10
+Rectangle#1 Rectangle (54, 27) 2x2
+Rectangle#2 Rectangle (58, 27) 2x2
+Rectangle#3 Rectangle (54, 31) 2x2
+Rectangle#4 Rectangle (58, 31) 2x2
+Rectangle#5 Rectangle (54, 35) 2x2
+Rectangle#6 Rectangle (58, 35) 2x2
+VerticalLayout#4 VerticalLayout (64, 16) 10x32 layout=VerticalLayout
+DragHandle#2 DragHandle (64, 29) 10x6
+Rectangle#7 Rectangle (64, 29) 2x2
+Rectangle#8 Rectangle (68, 29) 2x2
+Rectangle#9 Rectangle (72, 29) 2x2
+Rectangle#10 Rectangle (64, 33) 2x2
+Rectangle#11 Rectangle (68, 33) 2x2
+Rectangle#12 Rectangle (72, 33) 2x2
+VerticalLayout#5 VerticalLayout (78, 16) 50x32 layout=VerticalLayout
+IconStack#1 IconStack (78, 24) 50x16
+Icon#2 Icon (78, 24) 16x16 role=Image
+Icon#3 Icon (95, 24) 16x16 role=Image
+Icon#4 Icon (112, 24) 16x16 role=Image
+BarCenter#1 BarCenter (16, 16) 448x32
+HorizontalLayout#2 HorizontalLayout (16, 16) 448x32 layout=HorizontalLayout
+Text#1 Text (196.5, 16) 87x32 role=Text label="Centered Title"

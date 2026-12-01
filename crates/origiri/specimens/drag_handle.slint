@@ -1,0 +1,29 @@
+// Specimens for DragHandle (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { DragHandle } from "@origiri/widgets/drag_handle.slint";
+
+export { Tokens }
+
+export component DragHandleSpecimen inherits Window {
+    in property <bool> horizontal;
+
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+
+            DragHandle {
+                horizontal: root.horizontal;
+            }
+        }
+    }
+}
+
+export component DragHandleHorizontal inherits DragHandleSpecimen {
+    horizontal: true;
+}

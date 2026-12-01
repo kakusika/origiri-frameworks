@@ -21,6 +21,11 @@ serde_json = { workspace = true }
 slint = { workspace = true, features = ["renderer-software"] }
 wgpu = { workspace = true }
 
+[dev-dependencies]
+origiri-build = { workspace = true }
+origiri-hyohon = { workspace = true }
+origiri-hyohon-lint = { workspace = true }
+
 [build-dependencies]
 origiri-build = { workspace = true }
 

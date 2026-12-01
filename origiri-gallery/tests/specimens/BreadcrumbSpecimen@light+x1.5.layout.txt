@@ -1,0 +1,28 @@
+VerticalLayout#1 VerticalLayout (0, 0) 360x66 layout=VerticalLayout
+Breadcrumb#1 Breadcrumb (16, 16) 328x34 role=List
+#1  (16, 16) 328x34
+Flickable#1 Flickable (16, 16) 328x34
+#2  (16, 16) 328x34
+Breadcrumb::layout HorizontalLayout (16, 16) 328x34 layout=HorizontalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 61x34 layout=HorizontalLayout
+VerticalLayout#2 VerticalLayout (16, 16) 51x34 layout=VerticalLayout
+Breadcrumb::crumb-drop DropArea (16, 20) 51x26
+Rectangle#1 Rectangle (16, 20) 51x26 role=Button label="vault"
+Breadcrumb::seg-touch TouchArea (16, 20) 51x26
+Breadcrumb::label Text (16, 20) 51x26 role=Text label="vault"
+Text#1 Text (69, 16) 8x34 role=Text label="/"
+HorizontalLayout#2 HorizontalLayout (79, 16) 83x34 layout=HorizontalLayout
+VerticalLayout#3 VerticalLayout (79, 16) 73x34 layout=VerticalLayout
+Breadcrumb::crumb-drop DropArea (79, 20) 73x26
+Rectangle#2 Rectangle (79, 20) 73x26 role=Button label="Projects"
+Breadcrumb::seg-touch TouchArea (79, 20) 73x26
+Breadcrumb::label Text (79, 20) 73x26 role=Text label="Projects"
+Text#2 Text (154, 16) 8x34 role=Text label="/"
+HorizontalLayout#3 HorizontalLayout (164, 16) 62x34 layout=HorizontalLayout
+VerticalLayout#4 VerticalLayout (164, 16) 62x34 layout=VerticalLayout
+Breadcrumb::crumb-drop DropArea (164, 20) 62x26
+Rectangle#3 Rectangle (164, 20) 62x26 role=Button label="cettila"
+Breadcrumb::seg-touch TouchArea (164, 20) 62x26
+Breadcrumb::label Text (164, 20) 62x26 role=Text label="cettila"
+Breadcrumb::fs FocusScope (16, 16) 328x34
+#3  (16, 16) 0x0

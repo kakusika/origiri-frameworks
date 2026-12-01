@@ -10,9 +10,6 @@
 /// pushes fields (desktop's `Tokens` global has no system/custom switch
 /// to flip), this one also owns the switch so a caller can't push colors
 /// and forget to flip it, leaving the UI silently still on OS colors.
-/// `warning` has no `origiri-theme` equivalent (its own `destructive`/
-/// `success` are fixed constants too) and is deliberately left out --
-/// `Colors.warning` always reads from `SystemColors`, never themed.
 ///
 /// Expands at the call site:
 ///
@@ -31,6 +28,7 @@ macro_rules! push_mobile_color_tokens {
         let c = &$colors;
         tokens.set_danger($color(c.destructive));
         tokens.set_success($color(c.success));
+        tokens.set_warning($color(c.warning));
         tokens.set_separator($color(c.on_background.divider));
         tokens.set_muted($color(c.on_background.text_secondary));
         tokens.set_page_background($color(c.background));

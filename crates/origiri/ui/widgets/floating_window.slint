@@ -1,6 +1,7 @@
 import { Tokens } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { ResizeEdges } from "resize_edges.slint";
+import { InlineIconButton } from "@origiri/impl/inline_icon_button.slint";
 
 // Slint port of origiri/qml/floating/FloatingWindow.qml.
 // Draggable, 8-way resizable, minimizable floating virtual window widget.
@@ -66,7 +67,7 @@ export component FloatingWindow inherits Rectangle {
 
     background: Tokens.surface-raised;
     border-radius: root.is-maximized ? 0px : Tokens.corner-radius + 2px;
-    border-width: root.active ? 2px : Tokens.border-width;
+    border-width: root.active ? Tokens.border-width * 2 : Tokens.border-width;
     border-color: root.active ? Tokens.accent : Tokens.border-on-raised;
     clip: true;
 
@@ -84,20 +85,24 @@ export component FloatingWindow inherits Rectangle {
                 spacing: Tokens.spacing-small;
 
                 // Window Icon / Indicator
-                Rectangle {
-                    y: (parent.height - self.height) / 2;
-                    width: 16px;
-                    height: 16px;
-                    border-radius: 3px;
-                    background: Tokens.accent;
+                VerticalLayout {
+                    alignment: center;
+                    Rectangle {
+                        width: 16px;
+                        height: 16px;
+                        border-radius: 3px;
+                        background: Tokens.accent;
 
-                    Text {
-                        text: "W";
-                        color: Tokens.text-on-accent;
-                        font-size: 9px;
-                        font-weight: 800;
-                        horizontal-alignment: center;
-                        vertical-alignment: center;
+                        Text {
+                            width: 100%;
+                            height: 100%;
+                            text: "W";
+                            color: Tokens.text-on-accent;
+                            font-size: 9px;
+                            font-weight: 800;
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
+                        }
                     }
                 }
 
@@ -117,44 +122,24 @@ export component FloatingWindow inherits Rectangle {
                     spacing: Tokens.spacing-small / 2;
                     alignment: center;
 
-                    min-btn := Rectangle {
-                        width: 24px;
-                        height: 24px;
-                        border-radius: 4px;
-                        background: min-touch.has-hover ? Tokens.hover-on-surface : transparent;
-
-                        Text {
-                            text: root.is-minimized ? "□" : "—";
-                            font-size: 11px;
-                            color: Tokens.text-secondary-on-surface;
-                            horizontal-alignment: center;
-                            vertical-alignment: center;
-                        }
-
-                        min-touch := TouchArea {
-                            mouse-cursor: pointer;
+                    VerticalLayout {
+                        alignment: center;
+                        min-btn := InlineIconButton {
+                            icon: root.is-minimized ? TablerIcons.square : TablerIcons.minus;
+                            hover-background: Tokens.hover-on-surface;
+                            accessible-label: root.is-minimized ? "Restore" : "Minimize";
                             clicked => {
                                 root.is-minimized = !root.is-minimized;
                             }
                         }
                     }
 
-                    max-btn := Rectangle {
-                        width: 24px;
-                        height: 24px;
-                        border-radius: 4px;
-                        background: max-touch.has-hover ? Tokens.hover-on-surface : transparent;
-
-                        Text {
-                            text: root.is-maximized ? "❐" : "▢";
-                            font-size: 11px;
-                            color: Tokens.text-secondary-on-surface;
-                            horizontal-alignment: center;
-                            vertical-alignment: center;
-                        }
-
-                        max-touch := TouchArea {
-                            mouse-cursor: pointer;
+                    VerticalLayout {
+                        alignment: center;
+                        max-btn := InlineIconButton {
+                            icon: root.is-maximized ? TablerIcons.minimize : TablerIcons.maximize;
+                            hover-background: Tokens.hover-on-surface;
+                            accessible-label: root.is-maximized ? "Restore size" : "Maximize";
                             clicked => {
                                 if (!root.is-maximized) {
                                     root.normal-x = root.window-x;
@@ -169,26 +154,18 @@ export component FloatingWindow inherits Rectangle {
                                     root.window-height = root.normal-h;
                                     root.is-maximized = false;
                                 }
+
                             }
                         }
                     }
 
-                    close-btn := Rectangle {
-                        width: 24px;
-                        height: 24px;
-                        border-radius: 4px;
-                        background: close-touch.has-hover ? Tokens.destructive : transparent;
-
-                        Text {
-                            text: "✕";
-                            font-size: 11px;
-                            color: close-touch.has-hover ? Tokens.text-on-destructive : Tokens.text-secondary-on-surface;
-                            horizontal-alignment: center;
-                            vertical-alignment: center;
-                        }
-
-                        close-touch := TouchArea {
-                            mouse-cursor: pointer;
+                    VerticalLayout {
+                        alignment: center;
+                        close-btn := InlineIconButton {
+                            icon: TablerIcons.x;
+                            icon-hover-color: Tokens.text-on-destructive;
+                            hover-background: Tokens.destructive;
+                            accessible-label: "Close window";
                             clicked => {
                                 root.is-open = false;
                                 root.closed();

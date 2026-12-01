@@ -1,5 +1,6 @@
 import { Tokens } from "@origiri/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 export struct ButtonGroupItem {
     id: string,
@@ -13,6 +14,16 @@ export component ButtonGroup inherits Rectangle {
     in-out property <int> selected-index: 0;
     in property <bool> enabled: true;
     callback selected(int, string);
+
+    accessible-role: radio-group;
+
+    function select(index: int) {
+        if (root.enabled && index >= 0 && index < root.items.length) {
+            root.selected-index = index;
+            root.selected(index, root.items[index].id);
+        }
+    }
+
 
     height: 32px;
     property <length> btn-width: 80px;
@@ -43,8 +54,14 @@ export component ButtonGroup inherits Rectangle {
         spacing: 0px;
 
         for item[i] in root.items: Rectangle {
+            accessible-role: radio-button;
+            accessible-label: item.text;
+            accessible-item-selectable: true;
+            accessible-item-selected: i == root.selected-index;
+            accessible-item-index: i;
+            accessible-item-count: root.items.length;
+            accessible-action-default => { root.select(i); }
             width: root.btn-width;
-            height: parent.height;
             border-radius: Tokens.corner-radius;
             background: (i != root.selected-index && item-touch.has-hover) ? Tokens.hover-on-raised : transparent;
             animate background { duration: Tokens.anim-very-short * 1ms; }
@@ -72,7 +89,7 @@ export component ButtonGroup inherits Rectangle {
                     height: 100%;
 
                     Icon {
-                        y: (parent.height - self.height) / 2;
+                        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                         source: item.icon;
                         color: i == root.selected-index ? Tokens.text-on-accent : (item-touch.has-hover ? Tokens.text-primary : Tokens.text-secondary-on-raised);
                         width: 14px;
@@ -95,11 +112,33 @@ export component ButtonGroup inherits Rectangle {
             item-touch := TouchArea {
                 enabled: root.enabled;
                 mouse-cursor: root.enabled ? pointer : default;
-                clicked => {
-                    root.selected-index = i;
-                    root.selected(i, item.id);
+                pointer-event(event) => {
+                    if (event.kind == PointerEventKind.down) {
+                        fs.focus();
+                    }
                 }
+                clicked => { root.select(i); }
             }
         }
+    }
+
+    fs := FocusScope {
+        enabled: root.enabled;
+        key-pressed(event) => {
+            if (event.text == Key.LeftArrow) {
+                root.select(root.selected-index - 1);
+                return accept;
+            }
+            if (event.text == Key.RightArrow) {
+                root.select(root.selected-index + 1);
+                return accept;
+            }
+            reject
+        }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: root.border-radius;
     }
 }

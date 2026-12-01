@@ -1,46 +1,69 @@
 import { Tokens } from "@origiri/tokens.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
-export component RadioButton inherits Rectangle {
+// No base type: outside a layout the widget takes its preferred size, inside
+// one it can shrink (eliding its label) -- a Rectangle base would instead
+// stretch to the parent when positioned freely.
+export component RadioButton {
     in property <string> text;
     in-out property <bool> checked: false;
     in property <bool> enabled: true;
     callback clicked();
 
-    height: max(22px, layout.preferred-height);
-    width: layout.preferred-width;
+    accessible-role: radio-button;
+    accessible-label: root.text;
+    accessible-checkable: true;
+    accessible-checked: root.checked;
+    accessible-enabled: root.enabled;
+    accessible-action-default => { root.activate(); }
+
+    function activate() {
+        if (root.enabled) {
+            root.clicked();
+        }
+    }
+
+    // 24px keeps the row a usable pointer target (WCAG 2.5.8). The width is
+    // left to the layout so a constrained slot elides the label.
+    height: max(24px, layout.preferred-height);
+    // Never wider than its content (buttons do not stretch to fill a row);
+    // narrower slots shrink it and elide.
+    max-width: layout.preferred-width;
 
     layout := HorizontalLayout {
         spacing: Tokens.spacing-medium;
         alignment: start;
 
-        circle := Rectangle {
-            width: 18px;
-            height: 18px;
-            y: (parent.height - self.height) / 2;
-            border-radius: self.height / 2;
-            border-width: Tokens.border-width;
-            border-color: !root.enabled ? Tokens.border-on-raised : root.checked ? Tokens.accent : (touch.has-hover ? Tokens.accent : Tokens.border-on-raised);
-            background: root.enabled && touch.has-hover ? Tokens.hover-on-raised : Tokens.surface-raised;
-
-            animate border-color {
-                duration: Tokens.anim-very-short * 1ms;
-                easing: ease-out;
-            }
-
-            if root.checked: Rectangle {
-                width: touch.pressed ? 6px : 8px;
-                height: touch.pressed ? 6px : 8px;
-                x: (parent.width - self.width) / 2;
-                y: (parent.height - self.height) / 2;
+        VerticalLayout {
+            alignment: center;
+            circle := Rectangle {
+                width: 18px;
+                height: 18px;
                 border-radius: self.height / 2;
-                background: root.enabled ? Tokens.accent : Tokens.text-disabled;
-                animate width {
+                border-width: Tokens.border-width;
+                border-color: !root.enabled ? Tokens.border-on-raised : root.checked ? Tokens.accent : (touch.has-hover ? Tokens.accent : Tokens.border-on-raised);
+                background: root.enabled && touch.has-hover ? Tokens.hover-on-raised : Tokens.surface-raised;
+
+                animate border-color {
                     duration: Tokens.anim-very-short * 1ms;
-                    easing: cubic-bezier(0.2, 0.9, 0.3, 1.2);
+                    easing: ease-out;
                 }
-                animate height {
-                    duration: Tokens.anim-very-short * 1ms;
-                    easing: cubic-bezier(0.2, 0.9, 0.3, 1.2);
+
+                if root.checked: Rectangle {
+                    width: touch.pressed ? 6px : 8px;
+                    height: touch.pressed ? 6px : 8px;
+                    x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                    y: round(((parent.height - self.height) / 2) / 1px) * 1px;
+                    border-radius: self.height / 2;
+                    background: root.enabled ? Tokens.accent : Tokens.text-disabled;
+                    animate width {
+                        duration: Tokens.anim-very-short * 1ms;
+                        easing: cubic-bezier(0.2, 0.9, 0.3, 1.2);
+                    }
+                    animate height {
+                        duration: Tokens.anim-very-short * 1ms;
+                        easing: cubic-bezier(0.2, 0.9, 0.3, 1.2);
+                    }
                 }
             }
         }
@@ -50,14 +73,36 @@ export component RadioButton inherits Rectangle {
             color: Tokens.text-primary;
             font-size: Tokens.font-size-normal;
             vertical-alignment: center;
+            overflow: elide;
+        }
+    }
+
+    fs := FocusScope {
+        width: 100%;
+        height: 100%;
+        enabled: root.enabled;
+        key-pressed(event) => {
+            if (event.text == Key.Space || event.text == Key.Return) {
+                root.activate();
+                return accept;
+            }
+            reject
         }
     }
 
     touch := TouchArea {
         enabled: root.enabled;
         mouse-cursor: root.enabled ? pointer : default;
-        clicked => {
-            root.clicked();
+        pointer-event(event) => {
+            if (event.kind == PointerEventKind.down && root.enabled) {
+                fs.focus();
+            }
         }
+        clicked => { root.activate(); }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: Tokens.corner-radius;
     }
 }

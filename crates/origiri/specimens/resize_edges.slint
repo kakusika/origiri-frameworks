@@ -1,0 +1,38 @@
+// Specimens for ResizeEdges (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { ResizeEdges } from "@origiri/widgets/resize_edges.slint";
+
+export { Tokens }
+
+export component ResizeEdgesSpecimen inherits Window {
+    in property <bool> enabled: true;
+
+    preferred-width: 280px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        Rectangle {
+            height: 200px;
+
+            target := Rectangle {
+                x: 40px;
+                y: 40px;
+                width: 200px;
+                height: 120px;
+                background: Tokens.surface-raised;
+            }
+
+            ResizeEdges {
+                target-x: target.x;
+                target-y: target.y;
+                target-width: target.width;
+                target-height: target.height;
+                enabled: root.enabled;
+            }
+        }
+    }
+}

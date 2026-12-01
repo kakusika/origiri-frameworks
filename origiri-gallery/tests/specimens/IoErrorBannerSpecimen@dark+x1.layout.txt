@@ -1,0 +1,18 @@
+VerticalLayout#1 VerticalLayout (0, 0) 360x159 layout=VerticalLayout
+#1  (0, 0) 0x0
+IoErrorBanner#1 IoErrorBanner (16, 16) 328x65
+#2  (16, 16) 328x65
+Rectangle#1 Rectangle (16, 16) 4x65
+IoErrorBanner::layout HorizontalLayout (16, 16) 328x65 layout=HorizontalLayout
+VerticalLayout#2 VerticalLayout (32, 20) 18x57 layout=VerticalLayout
+IoErrorBanner::badge Rectangle (32, 39.5) 18x18
+IoErrorBanner::badge-text Icon (35, 42.5) 12x12 role=Image
+IoErrorBanner::label Text (58, 20) 246x57 role=Text label="Could not save settings.toml: permission denied"
+VerticalLayout#3 VerticalLayout (312, 20) 24x57 layout=VerticalLayout
+IoErrorBanner::close-btn InlineIconButton (312, 36.5) 24x24 role=Button label="Dismiss error"
+Rectangle#2 Rectangle (312, 36.5) 24x24
+InlineIconButton::glyph Icon (318, 42.5) 12x12 role=Image
+InlineIconButton::fs FocusScope (312, 36.5) 24x24
+InlineIconButton::touch TouchArea (312, 36.5) 24x24
+#3  (312, 36.5) 0x0
+focus order: InlineIconButton::fs

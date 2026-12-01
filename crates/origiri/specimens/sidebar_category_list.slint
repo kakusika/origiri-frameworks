@@ -1,0 +1,24 @@
+// Specimens for SidebarCategoryList (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { SidebarCategoryList } from "@origiri/widgets/sidebar_category_list.slint";
+
+export { Tokens }
+
+export component SidebarCategoryListSpecimen inherits Window {
+    in property <[string]> categories: ["General", "Appearance", "Keyboard", "Plugins"];
+    in property <int> current-index: 0;
+
+    preferred-width: 200px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        SidebarCategoryList {
+            categories: root.categories;
+            current-index: root.current-index;
+        }
+    }
+}

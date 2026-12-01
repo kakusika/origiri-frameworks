@@ -2,6 +2,7 @@ import { ListView } from "std-widgets.slint";
 import { Tokens } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { RubberBandArea } from "rubber_band_area.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 // Slint port of origiri/qml/views/FileTile.qml and the catalogs grid view.
 //
@@ -33,9 +34,15 @@ export component FileTile inherits Rectangle {
     callback double-clicked();
     callback context-menu-requested(length, length);
 
+    accessible-role: list-item;
+    accessible-label: root.cell.name;
+    accessible-item-selectable: true;
+    accessible-item-selected: root.highlighted;
+    accessible-action-default => { root.double-clicked(); }
+
     border-radius: Tokens.corner-radius + 2px;
     background: root.highlighted ? Tokens.selected-on-surface : (area.has-hover ? Tokens.hover-on-surface : Tokens.surface);
-    border-width: (root.highlighted || root.drop-hover) ? 2px : (area.has-hover ? 1.5px : Tokens.border-width);
+    border-width: (root.highlighted || root.drop-hover || area.has-hover) ? Tokens.border-width * 2 : Tokens.border-width;
     border-color: (root.highlighted || root.drop-hover) ? Tokens.accent : (area.has-hover ? Tokens.accent : Tokens.border-on-surface);
     clip: true;
 
@@ -63,8 +70,8 @@ export component FileTile inherits Rectangle {
                 color: root.highlighted ? Tokens.accent : Tokens.text-secondary-on-raised;
                 width: min(48px, max(24px, parent.width * 0.38));
                 height: min(48px, max(24px, parent.height * 0.38));
-                x: (parent.width - self.width) / 2;
-                y: (parent.height - self.height) / 2;
+                x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                y: round(((parent.height - self.height) / 2) / 1px) * 1px;
             }
 
             // Symlink emblem, bottom-right: a broken link is drawn in the
@@ -82,8 +89,8 @@ export component FileTile inherits Rectangle {
                     color: Tokens.text-on-accent;
                     width: 9px;
                     height: 9px;
-                    x: (parent.width - self.width) / 2;
-                    y: (parent.height - self.height) / 2;
+                    x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                    y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                 }
             }
         }
@@ -218,7 +225,10 @@ export component FileGrid inherits Rectangle {
                             highlighted: root.cells[row * root.columns + col].selected || (!root.external-selection && row * root.columns + col == root.selected-index);
                             drop-hover: target.has-drag;
 
-                            pressed => { root.tile-pressed(row * root.columns + col); }
+                            pressed => {
+                                grid-fs.focus();
+                                root.tile-pressed(row * root.columns + col);
+                            }
                             double-clicked => { root.tile-double-clicked(row * root.columns + col); }
                             clicked(modifiers) => {
                                 root.tile-clicked(row * root.columns + col, modifiers);
@@ -239,5 +249,45 @@ export component FileGrid inherits Rectangle {
                 }
             }
         }
+    }
+
+    // One Tab stop: arrows move the selection (by a tile, or a row), Enter
+    // opens it. With external selection the consumer owns the highlight, so
+    // keys only open.
+    function move-selection(delta: int) {
+        if (!root.external-selection && root.cells.length > 0) {
+            root.selected-index = root.selected-index < 0 ? 0 : max(0, min(root.cells.length - 1, root.selected-index + delta));
+        }
+    }
+
+    grid-fs := FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.LeftArrow) {
+                root.move-selection(-1);
+                return accept;
+            }
+            if (event.text == Key.RightArrow) {
+                root.move-selection(1);
+                return accept;
+            }
+            if (event.text == Key.UpArrow) {
+                root.move-selection(-root.columns);
+                return accept;
+            }
+            if (event.text == Key.DownArrow) {
+                root.move-selection(root.columns);
+                return accept;
+            }
+            if (event.text == Key.Return && root.selected-index >= 0) {
+                root.activated(root.selected-index);
+                return accept;
+            }
+            reject
+        }
+    }
+
+    FocusRing {
+        shown: grid-fs.has-focus;
+        border-radius: Tokens.corner-radius;
     }
 }

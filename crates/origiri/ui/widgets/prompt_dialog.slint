@@ -31,7 +31,7 @@ export component PromptDialog inherits ModalDialog {
     Rectangle {
         height: 32px;
         border-radius: Tokens.corner-radius;
-        border-width: text-field.has-focus ? 1.5px : Tokens.border-width;
+        border-width: text-field.has-focus ? Tokens.border-width * 2 : Tokens.border-width;
         border-color: text-field.has-focus ? Tokens.accent : (field-touch.has-hover ? Tokens.border-hover-on-surface : Tokens.border-on-surface);
         background: Tokens.surface;
 
@@ -54,6 +54,7 @@ export component PromptDialog inherits ModalDialog {
             padding-right: Tokens.spacing-medium;
 
             text-field := TextInput {
+                accessible-label: root.placeholder-text != "" ? root.placeholder-text : root.message;
                 text <=> root.value;
                 color: Tokens.text-primary;
                 font-size: Tokens.font-size-normal;
@@ -68,10 +69,13 @@ export component PromptDialog inherits ModalDialog {
 
         if text-field.text == "" && root.placeholder-text != "" && !text-field.has-focus: Text {
             x: Tokens.spacing-medium;
+            width: parent.width - Tokens.spacing-medium * 2;
+            height: 100%;
             text: root.placeholder-text;
             color: Tokens.text-disabled-on-surface;
             font-size: Tokens.font-size-normal;
             vertical-alignment: center;
+            overflow: elide;
         }
     }
 
@@ -84,20 +88,26 @@ export component PromptDialog inherits ModalDialog {
         alignment: end;
         spacing: Tokens.spacing-small;
 
-        if root.show-cancel: AppButton {
-            text: root.cancel-text;
-            clicked => {
-                root.cancelled();
-                root.close();
+        if root.show-cancel: VerticalLayout {
+            alignment: center;
+            AppButton {
+                text: root.cancel-text;
+                clicked => {
+                    root.cancelled();
+                    root.close();
+                }
             }
         }
 
-        AppButton {
-            text: root.confirm-text;
-            primary: true;
-            clicked => {
-                root.confirmed(root.value);
-                root.close();
+        VerticalLayout {
+            alignment: center;
+            AppButton {
+                text: root.confirm-text;
+                primary: true;
+                clicked => {
+                    root.confirmed(root.value);
+                    root.close();
+                }
             }
         }
     }

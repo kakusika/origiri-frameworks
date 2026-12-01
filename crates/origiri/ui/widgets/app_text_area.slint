@@ -11,7 +11,7 @@ export component AppTextArea inherits Rectangle {
 
     min-height: 72px;
     border-radius: Tokens.corner-radius;
-    border-width: input.has-focus ? 1.5px : Tokens.border-width;
+    border-width: input.has-focus ? Tokens.border-width * 2 : Tokens.border-width;
     border-color: !root.enabled ? Tokens.border-on-surface : input.has-focus ? Tokens.accent : (touch.has-hover ? Tokens.border-hover-on-surface : Tokens.border-on-surface);
     background: !root.enabled ? Tokens.background : Tokens.surface;
 
@@ -29,6 +29,7 @@ export component AppTextArea inherits Rectangle {
         padding: Tokens.spacing-medium;
 
         input := TextInput {
+            accessible-label: root.placeholder-text;
             enabled: root.enabled;
             read-only: root.read-only;
             wrap: root.wrap;
@@ -42,7 +43,11 @@ export component AppTextArea inherits Rectangle {
     if root.text == "" && root.placeholder-text != "" && !input.has-focus: Text {
         x: Tokens.spacing-medium;
         y: Tokens.spacing-medium;
+        width: parent.width - Tokens.spacing-medium * 2;
+        height: parent.height - Tokens.spacing-medium * 2;
         text: root.placeholder-text;
+        wrap: word-wrap;
+        overflow: elide;
         color: Tokens.text-disabled-on-surface;
         font-size: Tokens.font-size-normal;
     }

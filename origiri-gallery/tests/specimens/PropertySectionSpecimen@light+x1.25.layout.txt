@@ -1,0 +1,17 @@
+VerticalLayout#1 VerticalLayout (0, 0) 360x131.2 layout=VerticalLayout
+PropertySection#1 PropertySection (16, 16) 328x99 layout=VerticalLayout
+Text#1 Text (16, 16) 328x24 role=Text label="Node Transform"
+Text#2 Text (16, 48) 328x18 role=Text label="Key-value inspector rows."
+PropertyRow#1 PropertyRow (16, 74) 328x41 layout=HorizontalLayout
+VerticalLayout#2 VerticalLayout (16, 74) 188x41 layout=VerticalLayout
+Text#3 Text (16, 74) 188x21 role=Text label="Visible"
+Text#4 Text (16, 97) 188x18 role=Text label="Show the node in the viewport"
+HorizontalLayout#1 HorizontalLayout (306, 74) 38x41 layout=HorizontalLayout
+ToggleSwitch#1 ToggleSwitch (306, 74) 38x24 role=Switch label="Visible"
+ToggleSwitch::layout HorizontalLayout (306, 74) 38x24 layout=HorizontalLayout
+VerticalLayout#3 VerticalLayout (306, 74) 38x24 layout=VerticalLayout
+ToggleSwitch::track Rectangle (306, 75) 38x22
+ToggleSwitch::knob Rectangle (325, 78) 16x16
+ToggleSwitch::switch-touch TouchArea (306, 74) 38x24
+ToggleSwitch::fs FocusScope (306, 74) 38x24
+#1  (306, 74) 0x0

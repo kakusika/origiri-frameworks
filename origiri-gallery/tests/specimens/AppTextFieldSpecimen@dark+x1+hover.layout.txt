@@ -1,0 +1,7 @@
+VerticalLayout#1 VerticalLayout (0, 0) 240x64 layout=VerticalLayout
+AppTextField#1 AppTextField (16, 16) 208x32
+#1  (16, 16) 208x32
+HorizontalLayout#1 HorizontalLayout (16, 16) 208x32 layout=HorizontalLayout
+AppTextField::input TextInput (24, 16) 192x32 role=TextInput label="Type here"
+Text#1 Text (24, 16) 192x32 role=Text label="Type here"
+AppTextField::touch TouchArea (16, 16) 208x32

@@ -1,0 +1,11 @@
+VerticalLayout#1 VerticalLayout (0, 0) 72x64 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 40x32 layout=HorizontalLayout
+CollapsibleTextField#1 CollapsibleTextField (16, 16) 40x32
+#1  (16, 16) 0x0
+#2  (16, 16) 0x0
+Icon#1 Icon (28, 24) 16x16 role=Image
+#3  (16, 16) 0x0
+CollapsibleTextField::collapsed-touch TouchArea (16, 16) 40x32 role=Button label="Filter"
+CollapsibleTextField::fs FocusScope (16, 16) 40x32 focused
+#4  (16, 16) 0x0
+FocusRing#1 FocusRing (16, 16) 40x32

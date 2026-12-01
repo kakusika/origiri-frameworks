@@ -1,0 +1,36 @@
+// Specimens for BottomPanel (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { BottomPanel } from "@origiri/widgets/bottom_panel.slint";
+
+export { Tokens }
+
+export component BottomPanelSpecimen inherits Window {
+    in property <bool> expanded: true;
+
+    preferred-width: 400px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        Rectangle {
+            height: 200px;
+
+            BottomPanel {
+                expanded: root.expanded;
+
+                Text {
+                    text: "Panel content";
+                    color: Tokens.text-primary;
+                    vertical-alignment: center;
+                }
+            }
+        }
+    }
+}
+
+export component BottomPanelCollapsed inherits BottomPanelSpecimen {
+    expanded: false;
+}

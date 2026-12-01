@@ -1,24 +1,38 @@
 import { Tokens } from "@origiri/tokens.slint";
 
-export component ToolTip inherits Rectangle {
+// No base type: freely positioned it takes its preferred size (one line, up
+// to `max-width`); given less room, the text wraps and the tooltip grows
+// taller. (A Rectangle base stretched to the parent, hence the old fixed
+// width, which let long text run out of the tooltip.)
+export component ToolTip {
     in property <string> text;
     in property <bool> showing: false;
 
     visible: root.showing && root.text != "";
-    background: Tokens.surface-raised;
-    border-radius: Tokens.corner-radius;
-    border-width: Tokens.border-width;
-    border-color: Tokens.border-on-raised;
-    height: label.preferred-height + Tokens.spacing-small * 2;
-    width: label.preferred-width + Tokens.spacing-medium * 2;
+    max-width: 320px;
     opacity: root.showing ? 1.0 : 0.0;
     animate opacity { duration: 120ms; }
 
-    label := Text {
-        text: root.text;
-        color: Tokens.text-primary;
-        font-size: Tokens.font-size-small;
-        horizontal-alignment: center;
-        vertical-alignment: center;
+    frame := Rectangle {
+        background: Tokens.surface-raised;
+        border-radius: Tokens.corner-radius;
+        border-width: Tokens.border-width;
+        border-color: Tokens.border-on-raised;
+    }
+
+    VerticalLayout {
+        padding-left: Tokens.spacing-medium;
+        padding-right: Tokens.spacing-medium;
+        padding-top: Tokens.spacing-small;
+        padding-bottom: Tokens.spacing-small;
+
+        label := Text {
+            text: root.text;
+            color: Tokens.text-primary;
+            font-size: Tokens.font-size-small;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            wrap: word-wrap;
+        }
     }
 }

@@ -1,0 +1,2 @@
+VerticalLayout#1 VerticalLayout (0, 0) 200x33.6 layout=VerticalLayout
+Separator#1 Separator (16, 16) 168x1

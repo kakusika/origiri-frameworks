@@ -2,6 +2,7 @@ import { Tokens } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { HamburgerButton } from "hamburger_button.slint";
 import { MenuItemEntry } from "themed_menu.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 // One row of the pane structure viewer. Mirrors `origiri_panes::outline::
 // OutlineRow` (plus `active`, which is view state the app fills in).
@@ -41,6 +42,27 @@ export component PaneManager inherits Rectangle {
     in property <[PaneOutlineRow]> rows: [];
     callback action(int, int, string);
 
+    // Qualified: an element here is also called `list`.
+    accessible-role: AccessibleRole.list;
+
+    // Keyboard cursor over the items (arrow keys), drawn like hover.
+    property <int> cursor: 0;
+
+    function move-cursor(index: int) {
+        if (index >= 0 && index < root.rows.length) {
+            root.cursor = index;
+        }
+    }
+
+    function activate(index: int) {
+        if (true && index >= 0 && index < root.rows.length) {
+            if (root.rows[index].leaf-id >= 0) {
+                root.action(root.rows[index].node-id, root.rows[index].leaf-id, "activate");
+            }
+        }
+    }
+
+
     property <length> indent: 16px;
 
     background: Tokens.background;
@@ -61,13 +83,25 @@ export component PaneManager inherits Rectangle {
             spacing: 1px; // lint-allow: 1px hairline list item gap
             alignment: start;
 
-            for row in root.rows: Rectangle {
+            for row[i] in root.rows: Rectangle {
+                accessible-role: list-item;
+                accessible-label: row.title;
+                accessible-item-index: i;
+                accessible-item-count: root.rows.length;
+                accessible-item-selectable: true;
+                accessible-item-selected: row.active;
+                accessible-action-default => { root.activate(i); }
                 height: 28px;
                 border-radius: Tokens.corner-radius;
-                background: row.active ? Tokens.selected : (touch.has-hover ? Tokens.hover : transparent);
+                background: row.active ? Tokens.selected : ((touch.has-hover || (fs.has-focus && i == root.cursor)) ? Tokens.hover : transparent);
 
                 touch := TouchArea {
                     mouse-cursor: row.leaf-id >= 0 ? pointer : default;
+                    pointer-event(event) => {
+                        if (event.kind == PointerEventKind.down) {
+                            fs.focus();
+                        }
+                    }
                     clicked => {
                         if row.leaf-id >= 0 {
                             root.action(row.node-id, row.leaf-id, "activate");
@@ -80,12 +114,14 @@ export component PaneManager inherits Rectangle {
                     padding-right: Tokens.spacing-small;
                     spacing: Tokens.spacing-small;
 
-                    Icon {
-                        source: row.kind == "pane" ? TablerIcons.file : (row.kind == "split" ? TablerIcons.switch-horizontal : TablerIcons.folder);
-                        color: row.active ? Tokens.accent : Tokens.text-secondary;
-                        width: 14px;
-                        height: 14px;
-                        y: (parent.height - self.height) / 2;
+                    VerticalLayout {
+                        alignment: center;
+                        Icon {
+                            source: row.kind == "pane" ? TablerIcons.file : (row.kind == "split" ? TablerIcons.switch-horizontal : TablerIcons.folder);
+                            color: row.active ? Tokens.accent : Tokens.text-secondary;
+                            width: 14px;
+                            height: 14px;
+                        }
                     }
 
                     Text {
@@ -101,10 +137,11 @@ export component PaneManager inherits Rectangle {
                             : "Split (" + (row.horizontal ? "horizontal" : "vertical") + ")";
                     }
 
-                    HamburgerButton {
-                        width: 24px;
-                        height: 24px;
-                        y: (parent.height - self.height) / 2;
+                    VerticalLayout {
+                        alignment: center;
+                        HamburgerButton {
+                            width: 24px;
+                            height: 24px;
                         items: row.kind == "pane" ? [
                             {
                                 kind: "item",
@@ -203,8 +240,33 @@ export component PaneManager inherits Rectangle {
                             }
                         }
                     }
+                    }
                 }
             }
         }
+    }
+
+    fs := FocusScope {
+        enabled: true;
+        key-pressed(event) => {
+            if (event.text == Key.UpArrow) {
+                root.move-cursor(root.cursor - 1);
+                return accept;
+            }
+            if (event.text == Key.DownArrow) {
+                root.move-cursor(root.cursor + 1);
+                return accept;
+            }
+            if (event.text == Key.Return || event.text == Key.Space) {
+                root.activate(root.cursor);
+                return accept;
+            }
+            reject
+        }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: Tokens.corner-radius;
     }
 }

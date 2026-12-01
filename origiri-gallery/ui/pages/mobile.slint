@@ -75,12 +75,14 @@ export component MobilePage inherits Rectangle {
                 HorizontalLayout {
                     alignment: center;
 
-                    phone := Rectangle {
+                    VerticalLayout {
+                        alignment: center;
+                        phone := Rectangle {
                         width: min(380px, root.width - 2 * Tokens.spacing-large);
                         height: 680px;
                         clip: true;
                         border-radius: 24px;
-                        border-width: 1px;
+                        border-width: Tokens.border-width;
                         border-color: MobileColors.card-border;
                         background: MobileColors.page-background;
                         drop-shadow-blur: 16px;
@@ -126,33 +128,45 @@ export component MobilePage inherits Rectangle {
                             HorizontalLayout {
                                 vertical-stretch: 0;
                                 spacing: Metrics.spacing-sm;
-                                BubbleChip {
-                                    text: "Vault";
-                                    icon: TablerIcons.files;
-                                    clicked => { root.status = "BubbleChip: Vault"; }
+                                VerticalLayout {
+                                    alignment: center;
+                                    BubbleChip {
+                                        text: "Vault";
+                                        icon: TablerIcons.files;
+                                        clicked => { root.status = "BubbleChip: Vault"; }
+                                    }
                                 }
 
-                                BubbleChip {
-                                    text: "Sync";
-                                    icon: TablerIcons.refresh;
-                                    clicked => { root.status = "BubbleChip: Sync"; }
+                                VerticalLayout {
+                                    alignment: center;
+                                    BubbleChip {
+                                        text: "Sync";
+                                        icon: TablerIcons.refresh;
+                                        clicked => { root.status = "BubbleChip: Sync"; }
+                                    }
                                 }
                             }
 
                             HorizontalLayout {
                                 vertical-stretch: 0;
                                 spacing: Metrics.spacing-sm;
-                                PillButton {
-                                    text: "Keep Mine";
-                                    fill: MobileColors.warning.with-alpha(0.18);
-                                    text-color: MobileColors.warning;
-                                    bold: true;
-                                    clicked => { root.status = "PillButton: Keep Mine"; }
+                                VerticalLayout {
+                                    alignment: center;
+                                    PillButton {
+                                        text: "Keep Mine";
+                                        fill: MobileColors.warning.with-alpha(0.18);
+                                        text-color: MobileColors.warning;
+                                        bold: true;
+                                        clicked => { root.status = "PillButton: Keep Mine"; }
+                                    }
                                 }
 
-                                PillButton {
-                                    text: "Next";
-                                    clicked => { root.status = "PillButton: Next"; }
+                                VerticalLayout {
+                                    alignment: center;
+                                    PillButton {
+                                        text: "Next";
+                                        clicked => { root.status = "PillButton: Next"; }
+                                    }
                                 }
                             }
 
@@ -198,6 +212,7 @@ export component MobilePage inherits Rectangle {
                     }
                 }
             }
+        }
         }
                 }
             }

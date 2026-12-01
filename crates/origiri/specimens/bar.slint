@@ -1,0 +1,95 @@
+// Specimens for Bar / BarStart / BarCenter / BarEnd (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { TablerIcons } from "@origiri-icons/icons.slint";
+import { Bar, BarStart, BarCenter, BarEnd } from "@origiri/widgets/bar.slint";
+import { HamburgerButton } from "@origiri/widgets/hamburger_button.slint";
+import { DragHandle } from "@origiri/widgets/drag_handle.slint";
+import { IconStack } from "@origiri/widgets/icon_stack.slint";
+
+export { Tokens }
+
+export component BarSpecimen inherits Window {
+    in property <string> heading: "Document.md";
+
+    preferred-width: 480px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        Bar {
+            BarStart {
+                Text {
+                    text: "Start";
+                    color: Tokens.text-primary;
+                    vertical-alignment: center;
+                }
+            }
+
+            BarCenter {
+                Text {
+                    text: root.heading;
+                    color: Tokens.text-primary;
+                    vertical-alignment: center;
+                }
+            }
+
+            BarEnd {
+                Text {
+                    text: "End";
+                    color: Tokens.text-primary;
+                    vertical-alignment: center;
+                }
+            }
+        }
+    }
+}
+
+// Mixed-height controls: each must sit vertically centered in the bar
+// (checked by the gallery's `Centered` observation).
+export component BarControlsSpecimen inherits Window {
+    preferred-width: 480px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        Bar {
+            BarStart {
+                VerticalLayout {
+                    alignment: center;
+                    HamburgerButton { items: []; }
+                }
+
+                VerticalLayout {
+                    alignment: center;
+                    DragHandle { }
+                }
+
+                VerticalLayout {
+                    alignment: center;
+                    DragHandle { horizontal: true; }
+                }
+
+                VerticalLayout {
+                    alignment: center;
+                    IconStack {
+                        icons: [TablerIcons.file, TablerIcons.folder, TablerIcons.plus];
+                    }
+                }
+            }
+
+            BarCenter {
+                Text {
+                    text: "Centered Title";
+                    color: Tokens.text-primary;
+                    font-size: Tokens.font-size-small;
+                    vertical-alignment: center;
+                }
+            }
+        }
+    }
+}

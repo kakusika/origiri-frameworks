@@ -1,0 +1,2 @@
+VerticalLayout#1 VerticalLayout (0, 0) 33.6x33.6 layout=VerticalLayout
+Divider#1 Divider (16, 16) 1x1

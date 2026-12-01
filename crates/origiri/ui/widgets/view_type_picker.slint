@@ -22,7 +22,23 @@ export component ViewTypePicker inherits PopupWindow {
     height: 280px;
     close-policy: PopupClosePolicy.close-on-click-outside;
 
+    // Keyboard cursor over the pickable rows (Up/Down in the search field).
+    property <int> cursor: -1;
+
+    function step-cursor(delta: int) {
+        // Header rows are skipped; they are never adjacent.
+        let step = root.cursor + delta;
+        let next = step >= 0 && step < root.rows.length && root.rows[step].is-header ? step + delta : step;
+        if (next >= 0 && next < root.rows.length) {
+            root.cursor = next;
+        }
+    }
+
     Rectangle {
+        accessible-role: combobox;
+        accessible-label: "View type";
+        accessible-expandable: true;
+        accessible-expanded: true;
         background: Tokens.surface-raised;
         border-width: Tokens.border-width;
         border-color: Tokens.border-on-raised;
@@ -44,13 +60,32 @@ export component ViewTypePicker inherits PopupWindow {
                 animate border-color { duration: 100ms; }
 
                 search-input := TextInput {
+                    accessible-label: "Search view types";
                     x: Tokens.spacing-small;
                     width: parent.width - Tokens.spacing-small * 2;
                     height: parent.height;
                     font-size: Tokens.font-size-small;
                     color: Tokens.text-primary;
                     vertical-alignment: center;
-                    edited => { root.search-changed(self.text); }
+                    edited => {
+                        root.cursor = -1;
+                        root.search-changed(self.text);
+                    }
+                    key-pressed(event) => {
+                        if (event.text == Key.DownArrow) {
+                            root.step-cursor(1);
+                            return accept;
+                        }
+                        if (event.text == Key.UpArrow) {
+                            root.step-cursor(-1);
+                            return accept;
+                        }
+                        if (event.text == Key.Return && root.cursor >= 0) {
+                            root.picked(root.rows[root.cursor].view-type, root.rows[root.cursor].label);
+                            return accept;
+                        }
+                        reject
+                    }
                 }
 
                 if search-input.text == "" && !search-input.has-focus: Text {
@@ -71,7 +106,7 @@ export component ViewTypePicker inherits PopupWindow {
                     width: parent.width;
                     spacing: Tokens.spacing-small / 2;
 
-                    for row in root.rows: Rectangle {
+                    for row[i] in root.rows: Rectangle {
                         height: row.is-header ? 24px : 30px;
 
                         if row.is-header: Text {
@@ -81,20 +116,31 @@ export component ViewTypePicker inherits PopupWindow {
                             font-weight: 700;
                             vertical-alignment: center;
                             x: Tokens.spacing-small;
+                            width: parent.width - Tokens.spacing-small * 2;
+                            height: 100%;
+                            overflow: elide;
                         }
 
                         if !row.is-header: Rectangle {
-                            background: item-area.has-hover ? Tokens.hover-on-raised : transparent;
+                            accessible-role: list-item;
+                            accessible-label: row.label;
+                            accessible-item-selectable: true;
+                            accessible-item-selected: i == root.cursor;
+                            accessible-action-default => { root.picked(row.view-type, row.label); }
+                            background: (item-area.has-hover || i == root.cursor) ? Tokens.hover-on-raised : transparent;
                             border-radius: Tokens.corner-radius;
 
                             animate background { duration: 80ms; }
 
                             Text {
                                 text: row.label;
-                                color: item-area.has-hover ? Tokens.accent : Tokens.text-primary;
+                                color: (item-area.has-hover || i == root.cursor) ? Tokens.accent : Tokens.text-primary;
                                 font-size: Tokens.font-size-normal;
                                 vertical-alignment: center;
                                 x: Tokens.spacing-medium;
+                                width: parent.width - Tokens.spacing-medium * 2;
+                                height: 100%;
+                                overflow: elide;
                             }
 
                             item-area := TouchArea {

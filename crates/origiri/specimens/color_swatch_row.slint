@@ -1,0 +1,27 @@
+// Specimens for ColorSwatchRow (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { ColorSwatchRow } from "@origiri/widgets/color_swatch_row.slint";
+
+export { Tokens }
+
+export component ColorSwatchRowSpecimen inherits Window {
+    in property <[color]> swatches: [
+        #ef4444, #f97316, #f59e0b, #10b981, #06b6d4,
+        #3b82f6, #6366f1, #8b5cf6, #ec4899, #f43f5e,
+    ];
+    in property <int> selected-index: 0;
+
+    preferred-width: 280px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        ColorSwatchRow {
+            swatches: root.swatches;
+            selected-index: root.selected-index;
+        }
+    }
+}

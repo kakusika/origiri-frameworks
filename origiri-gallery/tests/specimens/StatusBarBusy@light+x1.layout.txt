@@ -1,0 +1,10 @@
+VerticalLayout#1 VerticalLayout (0, 0) 480x60 layout=VerticalLayout
+StatusBar#1 StatusBar (16, 16) 448x28
+HorizontalLayout#1 HorizontalLayout (16, 16) 448x28 layout=HorizontalLayout
+HorizontalLayout#2 HorizontalLayout (24, 16) 75x28 layout=HorizontalLayout
+VerticalLayout#2 VerticalLayout (24, 16) 8x28 layout=VerticalLayout
+Rectangle#1 Rectangle (24, 26) 8x8
+Text#1 Text (36, 16) 63x28 role=Text label="Indexing..."
+Rectangle#2 Rectangle (107, 16) 270x28
+#1  (107, 16) 270x28
+Text#2 Text (385, 16) 71x28 role=Text label="Ln 12, Col 4"

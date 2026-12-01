@@ -1,0 +1,25 @@
+// Specimens for RubberBandArea (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { RubberBandArea } from "@origiri/widgets/rubber_band_area.slint";
+
+export { Tokens }
+
+export component RubberBandAreaSpecimen inherits Window {
+    in property <bool> enabled: true;
+    in property <bool> require-shift: true;
+
+    preferred-width: 280px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        RubberBandArea {
+            height: 160px;
+            enabled: root.enabled;
+            require-shift: root.require-shift;
+        }
+    }
+}

@@ -90,7 +90,7 @@ export component RubberBandArea inherits Rectangle {
         width: abs(root.current-x - root.anchor-x);
         height: abs(root.current-y - root.anchor-y);
         background: root.fill-color;
-        border-width: 1.5px;
+        border-width: Tokens.border-width * 2;
         border-color: root.stroke-color;
     }
 }

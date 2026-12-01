@@ -32,6 +32,7 @@ export component BottomPanel inherits Rectangle {
 
         IconButton {
             icon: TablerIcons.chevron-right;
+            accessible-label: "Expand panel";
             icon-rotation: 270deg;
             clicked => { root.expanded = true; }
         }
@@ -48,6 +49,7 @@ export component BottomPanel inherits Rectangle {
 
         IconButton {
             icon: TablerIcons.chevron-right;
+            accessible-label: "Collapse panel";
             icon-rotation: 90deg;
             clicked => { root.expanded = false; }
         }

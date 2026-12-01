@@ -1,0 +1,16 @@
+VerticalLayout#1 VerticalLayout (0, 0) 172x62 layout=VerticalLayout
+NumberInput#1 NumberInput (16, 16) 140x30 role=Spinbox label="Opacity"
+#1  (16, 16) 140x30
+HorizontalLayout#1 HorizontalLayout (16, 16) 140x30 layout=HorizontalLayout
+NumberInput::step-down-rect Rectangle (17, 17) 24x28
+NumberInput::step-down-text Icon (23, 25) 12x12 role=Image
+NumberInput::step-down-touch TouchArea (17, 17) 24x28
+NumberInput::center-area Rectangle (41, 17) 90x28
+NumberInput::display-text Text (41, 17) 90x28
+NumberInput::drag-touch TouchArea (41, 17) 90x28
+NumberInput::step-up-rect Rectangle (131, 17) 24x28
+NumberInput::step-up-text Icon (137, 25) 12x12 role=Image
+NumberInput::step-up-touch TouchArea (131, 17) 24x28
+NumberInput::fs FocusScope (16, 16) 140x30 focused
+#2  (16, 16) 0x0
+FocusRing#1 FocusRing (16, 16) 140x30

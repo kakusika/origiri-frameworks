@@ -1,0 +1,52 @@
+//! Source-level checks over every `.slint` file of the gallery and the
+//! origiri widget library (`origiri-hyohon-lint`). Suppress a finding with
+//! `// lint-allow: <reason>` on its line.
+
+use std::path::PathBuf;
+
+use origiri_hyohon_lint::{Lint, rules};
+
+/// Glyphs that stand in for UI controls; use an `Icon` instead.
+const UI_CONTROL_GLYPHS: [char; 13] = [
+    '×', '✕', '✖', '‹', '›', '▾', '▸', '▼', '▲', '—', '□', '▢', '❐',
+];
+
+#[test]
+fn slint_sources() {
+    let workspace_root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..");
+    Lint::new(workspace_root)
+        .sources(["origiri-gallery/ui", "crates/origiri/ui"])
+        .rule(
+            rules::LengthLiterals::new(
+                "spacing-tokens",
+                [
+                    "padding",
+                    "padding-left",
+                    "padding-right",
+                    "padding-top",
+                    "padding-bottom",
+                    "spacing",
+                ],
+            )
+            .hint("use `Tokens.spacing-*`"),
+        )
+        .rule(
+            rules::LengthLiterals::new("border-width-tokens", ["border-width"])
+                .hint("use `Tokens.border-width*` or `0px`")
+                .declarations(false),
+        )
+        .rule(rules::FractionalPx)
+        .rule(rules::RoundedCentering)
+        .rule(rules::ParentSizeInPaddedLayout)
+        .rule(
+            rules::HorizontalLayoutCentering::default().fixed_widgets_in(
+                ["BarStart", "BarCenter", "BarEnd", "ToolBar"],
+                ["DragHandle", "ActionButton"],
+            ),
+        )
+        .rule(rules::ClippedTextElides)
+        .rule(rules::CenteredTextHeight)
+        .rule(rules::ForbiddenGlyphs::new(UI_CONTROL_GLYPHS))
+        .run()
+        .assert_clean();
+}

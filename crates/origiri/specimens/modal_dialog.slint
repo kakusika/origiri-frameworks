@@ -1,0 +1,34 @@
+// Specimens for ModalDialog (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { ModalDialog } from "@origiri/widgets/modal_dialog.slint";
+
+export { Tokens }
+
+export component ModalDialogSpecimen inherits Window {
+    in property <string> heading: "Settings";
+
+    preferred-width: 320px;
+    background: Tokens.background;
+    init => { dialog.show(); }
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        Rectangle {
+            height: 220px;
+
+            dialog := ModalDialog {
+                x: 0px;
+                y: 0px;
+                title: root.heading;
+
+                Text {
+                    text: "Dialog body";
+                    color: Tokens.text-primary;
+                }
+            }
+        }
+    }
+}

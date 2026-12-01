@@ -1,0 +1,31 @@
+// Specimens for VerticalSeparator (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { VerticalSeparator } from "@origiri/widgets/vertical_separator.slint";
+
+export { Tokens }
+
+export component VerticalSeparatorSpecimen inherits Window {
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+
+            Text {
+                text: "Left";
+                color: Tokens.text-primary;
+            }
+
+            VerticalSeparator { }
+
+            Text {
+                text: "Right";
+                color: Tokens.text-primary;
+            }
+        }
+    }
+}

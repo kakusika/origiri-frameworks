@@ -3,6 +3,7 @@ import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { Bar, BarStart, BarEnd } from "bar.slint";
 import { MenuBar, MenuBarMenu, MenuEntry } from "menu_bar.slint";
 import { Separator } from "separator.slint";
+import { InlineIconButton } from "@origiri/impl/inline_icon_button.slint";
 
 export struct PaneCell {
     x: length,
@@ -247,8 +248,8 @@ export component PaneHost inherits Rectangle {
                 width: 2px;
                 height: 2px;
                 background: Tokens.text-disabled;
-                x: parent.vertical ? (parent.width - self.width) / 2 : floor((parent.width - 10px) / 2 / 1px) * 1px + i * 4px;
-                y: parent.vertical ? floor((parent.height - 10px) / 2 / 1px) * 1px + i * 4px : (parent.height - self.height) / 2;
+                x: parent.vertical ? floor((parent.width - self.width) / 2 / 1px) * 1px : floor((parent.width - 10px) / 2 / 1px) * 1px + i * 4px;
+                y: parent.vertical ? floor((parent.height - 10px) / 2 / 1px) * 1px + i * 4px : floor((parent.height - self.height) / 2 / 1px) * 1px;
             }
         }
 
@@ -309,27 +310,33 @@ export component PaneHost inherits Rectangle {
                         Icon {
                             source: TablerIcons.grip-vertical;
                             color: Tokens.text-secondary-on-surface;
-                            x: (parent.width - self.width) / 2;
-                            y: (parent.height - self.height) / 2;
+                            x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                            y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                         }
                     }
 
                     // 2. The header's menus: view type, mode/file/add, view. They
                     // share one open state, so with one open, hovering another
                     // button opens that one instead.
-                    MenuBar {
-                        owner: "pane-" + cell.id;
-                        container-right: root.absolute-position.x + root.width;
-                        menus: root.header-menus(cell.view-type, cell.title, root.editor-mode, root.maximized-leaf-id == (cell.child-id >= 0 ? cell.child-id : cell.id), cell.menus);
-                        triggered(menu-id, item-id) => {
-                            if menu-id == "type" {
-                                root.picker-picked("change-type", cell.id, item-id);
-                            } else if item-id == "view-maximize" {
-                                root.toggle-maximize(cell.child-id >= 0 ? cell.child-id : cell.id);
-                            } else if item-id == "view-detach" {
-                                root.detach-leaf(cell.id, cell.child-id);
-                            } else {
-                                root.header-menu-action(cell.view-type, item-id, cell.id);
+                    VerticalLayout {
+                        alignment: center;
+
+                        MenuBar {
+                            // 24px: the menu buttons' minimum pointer target.
+                            height: 24px;
+                            owner: "pane-" + cell.id;
+                            container-right: root.absolute-position.x + root.width;
+                            menus: root.header-menus(cell.view-type, cell.title, root.editor-mode, root.maximized-leaf-id == (cell.child-id >= 0 ? cell.child-id : cell.id), cell.menus);
+                            triggered(menu-id, item-id) => {
+                                if menu-id == "type" {
+                                    root.picker-picked("change-type", cell.id, item-id);
+                                } else if item-id == "view-maximize" {
+                                    root.toggle-maximize(cell.child-id >= 0 ? cell.child-id : cell.id);
+                                } else if item-id == "view-detach" {
+                                    root.detach-leaf(cell.id, cell.child-id);
+                                } else {
+                                    root.header-menu-action(cell.view-type, item-id, cell.id);
+                                }
                             }
                         }
                     }
@@ -337,45 +344,31 @@ export component PaneHost inherits Rectangle {
 
                 BarEnd {
                     // 5. Header End Controls: Maximize, Detach, Close
-                    maximize-touch := TouchArea {
-                        width: 16px;
+                    maximize-btn := InlineIconButton {
+                        icon: root.maximized-leaf-id == (cell.child-id >= 0 ? cell.child-id : cell.id) ? TablerIcons.minimize : TablerIcons.maximize;
+                        icon-size: 14px;
+                        accessible-label: root.maximized-leaf-id == (cell.child-id >= 0 ? cell.child-id : cell.id) ? "Restore pane" : "Maximize pane";
                         clicked => {
                             root.toggle-maximize(cell.child-id >= 0 ? cell.child-id : cell.id);
                         }
-
-                        Icon {
-                            source: root.maximized-leaf-id == (cell.child-id >= 0 ? cell.child-id : cell.id) ? TablerIcons.minimize : TablerIcons.maximize;
-                            color: maximize-touch.has-hover ? Tokens.text-primary : Tokens.text-secondary-on-surface;
-                            x: (parent.width - self.width) / 2;
-                            y: (parent.height - self.height) / 2;
-                        }
                     }
 
-                    detach-touch := TouchArea {
-                        width: 16px;
+                    detach-btn := InlineIconButton {
+                        icon: TablerIcons.external-link;
+                        icon-size: 14px;
+                        accessible-label: "Detach pane";
                         clicked => {
                             root.detach-leaf(cell.id, cell.child-id);
                         }
-
-                        Icon {
-                            source: TablerIcons.external-link;
-                            color: detach-touch.has-hover ? Tokens.text-primary : Tokens.text-secondary-on-surface;
-                            x: (parent.width - self.width) / 2;
-                            y: (parent.height - self.height) / 2;
-                        }
                     }
 
-                    close-leaf-touch := TouchArea {
-                        width: 16px;
+                    close-leaf-btn := InlineIconButton {
+                        icon: TablerIcons.x;
+                        icon-size: 14px;
+                        icon-hover-color: Tokens.destructive;
+                        accessible-label: "Close pane";
                         clicked => {
                             root.close-leaf(cell.id, cell.child-id);
-                        }
-
-                        Icon {
-                            source: TablerIcons.x;
-                            color: close-leaf-touch.has-hover ? Tokens.destructive : Tokens.text-secondary-on-surface;
-                            x: (parent.width - self.width) / 2;
-                            y: (parent.height - self.height) / 2;
                         }
                     }
                 }
@@ -427,6 +420,7 @@ export component PaneHost inherits Rectangle {
             Text {
                 x: 6px;
                 width: parent.width - 6px - 22px;
+                height: 100%;
                 text: cell.title;
                 color: Tokens.text-primary;
                 overflow: elide;
@@ -436,7 +430,7 @@ export component PaneHost inherits Rectangle {
 
             Rectangle {
                 x: parent.width - self.width - 4px;
-                y: (parent.height - self.height) / 2;
+                y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                 width: 14px;
                 height: 14px;
                 background: close-touch.has-hover ? Tokens.destructive : transparent;
@@ -446,8 +440,8 @@ export component PaneHost inherits Rectangle {
                     color: close-touch.has-hover ? Tokens.text-on-accent : Tokens.text-secondary-on-surface;
                     width: 10px;
                     height: 10px;
-                    x: (parent.width - self.width) / 2;
-                    y: (parent.height - self.height) / 2;
+                    x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                    y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                 }
 
                 close-touch := TouchArea {
@@ -497,8 +491,8 @@ export component PaneHost inherits Rectangle {
                     color: convert-drawer-touch.has-hover ? Tokens.text-primary : Tokens.text-secondary-on-surface;
                     width: 8px;
                     height: 8px;
-                    x: (parent.width - self.width) / 2;
-                    y: (parent.height - self.height) / 2;
+                    x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                    y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                 }
             }
         }
@@ -523,8 +517,8 @@ export component PaneHost inherits Rectangle {
                 color: Tokens.text-secondary-on-raised;
                 width: 16px;
                 height: 16px;
-                x: (parent.width - self.width) / 2;
-                y: (parent.height - self.height) / 2;
+                x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                y: round(((parent.height - self.height) / 2) / 1px) * 1px;
             }
 
             rail-touch := TouchArea {
@@ -572,8 +566,8 @@ export component PaneHost inherits Rectangle {
                     color: convert-tabs-touch.has-hover ? Tokens.text-primary : Tokens.text-secondary-on-raised;
                     width: 8px;
                     height: 8px;
-                    x: (parent.width - self.width) / 2;
-                    y: (parent.height - self.height) / 2;
+                    x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                    y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                 }
             }
         }
@@ -586,7 +580,7 @@ export component PaneHost inherits Rectangle {
         height: root.drop-hl-h;
         z: 998;
         background: transparent;
-        border-width: 3px;
+        border-width: Tokens.border-width * 3;
         border-color: root.drop-zone == "center" ? Tokens.accent-hover : Tokens.accent;
     }
 
@@ -599,10 +593,13 @@ export component PaneHost inherits Rectangle {
         border-width: Tokens.border-width;
         border-color: Tokens.accent;
         Text {
+            width: 100%;
+            height: 100%;
             text: root.drag-label;
             color: Tokens.text-primary;
             horizontal-alignment: center;
             vertical-alignment: center;
+            overflow: elide;
         }
     }
 }

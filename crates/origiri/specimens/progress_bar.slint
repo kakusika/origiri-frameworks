@@ -1,0 +1,32 @@
+// Specimens for ProgressBar (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { ProgressBar } from "@origiri/widgets/progress_bar.slint";
+
+export { Tokens }
+
+export component ProgressBarSpecimen inherits Window {
+    in property <float> progress: 0.4;
+    in property <bool> indeterminate;
+
+    preferred-width: 240px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        ProgressBar {
+            progress: root.progress;
+            indeterminate: root.indeterminate;
+        }
+    }
+}
+
+export component ProgressBarComplete inherits ProgressBarSpecimen {
+    progress: 1.0;
+}
+
+export component ProgressBarIndeterminate inherits ProgressBarSpecimen {
+    indeterminate: true;
+}

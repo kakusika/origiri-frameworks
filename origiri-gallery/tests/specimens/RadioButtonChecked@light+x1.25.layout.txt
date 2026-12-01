@@ -1,0 +1,11 @@
+VerticalLayout#1 VerticalLayout (0, 0) 122.4x56 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 90.4x24 layout=HorizontalLayout
+RadioButton#1 RadioButton (16, 16) 90x24 role=RadioButton label="Compact"
+RadioButton::layout HorizontalLayout (16, 16) 90x24 layout=HorizontalLayout
+VerticalLayout#2 VerticalLayout (16, 16) 18x24 layout=VerticalLayout
+RadioButton::circle Rectangle (16, 19) 18x18
+Rectangle#1 Rectangle (21, 24) 8x8
+Text#1 Text (42, 16) 64x24 role=Text label="Compact"
+RadioButton::fs FocusScope (16, 16) 90x24
+RadioButton::touch TouchArea (16, 16) 90x24
+#1  (16, 16) 0x0

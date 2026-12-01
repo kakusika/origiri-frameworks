@@ -63,14 +63,20 @@ export component ViewportPage inherits Rectangle {
                     alignment: center;
                     spacing: Tokens.spacing-small;
 
-                    Badge {
-                        text: root.renderer-info;
-                        variant: "accent";
+                    VerticalLayout {
+                        alignment: center;
+                        Badge {
+                            text: root.renderer-info;
+                            variant: "accent";
+                        }
                     }
 
-                    Badge {
-                        text: root.viewport-width + " × " + root.viewport-height + " px";
-                        variant: "neutral";
+                    VerticalLayout {
+                        alignment: center;
+                        Badge {
+                            text: root.viewport-width + " × " + root.viewport-height + " px";
+                            variant: "neutral";
+                        }
                     }
                 }
             }
@@ -120,7 +126,7 @@ export component ViewportPage inherits Rectangle {
                     height: fps-layout.preferred-height;
                     background: #14161fcc;
                     border-radius: Tokens.corner-radius;
-                    border-width: 1px;
+                    border-width: Tokens.border-width;
                     border-color: #ffffff18;
 
                     fps-layout := HorizontalLayout {
@@ -173,9 +179,12 @@ export component ViewportPage inherits Rectangle {
                             vertical-alignment: center;
                         }
 
-                        ToggleSwitch {
-                            checked: !root.is-paused;
-                            toggled => { root.toggle-pause(); }
+                        VerticalLayout {
+                            alignment: center;
+                            ToggleSwitch {
+                                checked: !root.is-paused;
+                                toggled => { root.toggle-pause(); }
+                            }
                         }
                     }
 

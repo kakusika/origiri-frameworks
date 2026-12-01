@@ -1,5 +1,6 @@
 import { Tokens } from "@origiri/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 // Slint port of origiri/qml/widgets/buttons/RoundButton.qml.
 export component RoundButton inherits Rectangle {
@@ -11,6 +12,18 @@ export component RoundButton inherits Rectangle {
     in property <bool> primary: false;
     in property <length> size: 36px;
     callback clicked();
+
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-enabled: root.enabled;
+    accessible-action-default => { root.activate(); }
+
+    function activate() {
+        if (root.enabled) {
+            root.clicked();
+        }
+    }
+
 
     width: root.size;
     height: root.size;
@@ -39,11 +52,13 @@ export component RoundButton inherits Rectangle {
         color: !root.enabled ? Tokens.text-disabled-on-surface : (root.primary ? Tokens.text-on-accent : (root.active ? Tokens.accent : Tokens.text-primary));
         width: root.size * 0.45;
         height: root.size * 0.45;
-        x: (parent.width - self.width) / 2;
-        y: (parent.height - self.height) / 2;
+        x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
     }
 
     if !root.has-icon && root.text != "": Text {
+        width: 100%;
+        height: 100%;
         text: root.text;
         color: !root.enabled ? Tokens.text-disabled-on-surface : (root.primary ? Tokens.text-on-accent : (root.active ? Tokens.accent : Tokens.text-primary));
         font-size: Tokens.font-size-normal;
@@ -53,8 +68,29 @@ export component RoundButton inherits Rectangle {
     }
 
     touch := TouchArea {
+        pointer-event(event) => {
+            if (event.kind == PointerEventKind.down && root.enabled) {
+                fs.focus();
+            }
+        }
         enabled: root.enabled;
         mouse-cursor: root.enabled ? pointer : default;
-        clicked => { root.clicked(); }
+        clicked => { root.activate(); }
+    }
+
+    fs := FocusScope {
+        enabled: root.enabled;
+        key-pressed(event) => {
+            if (event.text == Key.Space || event.text == Key.Return) {
+                root.activate();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: root.border-radius;
     }
 }

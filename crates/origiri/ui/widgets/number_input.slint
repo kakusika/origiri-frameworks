@@ -1,7 +1,12 @@
 import { Tokens } from "@origiri/tokens.slint";
+import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 // Blender-style number field: drag-to-scrub / click-to-edit + step arrows.
 // Full Slint port of origiri/qml/widgets/inputs/NumberInput.qml.
+//
+// Keyboard: one Tab stop (a spinbox). Left/Down and Right/Up step the value,
+// Enter or Space starts editing the number as text.
 export component NumberInput inherits Rectangle {
     in-out property <float> value: 0;
     in property <float> minimum: 0;
@@ -19,6 +24,39 @@ export component NumberInput inherits Rectangle {
     property <length> press-x: 0px;
     property <float> start-value: 0;
     property <bool> is-dragging: false;
+    property <string> value-text: (root.prefix != "" ? root.prefix + " " : "") +
+        (root.decimals > 0 ? (Math.round(root.value * Math.pow(10, root.decimals)) / Math.pow(10, root.decimals)) : Math.round(root.value)) +
+        (root.suffix != "" ? " " + root.suffix : "");
+
+    accessible-role: spinbox;
+    accessible-label: root.label;
+    accessible-value: root.value-text;
+    accessible-value-minimum: root.minimum;
+    accessible-value-maximum: root.maximum;
+    accessible-value-step: root.step;
+    accessible-enabled: root.enabled;
+    accessible-action-increment => { root.step-up(); }
+    accessible-action-decrement => { root.step-down(); }
+    accessible-action-set-value(text) => {
+        if (root.enabled && text.is-float()) {
+            root.value = max(root.minimum, min(root.maximum, text.to-float()));
+            root.value-changed(root.value);
+        }
+    }
+
+    function step-down() {
+        if (root.enabled && root.value > root.minimum) {
+            root.value = max(root.minimum, root.value - root.step);
+            root.value-changed(root.value);
+        }
+    }
+
+    function step-up() {
+        if (root.enabled && root.value < root.maximum) {
+            root.value = min(root.maximum, root.value + root.step);
+            root.value-changed(root.value);
+        }
+    }
 
     height: 30px;
     width: 140px;
@@ -34,48 +72,45 @@ export component NumberInput inherits Rectangle {
     }
 
     HorizontalLayout {
-        padding: 0px;
+        padding: Tokens.border-width;
         spacing: 0px;
 
         // Left Step Down Arrow Button (<)
         step-down-rect := Rectangle {
-            width: 22px;
-            height: parent.height;
+            // 24px: minimum pointer target (WCAG 2.5.8).
+            width: 24px;
+            height: 100%;
             background: step-down-touch.has-hover ? Tokens.hover-on-surface : transparent;
             animate background { duration: Tokens.anim-very-short * 1ms; }
 
-            Text {
-                text: "‹";
+            step-down-text := Icon {
+                source: TablerIcons.chevron-left;
                 color: root.value <= root.minimum ? Tokens.text-disabled-on-surface : (step-down-touch.has-hover ? Tokens.text-primary : Tokens.text-secondary-on-surface);
-                font-size: 14px;
-                font-weight: 700;
-                horizontal-alignment: center;
-                vertical-alignment: center;
+                width: 12px;
+                height: 12px;
+                x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                y: round(((parent.height - self.height) / 2) / 1px) * 1px;
             }
 
             step-down-touch := TouchArea {
                 enabled: root.enabled && !root.editing && root.value > root.minimum;
                 mouse-cursor: self.enabled ? pointer : default;
-                clicked => {
-                    root.value = max(root.minimum, root.value - root.step);
-                    root.value-changed(root.value);
-                }
+                clicked => { root.step-down(); }
             }
         }
 
         // Center Scrub / Edit Area
         center-area := Rectangle {
             horizontal-stretch: 1;
-            height: parent.height;
+            height: 100%;
 
             // Display Label / Value when not editing
             if !root.editing: display-text := Text {
+                // The spinbox itself announces the value.
+                accessible-role: none;
                 width: 100%;
                 height: 100%;
-                text: (root.label != "" ? root.label + ": " : "") +
-                    (root.prefix != "" ? root.prefix + " " : "") +
-                    (root.decimals > 0 ? (Math.round(root.value * Math.pow(10, root.decimals)) / Math.pow(10, root.decimals)) : Math.round(root.value)) +
-                    (root.suffix != "" ? " " + root.suffix : "");
+                text: (root.label != "" ? root.label + ": " : "") + root.value-text;
                 color: root.enabled ? Tokens.text-primary : Tokens.text-disabled-on-surface;
                 font-size: Tokens.font-size-small;
                 font-weight: 500;
@@ -85,6 +120,9 @@ export component NumberInput inherits Rectangle {
 
             // Text Input Field when in edit mode
             if root.editing: edit-input := TextInput {
+                // The spinbox is the one accessible node; assistive tech sets
+                // the value through its set-value action instead.
+                accessible-role: none;
                 width: 100%;
                 height: 100%;
                 text: root.value;
@@ -161,28 +199,49 @@ export component NumberInput inherits Rectangle {
 
         // Right Step Up Arrow Button (>)
         step-up-rect := Rectangle {
-            width: 22px;
-            height: parent.height;
+            width: 24px;
+            height: 100%;
             background: step-up-touch.has-hover ? Tokens.hover-on-surface : transparent;
             animate background { duration: Tokens.anim-very-short * 1ms; }
 
-            Text {
-                text: "›";
+            step-up-text := Icon {
+                source: TablerIcons.chevron-right;
                 color: root.value >= root.maximum ? Tokens.text-disabled-on-surface : (step-up-touch.has-hover ? Tokens.text-primary : Tokens.text-secondary-on-surface);
-                font-size: 14px;
-                font-weight: 700;
-                horizontal-alignment: center;
-                vertical-alignment: center;
+                width: 12px;
+                height: 12px;
+                x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                y: round(((parent.height - self.height) / 2) / 1px) * 1px;
             }
 
             step-up-touch := TouchArea {
                 enabled: root.enabled && !root.editing && root.value < root.maximum;
                 mouse-cursor: self.enabled ? pointer : default;
-                clicked => {
-                    root.value = min(root.maximum, root.value + root.step);
-                    root.value-changed(root.value);
-                }
+                clicked => { root.step-up(); }
             }
         }
+    }
+
+    fs := FocusScope {
+        enabled: root.enabled && !root.editing;
+        key-pressed(event) => {
+            if (event.text == Key.LeftArrow || event.text == Key.DownArrow) {
+                root.step-down();
+                return accept;
+            }
+            if (event.text == Key.RightArrow || event.text == Key.UpArrow) {
+                root.step-up();
+                return accept;
+            }
+            if (event.text == Key.Return || event.text == Key.Space) {
+                root.editing = true;
+                return accept;
+            }
+            reject
+        }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: Tokens.corner-radius;
     }
 }

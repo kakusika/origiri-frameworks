@@ -16,12 +16,17 @@ export component ToggleGroup inherits Rectangle {
     callback selected(int, string);
 
     height: 32px;
-    property <length> item-w: 90px;
-    width: root.items.length * root.item-w + 6px;
+    preferred-width: root.items.length * 90px + 6px;
+    min-width: 0px;
+    clip: true;
+    accessible-role: tab-list;
+    // `item-w` reads the group's own width; nothing inside the group's layout
+    // may feed back into that width (see the positioned HorizontalLayout).
+    property <length> item-w: root.items.length > 0 ? floor(min(90px, max(0px, (root.width - 6px) / root.items.length)) / 1px) * 1px : 0px;
     background: Tokens.surface-raised;
     border-radius: Tokens.corner-radius + 2px;
-    border-width: Tokens.border-width;
-    border-color: Tokens.border-on-raised;
+    border-width: fs.has-focus ? Tokens.border-width * 2 : Tokens.border-width;
+    border-color: fs.has-focus ? Tokens.accent : Tokens.border-on-raised;
 
     // Single continuous sliding indicator
     if root.selected-index >= 0 && root.selected-index < root.items.length: pill := Rectangle {
@@ -39,13 +44,47 @@ export component ToggleGroup inherits Rectangle {
         animate width { duration: Tokens.anim-very-short * 1ms; }
     }
 
+    fs := FocusScope {
+        width: 100%;
+        height: 100%;
+        key-pressed(event) => {
+            if (event.text == Key.LeftArrow && root.selected-index > 0) {
+                root.select(root.selected-index - 1);
+                return accept;
+            }
+            if (event.text == Key.RightArrow && root.selected-index < root.items.length - 1) {
+                root.select(root.selected-index + 1);
+                return accept;
+            }
+            reject
+        }
+    }
+
+    function select(index: int) {
+        root.selected-index = index;
+        root.selected(index, root.items[index].id);
+    }
+
+    // Positioned explicitly: an unpositioned layout would size the group from
+    // its items, whose width (`item-w`) comes from the group's width -- a
+    // binding loop that panics at runtime in content-sized parents.
     HorizontalLayout {
+        x: 0px;
+        y: 0px;
+        width: parent.width;
+        height: parent.height;
         padding: 3px; // lint-allow: 3px inset inside pill track
         spacing: 0px;
 
         for item[i] in root.items: item-btn := Rectangle {
             width: root.item-w;
-            height: parent.height;
+            accessible-role: tab;
+            accessible-label: item.label;
+            accessible-item-selectable: true;
+            accessible-item-selected: i == root.selected-index;
+            accessible-item-index: i;
+            accessible-item-count: root.items.length;
+            accessible-action-default => { root.select(i); }
             border-radius: Tokens.corner-radius;
             background: (i != root.selected-index && item-touch.has-hover) ? Tokens.hover-on-raised : transparent;
             animate background { duration: Tokens.anim-very-short * 1ms; }
@@ -72,7 +111,7 @@ export component ToggleGroup inherits Rectangle {
                     width: 14px;
                     height: 100%;
                     Icon {
-                        y: (parent.height - self.height) / 2;
+                        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                         source: item.icon;
                         color: i == root.selected-index ? Tokens.text-on-accent : Tokens.text-secondary-on-raised;
                         width: 14px;
@@ -94,10 +133,12 @@ export component ToggleGroup inherits Rectangle {
 
             item-touch := TouchArea {
                 mouse-cursor: pointer;
-                clicked => {
-                    root.selected-index = i;
-                    root.selected(i, item.id);
+                pointer-event(event) => {
+                    if (event.kind == PointerEventKind.down) {
+                        fs.focus();
+                    }
                 }
+                clicked => { root.select(i); }
             }
         }
     }

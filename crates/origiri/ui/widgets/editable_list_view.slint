@@ -1,5 +1,6 @@
 import { Tokens } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 // Blender-UIList-style container: a list area + a side action column
 // (+/-/up/down) -- ported from origiri/qml/views/EditableListView.qml.
@@ -36,6 +37,8 @@ export component EditableListView inherits Rectangle {
         spacing: Tokens.spacing-small;
 
         list-area := Rectangle {
+    accessible-role: list;
+    accessible-label: "Items";
             horizontal-stretch: 1;
             background: Tokens.background;
             border-width: Tokens.border-width;
@@ -55,6 +58,13 @@ export component EditableListView inherits Rectangle {
                     spacing: Tokens.spacing-small / 2;
 
                     for entry[i] in root.items: Rectangle {
+    accessible-role: list-item;
+    accessible-label: entry.label;
+    accessible-item-selectable: true;
+    accessible-item-selected: i == root.current-index;
+    accessible-item-index: i;
+    accessible-item-count: root.items.length;
+    accessible-action-default => { root.current-index = i; }
                         height: 28px;
                         background: i == root.current-index ? Tokens.selected : (row-touch.has-hover ? Tokens.hover : transparent);
                         border-radius: Tokens.corner-radius;
@@ -68,14 +78,45 @@ export component EditableListView inherits Rectangle {
                             font-weight: i == root.current-index ? 600 : 400;
                             vertical-alignment: center;
                             x: Tokens.spacing-medium;
+                            width: parent.width - Tokens.spacing-medium * 2;
+                            height: 100%;
+                            overflow: elide;
                         }
 
                         row-touch := TouchArea {
                             mouse-cursor: pointer;
+                            pointer-event(event) => {
+                                if (event.kind == PointerEventKind.down) {
+                                    list-fs.focus();
+                                }
+                            }
                             clicked => { root.current-index = i; }
                         }
                     }
                 }
+            }
+
+            list-fs := FocusScope {
+                key-pressed(event) => {
+                    if (event.text == Key.UpArrow && root.current-index > 0) {
+                        root.current-index -= 1;
+                        return accept;
+                    }
+                    if (event.text == Key.DownArrow && root.current-index < root.items.length - 1) {
+                        root.current-index += 1;
+                        return accept;
+                    }
+                    if (event.text == Key.Delete && root.current-index >= 0) {
+                        root.remove-requested(root.current-index);
+                        return accept;
+                    }
+                    reject
+                }
+            }
+
+            FocusRing {
+                shown: list-fs.has-focus;
+                border-radius: Tokens.corner-radius;
             }
         }
 
@@ -84,6 +125,10 @@ export component EditableListView inherits Rectangle {
             spacing: Tokens.spacing-small / 2;
 
             add-touch := TouchArea {
+    accessible-role: button;
+    accessible-label: "Add item";
+    accessible-enabled: self.enabled;
+    accessible-action-default => { if (self.enabled) { root.add-requested(); } }
                 width: 28px;
                 height: 28px;
                 mouse-cursor: pointer;
@@ -104,13 +149,33 @@ export component EditableListView inherits Rectangle {
                         color: Tokens.text-primary;
                         width: 14px;
                         height: 14px;
-                        x: (parent.width - self.width) / 2;
-                        y: (parent.height - self.height) / 2;
+                        x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                     }
+                }
+
+                add-fs := FocusScope {
+                    enabled: parent.enabled;
+                    key-pressed(event) => {
+                        if (event.text == Key.Space || event.text == Key.Return) {
+                            root.add-requested();
+                            return accept;
+                        }
+                        reject
+                    }
+                }
+
+                FocusRing {
+                    shown: add-fs.has-focus;
+                    border-radius: Tokens.corner-radius;
                 }
             }
 
             remove-touch := TouchArea {
+    accessible-role: button;
+    accessible-label: "Remove item";
+    accessible-enabled: self.enabled;
+    accessible-action-default => { if (self.enabled) { root.remove-requested(root.current-index); } }
                 width: 28px;
                 height: 28px;
                 enabled: root.current-index >= 0;
@@ -132,9 +197,25 @@ export component EditableListView inherits Rectangle {
                         color: remove-touch.enabled ? (remove-touch.has-hover ? Tokens.destructive : Tokens.text-primary) : Tokens.text-disabled-on-surface;
                         width: 14px;
                         height: 14px;
-                        x: (parent.width - self.width) / 2;
-                        y: (parent.height - self.height) / 2;
+                        x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                     }
+                }
+
+                remove-fs := FocusScope {
+                    enabled: parent.enabled;
+                    key-pressed(event) => {
+                        if (event.text == Key.Space || event.text == Key.Return) {
+                            root.remove-requested(root.current-index);
+                            return accept;
+                        }
+                        reject
+                    }
+                }
+
+                FocusRing {
+                    shown: remove-fs.has-focus;
+                    border-radius: Tokens.corner-radius;
                 }
             }
 
@@ -144,6 +225,10 @@ export component EditableListView inherits Rectangle {
             }
 
             up-touch := TouchArea {
+    accessible-role: button;
+    accessible-label: "Move item up";
+    accessible-enabled: self.enabled;
+    accessible-action-default => { if (self.enabled) { root.move-up-requested(root.current-index); } }
                 width: 28px;
                 height: 28px;
                 enabled: root.current-index > 0;
@@ -166,13 +251,33 @@ export component EditableListView inherits Rectangle {
                         color: up-touch.enabled ? Tokens.text-primary : Tokens.text-disabled-on-surface;
                         width: 14px;
                         height: 14px;
-                        x: (parent.width - self.width) / 2;
-                        y: (parent.height - self.height) / 2;
+                        x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                     }
+                }
+
+                up-fs := FocusScope {
+                    enabled: parent.enabled;
+                    key-pressed(event) => {
+                        if (event.text == Key.Space || event.text == Key.Return) {
+                            root.move-up-requested(root.current-index);
+                            return accept;
+                        }
+                        reject
+                    }
+                }
+
+                FocusRing {
+                    shown: up-fs.has-focus;
+                    border-radius: Tokens.corner-radius;
                 }
             }
 
             down-touch := TouchArea {
+    accessible-role: button;
+    accessible-label: "Move item down";
+    accessible-enabled: self.enabled;
+    accessible-action-default => { if (self.enabled) { root.move-down-requested(root.current-index); } }
                 width: 28px;
                 height: 28px;
                 enabled: root.current-index >= 0 && root.current-index < root.items.length - 1;
@@ -194,9 +299,25 @@ export component EditableListView inherits Rectangle {
                         color: down-touch.enabled ? Tokens.text-primary : Tokens.text-disabled-on-surface;
                         width: 14px;
                         height: 14px;
-                        x: (parent.width - self.width) / 2;
-                        y: (parent.height - self.height) / 2;
+                        x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                     }
+                }
+
+                down-fs := FocusScope {
+                    enabled: parent.enabled;
+                    key-pressed(event) => {
+                        if (event.text == Key.Space || event.text == Key.Return) {
+                            root.move-down-requested(root.current-index);
+                            return accept;
+                        }
+                        reject
+                    }
+                }
+
+                FocusRing {
+                    shown: down-fs.has-focus;
+                    border-radius: Tokens.corner-radius;
                 }
             }
         }

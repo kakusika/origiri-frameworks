@@ -1,0 +1,23 @@
+// Specimens for MenuBar (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { MenuBar, MenuBarMenu, MenuEntry } from "@origiri/widgets/menu_bar.slint";
+
+export { Tokens }
+
+export component MenuBarSpecimen inherits Window {
+    in property <[MenuBarMenu]> menus: [{ id: "file", label: "File", items: [{ id: "new", label: "New", enabled: true }, { id: "open", label: "Open", enabled: true }] }, { id: "edit", label: "Edit", items: [{ id: "undo", label: "Undo", enabled: true }] }];
+
+    preferred-width: 360px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        MenuBar {
+            owner: "specimen";
+            menus: root.menus;
+        }
+    }
+}

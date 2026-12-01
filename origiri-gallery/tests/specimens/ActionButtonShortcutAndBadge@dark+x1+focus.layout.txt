@@ -1,0 +1,14 @@
+VerticalLayout#1 VerticalLayout (0, 0) 123x64 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 91x32 layout=HorizontalLayout
+ActionButton#1 ActionButton (16, 16) 91x32 role=Button label="Save"
+ActionButton::frame Rectangle (16, 16) 91x32
+ActionButton::layout HorizontalLayout (16, 16) 91x32 layout=HorizontalLayout
+Text#1 Text (24, 16) 34x32 role=Text label="Save"
+Text#2 Text (62, 16) 37x32 role=Text label="Ctrl+S"
+ActionButton::fs FocusScope (16, 16) 91x32 focused
+ActionButton::touch TouchArea (16, 16) 91x32
+#1  (16, 16) 0x0
+FocusRing#1 FocusRing (16, 16) 91x32
+#2  (97, 10) 0x0
+CornerBadge#1 CornerBadge (97, 10) 16x16
+CornerBadge::label Text (97, 10) 16x16 role=Text label="3"

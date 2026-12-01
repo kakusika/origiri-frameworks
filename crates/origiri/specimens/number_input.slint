@@ -1,0 +1,42 @@
+// Specimens for NumberInput (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { NumberInput } from "@origiri/widgets/number_input.slint";
+
+export { Tokens }
+
+export component NumberInputSpecimen inherits Window {
+    in property <float> value: 42;
+    in property <float> minimum: 0;
+    in property <float> maximum: 100;
+    in property <int> decimals: 0;
+    in property <string> label: "Size";
+    in property <string> suffix: "px";
+    in property <bool> enabled: true;
+
+    preferred-width: 280px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        NumberInput {
+            value: root.value;
+            minimum: root.minimum;
+            maximum: root.maximum;
+            decimals: root.decimals;
+            label: root.label;
+            suffix: root.suffix;
+            enabled: root.enabled;
+        }
+    }
+}
+
+export component NumberInputDecimals inherits NumberInputSpecimen {
+    value: 0.25;
+    maximum: 1;
+    decimals: 2;
+    label: "Opacity";
+    suffix: "";
+}

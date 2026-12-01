@@ -2,6 +2,7 @@ import { Tokens } from "@origiri/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
 import { ThemedMenu, MenuItemEntry } from "themed_menu.slint";
 import { VerticalSeparator } from "vertical_separator.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 export struct SideMenuEntry {
     text: string,
@@ -45,6 +46,21 @@ export component SideTitleBar inherits Rectangle {
     }
 
     width: 38px;
+    // Room for every button: content-sized parents used to give it 0px.
+    // (The width is fixed, so `step` does not feed back into it.)
+    min-height: root.pad + root.menus.length * root.step;
+
+    // Keyboard: one Tab stop; Up/Down move a cursor (drawn like hover),
+    // Enter/Space open that entry's menu.
+    property <int> cursor: 0;
+    property <bool> keyboard-shown: fs.has-focus && root.cursor >= 0 && root.cursor < root.menus.length;
+
+    function open-menu(index: int) {
+        if (index >= 0 && index < root.menus.length) {
+            root.open-index = index;
+            menu.show();
+        }
+    }
     background: Tokens.surface;
 
     // Separator against whatever sits to the right.
@@ -53,30 +69,30 @@ export component SideTitleBar inherits Rectangle {
     }
 
     for entry[i] in root.menus: Rectangle {
+        accessible-role: button;
+        accessible-label: entry.text;
+        accessible-action-default => { root.open-menu(i); }
         x: root.pad;
         y: root.pad + i * root.step;
         width: root.button-size;
         height: root.button-size;
         border-radius: Tokens.corner-radius;
-        background: root.hover-index == i ? Tokens.hover-on-surface : transparent;
+        background: (root.hover-index == i || (root.keyboard-shown && root.cursor == i)) ? Tokens.hover-on-surface : transparent;
 
         Icon {
             source: entry.icon;
-            color: root.hover-index == i ? Tokens.text-primary : Tokens.text-secondary-on-surface;
+            color: (root.hover-index == i || (root.keyboard-shown && root.cursor == i)) ? Tokens.text-primary : Tokens.text-secondary-on-surface;
             width: 20px;
             height: 20px;
-            x: (parent.width - self.width) / 2;
-            y: (parent.height - self.height) / 2;
+            x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+            y: round(((parent.height - self.height) / 2) / 1px) * 1px;
         }
     }
 
     bar-touch := TouchArea {
         mouse-cursor: root.hover-index >= 0 ? pointer : default;
         clicked => {
-            if root.hover-index >= 0 {
-                root.open-index = root.hover-index;
-                menu.show();
-            }
+            root.open-menu(root.hover-index);
         }
     }
 
@@ -84,7 +100,7 @@ export component SideTitleBar inherits Rectangle {
     for entry[i] in root.menus: Rectangle {
         visible: bar-touch.has-hover;
         x: root.width + Tokens.spacing-small;
-        y: root.pad + i * root.step + (root.button-size - self.height) / 2;
+        y: round((root.pad + i * root.step + (root.button-size - self.height) / 2) / 1px) * 1px;
         width: label.preferred-width + Tokens.spacing-large * 2;
         height: label.preferred-height + Tokens.spacing-small * 2;
         background: Tokens.surface-raised;
@@ -104,5 +120,28 @@ export component SideTitleBar inherits Rectangle {
         y: root.pad + max(0, root.open-index) * root.step;
         items: root.open-index >= 0 ? root.menus[root.open-index].items : [];
         triggered(i) => { root.triggered(root.open-index, i); }
+    }
+
+    fs := FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.UpArrow && root.cursor > 0) {
+                root.cursor -= 1;
+                return accept;
+            }
+            if (event.text == Key.DownArrow && root.cursor < root.menus.length - 1) {
+                root.cursor += 1;
+                return accept;
+            }
+            if (event.text == Key.Return || event.text == Key.Space) {
+                root.open-menu(root.cursor);
+                return accept;
+            }
+            reject
+        }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: Tokens.corner-radius;
     }
 }

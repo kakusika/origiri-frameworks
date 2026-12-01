@@ -44,6 +44,7 @@ export component CollapsiblePanel inherits Rectangle {
 
         IconButton {
             icon: TablerIcons.chevron-right;
+            accessible-label: "Expand panel";
             icon-rotation: root.collapse-angle + 180deg;
             clicked => { root.expanded = true; }
         }
@@ -64,10 +65,14 @@ export component CollapsiblePanel inherits Rectangle {
             HorizontalLayout {
                 alignment: root.docked-right ? end : start;
 
-                IconButton {
-                    icon: TablerIcons.chevron-right;
-                    icon-rotation: root.collapse-angle;
-                    clicked => { root.expanded = false; }
+                VerticalLayout {
+                    alignment: center;
+                    IconButton {
+                        icon: TablerIcons.chevron-right;
+                        accessible-label: "Collapse panel";
+                        icon-rotation: root.collapse-angle;
+                        clicked => { root.expanded = false; }
+                    }
                 }
             }
 

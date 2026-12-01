@@ -1,0 +1,26 @@
+// Specimens for ColorPickerPopup (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { ColorPickerPopup } from "@origiri/widgets/color_picker_popup.slint";
+
+export { Tokens }
+
+export component ColorPickerPopupSpecimen inherits Window {
+    preferred-width: 320px;
+    background: Tokens.background;
+    init => { popup.show(); }
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        Rectangle {
+            height: 360px;
+
+            popup := ColorPickerPopup {
+                x: 0px;
+                y: 0px;
+            }
+        }
+    }
+}

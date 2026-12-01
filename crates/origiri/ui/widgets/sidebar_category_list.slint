@@ -1,10 +1,22 @@
 import { Tokens } from "@origiri/tokens.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 export component SidebarCategoryList inherits Rectangle {
     in property <[string]> categories: [];
     in-out property <int> current-index: 0;
     callback selected(int);
     callback category-selected(int, string);
+
+    accessible-role: list;
+
+    function select(index: int) {
+        if (true && index >= 0 && index < root.categories.length) {
+            root.current-index = index;
+            root.selected(index);
+            root.category-selected(index, root.categories[index]);
+        }
+    }
+
 
     width: 160px;
     background: Tokens.surface;
@@ -15,7 +27,7 @@ export component SidebarCategoryList inherits Rectangle {
     // Single continuous sliding indicator
     if root.current-index >= 0 && root.current-index < root.categories.length: pill := Rectangle {
         x: Tokens.spacing-small;
-        y: Tokens.spacing-small + root.current-index * (32px + Tokens.spacing-small / 2);
+        y: round((Tokens.spacing-small + root.current-index * (32px + Tokens.spacing-small / 2)) / 1px) * 1px;
         width: parent.width - Tokens.spacing-small * 2;
         height: 32px;
         border-radius: Tokens.corner-radius;
@@ -31,6 +43,13 @@ export component SidebarCategoryList inherits Rectangle {
         spacing: Tokens.spacing-small / 2;
 
         for cat[i] in root.categories: Rectangle {
+            accessible-role: list-item;
+            accessible-label: cat;
+            accessible-item-selectable: true;
+            accessible-item-selected: i == root.current-index;
+            accessible-item-index: i;
+            accessible-item-count: root.categories.length;
+            accessible-action-default => { root.select(i); }
             height: 32px;
             background: (i != root.current-index && itemArea.has-hover) ? Tokens.hover-on-surface : transparent;
             border-radius: Tokens.corner-radius;
@@ -43,19 +62,43 @@ export component SidebarCategoryList inherits Rectangle {
                 font-weight: i == root.current-index ? 600 : 400;
                 vertical-alignment: center;
                 x: Tokens.spacing-medium;
+                width: parent.width - Tokens.spacing-medium * 2;
+                height: 100%;
+                overflow: elide;
                 animate color { duration: Tokens.anim-very-short * 1ms; }
             }
 
             itemArea := TouchArea {
                 mouse-cursor: pointer;
-                clicked => {
-                    root.current-index = i;
-                    root.selected(i);
-                    root.category-selected(i, cat);
+                pointer-event(event) => {
+                    if (event.kind == PointerEventKind.down) {
+                        fs.focus();
+                    }
                 }
+                clicked => { root.select(i); }
             }
         }
 
         Rectangle { }
+    }
+
+    fs := FocusScope {
+        enabled: true;
+        key-pressed(event) => {
+            if (event.text == Key.UpArrow) {
+                root.select(root.current-index - 1);
+                return accept;
+            }
+            if (event.text == Key.DownArrow) {
+                root.select(root.current-index + 1);
+                return accept;
+            }
+            reject
+        }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: root.border-radius;
     }
 }

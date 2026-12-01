@@ -1,4 +1,5 @@
 import { Tokens } from "@origiri/tokens.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 // Clickable path breadcrumb -- ported from origiri/qml/views/
 // Breadcrumb.qml. The QML original computes its `segments` list from a
@@ -21,6 +22,24 @@ export component Breadcrumb inherits Rectangle {
     callback can-drop(string, DropEvent) -> DragAction;
     callback dropped(string, DropEvent) -> DragAction;
 
+    accessible-role: list;
+
+    // Keyboard cursor over the items (arrow keys), drawn like hover.
+    property <int> cursor: 0;
+
+    function move-cursor(index: int) {
+        if (index >= 0 && index < root.segments.length) {
+            root.cursor = index;
+        }
+    }
+
+    function activate(index: int) {
+        if (true && index >= 0 && index < root.segments.length) {
+            root.navigated(root.segments[index].path);
+        }
+    }
+
+
     clip: true;
 
     Flickable {
@@ -38,38 +57,53 @@ export component Breadcrumb inherits Rectangle {
                 spacing: Tokens.spacing-small / 2;
                 alignment: center;
 
-                crumb-drop := DropArea {
-                    enabled: root.enable-drop;
-                    width: label.preferred-width + Tokens.spacing-medium * 2;
-                    height: 26px;
+                VerticalLayout {
+                    alignment: center;
+                    crumb-drop := DropArea {
+                        enabled: root.enable-drop;
+                        width: label.preferred-width + Tokens.spacing-medium * 2;
+                        height: 26px;
 
-                    can-drop(event) => {
-                        return root.can-drop(seg.path, event);
-                    }
-                    dropped(event) => {
-                        return root.dropped(seg.path, event);
-                    }
-
-                    Rectangle {
-                        width: parent.width;
-                        height: parent.height;
-                        background: (seg-touch.has-hover || (root.enable-drop && crumb-drop.has-drag)) ? Tokens.hover : transparent;
-                        border-radius: Tokens.corner-radius;
-
-                        animate background { duration: 80ms; }
-
-                        seg-touch := TouchArea {
-                            mouse-cursor: pointer;
-                            clicked => { root.navigated(seg.path); }
+                        can-drop(event) => {
+                            return root.can-drop(seg.path, event);
+                        }
+                        dropped(event) => {
+                            return root.dropped(seg.path, event);
                         }
 
-                        label := Text {
-                            text: seg.label;
-                            color: (seg-touch.has-hover || (root.enable-drop && crumb-drop.has-drag)) ? Tokens.accent : (i == root.segments.length - 1 ? Tokens.text-primary : Tokens.text-secondary);
-                            font-size: Tokens.font-size-normal;
-                            font-weight: i == root.segments.length - 1 ? 600 : 400;
-                            vertical-alignment: center;
-                            horizontal-alignment: center;
+                        Rectangle {
+                            width: parent.width;
+                            height: parent.height;
+                            accessible-role: button;
+                            accessible-label: seg.label;
+                            accessible-item-index: i;
+                            accessible-item-count: root.segments.length;
+                            accessible-action-default => { root.activate(i); }
+                            background: ((seg-touch.has-hover || (fs.has-focus && i == root.cursor)) || (root.enable-drop && crumb-drop.has-drag)) ? Tokens.hover : transparent;
+                            border-radius: Tokens.corner-radius;
+
+                            animate background { duration: 80ms; }
+
+                            seg-touch := TouchArea {
+                                mouse-cursor: pointer;
+                                pointer-event(event) => {
+                                    if (event.kind == PointerEventKind.down) {
+                                        fs.focus();
+                                    }
+                                }
+                                clicked => { root.navigated(seg.path); }
+                            }
+
+                            label := Text {
+                                width: 100%;
+                                height: 100%;
+                                text: seg.label;
+                                color: ((seg-touch.has-hover || (fs.has-focus && i == root.cursor)) || (root.enable-drop && crumb-drop.has-drag)) ? Tokens.accent : (i == root.segments.length - 1 ? Tokens.text-primary : Tokens.text-secondary);
+                                font-size: Tokens.font-size-normal;
+                                font-weight: i == root.segments.length - 1 ? 600 : 400;
+                                vertical-alignment: center;
+                                horizontal-alignment: center;
+                            }
                         }
                     }
                 }
@@ -82,5 +116,29 @@ export component Breadcrumb inherits Rectangle {
                 }
             }
         }
+    }
+
+    fs := FocusScope {
+        enabled: true;
+        key-pressed(event) => {
+            if (event.text == Key.LeftArrow) {
+                root.move-cursor(root.cursor - 1);
+                return accept;
+            }
+            if (event.text == Key.RightArrow) {
+                root.move-cursor(root.cursor + 1);
+                return accept;
+            }
+            if (event.text == Key.Return || event.text == Key.Space) {
+                root.activate(root.cursor);
+                return accept;
+            }
+            reject
+        }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: Tokens.corner-radius;
     }
 }

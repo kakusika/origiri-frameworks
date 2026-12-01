@@ -134,8 +134,12 @@ export component ColorPickerPopup inherits PopupWindow {
         }
     }
 
+    // The popup is exactly the card (like ModalDialog): a fixed-width card in
+    // a content-sized popup was centered on it and hung off its left edge.
+    width: 220px;
+
     Rectangle {
-        width: 220px;
+        clip: true;
         background: Tokens.surface-raised;
         border-width: Tokens.border-width;
         border-color: Tokens.border-on-raised;
@@ -162,6 +166,7 @@ export component ColorPickerPopup inherits PopupWindow {
 
             ColorSwatchRow {
                 swatches: root.preset-colors;
+                columns: 5;
                 selected-index: -1;
                 picked(i) => { root.selected-color = root.preset-colors[i]; }
             }
@@ -222,25 +227,28 @@ export component ColorPickerPopup inherits PopupWindow {
                     vertical-alignment: center;
                 }
 
-                Rectangle {
+                VerticalLayout {
+                    alignment: center;
                     horizontal-stretch: 1;
-                    height: 28px;
-                    background: Tokens.background;
-                    border-width: Tokens.border-width;
-                    border-color: hex-input.has-focus ? Tokens.accent : Tokens.border;
-                    border-radius: Tokens.corner-radius;
+                    Rectangle {
+                        height: 28px;
+                        background: Tokens.background;
+                        border-width: Tokens.border-width;
+                        border-color: hex-input.has-focus ? Tokens.accent : Tokens.border;
+                        border-radius: Tokens.corner-radius;
 
-                    animate border-color { duration: 100ms; }
+                        animate border-color { duration: 100ms; }
 
-                    hex-input := TextInput {
-                        x: Tokens.spacing-small;
-                        width: parent.width - Tokens.spacing-small * 2;
-                        height: parent.height;
-                        text: root.hex-text;
-                        color: Tokens.text-primary;
-                        font-size: Tokens.font-size-small;
-                        vertical-alignment: center;
-                        edited => { root.hex-edited(self.text); }
+                        hex-input := TextInput {
+                            x: Tokens.spacing-small;
+                            width: parent.width - Tokens.spacing-small * 2;
+                            height: parent.height;
+                            text: root.hex-text;
+                            color: Tokens.text-primary;
+                            font-size: Tokens.font-size-small;
+                            vertical-alignment: center;
+                            edited => { root.hex-edited(self.text); }
+                        }
                     }
                 }
             }
@@ -249,17 +257,23 @@ export component ColorPickerPopup inherits PopupWindow {
                 alignment: end;
                 spacing: Tokens.spacing-small;
 
-                AppButton {
-                    text: "Cancel";
-                    clicked => { root.close(); }
+                VerticalLayout {
+                    alignment: center;
+                    AppButton {
+                        text: "Cancel";
+                        clicked => { root.close(); }
+                    }
                 }
 
-                AppButton {
-                    text: "OK";
-                    primary: true;
-                    clicked => {
-                        root.color-accepted(root.selected-color);
-                        root.close();
+                VerticalLayout {
+                    alignment: center;
+                    AppButton {
+                        text: "OK";
+                        primary: true;
+                        clicked => {
+                            root.color-accepted(root.selected-color);
+                            root.close();
+                        }
                     }
                 }
             }

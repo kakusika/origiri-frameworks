@@ -1,0 +1,49 @@
+// Specimens for FloatingWindow (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { FloatingWindow } from "@origiri/widgets/floating_window.slint";
+
+export { Tokens }
+
+export component FloatingWindowSpecimen inherits Window {
+    in property <string> heading: "Inspector";
+    in property <bool> active: true;
+    in property <bool> is-minimized;
+
+    preferred-width: 360px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        Rectangle {
+            height: 300px;
+
+            FloatingWindow {
+                window-x: 20px;
+                window-y: 20px;
+                window-width: 280px;
+                window-height: 200px;
+                host-width: 360px;
+                host-height: 300px;
+                title: root.heading;
+                active: root.active;
+                is-minimized: root.is-minimized;
+
+                Text {
+                    text: "Window content";
+                    color: Tokens.text-primary;
+                }
+            }
+        }
+    }
+}
+
+export component FloatingWindowInactive inherits FloatingWindowSpecimen {
+    active: false;
+}
+
+export component FloatingWindowMinimized inherits FloatingWindowSpecimen {
+    is-minimized: true;
+}

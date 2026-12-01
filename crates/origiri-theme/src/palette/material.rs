@@ -155,6 +155,8 @@ pub fn resolve_material_colors(
 
     // Success color (M3 palette key or harmonized green)
     let success = Rgba::opaque(RgbColor::new(0x2e, 0x7d, 0x32));
+    // Material 3 has no warning role either; same amber as the presets.
+    let warning = Rgba::opaque(RgbColor::new(0xf5, 0x9e, 0x0b));
 
     // Ground tokens for Material 3 Expressive (Spec2025) surfaces:
     // - Light mode uses Android 16 / M3 Expressive grouped-card hierarchy:
@@ -234,6 +236,7 @@ pub fn resolve_material_colors(
         destructive_hover: error,
         destructive_pressed: error,
         success,
+        warning,
         on_background: with_m3_tokens(ground_tokens_fn(background_rgb, on_surface_rgb, primary_rgb)),
         on_surface: with_m3_tokens(ground_tokens_fn(surface_rgb, on_surface_rgb, primary_rgb)),
         on_raised: with_m3_tokens(ground_tokens_fn(raised_rgb, on_surface_rgb, primary_rgb)),

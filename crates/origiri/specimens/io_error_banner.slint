@@ -1,0 +1,22 @@
+// Specimens for IoErrorBanner (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { IoErrorBanner } from "@origiri/widgets/io_error_banner.slint";
+
+export { Tokens }
+
+export component IoErrorBannerSpecimen inherits Window {
+    in property <string> message: "Could not save settings.toml: permission denied";
+
+    preferred-width: 360px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        IoErrorBanner {
+            message: root.message;
+        }
+    }
+}

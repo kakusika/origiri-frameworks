@@ -55,7 +55,7 @@ export component PanePage inherits Rectangle {
                 }
 
                 Text {
-                    text: "— Real-time tile splitting, tab docking, divider resizing & drawer rails.";
+                    text: "Real-time tile splitting, tab docking, divider resizing & drawer rails.";
                     color: Tokens.text-secondary-on-raised;
                     font-size: Tokens.font-size-small;
                     vertical-alignment: center;
@@ -65,10 +65,13 @@ export component PanePage inherits Rectangle {
                     horizontal-stretch: 1;
                 }
 
-                AppButton {
-                    text: "Reset Layout";
-                    clicked => {
-                        root.relayout(pane-area.width, pane-area.height);
+                VerticalLayout {
+                    alignment: center;
+                    AppButton {
+                        text: "Reset Layout";
+                        clicked => {
+                            root.relayout(pane-area.width, pane-area.height);
+                        }
                     }
                 }
             }
@@ -91,7 +94,7 @@ export component PanePage inherits Rectangle {
                         cell.view-type == "calendar" ? #1e2f3a :
                         cell.view-type == "notes" ? #3a2e1e : #252830;
                     border-radius: Tokens.corner-radius;
-                    border-width: 1px;
+                    border-width: Tokens.border-width;
                     border-color: Tokens.border;
 
                     VerticalLayout {

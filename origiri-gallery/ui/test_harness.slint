@@ -1,0 +1,444 @@
+import { Tokens } from "@origiri/tokens.slint";
+import {
+    ActionButton,
+    AppTextField,
+    Bar,
+    BarStart,
+    ColorSwatchRow,
+    DetailToggleButton,
+    HeaderMenuBar,
+    MenuBar,
+    OptionSlider,
+    PaneHost,
+    ToggleGroup,
+    ToggleItem,
+    ToolBar,
+    ToolBarSeparator,
+    ValueSlider,
+} from "@origiri/widgets.slint";
+
+export component ToggleGroupHarness inherits Window {
+    in property <length> container-width: 240px;
+    in property <length> container-height: 48px;
+    in-out property <[ToggleItem]> items: [
+        { id: "a", label: "Alpha", has-icon: false },
+        { id: "b", label: "Beta", has-icon: false },
+        { id: "c", label: "Gamma", has-icon: false },
+    ];
+    in-out property <int> selected-index: 0;
+    out property <length> container-x: 32px;
+    out property <length> container-y: 32px;
+    out property <length> container-w: container.width;
+    out property <length> container-h: container.height;
+
+    background: #ff00ff;
+    width: root.container-width + 64px;
+    height: root.container-height + 64px;
+
+    container := Rectangle {
+        x: 32px;
+        y: 32px;
+        width: root.container-width;
+        height: root.container-height;
+        background: Tokens.background;
+
+        ToggleGroup {
+            x: 0px;
+            y: 0px;
+            items: root.items;
+            selected-index <=> root.selected-index;
+        }
+    }
+}
+
+export component ColorSwatchRowHarness inherits Window {
+    in property <length> container-width: 240px;
+    in property <length> container-height: 120px;
+    in property <[color]> swatches: [
+        #ef4444,
+        #f97316,
+        #f59e0b,
+        #10b981,
+        #06b6d4,
+        #3b82f6,
+        #6366f1,
+        #8b5cf6,
+        #ec4899,
+        #f43f5e,
+        #1e293b,
+        #475569,
+        #94a3b8,
+        #e2e8f0,
+        #ffffff,
+    ];
+    in-out property <int> selected-index: 0;
+    out property <length> container-x: 32px;
+    out property <length> container-y: 32px;
+    out property <length> container-w: container.width;
+    out property <length> container-h: container.height;
+
+    background: #ff00ff;
+    width: root.container-width + 64px;
+    height: root.container-height + 64px;
+
+    container := Rectangle {
+        x: 32px;
+        y: 32px;
+        width: root.container-width;
+        height: root.container-height;
+        background: Tokens.background;
+
+        ColorSwatchRow {
+            x: 0px;
+            y: 0px;
+            width: parent.width;
+            swatches: root.swatches;
+            selected-index: root.selected-index;
+        }
+    }
+}
+
+export component ActionButtonHarness inherits Window {
+    in property <length> container-width: 240px;
+    in property <length> container-height: 64px;
+    in-out property <string> text: "Save";
+    in-out property <string> badge-text: "";
+    out property <length> probe-preferred-width: btn.preferred-width;
+    out property <length> probe-preferred-height: btn.preferred-height;
+    out property <length> probe-width: btn.width;
+    out property <length> probe-height: btn.height;
+    out property <length> container-x: 32px;
+    out property <length> container-y: 32px;
+    out property <length> container-w: container.width;
+    out property <length> container-h: container.height;
+
+    background: #ff00ff;
+    width: root.container-width + 64px;
+    height: root.container-height + 64px;
+
+    container := Rectangle {
+        x: 32px;
+        y: 32px;
+        width: root.container-width;
+        height: root.container-height;
+        background: Tokens.background;
+
+        btn := ActionButton {
+            x: 16px;
+            y: 16px;
+            text: root.text;
+            badge-text: root.badge-text;
+        }
+    }
+}
+
+export component DetailToggleButtonHarness inherits Window {
+    in property <length> container-width: 240px;
+    in property <length> container-height: 80px;
+    in-out property <string> button-title: "Enable Feature";
+    in-out property <string> detail: "Additional description";
+    in-out property <bool> checked: false;
+    out property <length> probe-preferred-width: btn.preferred-width;
+    out property <length> probe-preferred-height: btn.preferred-height;
+    out property <length> probe-width: btn.width;
+    out property <length> probe-height: btn.height;
+    out property <length> btn-x: 32px + btn.x;
+    out property <length> btn-y: 32px + btn.y;
+    out property <length> btn-w: btn.width;
+    out property <length> btn-h: btn.height;
+    out property <length> container-x: 32px;
+    out property <length> container-y: 32px;
+    out property <length> container-w: container.width;
+    out property <length> container-h: container.height;
+
+    background: #ff00ff;
+    width: root.container-width + 64px;
+    height: root.container-height + 64px;
+
+    container := Rectangle {
+        x: 32px;
+        y: 32px;
+        width: root.container-width;
+        height: root.container-height;
+        background: Tokens.background;
+
+        btn := DetailToggleButton {
+            x: 8px;
+            y: 8px;
+            width: parent.width - 16px;
+            title: root.button-title;
+            detail: root.detail;
+            checked <=> root.checked;
+        }
+    }
+}
+
+export component SliderFocusHarness inherits Window {
+    in property <length> container-width: 240px;
+    in property <length> container-height: 160px;
+    in-out property <float> value-slider-val: 0.5;
+    in-out property <float> option-slider-val: 0.5;
+    out property <bool> bg-has-focus: bg-focus.has-focus;
+    out property <bool> vs-is-editing: vs.is-editing;
+    out property <bool> os-has-focus: os.has-focus;
+    out property <length> container-x: 32px;
+    out property <length> container-y: 32px;
+    out property <length> container-w: container.width;
+    out property <length> container-h: container.height;
+    out property <length> value-slider-x: 32px + vs.x;
+    out property <length> value-slider-y: 32px + vs.y;
+    out property <length> value-slider-w: vs.width;
+    out property <length> value-slider-h: vs.height;
+    out property <length> option-slider-x: 32px + os.x;
+    out property <length> option-slider-y: 32px + os.y;
+    out property <length> option-slider-w: os.width;
+    out property <length> option-slider-h: os.height;
+
+    background: #ff00ff;
+    width: root.container-width + 64px;
+    height: root.container-height + 64px;
+
+    init => {
+        bg-focus.focus();
+    }
+
+    container := Rectangle {
+        x: 32px;
+        y: 32px;
+        width: root.container-width;
+        height: root.container-height;
+        background: Tokens.background;
+
+        bg-focus := FocusScope {
+            width: parent.width;
+            height: parent.height;
+
+            TouchArea {
+                clicked => { bg-focus.focus(); }
+            }
+        }
+
+        vs := ValueSlider {
+            x: 12px;
+            y: 12px;
+            width: parent.width - 24px;
+            label: "Value";
+            value <=> root.value-slider-val;
+        }
+
+        os := OptionSlider {
+            x: 12px;
+            y: 56px;
+            width: parent.width - 24px;
+            label: "Option";
+            value <=> root.option-slider-val;
+        }
+    }
+}
+
+export component AppTextFieldHarness inherits Window {
+    in property <length> container-width: 240px;
+    in property <length> container-height: 64px;
+    out property <bool> field-has-focus: field.has-focus;
+    out property <length> field-x: 32px + field.x;
+    out property <length> field-y: 32px + field.y;
+    out property <length> field-w: field.width;
+    out property <length> field-h: field.height;
+
+    background: #ff00ff;
+    width: root.container-width + 64px;
+    height: root.container-height + 64px;
+
+    container := Rectangle {
+        x: 32px;
+        y: 32px;
+        width: root.container-width;
+        height: root.container-height;
+        background: Tokens.background;
+
+        field := AppTextField {
+            x: 16px;
+            y: 16px;
+            width: parent.width - 32px;
+            placeholder-text: "Type here";
+        }
+    }
+}
+
+export component ToolBarFitHarness inherits Window {
+    in property <length> container-width: 820px;
+    in property <length> container-height: 40px;
+
+    out property <length> container-x: 32px;
+    out property <length> container-y: 32px;
+    out property <length> container-w: container.width;
+    out property <length> container-h: container.height;
+    out property <length> tb-x: tb.absolute-position.x;
+    out property <length> tb-w: tb.width;
+    out property <length> tb-padding-right: Tokens.spacing-medium;
+    out property <length> btn1-x: btn1.absolute-position.x;
+    out property <length> btn1-w: btn1.width;
+    out property <length> sep-x: sep.absolute-position.x;
+    out property <length> sep-w: sep.width;
+    out property <length> btn2-x: btn2.absolute-position.x;
+    out property <length> btn2-w: btn2.width;
+    out property <length> btn3-x: btn3.absolute-position.x;
+    out property <length> btn3-w: btn3.width;
+    out property <length> btn4-x: btn4.absolute-position.x;
+    out property <length> btn4-w: btn4.width;
+    out property <length> label-x: label.absolute-position.x;
+    out property <length> label-w: label.width;
+    out property <length> label-pref-w: label.preferred-width;
+
+    background: #ff00ff;
+    width: root.container-width + 64px;
+    height: root.container-height + 64px;
+
+    container := Rectangle {
+        x: 32px;
+        y: 32px;
+        width: root.container-width;
+        height: root.container-height;
+        background: Tokens.background;
+
+        tb := ToolBar {
+            x: 0px;
+            y: 0px;
+            width: parent.width;
+
+            VerticalLayout {
+                alignment: center;
+                btn1 := ActionButton {
+                    text: "New Window";
+                    primary: true;
+                }
+            }
+
+            VerticalLayout {
+                alignment: center;
+                sep := ToolBarSeparator { }
+            }
+
+            VerticalLayout {
+                alignment: center;
+                btn2 := ActionButton {
+                    text: "Normal Status";
+                }
+            }
+
+            VerticalLayout {
+                alignment: center;
+                btn3 := ActionButton {
+                    text: "Busy Status";
+                }
+            }
+
+            VerticalLayout {
+                alignment: center;
+                btn4 := ActionButton {
+                    text: "Error Status";
+                    destructive: true;
+                }
+            }
+
+            label := Text {
+                text: "Interactive Desktop Shell Canvas";
+                color: Tokens.text-disabled;
+                font-size: Tokens.font-size-small;
+                min-width: 0px;
+                horizontal-stretch: 1;
+                overflow: elide;
+                horizontal-alignment: right;
+                vertical-alignment: center;
+            }
+        }
+    }
+}
+
+export component MenuBarClearanceHarness inherits Window {
+    in property <length> container-width: 640px;
+    in property <length> container-height: 260px;
+
+    out property <length> hmb-y: hmb.absolute-position.y;
+    out property <length> hmb-h: hmb.height;
+    out property <length> tb-y: tb.absolute-position.y;
+    out property <length> pane-bar-y: pane-bar.absolute-position.y;
+    out property <length> pane-bar-h: pane-bar.height;
+    out property <length> pane-mb-y: pane-mb.absolute-position.y;
+    out property <length> pane-mb-h: pane-mb.height;
+    out property <length> pane-underline-y: pane-underline.absolute-position.y;
+
+    background: #ff00ff;
+    width: root.container-width + 64px;
+    height: root.container-height + 64px;
+
+    container := Rectangle {
+        x: 32px;
+        y: 32px;
+        width: root.container-width;
+        height: root.container-height;
+        background: Tokens.background;
+
+        VerticalLayout {
+            x: 0px;
+            y: 0px;
+            width: parent.width;
+            spacing: Tokens.spacing-small;
+
+            hmb := HeaderMenuBar {
+                items: [
+                    { id: "file", label: "File", enabled: true },
+                    { id: "edit", label: "Edit", enabled: true },
+                    { id: "view", label: "View", enabled: true },
+                ];
+            }
+
+            tb := ToolBar {
+                VerticalLayout {
+                    alignment: center;
+                    ActionButton { text: "Action"; }
+                }
+            }
+
+            pane-header := Rectangle {
+                height: 32px;
+                background: Tokens.surface;
+
+                pane-bar := Bar {
+                    width: parent.width;
+                    height: parent.height;
+
+                    BarStart {
+                        VerticalLayout {
+                            alignment: center;
+                            pane-mb := MenuBar {
+                                height: 20px;
+                                owner: "harness-pane";
+                                menus: [
+                                    { id: "file", label: "ファイル", icon: @image-url(""), has-icon: false, chevron: false, bold: false, items: [] },
+                                    { id: "add", label: "追加", icon: @image-url(""), has-icon: false, chevron: false, bold: false, items: [] },
+                                    { id: "view", label: "表示", icon: @image-url(""), has-icon: false, chevron: false, bold: false, items: [] },
+                                ];
+                            }
+                        }
+                    }
+                }
+
+                pane-underline := Rectangle {
+                    y: parent.height - 2px;
+                    width: parent.width;
+                    height: 2px;
+                    background: Tokens.accent;
+                }
+            }
+
+            PaneHost {
+                height: 140px;
+                cells: [
+                    { id: 1, child-id: -1, kind: "header", x: 0px, y: 0px, width: 640px, height: 32px, title: "Board", view-type: "board", active: true, menus: [] },
+                    { id: 1, child-id: -1, kind: "content", x: 0px, y: 32px, width: 640px, height: 108px, title: "Board", view-type: "board", active: true, menus: [] },
+                ];
+            }
+        }
+    }
+}

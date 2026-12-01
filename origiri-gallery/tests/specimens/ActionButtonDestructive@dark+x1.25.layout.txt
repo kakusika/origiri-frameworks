@@ -1,0 +1,9 @@
+VerticalLayout#1 VerticalLayout (0, 0) 93.6x64 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 61.6x32 layout=HorizontalLayout
+ActionButton#1 ActionButton (16, 16) 61x32 role=Button label="Delete"
+ActionButton::frame Rectangle (16, 16) 61x32
+ActionButton::layout HorizontalLayout (16, 16) 61x32 layout=HorizontalLayout
+Text#1 Text (24, 16) 45x32 role=Text label="Delete"
+ActionButton::fs FocusScope (16, 16) 61x32
+ActionButton::touch TouchArea (16, 16) 61x32
+#1  (16, 16) 0x0

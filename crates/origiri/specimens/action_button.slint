@@ -1,0 +1,58 @@
+// Specimens for ActionButton (run by origiri-hyohon).
+//
+// Every `export component ... inherits Window` here is one specimen; its root
+// `in property`s are its args. Variants are plain inheritance.
+
+import { Tokens } from "@origiri/tokens.slint";
+import { ActionButton } from "@origiri/widgets/action_button.slint";
+
+export { Tokens }
+
+export component ActionButtonSpecimen inherits Window {
+    in property <string> text: "Save";
+    in property <string> shortcut-text;
+    in property <string> badge-text;
+    in property <bool> enabled: true;
+    in property <bool> active;
+    in property <bool> primary;
+    in property <bool> destructive;
+
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+
+            ActionButton {
+                text: root.text;
+                shortcut-text: root.shortcut-text;
+                badge-text: root.badge-text;
+                enabled: root.enabled;
+                active: root.active;
+                primary: root.primary;
+                destructive: root.destructive;
+            }
+        }
+    }
+}
+
+export component ActionButtonPrimary inherits ActionButtonSpecimen {
+    primary: true;
+}
+
+export component ActionButtonDestructive inherits ActionButtonSpecimen {
+    text: "Delete";
+    destructive: true;
+}
+
+export component ActionButtonDisabled inherits ActionButtonSpecimen {
+    enabled: false;
+}
+
+export component ActionButtonShortcutAndBadge inherits ActionButtonSpecimen {
+    shortcut-text: "Ctrl+S";
+    badge-text: "3";
+}

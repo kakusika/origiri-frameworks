@@ -1,0 +1,22 @@
+VerticalLayout#1 VerticalLayout (0, 0) 320x312 layout=VerticalLayout
+Rectangle#1 Rectangle (16, 16) 240x280 role=Combobox label="View type"
+#1  (16, 16) 240x280
+VerticalLayout#2 VerticalLayout (16, 16) 240x280 layout=VerticalLayout
+Rectangle#2 Rectangle (24, 24) 224x28
+ViewTypePicker::search-input TextInput (28, 24) 216x28 role=TextInput label="Search view types"
+Text#1 Text (28, 24) 216x28 role=Text label="Search view types..."
+Flickable#1 Flickable (24, 56) 224x88
+#2  (24, 56) 224x88
+VerticalLayout#3 VerticalLayout (24, 56) 224x88 layout=VerticalLayout
+Rectangle#3 Rectangle (24, 56) 224x24
+Text#2 Text (28, 56) 216x24 role=Text label="Views"
+Rectangle#4 Rectangle (24, 82) 224x30
+Rectangle#5 Rectangle (24, 82) 224x30 role=ListItem label="Markdown"
+Text#3 Text (32, 82) 208x30 role=Text label="Markdown"
+ViewTypePicker::item-area TouchArea (24, 82) 224x30
+Rectangle#6 Rectangle (24, 114) 224x30
+Rectangle#7 Rectangle (24, 114) 224x30 role=ListItem label="Canvas"
+Text#4 Text (32, 114) 208x30 role=Text label="Canvas"
+ViewTypePicker::item-area TouchArea (24, 114) 224x30
+Rectangle#8 Rectangle (16, 16) 288x280
+ViewTypePickerSpecimen::picker ViewTypePicker (16, 16) 240x280

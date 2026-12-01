@@ -1,0 +1,31 @@
+// Specimens for ToggleSwitch (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { ToggleSwitch } from "@origiri/widgets/toggle_switch.slint";
+
+export { Tokens }
+
+export component ToggleSwitchSpecimen inherits Window {
+    in property <string> text: "Enable high contrast mode";
+    in property <bool> checked;
+
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+
+            ToggleSwitch {
+                text: root.text;
+                checked: root.checked;
+            }
+        }
+    }
+}
+
+export component ToggleSwitchChecked inherits ToggleSwitchSpecimen {
+    checked: true;
+}

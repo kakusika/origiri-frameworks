@@ -1,0 +1,14 @@
+VerticalLayout#1 VerticalLayout (0, 0) 360x62.4 layout=VerticalLayout
+HeaderMenuBar#1 HeaderMenuBar (16, 16) 328x30 role=TabList
+HorizontalLayout#1 HorizontalLayout (16, 16) 328x30 layout=HorizontalLayout
+HeaderMenuBar::item-rect Rectangle (20, 18) 42x26 role=Button label="File"
+HeaderMenuBar::item-label Text (20, 18) 42x26 role=Text label="File"
+HeaderMenuBar::item-touch TouchArea (20, 18) 42x26
+HeaderMenuBar::item-rect Rectangle (64, 18) 45x26 role=Button label="Edit"
+HeaderMenuBar::item-label Text (64, 18) 45x26 role=Text label="Edit"
+HeaderMenuBar::item-touch TouchArea (64, 18) 45x26
+HeaderMenuBar::item-rect Rectangle (111, 18) 51x26 role=Button label="View"
+HeaderMenuBar::item-label Text (111, 18) 51x26 role=Text label="View"
+HeaderMenuBar::item-touch TouchArea (111, 18) 51x26
+HeaderMenuBar::fs FocusScope (16, 16) 328x30
+#1  (16, 16) 0x0

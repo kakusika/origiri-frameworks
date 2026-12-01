@@ -1,0 +1,16 @@
+VerticalLayout#1 VerticalLayout (0, 0) 360x192 layout=VerticalLayout
+Rectangle#1 Rectangle (16, 16) 328x160
+CollapsiblePanel#1 CollapsiblePanel (70, 62.5) 220x67
+#1  (70, 62.5) 0x0
+#2  (70, 62.5) 0x0
+Rectangle#2 Rectangle (70, 62.5) 220x67
+CollapsiblePanel::body VerticalLayout (70, 62.5) 220x67 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (78, 70.5) 204x30 layout=HorizontalLayout
+VerticalLayout#2 VerticalLayout (78, 70.5) 30x30 layout=VerticalLayout
+IconButton#1 IconButton (78, 70.5) 30x30 role=Button label="Collapse panel"
+#3  (85, 77.5) 16x16
+Icon#1 Icon (85, 77.5) 16x16 role=Image
+IconButton::touch TouchArea (78, 70.5) 30x30
+IconButton::fs FocusScope (78, 70.5) 30x30
+#4  (78, 70.5) 0x0
+Text#1 Text (78, 104.5) 204x17 role=Text label="Panel content"

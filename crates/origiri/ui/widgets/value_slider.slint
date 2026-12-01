@@ -1,4 +1,5 @@
 import { Tokens } from "@origiri/tokens.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 // Blender-style value slider -- ported from origiri/qml/widgets/controls/
 // Slider.qml. A single filled bar with no knob and the current value as
@@ -28,6 +29,7 @@ export component ValueSlider inherits Rectangle {
     callback value-changed(float);
 
     property <bool> editing: false;
+    out property <bool> is-editing: root.editing;
     property <length> press-x: 0px;
     property <float> start-value: 0;
     property <bool> is-dragging: false;
@@ -40,6 +42,25 @@ export component ValueSlider inherits Rectangle {
     function set-value(v: float) {
         root.value = root.clamp-value(v);
         root.value-changed(root.value);
+    }
+
+    // Keyboard: one Tab stop; Left/Down and Right/Up step (by `step`, or a
+    // hundredth of the range), Enter or Space edits the number as text.
+    property <float> key-step: root.step > 0 ? root.step : (root.maximum - root.minimum) / 100;
+
+    accessible-role: slider;
+    accessible-label: root.label;
+    accessible-value: root.value.to-fixed(root.decimals);
+    accessible-value-minimum: root.minimum;
+    accessible-value-maximum: root.maximum;
+    accessible-value-step: root.key-step;
+    accessible-enabled: root.enabled;
+    accessible-action-increment => { if (root.enabled) { root.set-value(root.value + root.key-step); } }
+    accessible-action-decrement => { if (root.enabled) { root.set-value(root.value - root.key-step); } }
+    accessible-action-set-value(text) => {
+        if (root.enabled && text.is-float()) {
+            root.set-value(text.to-float());
+        }
     }
 
     height: 24px;
@@ -66,6 +87,8 @@ export component ValueSlider inherits Rectangle {
     }
 
     if !root.editing: Text {
+        // The slider itself announces label and value.
+        accessible-role: none;
         width: 100%;
         height: 100%;
         text: (root.label != "" ? root.label + ": " : "") + root.value.to-fixed(root.decimals);
@@ -77,6 +100,8 @@ export component ValueSlider inherits Rectangle {
     }
 
     if root.editing: edit := TextInput {
+        // The slider is the one accessible node (it has a set-value action).
+        accessible-role: none;
         width: 100%;
         height: 100%;
         text: root.value.to-fixed(root.decimals);
@@ -151,5 +176,29 @@ export component ValueSlider inherits Rectangle {
                 }
             }
         }
+    }
+
+    fs := FocusScope {
+        enabled: root.enabled && !root.editing;
+        key-pressed(event) => {
+            if (event.text == Key.LeftArrow || event.text == Key.DownArrow) {
+                root.set-value(root.value - root.key-step);
+                return accept;
+            }
+            if (event.text == Key.RightArrow || event.text == Key.UpArrow) {
+                root.set-value(root.value + root.key-step);
+                return accept;
+            }
+            if (event.text == Key.Return || event.text == Key.Space) {
+                root.editing = true;
+                return accept;
+            }
+            reject
+        }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: Tokens.corner-radius;
     }
 }

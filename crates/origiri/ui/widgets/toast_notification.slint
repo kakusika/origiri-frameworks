@@ -1,5 +1,6 @@
 import { Tokens } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
+import { InlineIconButton } from "@origiri/impl/inline_icon_button.slint";
 
 // Floating transient toast overlay -- ported from origiri/qml/widgets/
 // popups/ToastNotification.qml. No `ToastBus`-style global-singleton
@@ -23,15 +24,16 @@ import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 //
 // Positioning (bottom-center overlay is the QML original's own
 // convention) is left to a consumer -- this component only sizes itself
-// to its own content.
-export component ToastNotification inherits Rectangle {
+// to its own content. No base type: freely positioned it takes that
+// preferred size; given less room, the message elides.
+export component ToastNotification {
     in property <string> message: "";
     in property <string> toast-type: "info"; // "info" | "success" | "warning" | "negative"
     in property <int> duration-ms: 3000;
     in-out property <bool> showing: false;
 
-    width: banner.width;
-    height: banner.height;
+    preferred-width: layout.preferred-width + Tokens.spacing-large * 2;
+    height: 40px;
 
     changed showing => {
         hide-timer.running = root.showing;
@@ -44,12 +46,10 @@ export component ToastNotification inherits Rectangle {
     }
 
     banner := Rectangle {
-        width: layout.preferred-width + Tokens.spacing-large * 2;
-        height: 40px;
         border-radius: Tokens.corner-radius;
         background: Tokens.surface-raised;
         border-width: Tokens.border-width;
-        border-color: root.toast-type == "success" ? #4caf50 : root.toast-type == "warning" ? #ffb300 : root.toast-type == "negative" ? Tokens.destructive : Tokens.accent;
+        border-color: root.toast-type == "success" ? Tokens.success : root.toast-type == "warning" ? Tokens.warning : root.toast-type == "negative" ? Tokens.destructive : Tokens.accent;
 
         opacity: root.showing ? 1.0 : 0.0;
         animate opacity {
@@ -60,28 +60,26 @@ export component ToastNotification inherits Rectangle {
         layout := HorizontalLayout {
             padding-left: Tokens.spacing-large;
             padding-right: Tokens.spacing-medium;
+            padding-top: Tokens.border-width;
+            padding-bottom: Tokens.border-width;
             spacing: Tokens.spacing-medium;
 
-            Text {
+            label := Text {
                 text: root.message;
                 color: Tokens.text-primary;
                 font-size: Tokens.font-size-normal;
                 font-weight: 500;
                 vertical-alignment: center;
+                overflow: elide;
             }
 
-            close-touch := TouchArea {
-                width: 20px;
-                height: 20px;
-                mouse-cursor: pointer;
-                clicked => { root.showing = false; }
-                Icon {
-                    source: TablerIcons.x;
-                    color: close-touch.has-hover ? Tokens.text-primary : Tokens.text-secondary-on-raised;
-                    width: 12px;
-                    height: 12px;
-                    x: (parent.width - self.width) / 2;
-                    y: (parent.height - self.height) / 2;
+            VerticalLayout {
+                alignment: center;
+                close-btn := InlineIconButton {
+                    icon: TablerIcons.x;
+                    icon-color: Tokens.text-secondary-on-raised;
+                    accessible-label: "Dismiss notification";
+                    clicked => { root.showing = false; }
                 }
             }
         }

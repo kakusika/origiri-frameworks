@@ -1,0 +1,38 @@
+// Specimens for PropertyRow / PropertySection (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { PropertyRow, PropertySection } from "@origiri/widgets/property_row.slint";
+import { ToggleSwitch } from "@origiri/widgets/toggle_switch.slint";
+
+export { Tokens }
+
+export component PropertySectionSpecimen inherits Window {
+    in property <string> heading: "Node Transform";
+    in property <string> description: "Key-value inspector rows.";
+    in property <string> row-label: "Visible";
+    in property <string> row-description: "Show the node in the viewport";
+
+    preferred-width: 360px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        PropertySection {
+            title: root.heading;
+            description: root.description;
+
+            PropertyRow {
+                label: root.row-label;
+                description: root.row-description;
+
+                ToggleSwitch {
+                    // PropertyRow's label is visual only; name the control too.
+                    accessible-label: root.row-label;
+                    checked: true;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,26 @@
+// Specimens for ToastHost (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { ToastHost, Notifications } from "@origiri/widgets/notifications.slint";
+
+export { Tokens }
+
+export component ToastHostSpecimen inherits Window {
+    in property <string> message: "Saved";
+    in property <string> kind: "success";
+
+    preferred-width: 360px;
+    background: Tokens.background;
+    init => { Notifications.toast(root.message, root.kind, 3600000); }
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        Rectangle {
+            height: 120px;
+
+            ToastHost { }
+        }
+    }
+}

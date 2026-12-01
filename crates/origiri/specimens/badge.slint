@@ -1,0 +1,40 @@
+// Specimens for Badge (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { Badge } from "@origiri/widgets/badge.slint";
+
+export { Tokens }
+
+export component BadgeSpecimen inherits Window {
+    in property <string> text: "12";
+    in property <string> variant: "accent";
+
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+
+            Badge {
+                text: root.text;
+                variant: root.variant;
+            }
+        }
+    }
+}
+
+export component BadgeDestructive inherits BadgeSpecimen {
+    variant: "destructive";
+}
+
+export component BadgeNeutral inherits BadgeSpecimen {
+    variant: "neutral";
+}
+
+export component BadgeSuccess inherits BadgeSpecimen {
+    variant: "success";
+    text: "OK";
+}

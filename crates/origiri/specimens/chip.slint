@@ -1,0 +1,33 @@
+// Specimens for Chip (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { Chip } from "@origiri/widgets/chip.slint";
+
+export { Tokens }
+
+export component ChipSpecimen inherits Window {
+    in property <string> text: "Filter";
+    in property <bool> active;
+    in property <bool> enabled: true;
+
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+
+            Chip {
+                text: root.text;
+                active: root.active;
+                enabled: root.enabled;
+            }
+        }
+    }
+}
+
+export component ChipActive inherits ChipSpecimen {
+    active: true;
+}

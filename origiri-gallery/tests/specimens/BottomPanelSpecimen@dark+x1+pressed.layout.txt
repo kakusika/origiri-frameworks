@@ -1,0 +1,17 @@
+VerticalLayout#1 VerticalLayout (0, 0) 400x232 layout=VerticalLayout
+Rectangle#1 Rectangle (16, 16) 368x200
+BottomPanel#1 BottomPanel (30, 82.5) 340x67
+#1  (30, 82.5) 0x0
+#2  (30, 82.5) 0x0
+Rectangle#2 Rectangle (185, 82.5) 30x30
+IconButton#1 IconButton (185, 82.5) 30x30 role=Button label="Collapse panel"
+#3  (192, 89.5) 16x16
+Icon#1 Icon (192, 89.5) 16x16 role=Image
+IconButton::touch TouchArea (185, 82.5) 30x30
+IconButton::fs FocusScope (185, 82.5) 30x30 focused
+#4  (185, 82.5) 0x0
+FocusRing#1 FocusRing (185, 82.5) 30x30
+#5  (30, 82.5) 0x0
+Rectangle#3 Rectangle (30, 116.5) 340x33
+BottomPanel::body VerticalLayout (30, 116.5) 340x33 layout=VerticalLayout
+Text#1 Text (46, 124.5) 308x17 role=Text label="Panel content"

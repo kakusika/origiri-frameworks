@@ -1,4 +1,5 @@
 import { Tokens } from "@origiri/tokens.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 // A row of clickable color swatches (theme accent-color picker) -- plain
 // `TouchArea`-on-`Rectangle` idiom, same as every other control in this
@@ -6,31 +7,104 @@ import { Tokens } from "@origiri/tokens.slint";
 // callback, so the Rust side doesn't need a Slint-color-to-hex round trip:
 // it already knows which `Rgba` each index corresponds to (the same list
 // it built `swatches` from).
-export component ColorSwatchRow inherits Rectangle {
+//
+// Keyboard: one Tab stop (a radio group); arrow keys pick the neighbouring
+// swatch (Left/Right by one, Up/Down by a row) through `picked`, so the
+// consumer stays the owner of `selected-index`.
+//
+// Wrapping is a FlexboxLayout: Slint resolves its height for the width it
+// actually gets. (Computing rows from `root.width` by hand reported a
+// one-column height before the width was known, so windows opened far too
+// tall.)
+export component ColorSwatchRow {
     in property <[color]> swatches: [];
     in property <int> selected-index: -1;
+    // Optional fixed column count; 0 auto-computes columns from available width.
+    in property <int> columns: 0;
     callback picked(int);
 
-    height: 26px;
+    accessible-role: radio-group;
 
-    HorizontalLayout {
-        spacing: Tokens.spacing-small * 1.5;
+    function pick-by(delta: int) {
+        if (root.swatches.length == 0) {
+            return;
+        }
+        root.picked(root.selected-index < 0 ? 0 : max(0, min(root.swatches.length - 1, root.selected-index + delta)));
+    }
+
+    property <length> swatch-size: 26px;
+    property <length> swatch-gap: 6px;
+    // Swatches per row as laid out; only keyboard navigation reads it.
+    property <int> effective-columns: root.columns > 0 ? root.columns : max(1, floor((max(root.width, root.swatch-size) + root.swatch-gap) / (root.swatch-size + root.swatch-gap)));
+    // Slint cannot leave a constraint unset conditionally; this stands in
+    // for "no maximum".
+    property <length> no-limit: 100000px;
+    property <length> row-width: root.columns > 0
+        ? root.columns * root.swatch-size + max(0, root.columns - 1) * root.swatch-gap
+        : root.swatches.length * root.swatch-size + max(0, root.swatches.length - 1) * root.swatch-gap;
+
+    // One row is the natural width; narrower slots wrap.
+    preferred-width: root.row-width;
+    min-width: root.swatch-size;
+
+    swatch-flow := FlexboxLayout {
+        spacing: root.swatch-gap;
+        // A fixed column count caps the row; otherwise wrap at the width given.
+        max-width: root.columns > 0 ? root.row-width : root.no-limit;
 
         for c[i] in root.swatches: Rectangle {
-            width: 26px;
-            height: 26px;
+            width: root.swatch-size;
+            height: root.swatch-size;
             border-radius: self.height / 2;
             background: c;
-            border-width: i == root.selected-index ? 2.5px : (swatch-touch.has-hover ? 2px : Tokens.border-width);
+            border-width: i == root.selected-index ? Tokens.border-width * 2 : (swatch-touch.has-hover ? Tokens.border-width * 2 : Tokens.border-width);
             border-color: i == root.selected-index ? Tokens.text-primary : (swatch-touch.has-hover ? Tokens.text-secondary : Tokens.border);
 
             animate border-width { duration: 100ms; }
             animate border-color { duration: 100ms; }
 
+            accessible-role: radio-button;
+            accessible-label: "Color " + (i + 1);
+            accessible-checkable: true;
+            accessible-checked: i == root.selected-index;
+            accessible-action-default => { root.picked(i); }
+
             swatch-touch := TouchArea {
                 mouse-cursor: pointer;
+                pointer-event(event) => {
+                    if (event.kind == PointerEventKind.down) {
+                        fs.focus();
+                    }
+                }
                 clicked => { root.picked(i); }
             }
         }
+    }
+
+    fs := FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.LeftArrow) {
+                root.pick-by(-1);
+                return accept;
+            }
+            if (event.text == Key.RightArrow) {
+                root.pick-by(1);
+                return accept;
+            }
+            if (event.text == Key.UpArrow) {
+                root.pick-by(-root.effective-columns);
+                return accept;
+            }
+            if (event.text == Key.DownArrow) {
+                root.pick-by(root.effective-columns);
+                return accept;
+            }
+            reject
+        }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: Tokens.corner-radius;
     }
 }

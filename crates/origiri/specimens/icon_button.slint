@@ -1,0 +1,38 @@
+// Specimens for IconButton (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { TablerIcons } from "@origiri-icons/icons.slint";
+import { IconButton } from "@origiri/widgets/icon_button.slint";
+
+export { Tokens }
+
+export component IconButtonSpecimen inherits Window {
+    in property <bool> active;
+    in property <bool> enabled: true;
+
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+
+            IconButton {
+                icon: TablerIcons.search;
+                accessible-label: "Search";
+                active: root.active;
+                enabled: root.enabled;
+            }
+        }
+    }
+}
+
+export component IconButtonActive inherits IconButtonSpecimen {
+    active: true;
+}
+
+export component IconButtonDisabled inherits IconButtonSpecimen {
+    enabled: false;
+}

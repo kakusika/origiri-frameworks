@@ -1,6 +1,6 @@
 import { Tokens } from "@origiri/tokens.slint";
 
-// Shared chrome for a modal prompt/dialog popup: centered positioning, a
+// Shared chrome for a modal prompt/dialog popup: a `dialog-width` card, a
 // bold title, and a content slot (`@children`) for everything below it
 // (message text, form fields, a button row -- whatever the composing
 // dialog needs). Ported from origiri/qml/widgets/popups/ModalDialog.qml
@@ -17,9 +17,13 @@ export component ModalDialog inherits PopupWindow {
     in property <string> title: "";
     in property <length> dialog-width: 260px;
     close-policy: PopupClosePolicy.close-on-click-outside;
+    // The popup is exactly the card: sized to `dialog-width` here, the card
+    // fills it. (A card of `dialog-width` inside a content-sized popup was
+    // centered on the popup and hung off its edge, so a dialog placed at
+    // x: 0 appeared shifted.) Positioning is the consumer's `x`/`y`.
+    width: root.dialog-width;
 
     Rectangle {
-        width: root.dialog-width;
         background: Tokens.surface-raised;
         border-width: Tokens.border-width;
         border-color: Tokens.border-on-raised;

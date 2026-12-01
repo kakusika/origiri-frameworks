@@ -117,6 +117,8 @@ pub struct ColorTokens {
     pub destructive_pressed: Rgba,
     /// Positive state (a connected radio, a "done" badge).
     pub success: Rgba,
+    /// Cautionary state (a busy status, a warning toast).
+    pub warning: Rgba,
     /// What to draw on `background` (the content area).
     pub on_background: GroundTokens,
     /// What to draw on `surface` (the chrome).
@@ -169,6 +171,7 @@ impl ColorTokens {
             ("destructive-hover".into(), self.destructive_hover),
             ("destructive-pressed".into(), self.destructive_pressed),
             ("success".into(), self.success),
+            ("warning".into(), self.warning),
         ];
         for (suffix, g) in [
             ("", &self.on_background),
@@ -204,6 +207,7 @@ impl ColorTokens {
 const DESTRUCTIVE: RgbColor = RgbColor::new(0xda, 0x44, 0x53);
 /// Likewise fixed: the "positive" green (`#10b981`, emerald-500).
 const SUCCESS: RgbColor = RgbColor::new(0x10, 0xb9, 0x81);
+const WARNING: RgbColor = RgbColor::new(0xf5, 0x9e, 0x0b);
 
 const WHITE: RgbColor = RgbColor::new(0xff, 0xff, 0xff);
 const BLACK: RgbColor = RgbColor::new(0x00, 0x00, 0x00);
@@ -351,6 +355,7 @@ fn resolve_colors(preset: palette::PalettePreset, accent: RgbColor) -> ColorToke
         destructive_hover: Rgba::opaque(opaque_blend(WHITE, DESTRUCTIVE, 0.12)),
         destructive_pressed: Rgba::opaque(opaque_blend(BLACK, DESTRUCTIVE, 0.2)),
         success: Rgba::opaque(SUCCESS),
+        warning: Rgba::opaque(WARNING),
         on_background: on_bg,
         on_surface: on_surf,
         on_raised,
@@ -762,9 +767,10 @@ mod tests {
             })
         };
         let c = resolve(&ThemeSettings::default()).colors;
-        let mapping: [(&str, Rgba); 31] = [
+        let mapping: [(&str, Rgba); 32] = [
             ("danger", c.destructive),
             ("success", c.success),
+            ("warning", c.warning),
             ("separator", c.on_background.divider),
             ("muted", c.on_background.text_secondary),
             ("page-background", c.background),

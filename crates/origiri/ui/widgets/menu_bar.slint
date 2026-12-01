@@ -2,6 +2,7 @@ import { Tokens } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { MenuState } from "@origiri/impl/menu_state.slint";
 import { Separator } from "@origiri/widgets/separator.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 export struct MenuEntry {
     // Reported to `triggered` when chosen.
@@ -76,7 +77,7 @@ component MenuColumn inherits Rectangle {
                 border-radius: 3px;
 
                 if entry.separator: Separator {
-                    y: (parent.height - self.height) / 2;
+                    y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                 }
 
                 // A layout directly in the entry, so the entry reports its
@@ -101,8 +102,8 @@ component MenuColumn inherits Rectangle {
                             color: Tokens.text-secondary-on-raised;
                             width: 10px;
                             height: 10px;
-                            x: (parent.width - self.width) / 2;
-                            y: (parent.height - self.height) / 2;
+                            x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                            y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                         }
                     }
                 }
@@ -147,6 +148,28 @@ export component MenuBar inherits Rectangle {
     // (menu id, entry id)
     callback triggered(string, string);
 
+    accessible-role: tab-list;
+
+    // Keyboard cursor over the items (arrow keys), drawn like hover.
+    property <int> cursor: 0;
+
+    function move-cursor(index: int) {
+        if (index >= 0 && index < root.menus.length) {
+            root.cursor = index;
+        }
+    }
+
+    function activate(index: int) {
+        if (true && index >= 0 && index < root.menus.length) {
+            if (root.any-open && MenuState.index == index) {
+                MenuState.close();
+            } else {
+                MenuState.open(root.owner, index);
+            }
+        }
+    }
+
+
     property <bool> any-open: MenuState.owner == root.owner && MenuState.index >= 0;
 
     // Click-away layer: swallows a press anywhere else and closes. It sits
@@ -170,10 +193,19 @@ export component MenuBar inherits Rectangle {
         alignment: start;
 
         for menu[i] in root.menus: btn := Rectangle {
+            accessible-role: button;
+            accessible-label: menu.label;
+            accessible-item-index: i;
+            accessible-item-count: root.menus.length;
+            accessible-expandable: true;
+            accessible-expanded: btn.open;
+            // 24px: minimum pointer target (WCAG 2.5.8).
+            min-height: 24px;
+            accessible-action-default => { root.activate(i); }
             property <bool> open: root.any-open && MenuState.index == i;
 
             border-radius: Tokens.corner-radius;
-            background: btn.open ? Tokens.selected : (touch.has-hover ? Tokens.hover : transparent);
+            background: btn.open ? Tokens.selected : ((touch.has-hover || (fs.has-focus && i == root.cursor)) ? Tokens.hover : transparent);
 
             HorizontalLayout {
                 padding-left: Tokens.spacing-small * 1.5;
@@ -189,8 +221,8 @@ export component MenuBar inherits Rectangle {
                         color: menu.label == "" ? Tokens.text-primary : Tokens.text-secondary;
                         width: 13px;
                         height: 13px;
-                        x: (parent.width - self.width) / 2;
-                        y: (parent.height - self.height) / 2;
+                        x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                     }
                 }
 
@@ -210,15 +242,20 @@ export component MenuBar inherits Rectangle {
                         color: Tokens.text-secondary;
                         width: 10px;
                         height: 10px;
-                        x: (parent.width - self.width) / 2;
-                        y: (parent.height - self.height) / 2;
+                        x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                     }
                 }
             }
 
             touch := TouchArea {
                 mouse-cursor: pointer;
-                clicked => {
+                pointer-event(event) => {
+                        if (event.kind == PointerEventKind.down) {
+                            fs.focus();
+                        }
+                    }
+                    clicked => {
                     if btn.open {
                         MenuState.close();
                     } else {
@@ -306,5 +343,29 @@ export component MenuBar inherits Rectangle {
                 }
             }
         }
+    }
+
+    fs := FocusScope {
+        enabled: true;
+        key-pressed(event) => {
+            if (event.text == Key.LeftArrow) {
+                root.move-cursor(root.cursor - 1);
+                return accept;
+            }
+            if (event.text == Key.RightArrow) {
+                root.move-cursor(root.cursor + 1);
+                return accept;
+            }
+            if (event.text == Key.Return || event.text == Key.Space) {
+                root.activate(root.cursor);
+                return accept;
+            }
+            reject
+        }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: Tokens.corner-radius;
     }
 }

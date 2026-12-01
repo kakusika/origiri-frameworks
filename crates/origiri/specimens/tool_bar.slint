@@ -1,0 +1,64 @@
+// Specimens for ToolBar / ToolBarSeparator (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { TablerIcons } from "@origiri-icons/icons.slint";
+import { ToolBar } from "@origiri/widgets/tool_bar.slint";
+import { ToolBarSeparator } from "@origiri/widgets/tool_bar_separator.slint";
+import { IconButton } from "@origiri/widgets/icon_button.slint";
+import { ActionButton } from "@origiri/widgets/action_button.slint";
+
+export { Tokens }
+
+export component ToolBarSpecimen inherits Window {
+    preferred-width: 320px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        ToolBar {
+            IconButton { icon: TablerIcons.file; accessible-label: "New file"; }
+            IconButton { icon: TablerIcons.folder; accessible-label: "Open folder"; }
+            ToolBarSeparator { }
+            IconButton { icon: TablerIcons.search; accessible-label: "Search"; }
+        }
+    }
+}
+
+// Mixed-height items: each must sit vertically centered and clear of the
+// bar's border (checked by the gallery's `Centered` observation).
+export component ToolBarMixedSpecimen inherits Window {
+    preferred-width: 480px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        ToolBar {
+            VerticalLayout {
+                alignment: center;
+                ActionButton { text: "New Window"; primary: true; }
+            }
+
+            VerticalLayout {
+                alignment: center;
+                ToolBarSeparator { }
+            }
+
+            VerticalLayout {
+                alignment: center;
+                ActionButton { text: "Normal Status"; }
+            }
+
+            Text {
+                text: "Status";
+                color: Tokens.text-disabled;
+                font-size: Tokens.font-size-small;
+                overflow: elide;
+                vertical-alignment: center;
+            }
+        }
+    }
+}

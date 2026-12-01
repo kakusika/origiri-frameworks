@@ -1,0 +1,33 @@
+// Specimens for ButtonGroup (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { ButtonGroup, ButtonGroupItem } from "@origiri/widgets/button_group.slint";
+
+export { Tokens }
+
+export component ButtonGroupSpecimen inherits Window {
+    in property <[ButtonGroupItem]> items: [{ id: "l", text: "Left" }, { id: "c", text: "Center" }, { id: "r", text: "Right" }];
+    in property <int> selected-index: 0;
+    in property <bool> enabled: true;
+
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+
+            ButtonGroup {
+                items: root.items;
+                selected-index: root.selected-index;
+                enabled: root.enabled;
+            }
+        }
+    }
+}
+
+export component ButtonGroupDisabled inherits ButtonGroupSpecimen {
+    enabled: false;
+}

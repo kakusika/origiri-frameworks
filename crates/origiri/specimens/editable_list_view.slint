@@ -1,0 +1,25 @@
+// Specimens for EditableListView (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { EditableListView, EditableListEntry } from "@origiri/widgets/editable_list_view.slint";
+
+export { Tokens }
+
+export component EditableListViewSpecimen inherits Window {
+    in property <[EditableListEntry]> items: [{ label: "Inbox" }, { label: "Projects" }, { label: "Archive" }];
+    in property <int> current-index: 0;
+
+    preferred-width: 240px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        EditableListView {
+            height: 160px;
+            items: root.items;
+            current-index: root.current-index;
+        }
+    }
+}

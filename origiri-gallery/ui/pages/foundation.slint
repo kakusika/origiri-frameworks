@@ -112,26 +112,38 @@ export component FoundationPage inherits Rectangle {
                         HorizontalLayout {
                             spacing: Tokens.spacing-medium;
                             alignment: start;
-                            AppButton {
-                                text: "Default";
-                                clicked => { root.status = "AppButton: Default clicked"; }
+                            VerticalLayout {
+                                alignment: center;
+                                AppButton {
+                                    text: "Default";
+                                    clicked => { root.status = "AppButton: Default clicked"; }
+                                }
                             }
 
-                            AppButton {
-                                text: "Primary";
-                                primary: true;
-                                clicked => { root.status = "AppButton: Primary clicked"; }
+                            VerticalLayout {
+                                alignment: center;
+                                AppButton {
+                                    text: "Primary";
+                                    primary: true;
+                                    clicked => { root.status = "AppButton: Primary clicked"; }
+                                }
                             }
 
-                            AppButton {
-                                text: "Destructive";
-                                destructive: true;
-                                clicked => { root.status = "AppButton: Destructive clicked"; }
+                            VerticalLayout {
+                                alignment: center;
+                                AppButton {
+                                    text: "Destructive";
+                                    destructive: true;
+                                    clicked => { root.status = "AppButton: Destructive clicked"; }
+                                }
                             }
 
-                            AppButton {
-                                text: "Disabled";
-                                enabled: false;
+                            VerticalLayout {
+                                alignment: center;
+                                AppButton {
+                                    text: "Disabled";
+                                    enabled: false;
+                                }
                             }
                         }
                     }
@@ -261,22 +273,31 @@ export component FoundationPage inherits Rectangle {
                             spacing: Tokens.spacing-large;
                             alignment: start;
 
-                            CheckBox {
-                                text: "Auto-save changes";
-                                checked <=> root.demo-checkbox;
-                                toggled(v) => { root.status = "CheckBox: " + (v ? "checked" : "unchecked"); }
+                            VerticalLayout {
+                                alignment: center;
+                                CheckBox {
+                                    text: "Auto-save changes";
+                                    checked <=> root.demo-checkbox;
+                                    toggled(v) => { root.status = "CheckBox: " + (v ? "checked" : "unchecked"); }
+                                }
                             }
 
-                            RadioButton {
-                                text: "Option A";
-                                checked: root.demo-radio == 0;
-                                clicked => { root.demo-radio = 0; root.status = "RadioButton: Option A"; }
+                            VerticalLayout {
+                                alignment: center;
+                                RadioButton {
+                                    text: "Option A";
+                                    checked: root.demo-radio == 0;
+                                    clicked => { root.demo-radio = 0; root.status = "RadioButton: Option A"; }
+                                }
                             }
 
-                            RadioButton {
-                                text: "Option B";
-                                checked: root.demo-radio == 1;
-                                clicked => { root.demo-radio = 1; root.status = "RadioButton: Option B"; }
+                            VerticalLayout {
+                                alignment: center;
+                                RadioButton {
+                                    text: "Option B";
+                                    checked: root.demo-radio == 1;
+                                    clicked => { root.demo-radio = 1; root.status = "RadioButton: Option B"; }
+                                }
                             }
                         }
                     }
@@ -293,10 +314,13 @@ export component FoundationPage inherits Rectangle {
 
                         HorizontalLayout {
                             spacing: Tokens.spacing-medium;
-                            AppTextField {
+                            VerticalLayout {
+                                alignment: center;
                                 horizontal-stretch: 1;
-                                placeholder-text: "Type search term...";
-                                text <=> root.demo-input;
+                                AppTextField {
+                                    placeholder-text: "Type search term...";
+                                    text <=> root.demo-input;
+                                }
                             }
                         }
 
@@ -446,27 +470,39 @@ export component FoundationPage inherits Rectangle {
                             spacing: Tokens.spacing-small;
                             alignment: start;
 
-                            Chip {
-                                text: "Notes";
-                                active: root.selected-chip == "Notes";
-                                clicked => { root.selected-chip = "Notes"; }
+                            VerticalLayout {
+                                alignment: center;
+                                Chip {
+                                    text: "Notes";
+                                    active: root.selected-chip == "Notes";
+                                    clicked => { root.selected-chip = "Notes"; }
+                                }
                             }
 
-                            Chip {
-                                text: "Images";
-                                active: root.selected-chip == "Images";
-                                clicked => { root.selected-chip = "Images"; }
+                            VerticalLayout {
+                                alignment: center;
+                                Chip {
+                                    text: "Images";
+                                    active: root.selected-chip == "Images";
+                                    clicked => { root.selected-chip = "Images"; }
+                                }
                             }
 
-                            Chip {
-                                text: "Canvas";
-                                active: root.selected-chip == "Canvas";
-                                clicked => { root.selected-chip = "Canvas"; }
+                            VerticalLayout {
+                                alignment: center;
+                                Chip {
+                                    text: "Canvas";
+                                    active: root.selected-chip == "Canvas";
+                                    clicked => { root.selected-chip = "Canvas"; }
+                                }
                             }
 
-                            Chip {
-                                text: "Disabled";
-                                enabled: false;
+                            VerticalLayout {
+                                alignment: center;
+                                Chip {
+                                    text: "Disabled";
+                                    enabled: false;
+                                }
                             }
                         }
 
@@ -474,24 +510,36 @@ export component FoundationPage inherits Rectangle {
                             spacing: Tokens.spacing-small;
                             alignment: start;
 
-                            Badge {
-                                text: "Active";
-                                variant: "accent";
+                            VerticalLayout {
+                                alignment: center;
+                                Badge {
+                                    text: "Active";
+                                    variant: "accent";
+                                }
                             }
 
-                            Badge {
-                                text: "Success";
-                                variant: "success";
+                            VerticalLayout {
+                                alignment: center;
+                                Badge {
+                                    text: "Success";
+                                    variant: "success";
+                                }
                             }
 
-                            Badge {
-                                text: "Error";
-                                variant: "destructive";
+                            VerticalLayout {
+                                alignment: center;
+                                Badge {
+                                    text: "Error";
+                                    variant: "destructive";
+                                }
                             }
 
-                            Badge {
-                                text: "Draft";
-                                variant: "neutral";
+                            VerticalLayout {
+                                alignment: center;
+                                Badge {
+                                    text: "Draft";
+                                    variant: "neutral";
+                                }
                             }
                         }
                     }

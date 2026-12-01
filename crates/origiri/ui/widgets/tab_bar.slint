@@ -1,5 +1,6 @@
 import { Tokens } from "@origiri/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 export struct TabItem {
     id: string,
@@ -15,12 +16,27 @@ export component TabBar inherits Rectangle {
     in property <bool> pill-style: true;
     callback tab-selected(int, string);
 
+    accessible-role: tab-list;
+
+    function select(index: int) {
+        if (true && index >= 0 && index < root.tabs.length) {
+            root.current-index = index;
+            root.tab-selected(index, root.tabs[index].id);
+        }
+    }
+
+
     height: 36px;
+    // Tabs share the bar's width equally; this is only the natural size.
+    preferred-width: root.tabs.length * 96px + (root.pill-style ? 6px : 0px);
+    min-width: 0px;
     background: root.pill-style ? Tokens.surface-raised : transparent;
     border-radius: root.pill-style ? Tokens.corner-radius + 2px : 0px;
     border-width: root.pill-style ? Tokens.border-width : 0px;
     border-color: Tokens.border-on-raised;
 
+    // `item-width` reads the bar's own width; nothing inside the bar's layout
+    // may feed back into that width (see the positioned HorizontalLayout).
     property <length> item-width: root.tabs.length > 0 ? (self.width - (root.pill-style ? 6px : 0px)) / root.tabs.length : 0px;
 
     // Single continuous sliding indicator
@@ -39,13 +55,29 @@ export component TabBar inherits Rectangle {
         animate width { duration: Tokens.anim-very-short * 1ms; }
     }
 
+    // Positioned explicitly: an unpositioned layout would size the bar from
+    // its tabs, whose width (`item-width`) comes from the bar's width -- a
+    // binding loop that collapses (or panics) in content-sized parents.
     HorizontalLayout {
+        x: 0px;
+        y: 0px;
+        width: parent.width;
+        height: parent.height;
         padding: root.pill-style ? 3px : 0px; // lint-allow: 3px inset inside pill track
         spacing: 0px;
 
         for tab[i] in root.tabs: Rectangle {
+            // Many tabs share little width: keep each tab's content inside it.
+            clip: true;
+            // Qualified: the repeater variable is also called `tab`.
+            accessible-role: AccessibleRole.tab;
+            accessible-label: tab.title;
+            accessible-item-selectable: true;
+            accessible-item-selected: i == root.current-index;
+            accessible-item-index: i;
+            accessible-item-count: root.tabs.length;
+            accessible-action-default => { root.select(i); }
             width: root.item-width;
-            height: parent.height;
             border-radius: Tokens.corner-radius;
             background: (i != root.current-index && tab-touch.has-hover) ? Tokens.hover-on-raised : transparent;
             animate background { duration: Tokens.anim-very-short * 1ms; }
@@ -61,7 +93,7 @@ export component TabBar inherits Rectangle {
                     height: 100%;
 
                     Icon {
-                        y: (parent.height - self.height) / 2;
+                        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                         source: tab.icon;
                         color: i == root.current-index ? (root.pill-style ? Tokens.text-on-accent : Tokens.accent) : Tokens.text-secondary-on-raised;
                         width: 16px;
@@ -72,6 +104,7 @@ export component TabBar inherits Rectangle {
                 Text {
                     height: 100%;
                     text: tab.title;
+                    overflow: elide;
                     color: i == root.current-index ? (root.pill-style ? Tokens.text-on-accent : Tokens.accent) : (tab-touch.has-hover ? Tokens.text-primary : Tokens.text-secondary-on-raised);
                     font-size: Tokens.font-size-normal;
                     font-weight: i == root.current-index ? 600 : 400;
@@ -80,33 +113,57 @@ export component TabBar inherits Rectangle {
                     animate color { duration: Tokens.anim-very-short * 1ms; }
                 }
 
-                if tab.badge != "": Rectangle {
-                    y: (parent.height - self.height) / 2;
-                    background: i == root.current-index ? (root.pill-style ? Tokens.accent-pressed : Tokens.accent) : Tokens.surface-raised;
-                    border-radius: 6px;
-                    height: 16px;
-                    width: max(16px, badge-text.preferred-width + 6px);
+                if tab.badge != "": VerticalLayout {
+                    alignment: center;
+                    Rectangle {
+                        background: i == root.current-index ? (root.pill-style ? Tokens.accent-pressed : Tokens.accent) : Tokens.surface-raised;
+                        border-radius: 6px;
+                        height: 16px;
+                        width: max(16px, badge-text.preferred-width + 6px);
 
-                    badge-text := Text {
-                        width: 100%;
-                        height: 100%;
-                        text: tab.badge;
-                        color: i == root.current-index ? Tokens.text-on-accent : Tokens.text-secondary-on-raised;
-                        font-size: 10px;
-                        font-weight: 700;
-                        horizontal-alignment: center;
-                        vertical-alignment: center;
+                        badge-text := Text {
+                            width: 100%;
+                            height: 100%;
+                            text: tab.badge;
+                            color: i == root.current-index ? Tokens.text-on-accent : Tokens.text-secondary-on-raised;
+                            font-size: 10px;
+                            font-weight: 700;
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
+                        }
                     }
                 }
             }
 
             tab-touch := TouchArea {
                 mouse-cursor: pointer;
-                clicked => {
-                    root.current-index = i;
-                    root.tab-selected(i, tab.id);
+                pointer-event(event) => {
+                    if (event.kind == PointerEventKind.down) {
+                        fs.focus();
+                    }
                 }
+                clicked => { root.select(i); }
             }
         }
+    }
+
+    fs := FocusScope {
+        enabled: true;
+        key-pressed(event) => {
+            if (event.text == Key.LeftArrow) {
+                root.select(root.current-index - 1);
+                return accept;
+            }
+            if (event.text == Key.RightArrow) {
+                root.select(root.current-index + 1);
+                return accept;
+            }
+            reject
+        }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: root.border-radius;
     }
 }

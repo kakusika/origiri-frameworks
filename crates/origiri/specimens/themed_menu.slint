@@ -1,0 +1,30 @@
+// Specimens for ThemedMenu (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { TablerIcons } from "@origiri-icons/icons.slint";
+import { ThemedMenu, MenuItemEntry } from "@origiri/widgets/themed_menu.slint";
+
+export { Tokens }
+
+export component ThemedMenuSpecimen inherits Window {
+    in property <[MenuItemEntry]> items: [{ kind: "item", label: "Cut", enabled: true }, { kind: "item", label: "Copy", enabled: true, selected: true }, { kind: "separator" }, { kind: "item", label: "Paste", enabled: false }, { kind: "submenu", label: "More", enabled: true, submenu: [{ label: "Duplicate" }] }];
+
+    preferred-width: 260px;
+    background: Tokens.background;
+    init => { menu.show(); }
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        Rectangle {
+            height: 220px;
+
+            menu := ThemedMenu {
+                x: 0px;
+                y: 0px;
+                items: root.items;
+            }
+        }
+    }
+}

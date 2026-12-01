@@ -1,20 +1,38 @@
 import { Tokens } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
+import { CornerBadge } from "@origiri/widgets/badge.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
-// Rich toggle button with title, subtitle/detail, and selection checkmark.
+// Rich toggle button with title, subtitle/detail, selection checkmark, and optional corner badge.
 export component DetailToggleButton inherits Rectangle {
     in property <string> title: "";
     in property <string> detail: "";
+    in property <string> badge-text: "";
     in property <image> icon;
     in property <bool> has-icon: root.icon.width > 0;
     in-out property <bool> checked: false;
     in property <bool> enabled: true;
     callback toggled(bool);
 
-    height: max(48px, layout.preferred-height + Tokens.spacing-small * 2);
+    accessible-role: checkbox;
+    accessible-label: root.title;
+    accessible-description: root.detail;
+    accessible-checkable: true;
+    accessible-checked: root.checked;
+    accessible-enabled: root.enabled;
+    accessible-action-default => { root.toggle(); }
+
+    function toggle() {
+        if (root.enabled) {
+            root.checked = !root.checked;
+            root.toggled(root.checked);
+        }
+    }
+
+    height: max(48px, layout.preferred-height);
     min-width: 180px;
     border-radius: Tokens.corner-radius + 2px;
-    border-width: root.checked ? 2px : Tokens.border-width;
+    border-width: root.checked ? Tokens.border-width * 2 : Tokens.border-width;
     border-color: !root.enabled ? Tokens.border-on-surface :
         root.checked ? Tokens.accent :
         (touch.has-hover ? Tokens.accent-strong-on-surface : Tokens.border-on-surface);
@@ -36,15 +54,18 @@ export component DetailToggleButton inherits Rectangle {
         spacing: Tokens.spacing-medium;
         alignment: center;
 
-        if root.has-icon: Icon {
-            source: root.icon;
-            color: !root.enabled ? Tokens.text-disabled-on-surface : (root.checked ? Tokens.accent : Tokens.text-secondary-on-surface);
-            width: 22px;
-            height: 22px;
-            vertical-alignment: center;
+        if root.has-icon: VerticalLayout {
+            alignment: center;
+            Icon {
+                source: root.icon;
+                color: !root.enabled ? Tokens.text-disabled-on-surface : (root.checked ? Tokens.accent : Tokens.text-secondary-on-surface);
+                width: 22px;
+                height: 22px;
+                vertical-alignment: center;
+            }
         }
 
-        VerticalLayout {
+        text-col := VerticalLayout {
             spacing: Tokens.spacing-small / 2;
             horizontal-stretch: 1;
             min-width: 0px;
@@ -66,31 +87,59 @@ export component DetailToggleButton inherits Rectangle {
             }
         }
 
-        Rectangle {
-            width: 16px;
-            height: 16px;
-            border-radius: 8px;
-            border-width: 1.5px;
-            border-color: root.checked ? Tokens.accent : Tokens.border-on-surface;
-            background: root.checked ? Tokens.accent : transparent;
+        VerticalLayout {
+            alignment: center;
+            check-circle := Rectangle {
+                width: 16px;
+                height: 16px;
+                border-radius: 8px;
+                border-width: Tokens.border-width;
+                border-color: root.checked ? Tokens.accent : Tokens.border-on-surface;
+                background: root.checked ? Tokens.accent : transparent;
 
-            if root.checked: Icon {
-                source: TablerIcons.check;
-                color: Tokens.text-on-accent;
-                width: 10px;
-                height: 10px;
-                x: (parent.width - self.width) / 2;
-                y: (parent.height - self.height) / 2;
+                if root.checked: Icon {
+                    source: TablerIcons.check;
+                    color: Tokens.text-on-accent;
+                    width: 10px;
+                    height: 10px;
+                    x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                    y: round(((parent.height - self.height) / 2) / 1px) * 1px;
+                }
             }
+        }
+    }
+
+    fs := FocusScope {
+        width: 100%;
+        height: 100%;
+        enabled: root.enabled;
+        key-pressed(event) => {
+            if (event.text == Key.Space || event.text == Key.Return) {
+                root.toggle();
+                return accept;
+            }
+            reject
         }
     }
 
     touch := TouchArea {
         enabled: root.enabled;
         mouse-cursor: root.enabled ? pointer : default;
-        clicked => {
-            root.checked = !root.checked;
-            root.toggled(root.checked);
+        pointer-event(event) => {
+            if (event.kind == PointerEventKind.down && root.enabled) {
+                fs.focus();
+            }
         }
+        clicked => { root.toggle(); }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: root.border-radius;
+    }
+
+    if root.badge-text != "": CornerBadge {
+        text: root.badge-text;
+        anchor-width: root.width;
     }
 }

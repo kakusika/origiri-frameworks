@@ -1,0 +1,3 @@
+VerticalLayout#1 VerticalLayout (0, 0) 104x50.4 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 72x18 layout=HorizontalLayout
+SectionLabel#1 SectionLabel (16, 16) 72x18 role=Text label="Appearance"

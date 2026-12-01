@@ -1,31 +1,77 @@
 import { Tokens } from "@origiri/tokens.slint";
 
-export component Badge inherits Rectangle {
+// No base type: outside a layout it takes its preferred size, inside one it
+// can shrink (eliding its text) -- a Rectangle base would stretch to the
+// parent when positioned freely, which is what a fixed `width` worked around.
+export component Badge {
     in property <string> text;
     in property <string> variant: "accent";
 
     height: 20px;
-    width: label.preferred-width + Tokens.spacing-medium * 1.5;
-    border-radius: self.height / 2;
-    background: root.variant == "destructive" ? Tokens.destructive-soft-on-raised :
-        root.variant == "neutral" ? Tokens.surface-raised :
-        root.variant == "success" ? Tokens.success-soft-on-raised :
-        Tokens.accent-soft-on-raised;
-    border-width: 1px;
-    border-color: root.variant == "destructive" ? Tokens.destructive-border-on-raised :
-        root.variant == "neutral" ? Tokens.border-on-raised :
-        root.variant == "success" ? Tokens.success-border-on-raised :
-        Tokens.accent-strong-on-raised;
+    preferred-width: label.preferred-width + Tokens.spacing-medium * 1.5;
+    // Never wider than its content (buttons do not stretch to fill a row);
+    // narrower slots shrink it and elide.
+    max-width: label.preferred-width + Tokens.spacing-medium * 1.5;
+
+    frame := Rectangle {
+        border-radius: self.height / 2;
+        background: root.variant == "destructive" ? Tokens.destructive-soft-on-raised :
+            root.variant == "neutral" ? Tokens.surface-raised :
+            root.variant == "success" ? Tokens.success-soft-on-raised :
+            Tokens.accent-soft-on-raised;
+        border-width: Tokens.border-width;
+        border-color: root.variant == "destructive" ? Tokens.destructive-border-on-raised :
+            root.variant == "neutral" ? Tokens.border-on-raised :
+            root.variant == "success" ? Tokens.success-border-on-raised :
+            Tokens.accent-strong-on-raised;
+    }
 
     label := Text {
+        width: 100%;
+        height: 100%;
         text: root.text;
         font-size: Tokens.font-size-small;
         font-weight: 600;
         color: root.variant == "destructive" ? Tokens.destructive :
             root.variant == "neutral" ? Tokens.text-secondary-on-raised :
-            root.variant == "success" ? #10b981 :
+            root.variant == "success" ? Tokens.success :
             Tokens.accent;
         horizontal-alignment: center;
         vertical-alignment: center;
+        overflow: elide;
+    }
+}
+
+// Compact out-of-flow pill badge anchored to the top-right corner of its parent.
+// Does not participate in parent layout sizing.
+export component CornerBadge inherits Rectangle {
+    in property <string> text;
+    in property <string> variant: "accent";
+    in property <length> anchor-width: 0px;
+
+    visible: root.text != "";
+    height: 16px;
+    // Never wider than what it is pinned to; longer text elides.
+    width: min(max(16px, label.preferred-width + 8px), max(16px, root.anchor-width));
+    x: round((root.anchor-width - self.width + 6px) / 1px) * 1px;
+    y: -6px;
+    border-radius: self.height / 2;
+    background: root.variant == "destructive" ? Tokens.destructive :
+        root.variant == "neutral" ? Tokens.surface-raised :
+        root.variant == "success" ? Tokens.success :
+        Tokens.accent;
+    border-width: Tokens.border-width;
+    border-color: Tokens.surface;
+
+    label := Text {
+        width: 100%;
+        height: 100%;
+        text: root.text;
+        color: root.variant == "neutral" ? Tokens.text-primary : Tokens.text-on-accent;
+        font-size: 10px;
+        font-weight: 700;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        overflow: elide;
     }
 }

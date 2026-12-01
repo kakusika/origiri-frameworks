@@ -1,0 +1,9 @@
+VerticalLayout#1 VerticalLayout (0, 0) 103x62 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 71x30 layout=HorizontalLayout
+AppButton#1 AppButton (16, 16) 71x30 role=Button label="Delete"
+AppButton::frame Rectangle (16, 16) 71x30
+AppButton::label Text (16, 16) 71x30 role=Text label="Delete"
+AppButton::area TouchArea (16, 16) 71x30
+AppButton::fs FocusScope (16, 16) 71x30
+#1  (16, 16) 0x0
+focus order: AppButton::fs

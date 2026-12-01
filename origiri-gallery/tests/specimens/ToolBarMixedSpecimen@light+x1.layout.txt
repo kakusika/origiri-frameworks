@@ -1,0 +1,24 @@
+VerticalLayout#1 VerticalLayout (0, 0) 480x72 layout=VerticalLayout
+ToolBar#1 ToolBar (16, 16) 448x40
+#1  (16, 16) 448x40
+HorizontalLayout#1 HorizontalLayout (16, 16) 448x40 layout=HorizontalLayout
+VerticalLayout#2 VerticalLayout (100, 20) 112x32 layout=VerticalLayout
+ActionButton#1 ActionButton (100, 20) 112x32 role=Button label="New Window"
+ActionButton::frame Rectangle (100, 20) 112x32
+ActionButton::layout HorizontalLayout (100, 20) 112x32 layout=HorizontalLayout
+Text#1 Text (108, 20) 96x32 role=Text label="New Window"
+ActionButton::fs FocusScope (100, 20) 112x32
+ActionButton::touch TouchArea (100, 20) 112x32
+#2  (100, 20) 0x0
+VerticalLayout#3 VerticalLayout (216, 20) 1x32 layout=VerticalLayout
+ToolBarSeparator#1 ToolBarSeparator (216, 27) 1x18
+ToolBarSeparator::line Rectangle (216, 27) 1x18
+VerticalLayout#4 VerticalLayout (221, 20) 117x32 layout=VerticalLayout
+ActionButton#2 ActionButton (221, 20) 117x32 role=Button label="Normal Status"
+ActionButton::frame Rectangle (221, 20) 117x32
+ActionButton::layout HorizontalLayout (221, 20) 117x32 layout=HorizontalLayout
+Text#2 Text (229, 20) 101x32 role=Text label="Normal Status"
+ActionButton::fs FocusScope (221, 20) 117x32
+ActionButton::touch TouchArea (221, 20) 117x32
+#3  (221, 20) 0x0
+Text#3 Text (342, 20) 38x32 role=Text label="Status"

@@ -1,0 +1,26 @@
+// Specimens for ToolTip (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { ToolTip } from "@origiri/widgets/tool_tip.slint";
+
+export { Tokens }
+
+export component ToolTipSpecimen inherits Window {
+    in property <string> text: "Split the pane horizontally";
+
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+
+            ToolTip {
+                text: root.text;
+                showing: true;
+            }
+        }
+    }
+}

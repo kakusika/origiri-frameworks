@@ -1,0 +1,47 @@
+// Specimens for ToastNotification (run by origiri-hyohon).
+//
+// `duration-ms` is pinned far beyond the settle time so the toast does not
+// hide itself mid-capture.
+
+import { Tokens } from "@origiri/tokens.slint";
+import { ToastNotification } from "@origiri/widgets/toast_notification.slint";
+
+export { Tokens }
+
+export component ToastNotificationSpecimen inherits Window {
+    in property <string> message: "Changes saved";
+    in property <string> toast-type: "info";
+
+    preferred-width: 320px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+
+            ToastNotification {
+                message: root.message;
+                toast-type: root.toast-type;
+                duration-ms: 3600000;
+                showing: true;
+            }
+        }
+    }
+}
+
+export component ToastNotificationSuccess inherits ToastNotificationSpecimen {
+    toast-type: "success";
+}
+
+export component ToastNotificationWarning inherits ToastNotificationSpecimen {
+    toast-type: "warning";
+    message: "Disk almost full";
+}
+
+export component ToastNotificationNegative inherits ToastNotificationSpecimen {
+    toast-type: "negative";
+    message: "Export failed";
+}
