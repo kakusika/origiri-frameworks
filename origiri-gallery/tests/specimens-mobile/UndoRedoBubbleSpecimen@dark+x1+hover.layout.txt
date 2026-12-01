@@ -1,0 +1,20 @@
+VerticalLayout#1 VerticalLayout (0, 0) 128x80 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 96x48 layout=HorizontalLayout
+UndoRedoBubble#1 UndoRedoBubble (16, 16) 96x48
+UndoRedoBubble::capsule Rectangle (23, 20) 82x40
+HorizontalLayout#2 HorizontalLayout (23, 20) 82x40 layout=HorizontalLayout
+UndoRedoBubble::undo-box Rectangle (23, 20) 40.5x40
+Icon#1 Icon (33, 30) 20x20 role=Image
+#1  (23, 20) 0x0
+Rectangle#1 Rectangle (63.5, 30) 1x20
+UndoRedoBubble::redo-box Rectangle (64.5, 20) 40.5x40
+Icon#2 Icon (74.5, 30) 20x20 role=Image
+#2  (64.5, 20) 0x0
+Rectangle#2 Rectangle (16, 16) 48x48 role=Button label="Undo"
+UndoRedoBubble::undo-touch PressTarget (16, 16) 48x48
+PressTarget::touch TouchArea (16, 16) 48x48
+PressTarget::fs FocusScope (16, 16) 48x48
+Rectangle#3 Rectangle (64, 16) 48x48 role=Button label="Redo"
+UndoRedoBubble::redo-touch PressTarget (64, 16) 48x48
+PressTarget::touch TouchArea (64, 16) 48x48
+PressTarget::fs FocusScope (64, 16) 48x48

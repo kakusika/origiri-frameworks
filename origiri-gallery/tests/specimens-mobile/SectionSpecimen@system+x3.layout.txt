@@ -1,0 +1,13 @@
+VerticalLayout#1 VerticalLayout (0, 0) 360x73 layout=VerticalLayout
+Section#1 Section (16, 16) 328x41 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 328x16 layout=HorizontalLayout
+Text#1 Text (16, 16) 272x16 role=Text label="Recent"
+VerticalLayout#2 VerticalLayout (296, 16) 48x16 layout=VerticalLayout
+Rectangle#1 Rectangle (296, 16) 48x16
+Icon#1 Icon (312, 16) 16x16 role=Image
+#1  (296, 16) 0x0
+Rectangle#2 Rectangle (296, 0) 48x48 role=Button label="Add"
+Section::action-touch PressTarget (296, 0) 48x48
+PressTarget::touch TouchArea (296, 0) 48x48
+PressTarget::fs FocusScope (296, 0) 48x48
+Text#2 Text (16, 40) 328x17 role=Text label="Section body"

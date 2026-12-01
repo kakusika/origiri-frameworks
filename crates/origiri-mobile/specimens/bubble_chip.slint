@@ -1,0 +1,39 @@
+// Specimens for BubbleChip (run by origiri-hyohon).
+//
+// Every `export component ... inherits Window` here is one specimen; its root
+// `in property`s are its args. Windows are phone-width where the widget spans
+// the screen.
+
+import { Colors, Metrics } from "@origiri-mobile/tokens.slint";
+import { TablerIcons } from "@origiri-icons/icons.slint";
+import { BubbleChip } from "@origiri-mobile/widgets/bubble_chip.slint";
+
+// Conditions write the theme into these globals.
+export { ThemeColors, Theme } from "@origiri-mobile/tokens.slint";
+
+export component BubbleChipSpecimen inherits Window {
+    in property <string> text: "Files";
+    in property <bool> enabled: true;
+
+    preferred-width: 360px;
+    background: Colors.page-background;
+
+    VerticalLayout {
+        padding: Metrics.spacing-lg;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+
+            BubbleChip {
+                text: root.text;
+                icon: TablerIcons.files;
+                enabled: root.enabled;
+            }
+        }
+    }
+}
+
+export component BubbleChipDisabled inherits BubbleChipSpecimen {
+    enabled: false;
+}

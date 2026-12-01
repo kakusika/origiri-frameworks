@@ -1,0 +1,42 @@
+// Specimens for IconTile (run by origiri-hyohon).
+//
+// Every `export component ... inherits Window` here is one specimen; its root
+// `in property`s are its args. Windows are phone-width where the widget spans
+// the screen.
+
+import { Colors, Metrics } from "@origiri-mobile/tokens.slint";
+import { TablerIcons } from "@origiri-icons/icons.slint";
+import { IconTile } from "@origiri-mobile/widgets/icon_tile.slint";
+
+// Conditions write the theme into these globals.
+export { ThemeColors, Theme } from "@origiri-mobile/tokens.slint";
+
+export component IconTileSpecimen inherits Window {
+    in property <string> label-text: "Photos";
+    in property <bool> enabled: true;
+    in property <bool> highlighted;
+
+    preferred-width: 360px;
+    background: Colors.page-background;
+
+    VerticalLayout {
+        padding: Metrics.spacing-lg;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+
+            IconTile {
+                width: 96px;
+                icon: TablerIcons.photo;
+                label-text: root.label-text;
+                enabled: root.enabled;
+                highlighted: root.highlighted;
+            }
+        }
+    }
+}
+
+export component IconTileHighlighted inherits IconTileSpecimen {
+    highlighted: true;
+}

@@ -72,6 +72,52 @@ impl Condition for OrigiriTheme {
     }
 }
 
+/// An origiri-mobile theme: an `origiri-theme` variant pushed onto the
+/// specimen's exported `ThemeColors` (with `Theme.use-custom` on), or the
+/// OS palette the widgets follow by default.
+enum MobileTheme {
+    Custom(&'static str),
+    System,
+}
+
+impl MobileTheme {
+    fn all() -> [MobileTheme; 3] {
+        [
+            MobileTheme::Custom("dark"),
+            MobileTheme::Custom("light"),
+            MobileTheme::System,
+        ]
+    }
+}
+
+impl Condition for MobileTheme {
+    fn label(&self) -> String {
+        match self {
+            MobileTheme::Custom(variant) => variant.to_string(),
+            MobileTheme::System => "system".to_string(),
+        }
+    }
+
+    fn prepare(&self, stage: &mut Stage) -> Result<(), String> {
+        let MobileTheme::Custom(variant) = self else {
+            return stage.set_global("Theme", "use-custom", Value::Bool(false));
+        };
+        let settings = ThemeSettings {
+            variant: variant.to_string(),
+            ..ThemeSettings::default()
+        };
+        let resolved = origiri_theme::resolve(&settings);
+        for (name, rgba) in origiri_mobile::mobile_color_tokens_by_name!(resolved.colors) {
+            stage.set_global(
+                "ThemeColors",
+                &name,
+                Value::Brush(Brush::SolidColor(theme::color(rgba))),
+            )?;
+        }
+        stage.set_global("Theme", "use-custom", Value::Bool(true))
+    }
+}
+
 /// Drag-only affordances: the keyboard reaches their function another way
 /// (window and pane commands, list keys), so they need no role or focus.
 const POINTER_ONLY: &[&str] = &[
@@ -311,6 +357,58 @@ fn specimens() {
             "AppTextFieldSpecimen",
             compiled::app_text_field::AppTextFieldSpecimen::new,
         )
+        .run()
+        .assert_clean();
+}
+
+/// The origiri-mobile suite: its specimens under its themes, at phone
+/// densities, with touch-sized hit targets.
+#[test]
+fn mobile_specimens() {
+    let workspace_root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..");
+    let library_paths = origiri_build::library_paths();
+    let widgets = origiri_hyohon_lint::exported_components(
+        &workspace_root.join("crates/origiri-mobile/ui/widgets.slint"),
+        &library_paths,
+    )
+    .expect("mobile widgets.slint exports");
+
+    // Pointer-only parts of the mobile widgets: the keyboard reaches their
+    // function another way.
+    const MOBILE_POINTER_ONLY: &[&str] = &[
+        // Tap outside a dialog / sheet to dismiss: its Cancel does it.
+        "ModalShell::scrim-touch",
+        // Slint's own std-widgets Button: it forwards focus to a zero-size
+        // FocusScope, which the overlap check cannot see; Tab and Space work.
+        "Button::i-touch-area",
+    ];
+
+    // `Metrics.touch`: the library's own touch-target minimum (about 48dp).
+    let mut hit_target = observe::HitTarget::default();
+    hit_target.min = 48.0;
+
+    Hyohon::new(workspace_root)
+        .library_paths(library_paths)
+        .specimens("crates/origiri-mobile/specimens")
+        .conditions(
+            Matrix::new()
+                .axis(MobileTheme::all())
+                .axis(Scale::of([1.0, 2.0, 3.0])),
+        )
+        // A segmented control holds a handful of options by contract.
+        .edge_cases(EdgeCases::default().unsupported("SegmentedControl", "options=x10"))
+        .probes(Interaction::all())
+        .observe_all(observe::Standard {
+            hit_target,
+            accessibility: observe::Accessibility::default().pointer_only(MOBILE_POINTER_ONLY),
+            ..observe::Standard::default()
+        })
+        .observe(observe::Coverage::new(widgets))
+        .golden(
+            "origiri-gallery/tests/specimens-mobile",
+            env!("CARGO_TARGET_TMPDIR"),
+        )
+        .baseline("origiri-gallery/tests/hyohon-mobile.baseline")
         .run()
         .assert_clean();
 }

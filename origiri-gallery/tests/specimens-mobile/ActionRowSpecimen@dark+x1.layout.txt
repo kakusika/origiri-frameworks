@@ -1,0 +1,8 @@
+VerticalLayout#1 VerticalLayout (0, 0) 360x80 layout=VerticalLayout
+ActionRow#1 ActionRow (16, 16) 328x48 role=Button label="Rename"
+Text#1 Text (32, 16) 296x48 role=Text label="Rename"
+ActionRow::touch PressTarget (16, 16) 328x48
+PressTarget::touch TouchArea (16, 16) 328x48
+PressTarget::fs FocusScope (16, 16) 328x48
+#1  (16, 16) 0x0
+focus order: PressTarget::fs

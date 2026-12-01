@@ -1,0 +1,44 @@
+// Specimens for ActionSheet (run by origiri-hyohon).
+//
+// Every `export component ... inherits Window` here is one specimen; its root
+// `in property`s are its args. Windows are phone-width where the widget spans
+// the screen.
+
+import { Colors, Metrics } from "@origiri-mobile/tokens.slint";
+import { ActionSheet } from "@origiri-mobile/widgets/action_sheet.slint";
+import { ActionRow } from "@origiri-mobile/widgets/action_row.slint";
+
+// Conditions write the theme into these globals.
+export { ThemeColors, Theme } from "@origiri-mobile/tokens.slint";
+
+export component ActionSheetSpecimen inherits Window {
+    in property <bool> open: true;
+    in property <bool> narrow: true;
+    in property <string> heading: "notes.md";
+
+    preferred-width: 360px;
+    preferred-height: 560px;
+    background: Colors.page-background;
+
+    ActionSheet {
+        x: 0px;
+        y: 0px;
+        width: parent.width;
+        height: parent.height;
+        open: root.open;
+        narrow: root.narrow;
+        title: root.heading;
+
+        ActionRow {
+            text: "Rename";
+        }
+
+        ActionRow {
+            text: "Delete";
+        }
+    }
+}
+
+export component ActionSheetWide inherits ActionSheetSpecimen {
+    narrow: false;
+}

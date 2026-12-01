@@ -1,0 +1,38 @@
+TextInputDialog#1 TextInputDialog (0, 0) 360x560
+#1  (0, 0) 360x560
+#2  (0, 0) 0x0
+ModalShell#1 ModalShell (0, 0) 360x560
+Rectangle#1 Rectangle (0, 0) 360x560
+ModalShell::scrim-touch TouchArea (0, 0) 360x560
+#3  (12, 336) 336x212
+ModalShell::card Rectangle (12, 336) 336x212
+ModalShell::content-layout VerticalLayout (12, 336) 336x212 layout=VerticalLayout
+DragHandle#1 DragHandle (32, 352) 296x4
+Rectangle#2 Rectangle (162, 352) 36x4
+Text#1 Text (32, 372) 296x28 role=Text label="Rename"
+TextInputDialog::text-field LineEdit (32, 416) 296x48 role=TextInput label="Rename"
+LineEdit::background Rectangle (32, 416) 296x48
+LineEdit::layout HorizontalLayout (32, 416) 296x48 layout=HorizontalLayout
+LineEdit::base LineEditBase (44, 416) 256x48
+#4  (44, 416) 256x48
+LineEditBase::placeholder Text (44, 416) 256x48
+ContextMenuArea#1 ContextMenuArea (44, 416) 256x48
+LineEditBase::text-input TextInput (44, 416) 255x48 focused
+LineEditClearIcon#1 LineEditClearIcon (300, 416) 16x48 role=Image
+TouchArea#1 TouchArea (300, 416) 16x48
+LineEdit::focus-border Rectangle (36, 462) 288x2
+HorizontalLayout#1 HorizontalLayout (32, 480) 296x48 layout=HorizontalLayout
+Button#1 Button (205, 480) 62x48 role=Button label="Cancel"
+Button::i-background Rectangle (205, 480) 62x48
+Button::i-border Rectangle (205, 480) 62x48
+Button::i-layout HorizontalLayout (205, 480) 62x48 layout=HorizontalLayout
+Text#2 Text (217, 485) 38x38
+Button::i-touch-area TouchArea (205, 480) 62x48
+Button::i-focus-scope FocusScope (205, 480) 0x48
+Button#2 Button (277, 480) 51x48 role=Button label="Save"
+Button::i-background Rectangle (277, 480) 51x48
+Button::i-border Rectangle (277, 480) 51x48
+Button::i-layout HorizontalLayout (277, 480) 51x48 layout=HorizontalLayout
+Text#3 Text (289, 485) 27x38
+Button::i-touch-area TouchArea (277, 480) 51x48
+Button::i-focus-scope FocusScope (277, 480) 0x48

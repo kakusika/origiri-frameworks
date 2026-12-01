@@ -1,0 +1,36 @@
+// Specimens for TopBar (run by origiri-hyohon).
+//
+// Every `export component ... inherits Window` here is one specimen; its root
+// `in property`s are its args. Windows are phone-width where the widget spans
+// the screen.
+
+import { Colors, Metrics } from "@origiri-mobile/tokens.slint";
+import { TablerIcons } from "@origiri-icons/icons.slint";
+import { TopBar } from "@origiri-mobile/widgets/top_bar.slint";
+
+// Conditions write the theme into these globals.
+export { ThemeColors, Theme } from "@origiri-mobile/tokens.slint";
+
+import { IconButton } from "@origiri-mobile/widgets/icon_button.slint";
+
+export component TopBarSpecimen inherits Window {
+    in property <string> heading: "Settings";
+    in property <string> subtitle: "General";
+
+    preferred-width: 360px;
+    background: Colors.page-background;
+
+    VerticalLayout {
+        alignment: start;
+
+        TopBar {
+            title: root.heading;
+            subtitle: root.subtitle;
+
+            IconButton {
+                icon: TablerIcons.chevron-left;
+                accessible-label: "Back";
+            }
+        }
+    }
+}

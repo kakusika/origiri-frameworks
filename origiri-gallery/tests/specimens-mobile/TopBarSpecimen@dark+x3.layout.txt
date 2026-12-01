@@ -1,0 +1,11 @@
+VerticalLayout#1 VerticalLayout (0, 0) 72x56 layout=VerticalLayout
+TopBar#1 TopBar (0, 0) 72x56
+VerticalLayout#2 VerticalLayout (0, 0) 72x56 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (0, 0) 72x56 layout=HorizontalLayout
+IconButton#1 IconButton (12, 0) 48x56 role=Button label="Back"
+IconButton::circle Rectangle (12, 4) 48x48
+Icon#1 Icon (28, 20) 16x16 role=Image
+#1  (12, 4) 0x0
+IconButton::touch PressTarget (12, 4) 48x48
+PressTarget::touch TouchArea (12, 4) 48x48
+PressTarget::fs FocusScope (12, 4) 48x48

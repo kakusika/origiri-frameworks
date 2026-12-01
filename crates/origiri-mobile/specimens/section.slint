@@ -1,0 +1,35 @@
+// Specimens for Section (run by origiri-hyohon).
+//
+// Every `export component ... inherits Window` here is one specimen; its root
+// `in property`s are its args. Windows are phone-width where the widget spans
+// the screen.
+
+import { Colors, Metrics } from "@origiri-mobile/tokens.slint";
+import { TablerIcons } from "@origiri-icons/icons.slint";
+import { Section } from "@origiri-mobile/widgets/section.slint";
+
+// Conditions write the theme into these globals.
+export { ThemeColors, Theme } from "@origiri-mobile/tokens.slint";
+
+export component SectionSpecimen inherits Window {
+    in property <string> heading: "Recent";
+
+    preferred-width: 360px;
+    background: Colors.page-background;
+
+    VerticalLayout {
+        padding: Metrics.spacing-lg;
+        alignment: start;
+
+        Section {
+            title: root.heading;
+            action-icon: TablerIcons.plus;
+            action-label: "Add";
+
+            Text {
+                text: "Section body";
+                color: Colors.muted;
+            }
+        }
+    }
+}

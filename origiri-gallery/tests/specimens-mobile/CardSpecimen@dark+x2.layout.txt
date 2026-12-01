@@ -1,0 +1,4 @@
+VerticalLayout#1 VerticalLayout (0, 0) 360x81 layout=VerticalLayout
+Card#1 Card (16, 16) 328x49
+VerticalLayout#2 VerticalLayout (16, 16) 328x49 layout=VerticalLayout
+Text#1 Text (32, 32) 296x17 role=Text label="Card content"

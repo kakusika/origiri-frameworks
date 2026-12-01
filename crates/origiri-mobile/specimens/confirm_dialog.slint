@@ -1,0 +1,37 @@
+// Specimens for ConfirmDialog (run by origiri-hyohon).
+//
+// Every `export component ... inherits Window` here is one specimen; its root
+// `in property`s are its args. Windows are phone-width where the widget spans
+// the screen.
+
+import { Colors, Metrics } from "@origiri-mobile/tokens.slint";
+import { ConfirmDialog } from "@origiri-mobile/widgets/confirm_dialog.slint";
+
+// Conditions write the theme into these globals.
+export { ThemeColors, Theme } from "@origiri-mobile/tokens.slint";
+
+export component ConfirmDialogSpecimen inherits Window {
+    in property <bool> open: true;
+    in property <bool> narrow: true;
+    in property <string> heading: "Delete note?";
+    in property <string> body: "This cannot be undone.";
+
+    preferred-width: 360px;
+    preferred-height: 560px;
+    background: Colors.page-background;
+
+    ConfirmDialog {
+        x: 0px;
+        y: 0px;
+        width: parent.width;
+        height: parent.height;
+        open: root.open;
+        narrow: root.narrow;
+        title: root.heading;
+        body: root.body;
+    }
+}
+
+export component ConfirmDialogWide inherits ConfirmDialogSpecimen {
+    narrow: false;
+}

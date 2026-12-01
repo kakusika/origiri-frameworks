@@ -1,0 +1,28 @@
+ConfirmDialog#1 ConfirmDialog (0, 0) 360x560
+#1  (0, 0) 360x560
+#2  (0, 0) 0x0
+ModalShell#1 ModalShell (0, 0) 360x560
+Rectangle#1 Rectangle (0, 0) 360x560
+ModalShell::scrim-touch TouchArea (0, 0) 360x560 pressed
+#3  (12, 364) 336x184
+ModalShell::card Rectangle (12, 364) 336x184
+ModalShell::content-layout VerticalLayout (12, 364) 336x184 layout=VerticalLayout
+DragHandle#1 DragHandle (32, 380) 296x4
+Rectangle#2 Rectangle (162, 380) 36x4
+Text#1 Text (32, 400) 296x28 role=Text label="Delete note?"
+Text#2 Text (32, 444) 296x20 role=Text label="This cannot be undone."
+HorizontalLayout#1 HorizontalLayout (32, 480) 296x48 layout=HorizontalLayout
+Button#1 Button (186, 480) 62x48 role=Button label="Cancel"
+Button::i-background Rectangle (186, 480) 62x48
+Button::i-border Rectangle (186, 480) 62x48
+Button::i-layout HorizontalLayout (186, 480) 62x48 layout=HorizontalLayout
+Text#3 Text (198, 485) 38x38
+Button::i-touch-area TouchArea (186, 480) 62x48
+Button::i-focus-scope FocusScope (186, 480) 0x48
+Button#2 Button (258, 480) 70x48 role=Button label="Confirm"
+Button::i-background Rectangle (258, 480) 70x48
+Button::i-border Rectangle (258, 480) 70x48
+Button::i-layout HorizontalLayout (258, 480) 70x48 layout=HorizontalLayout
+Text#4 Text (270, 485) 46x38
+Button::i-touch-area TouchArea (258, 480) 70x48
+Button::i-focus-scope FocusScope (258, 480) 0x48

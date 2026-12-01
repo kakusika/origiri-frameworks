@@ -1,0 +1,37 @@
+// Specimens for PillButton (run by origiri-hyohon).
+//
+// Every `export component ... inherits Window` here is one specimen; its root
+// `in property`s are its args. Windows are phone-width where the widget spans
+// the screen.
+
+import { Colors, Metrics } from "@origiri-mobile/tokens.slint";
+import { PillButton } from "@origiri-mobile/widgets/pill_button.slint";
+
+// Conditions write the theme into these globals.
+export { ThemeColors, Theme } from "@origiri-mobile/tokens.slint";
+
+export component PillButtonSpecimen inherits Window {
+    in property <string> text: "Continue";
+    in property <bool> bold;
+
+    preferred-width: 360px;
+    background: Colors.page-background;
+
+    VerticalLayout {
+        padding: Metrics.spacing-lg;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+
+            PillButton {
+                text: root.text;
+                bold: root.bold;
+            }
+        }
+    }
+}
+
+export component PillButtonBold inherits PillButtonSpecimen {
+    bold: true;
+}

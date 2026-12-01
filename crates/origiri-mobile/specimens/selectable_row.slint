@@ -1,0 +1,43 @@
+// Specimens for SelectableRow (run by origiri-hyohon).
+//
+// Every `export component ... inherits Window` here is one specimen; its root
+// `in property`s are its args. Windows are phone-width where the widget spans
+// the screen.
+
+import { Colors, Metrics } from "@origiri-mobile/tokens.slint";
+import { TablerIcons } from "@origiri-icons/icons.slint";
+import { SelectableRow } from "@origiri-mobile/widgets/selectable_row.slint";
+
+// Conditions write the theme into these globals.
+export { ThemeColors, Theme } from "@origiri-mobile/tokens.slint";
+
+export component SelectableRowSpecimen inherits Window {
+    in property <string> label-text: "Documents";
+    in property <bool> bold;
+    in property <bool> highlighted;
+    in property <bool> show-dot;
+    in property <bool> show-chevron: true;
+
+    preferred-width: 360px;
+    background: Colors.page-background;
+
+    VerticalLayout {
+        padding: Metrics.spacing-lg;
+        alignment: start;
+
+        SelectableRow {
+            leading-icon: TablerIcons.folder;
+            label-text: root.label-text;
+            bold: root.bold;
+            highlighted: root.highlighted;
+            show-dot: root.show-dot;
+            show-chevron: root.show-chevron;
+        }
+    }
+}
+
+export component SelectableRowHighlighted inherits SelectableRowSpecimen {
+    highlighted: true;
+    bold: true;
+    show-dot: true;
+}

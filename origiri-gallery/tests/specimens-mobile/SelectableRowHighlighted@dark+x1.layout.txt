@@ -1,0 +1,16 @@
+VerticalLayout#1 VerticalLayout (0, 0) 360x88 layout=VerticalLayout
+SelectableRow#1 SelectableRow (16, 16) 328x56 role=ListItem label="Documents"
+SelectableRow::highlight Rectangle (24, 18) 312x52
+HorizontalLayout#1 HorizontalLayout (24, 18) 312x52 layout=HorizontalLayout
+VerticalLayout#2 VerticalLayout (40, 18) 16x52 layout=VerticalLayout
+Icon#1 Icon (40, 36) 16x16 role=Image
+VerticalLayout#3 VerticalLayout (64, 18) 216x52 layout=VerticalLayout
+Text#1 Text (64, 33) 216x22 role=Text label="Documents"
+Rectangle#1 Rectangle (288, 40) 8x8
+VerticalLayout#4 VerticalLayout (304, 18) 16x52 layout=VerticalLayout
+Icon#2 Icon (304, 36) 16x16 role=Image
+#1  (24, 18) 0x0
+SelectableRow::touch PressTarget (24, 18) 312x52
+PressTarget::touch TouchArea (24, 18) 312x52
+PressTarget::fs FocusScope (24, 18) 312x52
+focus order: PressTarget::fs

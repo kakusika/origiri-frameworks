@@ -1,0 +1,10 @@
+VerticalLayout#1 VerticalLayout (0, 0) 360x80 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 328x48 layout=HorizontalLayout
+PillButton#1 PillButton (16, 16) 87x48 role=Button label="Continue"
+PillButton::pill Rectangle (16, 26) 87x28
+PillButton::label HorizontalLayout (16, 26) 87x28 layout=HorizontalLayout
+Text#1 Text (24, 26) 71x28 role=Text label="Continue"
+#1  (16, 26) 0x0
+PillButton::touch PressTarget (16, 16) 87x48
+PressTarget::touch TouchArea (16, 16) 87x48 pressed
+PressTarget::fs FocusScope (16, 16) 87x48 focused

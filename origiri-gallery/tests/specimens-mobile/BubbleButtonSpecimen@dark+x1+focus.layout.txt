@@ -1,0 +1,12 @@
+VerticalLayout#1 VerticalLayout (0, 0) 80x80 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 48x48 layout=HorizontalLayout
+BubbleButton#1 BubbleButton (16, 16) 48x48 role=Button label="Sync"
+BubbleButton::bubble Rectangle (20, 20) 40x40
+#1  (30, 30) 20x20
+Icon#1 Icon (30, 30) 20x20 role=Image
+#2  (20, 20) 0x0
+FocusRing#1 FocusRing (20, 20) 40x40
+Rectangle#1 Rectangle (18, 18) 44x44
+BubbleButton::touch PressTarget (16, 16) 48x48
+PressTarget::touch TouchArea (16, 16) 48x48
+PressTarget::fs FocusScope (16, 16) 48x48 focused

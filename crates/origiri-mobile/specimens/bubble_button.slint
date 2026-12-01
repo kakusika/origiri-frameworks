@@ -1,0 +1,39 @@
+// Specimens for BubbleButton (run by origiri-hyohon).
+//
+// Every `export component ... inherits Window` here is one specimen; its root
+// `in property`s are its args. Windows are phone-width where the widget spans
+// the screen.
+
+import { Colors, Metrics } from "@origiri-mobile/tokens.slint";
+import { TablerIcons } from "@origiri-icons/icons.slint";
+import { BubbleButton } from "@origiri-mobile/widgets/bubble_button.slint";
+
+// Conditions write the theme into these globals.
+export { ThemeColors, Theme } from "@origiri-mobile/tokens.slint";
+
+export component BubbleButtonSpecimen inherits Window {
+    in property <bool> enabled: true;
+    in property <bool> spinning;
+
+    background: Colors.page-background;
+
+    VerticalLayout {
+        padding: Metrics.spacing-lg;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+
+            BubbleButton {
+                icon: TablerIcons.refresh;
+                accessible-label: "Sync";
+                enabled: root.enabled;
+                spinning: root.spinning;
+            }
+        }
+    }
+}
+
+export component BubbleButtonDisabled inherits BubbleButtonSpecimen {
+    enabled: false;
+}

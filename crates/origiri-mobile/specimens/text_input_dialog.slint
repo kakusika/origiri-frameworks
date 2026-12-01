@@ -1,0 +1,36 @@
+// Specimens for TextInputDialog (run by origiri-hyohon).
+//
+// Every `export component ... inherits Window` here is one specimen; its root
+// `in property`s are its args. Windows are phone-width where the widget spans
+// the screen.
+
+import { Colors, Metrics } from "@origiri-mobile/tokens.slint";
+import { TextInputDialog } from "@origiri-mobile/widgets/text_input_dialog.slint";
+
+// Conditions write the theme into these globals.
+export { ThemeColors, Theme } from "@origiri-mobile/tokens.slint";
+
+export component TextInputDialogSpecimen inherits Window {
+    in property <bool> open: true;
+    in property <bool> narrow: true;
+    in property <string> heading: "Rename";
+
+    preferred-width: 360px;
+    preferred-height: 560px;
+    background: Colors.page-background;
+
+    TextInputDialog {
+        x: 0px;
+        y: 0px;
+        width: parent.width;
+        height: parent.height;
+        open: root.open;
+        narrow: root.narrow;
+        title: root.heading;
+        text-draft: "notes.md";
+    }
+}
+
+export component TextInputDialogWide inherits TextInputDialogSpecimen {
+    narrow: false;
+}

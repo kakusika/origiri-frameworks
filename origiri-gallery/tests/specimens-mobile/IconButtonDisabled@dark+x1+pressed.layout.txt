@@ -1,0 +1,9 @@
+VerticalLayout#1 VerticalLayout (0, 0) 80x80 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 48x48 layout=HorizontalLayout
+IconButton#1 IconButton (16, 16) 48x48 role=Button label="Settings"
+IconButton::circle Rectangle (16, 16) 48x48
+Icon#1 Icon (32, 32) 16x16 role=Image
+#1  (16, 16) 0x0
+IconButton::touch PressTarget (16, 16) 48x48
+PressTarget::touch TouchArea (16, 16) 48x48
+PressTarget::fs FocusScope (16, 16) 48x48

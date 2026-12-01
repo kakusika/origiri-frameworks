@@ -1,0 +1,25 @@
+VerticalLayout#1 VerticalLayout (0, 0) 360x80 layout=VerticalLayout
+SegmentedControl#1 SegmentedControl (16, 16) 328x48
+Rectangle#1 Rectangle (16, 16) 104x48 role=RadioButton label="Day"
+SegmentedControl::pill Rectangle (16, 22) 104x36
+Text#1 Text (55.5, 31) 25x18 role=Text label="Day"
+#1  (16, 22) 0x0
+FocusRing#1 FocusRing (16, 22) 104x36
+Rectangle#2 Rectangle (14, 20) 108x40
+SegmentedControl::target PressTarget (16, 16) 104x48
+PressTarget::touch TouchArea (16, 16) 104x48
+PressTarget::fs FocusScope (16, 16) 104x48 focused
+Rectangle#3 Rectangle (128, 16) 104x48 role=RadioButton label="Week"
+SegmentedControl::pill Rectangle (128, 22) 104x36
+Text#2 Text (163.5, 31) 33x18 role=Text label="Week"
+#2  (128, 22) 0x0
+SegmentedControl::target PressTarget (128, 16) 104x48
+PressTarget::touch TouchArea (128, 16) 104x48
+PressTarget::fs FocusScope (128, 16) 104x48
+Rectangle#4 Rectangle (240, 16) 104x48 role=RadioButton label="Month"
+SegmentedControl::pill Rectangle (240, 22) 104x36
+Text#3 Text (272, 31) 40x18 role=Text label="Month"
+#3  (240, 22) 0x0
+SegmentedControl::target PressTarget (240, 16) 104x48
+PressTarget::touch TouchArea (240, 16) 104x48
+PressTarget::fs FocusScope (240, 16) 104x48

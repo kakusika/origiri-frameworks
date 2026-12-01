@@ -1,0 +1,10 @@
+VerticalLayout#1 VerticalLayout (0, 0) 88x88 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 56x56 layout=HorizontalLayout
+#1  (16, 16) 56x56 opacity=0.5
+#2  (16, 16) 56x56 opacity=0.5
+Fab#1 Fab (16, 16) 56x56 role=Button label="Add" opacity=0.5
+Icon#1 Icon (36, 36) 16x16 role=Image opacity=0.5
+Fab::touch PressTarget (16, 16) 56x56 opacity=0.5
+PressTarget::touch TouchArea (16, 16) 56x56 opacity=0.5
+PressTarget::fs FocusScope (16, 16) 56x56 opacity=0.5
+#3  (16, 16) 0x0 opacity=0.5
