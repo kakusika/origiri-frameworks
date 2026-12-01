@@ -4,7 +4,6 @@ ActionButton#1 ActionButton (16, 16) 61x32 role=Button label="Delete"
 ActionButton::frame Rectangle (16, 16) 61x32
 ActionButton::layout HorizontalLayout (16, 16) 61x32 layout=HorizontalLayout
 Text#1 Text (24, 16) 45x32 role=Text label="Delete"
-ActionButton::fs FocusScope (16, 16) 61x32 focused
-ActionButton::touch TouchArea (16, 16) 61x32
+ActionButton::fs KeyFocusScope (16, 16) 61x32 focused
+ActionButton::touch TouchArea (16, 16) 61x32 pressed
 #1  (16, 16) 0x0
-FocusRing#1 FocusRing (16, 16) 61x32

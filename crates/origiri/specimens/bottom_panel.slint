@@ -18,7 +18,10 @@ export component BottomPanelSpecimen inherits Window {
         Rectangle {
             height: 200px;
 
+            // Docked at the bottom of its area, as in an app.
             BottomPanel {
+                x: 0px;
+                y: parent.height - self.height;
                 expanded: root.expanded;
 
                 Text {

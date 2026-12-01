@@ -5,6 +5,6 @@ ToggleButton::frame Rectangle (16, 16) 69x32
 ToggleButton::layout HorizontalLayout (16, 16) 69x32 layout=HorizontalLayout
 Text#1 Text (32, 16) 37x32 role=Text label="Wrap"
 ToggleButton::touch TouchArea (16, 16) 69x32
-ToggleButton::fs FocusScope (16, 16) 69x32 focused
+ToggleButton::fs KeyFocusScope (16, 16) 69x32 focused
 #1  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 69x32

@@ -1,18 +1,15 @@
-//! Headless checks of the gallery app and widget harnesses: rendering,
-//! narrow-container overflow, focus behavior, border sharpness. Source-level
-//! checks live in `lint.rs`; per-widget geometry (overflow, centering,
+//! Headless checks of the gallery app as a whole: rendering, focus moving
+//! across widgets and the app root, the composition of bars. Source-level
+//! checks live in `lint.rs`; per-widget checks (overflow at narrow widths,
+//! centering, containment, layout neutrality, sharp borders, presses,
 //! accessibility, ...) in `hyohon.rs`, over the specimens.
 
 use std::collections::HashSet;
 use std::path::PathBuf;
 
-use origiri_gallery::{
-    ActionButtonHarness, AppTextFieldHarness, AppWindow, ColorSwatchRowHarness,
-    DetailToggleButtonHarness, MenuBarClearanceHarness, SliderFocusHarness, ToggleGroupHarness,
-    ToolBarFitHarness, gallery, snapshot,
-};
+use origiri_gallery::{AppWindow, MenuBarClearanceHarness, SliderFocusHarness, gallery, snapshot};
 use slint::platform::{PointerEventButton, WindowEvent};
-use slint::{ComponentHandle, LogicalPosition, Model, Rgb8Pixel};
+use slint::{ComponentHandle, LogicalPosition, Model};
 
 #[test]
 fn headless_render_and_layout_invariants() {
@@ -21,10 +18,7 @@ fn headless_render_and_layout_invariants() {
     let _ctx = gallery::setup_app(&app);
     app.show().expect("show AppWindow");
 
-    let sizes: &[(u32, u32, &str)] = &[
-        (1040, 760, "desktop"),
-        (640, 760, "narrow"),
-    ];
+    let sizes: &[(u32, u32, &str)] = &[(1040, 760, "desktop"), (640, 760, "narrow")];
 
     for &(width, height, label) in sizes {
         for tab in 0..=6 {
@@ -84,223 +78,11 @@ fn headless_render_and_layout_invariants() {
     }
 }
 
-fn check_sentinel_overflow(
-    buffer: &[Rgb8Pixel],
-    win_w: u32,
-    win_h: u32,
-    cx: u32,
-    cy: u32,
-    cw: u32,
-    ch: u32,
-    label: &str,
-) -> Option<String> {
-    let sentinel = Rgb8Pixel::new(255, 0, 255);
-    let mut overflow_count = 0usize;
-    let mut first_overflow = None;
-
-    for y in 0..win_h {
-        for x in 0..win_w {
-            let inside = x >= cx && x < cx + cw && y >= cy && y < cy + ch;
-            if !inside {
-                let px = buffer[(y * win_w + x) as usize];
-                if px != sentinel {
-                    overflow_count += 1;
-                    if first_overflow.is_none() {
-                        first_overflow = Some((x, y, px));
-                    }
-                }
-            }
-        }
-    }
-
-    if overflow_count > 0 {
-        Some(format!(
-            "{label}: {overflow_count} pixels overflowed container ({cx},{cy} {cw}x{ch}); first at {:?}",
-            first_overflow
-        ))
-    } else {
-        None
-    }
-}
-
-#[test]
-fn headless_sentinel_overflow_invariants() {
-    let window = snapshot::init_software_platform().expect("init software platform");
-    let mut failures = Vec::new();
-
-    for &container_w in &[240u32, 480u32] {
-        // 1. ToggleGroup (with hover simulation)
-        {
-            let h = ToggleGroupHarness::new().expect("ToggleGroupHarness");
-            h.set_container_width(container_w as f32);
-            h.show().expect("show ToggleGroupHarness");
-            let win_w = container_w + 64;
-            let win_h = 48 + 64;
-            window.dispatch_event(WindowEvent::PointerMoved {
-                position: LogicalPosition::new(32.0 + 135.0, 32.0 + 16.0),
-            });
-            let buf = snapshot::render_settled_frame(&window, win_w, win_h);
-            if let Some(msg) = check_sentinel_overflow(
-                &buf,
-                win_w,
-                win_h,
-                h.get_container_x() as u32,
-                h.get_container_y() as u32,
-                h.get_container_w() as u32,
-                h.get_container_h() as u32,
-                &format!("ToggleGroup({container_w}px)"),
-            ) {
-                failures.push(msg);
-            }
-        }
-
-        // 2. ColorSwatchRow (15 preset swatches)
-        {
-            let h = ColorSwatchRowHarness::new().expect("ColorSwatchRowHarness");
-            h.set_container_width(container_w as f32);
-            h.show().expect("show ColorSwatchRowHarness");
-            let win_w = container_w + 64;
-            let win_h = 120 + 64;
-            let buf = snapshot::render_settled_frame(&window, win_w, win_h);
-            if let Some(msg) = check_sentinel_overflow(
-                &buf,
-                win_w,
-                win_h,
-                h.get_container_x() as u32,
-                h.get_container_y() as u32,
-                h.get_container_w() as u32,
-                h.get_container_h() as u32,
-                &format!("ColorSwatchRow({container_w}px)"),
-            ) {
-                failures.push(msg);
-            }
-        }
-
-        // 3. ActionButton with badge
-        {
-            let h = ActionButtonHarness::new().expect("ActionButtonHarness");
-            h.set_container_width(container_w as f32);
-            h.set_badge_text("99+".into());
-            h.show().expect("show ActionButtonHarness");
-            let win_w = container_w + 64;
-            let win_h = 64 + 64;
-            let buf = snapshot::render_settled_frame(&window, win_w, win_h);
-            if let Some(msg) = check_sentinel_overflow(
-                &buf,
-                win_w,
-                win_h,
-                h.get_container_x() as u32,
-                h.get_container_y() as u32,
-                h.get_container_w() as u32,
-                h.get_container_h() as u32,
-                &format!("ActionButton({container_w}px)"),
-            ) {
-                failures.push(msg);
-            }
-        }
-
-        // 4. DetailToggleButton
-        {
-            let h = DetailToggleButtonHarness::new().expect("DetailToggleButtonHarness");
-            h.set_container_width(container_w as f32);
-            h.set_checked(true);
-            h.show().expect("show DetailToggleButtonHarness");
-            let win_w = container_w + 64;
-            let win_h = 80 + 64;
-            let buf = snapshot::render_settled_frame(&window, win_w, win_h);
-            if let Some(msg) = check_sentinel_overflow(
-                &buf,
-                win_w,
-                win_h,
-                h.get_container_x() as u32,
-                h.get_container_y() as u32,
-                h.get_container_w() as u32,
-                h.get_container_h() as u32,
-                &format!("DetailToggleButton({container_w}px)"),
-            ) {
-                failures.push(msg);
-            }
-        }
-
-        // 5. ValueSlider & OptionSlider
-        {
-            let h = SliderFocusHarness::new().expect("SliderFocusHarness");
-            h.set_container_width(container_w as f32);
-            h.show().expect("show SliderFocusHarness");
-            let win_w = container_w + 64;
-            let win_h = 160 + 64;
-            let buf = snapshot::render_settled_frame(&window, win_w, win_h);
-            if let Some(msg) = check_sentinel_overflow(
-                &buf,
-                win_w,
-                win_h,
-                h.get_container_x() as u32,
-                h.get_container_y() as u32,
-                h.get_container_w() as u32,
-                h.get_container_h() as u32,
-                &format!("SliderFocusHarness({container_w}px)"),
-            ) {
-                failures.push(msg);
-            }
-        }
-    }
-
-    assert!(
-        failures.is_empty(),
-        "Sentinel overflow detected:\n{}",
-        failures.join("\n")
-    );
-}
-
-#[test]
-fn headless_overlay_layout_neutrality() {
-    let window = snapshot::init_software_platform().expect("init software platform");
-
-    // ActionButton badge must be layout-neutral (identical preferred-width & preferred-height).
-    {
-        let h = ActionButtonHarness::new().expect("ActionButtonHarness");
-        h.show().expect("show ActionButtonHarness");
-        let _ = snapshot::render_settled_frame(&window, 240 + 64, 64 + 64);
-        let base_pw = h.get_probe_preferred_width();
-        let base_ph = h.get_probe_preferred_height();
-        let base_w = h.get_probe_width();
-        let base_h = h.get_probe_height();
-
-        for badge in ["3", "99+"] {
-            h.set_badge_text(badge.into());
-            let _ = snapshot::render_settled_frame(&window, 240 + 64, 64 + 64);
-            assert_eq!(
-                (h.get_probe_preferred_width(), h.get_probe_preferred_height()),
-                (base_pw, base_ph),
-                "ActionButton preferred size shifted when badge-text={badge:?}"
-            );
-            assert_eq!(
-                (h.get_probe_width(), h.get_probe_height()),
-                (base_w, base_h),
-                "ActionButton layout size shifted when badge-text={badge:?}"
-            );
-        }
-    }
-
-    // DetailToggleButton checked state must be layout-neutral.
-    {
-        let h = DetailToggleButtonHarness::new().expect("DetailToggleButtonHarness");
-        h.show().expect("show DetailToggleButtonHarness");
-        let _ = snapshot::render_settled_frame(&window, 240 + 64, 80 + 64);
-        let base_pw = h.get_probe_preferred_width();
-        let base_ph = h.get_probe_preferred_height();
-
-        h.set_checked(true);
-        let _ = snapshot::render_settled_frame(&window, 240 + 64, 80 + 64);
-        assert_eq!(
-            (h.get_probe_preferred_width(), h.get_probe_preferred_height()),
-            (base_pw, base_ph),
-            "DetailToggleButton preferred size shifted when checked=true"
-        );
-    }
-}
-
-fn dispatch_click(window: &slint::platform::software_renderer::MinimalSoftwareWindow, x: f32, y: f32) {
+fn dispatch_click(
+    window: &slint::platform::software_renderer::MinimalSoftwareWindow,
+    x: f32,
+    y: f32,
+) {
     let pos = LogicalPosition::new(x, y);
     window.dispatch_event(WindowEvent::PointerMoved { position: pos });
     window.dispatch_event(WindowEvent::PointerPressed {
@@ -324,8 +106,14 @@ fn headless_click_away_focus_dismissal() {
         let win_w = 480 + 64;
         let win_h = 160 + 64;
         let _ = snapshot::render_settled_frame(&window, win_w, win_h);
-        assert!(h.get_bg_has_focus(), "background FocusScope should start focused");
-        assert!(!h.get_vs_is_editing(), "ValueSlider should not start editing");
+        assert!(
+            h.get_bg_has_focus(),
+            "background FocusScope should start focused"
+        );
+        assert!(
+            !h.get_vs_is_editing(),
+            "ValueSlider should not start editing"
+        );
 
         // Click ValueSlider to enter inline editing / focus.
         let vs_cx = h.get_value_slider_x() + h.get_value_slider_w() / 2.0;
@@ -412,127 +200,12 @@ fn headless_click_away_focus_dismissal() {
 }
 
 #[test]
-fn headless_border_sharpness_at_scale_1() {
-    let window = snapshot::init_software_platform().expect("init software platform");
-    window.dispatch_event(WindowEvent::ScaleFactorChanged { scale_factor: 1.0 });
-
-    let assert_sharp_top_border = |buffer: &[Rgb8Pixel],
-                                   win_w: u32,
-                                   sample_x: u32,
-                                   top_y: u32,
-                                   label: &str| {
-        let outer = buffer[((top_y - 1) * win_w + sample_x) as usize];
-        let border = buffer[(top_y * win_w + sample_x) as usize];
-        let inner = buffer[((top_y + 3) * win_w + sample_x) as usize];
-
-        assert_ne!(border, outer, "{label}: expected visible border at y={top_y}");
-        for dy in 0..=2u32 {
-            let px = buffer[((top_y + dy) * win_w + sample_x) as usize];
-            assert!(
-                px == border || px == inner,
-                "{label}: subpixel-blended intermediate color {:?} at y={} (outer={:?}, border={:?}, inner={:?})",
-                px,
-                top_y + dy,
-                outer,
-                border,
-                inner
-            );
-        }
-    };
-
-    // AppTextField: unfocused (1px) and focused (currently 1.5px -> subpixel blend!)
-    {
-        let h = AppTextFieldHarness::new().expect("AppTextFieldHarness");
-        h.show().expect("show AppTextFieldHarness");
-        let win_w = 240 + 64;
-        let win_h = 64 + 64;
-        let buf = snapshot::render_settled_frame(&window, win_w, win_h);
-        let sample_x = (h.get_field_x() + h.get_field_w() / 2.0) as u32;
-        let top_y = h.get_field_y() as u32;
-        assert_sharp_top_border(&buf, win_w, sample_x, top_y, "AppTextField(unfocused)");
-
-        // Click to focus AppTextField.
-        dispatch_click(
-            &window,
-            h.get_field_x() + h.get_field_w() / 2.0,
-            h.get_field_y() + h.get_field_h() / 2.0,
-        );
-        let buf_focused = snapshot::render_settled_frame(&window, win_w, win_h);
-        assert!(h.get_field_has_focus(), "AppTextField should be focused");
-        assert_sharp_top_border(&buf_focused, win_w, sample_x, top_y, "AppTextField(focused)");
-    }
-
-    // DetailToggleButton: unchecked and checked
-    {
-        let h = DetailToggleButtonHarness::new().expect("DetailToggleButtonHarness");
-        h.show().expect("show DetailToggleButtonHarness");
-        let win_w = 240 + 64;
-        let win_h = 80 + 64;
-        let buf = snapshot::render_settled_frame(&window, win_w, win_h);
-        let sample_x = (h.get_btn_x() + h.get_btn_w() / 2.0) as u32;
-        let top_y = h.get_btn_y() as u32;
-        assert_sharp_top_border(&buf, win_w, sample_x, top_y, "DetailToggleButton(unchecked)");
-
-        h.set_checked(true);
-        let buf_checked = snapshot::render_settled_frame(&window, win_w, win_h);
-        assert_sharp_top_border(&buf_checked, win_w, sample_x, top_y, "DetailToggleButton(checked)");
-    }
-}
-
-#[test]
 fn golden_snapshots_match() {
     let manifest_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     let golden_dir = manifest_dir.join("tests/snapshots");
     let update = std::env::var("ORIGIRI_UPDATE_SNAPSHOTS").as_deref() == Ok("1");
     snapshot::verify_snapshots(&golden_dir, update)
         .expect("golden snapshots must match rendered frames");
-}
-
-#[test]
-fn headless_toolbar_horizontal_fit() {
-    let window = snapshot::init_software_platform().expect("init software platform");
-    let h = ToolBarFitHarness::new().expect("ToolBarFitHarness");
-    h.show().expect("show ToolBarFitHarness");
-
-    for width in [640u32, 820, 1040] {
-        h.set_container_width(width as f32);
-        let win_w = width + 64;
-        let win_h = 40 + 64;
-        let buf = snapshot::render_settled_frame(&window, win_w, win_h);
-
-        if let Some(msg) = check_sentinel_overflow(
-            &buf,
-            win_w,
-            win_h,
-            h.get_container_x() as u32,
-            h.get_container_y() as u32,
-            h.get_container_w() as u32,
-            h.get_container_h() as u32,
-            &format!("ToolBarFit({width}px)"),
-        ) {
-            panic!("{msg}");
-        }
-
-        let right_bound = h.get_tb_x() + h.get_tb_w() - h.get_tb_padding_right();
-        let items = [
-            ("btn1", h.get_btn1_x(), h.get_btn1_w()),
-            ("sep", h.get_sep_x(), h.get_sep_w()),
-            ("btn2", h.get_btn2_x(), h.get_btn2_w()),
-            ("btn3", h.get_btn3_x(), h.get_btn3_w()),
-            ("btn4", h.get_btn4_x(), h.get_btn4_w()),
-            ("label", h.get_label_x(), h.get_label_w()),
-        ];
-        for (name, ix, iw) in items {
-            assert!(
-                ix + iw <= right_bound + 0.5,
-                "ToolBarFit({width}px) child `{name}` overflows right bound: {} + {} = {} > {}",
-                ix,
-                iw,
-                ix + iw,
-                right_bound
-            );
-        }
-    }
 }
 
 #[test]

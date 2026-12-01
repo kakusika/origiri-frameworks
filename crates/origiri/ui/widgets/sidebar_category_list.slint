@@ -1,4 +1,5 @@
 import { Tokens } from "@origiri/tokens.slint";
+import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 export component SidebarCategoryList inherits Rectangle {
@@ -72,7 +73,7 @@ export component SidebarCategoryList inherits Rectangle {
                 mouse-cursor: pointer;
                 pointer-event(event) => {
                     if (event.kind == PointerEventKind.down) {
-                        fs.focus();
+                        fs.focus-by-pointer();
                     }
                 }
                 clicked => { root.select(i); }
@@ -82,7 +83,7 @@ export component SidebarCategoryList inherits Rectangle {
         Rectangle { }
     }
 
-    fs := FocusScope {
+    fs := KeyFocusScope {
         enabled: true;
         key-pressed(event) => {
             if (event.text == Key.UpArrow) {

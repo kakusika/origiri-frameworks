@@ -6,5 +6,5 @@ Text#1 Text (24, 16) 166x30 role=Text label="Choose a theme"
 Rectangle#1 Rectangle (194, 16) 14x30
 Icon#1 Icon (194, 24) 14x14 role=Image
 DropdownButton::area TouchArea (16, 16) 200x30
-DropdownButton::fs FocusScope (16, 16) 200x30
+DropdownButton::fs KeyFocusScope (16, 16) 200x30
 #1  (16, 16) 0x0

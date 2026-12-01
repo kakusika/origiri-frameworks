@@ -1,4 +1,6 @@
 import { Tokens } from "@origiri/tokens.slint";
+import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
+import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 export struct HeaderMenuItem {
@@ -9,6 +11,18 @@ export struct HeaderMenuItem {
 
 // Slint port of origiri/qml/regions/header/HeaderMenuGroup.qml.
 // Top-level desktop application menu bar (File, Edit, View, Window, Help, etc.).
+//
+// The bar shows the menu titles; the caller opens the menu itself on
+// `menu-clicked(index, id, x, y)`, at (x, y) in the bar's coordinates.
+//
+// Titles that do not fit leave the bar from the right end into an overflow
+// ("...") list, the way app bars and toolbars collapse (Material, Fluent).
+// Choosing a title there reports `menu-clicked` at the "..." button, so the
+// caller's menu opens below it.
+//
+// Keyboard: Left/Right move between the titles (and "..."), Enter/Space/Down
+// open the one under the cursor. In the "..." list Up/Down move, Enter/Space
+// choose, Escape closes.
 export component HeaderMenuBar inherits Rectangle {
     in property <[HeaderMenuItem]> items: [];
     in-out property <int> active-index: -1;
@@ -16,89 +30,279 @@ export component HeaderMenuBar inherits Rectangle {
 
     accessible-role: tab-list;
 
-    // Keyboard cursor over the items (arrow keys), drawn like hover.
-    property <int> cursor: 0;
-
-    function move-cursor(index: int) {
-        if (index >= 0 && index < root.items.length) {
-            root.cursor = index;
-        }
-    }
-
-    function activate(index: int) {
-        if (true && index >= 0 && index < root.items.length) {
-            root.active-index = index;
-            root.menu-clicked(index, root.items[index].id, 0px, root.height);
-        }
-    }
-
-
     height: 30px;
     background: Tokens.surface;
     border-width: Tokens.border-width;
     border-color: Tokens.border-on-surface;
+    // Fits as many titles as there is room for; the rest go to "...".
+    min-width: root.pad * 2 + root.more-width;
+    preferred-width: row.preferred-width;
 
-    HorizontalLayout {
-        padding-left: Tokens.spacing-small;
-        padding-right: Tokens.spacing-small;
-        padding-top: Tokens.spacing-small / 2;
-        padding-bottom: Tokens.spacing-small / 2;
-        spacing: Tokens.spacing-small / 2;
-        alignment: start;
+    property <length> pad: Tokens.spacing-small;
+    property <length> gap: Tokens.spacing-small / 2;
+    // The "..." button's width.
+    property <length> more-width: 28px;
+    property <bool> overflowing: row.preferred-width > root.width + 1px;
+    // Titles must end left of this to stay in the bar (room for "...").
+    property <length> limit: root.width - root.pad - root.more-width - root.gap;
+    // The first title that does not fit, and where "..." sits; written by
+    // the titles (which alone know their laid-out position).
+    property <int> first-hidden: root.items.length;
+    property <length> more-x: 0px;
+    // Titles from this index on are in the overflow list.
+    property <int> hidden-from: root.overflowing ? root.first-hidden : root.items.length;
+    // `cursor` value of the "..." button.
+    property <int> overflow-index: root.items.length;
 
-        for item[i] in root.items: item-rect := Rectangle {
-            accessible-role: button;
-            accessible-label: item.label;
-            accessible-item-index: i;
-            accessible-item-count: root.items.length;
-            accessible-enabled: item.enabled;
-            accessible-action-default => { root.activate(i); }
-            width: item-label.preferred-width + Tokens.spacing-medium * 2;
-            border-radius: Tokens.corner-radius;
-            background: root.active-index == i ? Tokens.selected-on-surface : ((item-touch.has-hover || (fs.has-focus && i == root.cursor)) ? Tokens.hover-on-surface : transparent);
+    // Keyboard cursor over the titles (an index, or `overflow-index` for
+    // "..."), drawn like hover; `cursor-x` is its title's x (written by the
+    // titles).
+    property <int> cursor: 0;
+    property <length> cursor-x: 0px;
+    // Keyboard cursor in the overflow list (a title index), or -1.
+    property <int> list-cursor: -1;
 
-            animate background { duration: 80ms; }
+    // The slot after (`step` 1) or before (-1) `slot`: the visible titles,
+    // then "..." when titles overflow; -1 at either end.
+    pure function next-slot(slot: int, step: int) -> int {
+        slot == root.overflow-index
+            ? (step < 0 && root.hidden-from > 0 ? root.hidden-from - 1 : -1)
+            : (slot + step >= 0 && slot + step < root.hidden-from
+                ? slot + step
+                : (step > 0 && root.overflowing ? root.overflow-index : -1))
+    }
 
-            item-label := Text {
-                width: 100%;
-                height: 100%;
-                text: item.label;
-                color: !item.enabled ? Tokens.text-disabled-on-surface : (root.active-index == i ? Tokens.accent : ((item-touch.has-hover || (fs.has-focus && i == root.cursor)) ? Tokens.text-primary : Tokens.text-secondary-on-surface));
-                font-size: Tokens.font-size-normal;
-                font-weight: 500;
-                horizontal-alignment: center;
-                vertical-alignment: center;
-            }
+    function open(index: int, x: length) {
+        if (index >= 0 && index < root.items.length && root.items[index].enabled) {
+            root.active-index = index;
+            root.menu-clicked(index, root.items[index].id, x, root.height);
+        }
+    }
 
-            item-touch := TouchArea {
-                enabled: item.enabled;
-                mouse-cursor: item.enabled ? pointer : default;
-                pointer-event(event) => {
-                    if (event.kind == PointerEventKind.down) {
-                        fs.focus();
+    function open-overflow(keyboard: bool) {
+        root.list-cursor = keyboard ? root.hidden-from : -1;
+        more-popup.show();
+    }
+
+    // The buttons; those past `limit` are cut off here and hidden.
+    strip := Rectangle {
+        x: 0px;
+        y: 0px;
+        width: root.width;
+        height: root.height;
+        clip: true;
+
+        row := HorizontalLayout {
+            x: 0px;
+            y: 0px;
+            width: max(parent.width, self.preferred-width);
+            height: parent.height;
+            padding-left: root.pad;
+            padding-right: root.pad;
+            padding-top: Tokens.spacing-small / 2;
+            padding-bottom: Tokens.spacing-small / 2;
+            spacing: root.gap;
+            alignment: start;
+
+            for item[i] in root.items: item-rect := Rectangle {
+                property <bool> fits: !root.overflowing || self.x + self.width <= root.limit;
+                // The first title that does not fit: "..." takes its place.
+                property <length> cut-x: (root.overflowing && !self.fits && self.x - root.gap <= root.limit) ? self.x : -1px;
+                property <bool> is-cursor: i == root.cursor;
+                property <bool> highlighted: item-touch.has-hover || (fs.has-focus && item-rect.is-cursor);
+
+                visible: item-rect.fits;
+                accessible-role: button;
+                accessible-label: item.label;
+                accessible-item-index: i;
+                accessible-item-count: root.hidden-from;
+                accessible-enabled: item.enabled;
+                accessible-action-default => { root.open(i, item-rect.x); }
+                width: item-label.preferred-width + Tokens.spacing-medium * 2;
+                border-radius: Tokens.corner-radius;
+                background: root.active-index == i ? Tokens.selected-on-surface : (item-rect.highlighted ? Tokens.hover-on-surface : transparent);
+
+                animate background { duration: 80ms; }
+
+                // Geometry the bar needs from its laid-out titles.
+                init => {
+                    if self.cut-x >= 0 {
+                        root.first-hidden = i;
+                        root.more-x = self.cut-x;
+                    }
+                    if self.is-cursor {
+                        root.cursor-x = self.x;
                     }
                 }
-                clicked => {
-                    root.active-index = i;
-                    root.menu-clicked(i, item.id, item-rect.x, item-rect.y + item-rect.height);
+                changed cut-x => {
+                    if self.cut-x >= 0 {
+                        root.first-hidden = i;
+                        root.more-x = self.cut-x;
+                    }
+                }
+                changed is-cursor => {
+                    if self.is-cursor {
+                        root.cursor-x = self.x;
+                    }
+                }
+
+                item-label := Text {
+                    width: 100%;
+                    height: 100%;
+                    text: item.label;
+                    color: !item.enabled ? Tokens.text-disabled-on-surface : (root.active-index == i ? Tokens.accent : (item-rect.highlighted ? Tokens.text-primary : Tokens.text-secondary-on-surface));
+                    font-size: Tokens.font-size-normal;
+                    font-weight: 500;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+
+                item-touch := TouchArea {
+                    enabled: item.enabled;
+                    mouse-cursor: item.enabled ? pointer : default;
+                    pointer-event(event) => {
+                        if (event.kind == PointerEventKind.down) {
+                            fs.focus-by-pointer();
+                            root.cursor = i;
+                        }
+                    }
+                    clicked => { root.open(i, item-rect.x); }
+                }
+            }
+        }
+
+        // "...": the titles that did not fit.
+        if root.overflowing: more := Rectangle {
+            x: root.more-x;
+            y: round((parent.height - self.height) / 2 / 1px) * 1px;
+            width: root.more-width;
+            height: parent.height - Tokens.spacing-small;
+            accessible-role: button;
+            accessible-label: "More menus";
+            accessible-action-default => { root.open-overflow(false); }
+            border-radius: Tokens.corner-radius;
+            background: (more-touch.has-hover || (fs.has-focus && root.cursor == root.overflow-index)) ? Tokens.hover-on-surface : transparent;
+
+            Icon {
+                source: TablerIcons.dots;
+                color: Tokens.text-secondary-on-surface;
+                width: 14px;
+                height: 14px;
+                x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                y: round(((parent.height - self.height) / 2) / 1px) * 1px;
+            }
+
+            more-touch := TouchArea {
+                mouse-cursor: pointer;
+                pointer-event(event) => {
+                    if (event.kind == PointerEventKind.down) {
+                        fs.focus-by-pointer();
+                        root.cursor = root.overflow-index;
+                    }
+                }
+                clicked => { root.open-overflow(false); }
+            }
+        }
+    }
+
+    more-popup := PopupWindow {
+        x: root.more-x;
+        y: root.height;
+        width: max(160px, titles.preferred-width);
+        height: titles.preferred-height;
+        close-policy: PopupClosePolicy.close-on-click-outside;
+
+        Rectangle {
+            x: 0px;
+            y: 0px;
+            width: parent.width;
+            height: parent.height;
+            background: Tokens.surface-raised;
+            border-width: Tokens.border-width;
+            border-color: Tokens.border-on-raised;
+            border-radius: Tokens.corner-radius;
+            accessible-role: list;
+
+            titles := VerticalLayout {
+                padding: Tokens.spacing-small;
+
+                for item[i] in root.items: entry := Rectangle {
+                    property <bool> listed: i >= root.hidden-from;
+                    visible: entry.listed;
+                    height: entry.listed ? 28px : 0px;
+                    accessible-role: list-item;
+                    accessible-label: item.label;
+                    accessible-enabled: item.enabled;
+                    accessible-item-selected: root.list-cursor == i;
+                    border-radius: 3px;
+                    background: ((entry-touch.has-hover || root.list-cursor == i) && item.enabled) ? Tokens.hover-on-raised : transparent;
+
+                    HorizontalLayout {
+                        padding-left: Tokens.spacing-medium;
+                        padding-right: Tokens.spacing-medium;
+
+                        Text {
+                            text: item.label;
+                            color: item.enabled ? Tokens.text-primary : Tokens.text-disabled-on-raised;
+                            font-size: Tokens.font-size-normal;
+                            vertical-alignment: center;
+                        }
+                    }
+
+                    entry-touch := TouchArea {
+                        enabled: item.enabled;
+                        mouse-cursor: item.enabled ? pointer : default;
+                        clicked => {
+                            more-popup.close();
+                            root.open(i, root.more-x);
+                        }
+                    }
+                }
+            }
+
+            list-fs := FocusScope {
+                init => { self.focus(); }
+                key-pressed(event) => {
+                    if (event.text == Key.DownArrow || event.text == Key.UpArrow) {
+                        let down = event.text == Key.DownArrow;
+                        let at = root.list-cursor < 0 ? (down ? root.hidden-from : root.items.length - 1) : root.list-cursor + (down ? 1 : -1);
+                        if (at >= root.hidden-from && at < root.items.length) {
+                            root.list-cursor = at;
+                        }
+                        return accept;
+                    }
+                    if ((event.text == Key.Return || event.text == Key.Space) && root.list-cursor >= 0) {
+                        more-popup.close();
+                        root.open(root.list-cursor, root.more-x);
+                        return accept;
+                    }
+                    if (event.text == Key.Escape) {
+                        more-popup.close();
+                        fs.focus();
+                        return accept;
+                    }
+                    reject
                 }
             }
         }
     }
 
-    fs := FocusScope {
+    fs := KeyFocusScope {
         enabled: true;
         key-pressed(event) => {
-            if (event.text == Key.LeftArrow) {
-                root.move-cursor(root.cursor - 1);
+            if (event.text == Key.LeftArrow || event.text == Key.RightArrow) {
+                let next = root.next-slot(root.cursor, event.text == Key.LeftArrow ? -1 : 1);
+                if (next >= 0) {
+                    root.cursor = next;
+                }
                 return accept;
             }
-            if (event.text == Key.RightArrow) {
-                root.move-cursor(root.cursor + 1);
-                return accept;
-            }
-            if (event.text == Key.Return || event.text == Key.Space) {
-                root.activate(root.cursor);
+            if (event.text == Key.Return || event.text == Key.Space || event.text == Key.DownArrow) {
+                if (root.cursor == root.overflow-index) {
+                    root.open-overflow(true);
+                } else {
+                    root.open(root.cursor, root.cursor-x);
+                }
                 return accept;
             }
             reject

@@ -1,4 +1,5 @@
 import { Tokens } from "@origiri/tokens.slint";
+import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
@@ -87,7 +88,7 @@ export component EditableListView inherits Rectangle {
                             mouse-cursor: pointer;
                             pointer-event(event) => {
                                 if (event.kind == PointerEventKind.down) {
-                                    list-fs.focus();
+                                    list-fs.focus-by-pointer();
                                 }
                             }
                             clicked => { root.current-index = i; }
@@ -96,7 +97,7 @@ export component EditableListView inherits Rectangle {
                 }
             }
 
-            list-fs := FocusScope {
+            list-fs := KeyFocusScope {
                 key-pressed(event) => {
                     if (event.text == Key.UpArrow && root.current-index > 0) {
                         root.current-index -= 1;
@@ -132,6 +133,11 @@ export component EditableListView inherits Rectangle {
                 width: 28px;
                 height: 28px;
                 mouse-cursor: pointer;
+                pointer-event(event) => {
+                    if (event.kind == PointerEventKind.down && self.enabled) {
+                        add-fs.focus-by-pointer();
+                    }
+                }
                 clicked => { root.add-requested(); }
 
                 Rectangle {
@@ -154,7 +160,7 @@ export component EditableListView inherits Rectangle {
                     }
                 }
 
-                add-fs := FocusScope {
+                add-fs := KeyFocusScope {
                     enabled: parent.enabled;
                     key-pressed(event) => {
                         if (event.text == Key.Space || event.text == Key.Return) {
@@ -180,6 +186,11 @@ export component EditableListView inherits Rectangle {
                 height: 28px;
                 enabled: root.current-index >= 0;
                 mouse-cursor: self.enabled ? pointer : default;
+                pointer-event(event) => {
+                    if (event.kind == PointerEventKind.down && self.enabled) {
+                        remove-fs.focus-by-pointer();
+                    }
+                }
                 clicked => { root.remove-requested(root.current-index); }
 
                 Rectangle {
@@ -202,7 +213,7 @@ export component EditableListView inherits Rectangle {
                     }
                 }
 
-                remove-fs := FocusScope {
+                remove-fs := KeyFocusScope {
                     enabled: parent.enabled;
                     key-pressed(event) => {
                         if (event.text == Key.Space || event.text == Key.Return) {
@@ -233,6 +244,11 @@ export component EditableListView inherits Rectangle {
                 height: 28px;
                 enabled: root.current-index > 0;
                 mouse-cursor: self.enabled ? pointer : default;
+                pointer-event(event) => {
+                    if (event.kind == PointerEventKind.down && self.enabled) {
+                        up-fs.focus-by-pointer();
+                    }
+                }
                 clicked => { root.move-up-requested(root.current-index); }
 
                 Rectangle {
@@ -256,7 +272,7 @@ export component EditableListView inherits Rectangle {
                     }
                 }
 
-                up-fs := FocusScope {
+                up-fs := KeyFocusScope {
                     enabled: parent.enabled;
                     key-pressed(event) => {
                         if (event.text == Key.Space || event.text == Key.Return) {
@@ -282,6 +298,11 @@ export component EditableListView inherits Rectangle {
                 height: 28px;
                 enabled: root.current-index >= 0 && root.current-index < root.items.length - 1;
                 mouse-cursor: self.enabled ? pointer : default;
+                pointer-event(event) => {
+                    if (event.kind == PointerEventKind.down && self.enabled) {
+                        down-fs.focus-by-pointer();
+                    }
+                }
                 clicked => { root.move-down-requested(root.current-index); }
 
                 Rectangle {
@@ -304,7 +325,7 @@ export component EditableListView inherits Rectangle {
                     }
                 }
 
-                down-fs := FocusScope {
+                down-fs := KeyFocusScope {
                     enabled: parent.enabled;
                     key-pressed(event) => {
                         if (event.text == Key.Space || event.text == Key.Return) {

@@ -8,36 +8,35 @@ Flickable#1 Flickable (16, 16) 228x160
 EditableListView::list-layout VerticalLayout (16, 16) 228x160 layout=VerticalLayout
 Rectangle#1 Rectangle (20, 20) 220x28 role=ListItem label="Inbox"
 Text#1 Text (28, 20) 204x28 role=Text label="Inbox"
-EditableListView::row-touch TouchArea (20, 20) 220x28
+EditableListView::row-touch TouchArea (20, 20) 220x28 pressed
 Rectangle#2 Rectangle (20, 50) 220x28 role=ListItem label="Projects"
 Text#2 Text (28, 50) 204x28 role=Text label="Projects"
 EditableListView::row-touch TouchArea (20, 50) 220x28
 Rectangle#3 Rectangle (20, 80) 220x28 role=ListItem label="Archive"
 Text#3 Text (28, 80) 204x28 role=Text label="Archive"
 EditableListView::row-touch TouchArea (20, 80) 220x28
-EditableListView::list-fs FocusScope (16, 16) 228x160 focused
+EditableListView::list-fs KeyFocusScope (16, 16) 228x160 focused
 #3  (16, 16) 0x0
-FocusRing#1 FocusRing (16, 16) 228x160
 VerticalLayout#2 VerticalLayout (248, 16) 28x160 layout=VerticalLayout
 EditableListView::add-touch TouchArea (248, 16) 28x28 role=Button label="Add item"
 Rectangle#4 Rectangle (248, 16) 28x28
 Icon#1 Icon (255, 23) 14x14 role=Image
-EditableListView::add-fs FocusScope (248, 16) 28x28
+EditableListView::add-fs KeyFocusScope (248, 16) 28x28
 #4  (248, 16) 0x0
 EditableListView::remove-touch TouchArea (248, 46) 28x28 role=Button label="Remove item"
 Rectangle#5 Rectangle (248, 46) 28x28
 Icon#2 Icon (255, 53) 14x14 role=Image
-EditableListView::remove-fs FocusScope (248, 46) 28x28
+EditableListView::remove-fs KeyFocusScope (248, 46) 28x28
 #5  (248, 46) 0x0
 Rectangle#6 Rectangle (248, 76) 28x1
 EditableListView::up-touch TouchArea (248, 79) 28x28 role=Button label="Move item up"
 Rectangle#7 Rectangle (248, 79) 28x28
 #6  (255, 86) 14x14
 Icon#3 Icon (255, 86) 14x14 role=Image
-EditableListView::up-fs FocusScope (248, 79) 28x28
+EditableListView::up-fs KeyFocusScope (248, 79) 28x28
 #7  (248, 79) 0x0
 EditableListView::down-touch TouchArea (248, 109) 28x28 role=Button label="Move item down"
 Rectangle#8 Rectangle (248, 109) 28x28
 Icon#4 Icon (255, 116) 14x14 role=Image
-EditableListView::down-fs FocusScope (248, 109) 28x28
+EditableListView::down-fs KeyFocusScope (248, 109) 28x28
 #8  (248, 109) 0x0

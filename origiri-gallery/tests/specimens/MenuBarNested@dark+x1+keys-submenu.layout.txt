@@ -1,0 +1,72 @@
+VerticalLayout#1 VerticalLayout (0, 0) 480x220 layout=VerticalLayout
+MenuBar#1 MenuBar (16, 16) 448x24 role=TabList
+TouchArea#1 TouchArea (-49984, -49984) 100000x100000
+MenuBar::strip Rectangle (16, 16) 448x24
+#1  (16, 16) 448x24
+#2  (16, 16) 0x0
+MenuBar::row HorizontalLayout (16, 16) 448x24 layout=HorizontalLayout
+#3  (16, 16) 0x0
+MenuBar::btn Rectangle (16, 16) 34x24 role=Button label="File"
+MenuButtonFace#1 MenuButtonFace (16, 16) 34x24
+Text#1 Text (22, 16) 22x24 role=Text label="File"
+MenuBar::touch TouchArea (16, 16) 34x24
+#4  (52, 16) 0x0
+MenuBar::btn Rectangle (52, 16) 37x24 role=Button label="Edit"
+MenuButtonFace#2 MenuButtonFace (52, 16) 37x24
+Text#2 Text (58, 16) 25x24 role=Text label="Edit"
+MenuBar::touch TouchArea (52, 16) 37x24
+MenuBar::fs KeyFocusScope (16, 16) 448x24
+#5  (16, 16) 0x0
+MenuBar::popover Rectangle (16, 42) 380x103
+MenuBar::pfs KeyFocusScope (16, 42) 380x103 focused
+#6  (16, 42) 0x0
+#7  (16, 42) 0x0
+MenuBar::col0 MenuColumn (16, 42) 160x103 role=List
+MenuColumn::flick Flickable (16, 42) 160x103
+#8  (16, 42) 160x103
+MenuColumn::entries VerticalLayout (16, 42) 160x103 layout=VerticalLayout
+#9  (20, 46) 0x0
+MenuColumn::row Rectangle (20, 46) 152x26
+Rectangle#1 Rectangle (20, 46) 152x26 role=ListItem label="New"
+HorizontalLayout#1 HorizontalLayout (20, 46) 152x26 layout=HorizontalLayout
+Text#3 Text (28, 46) 136x26 role=Text label="New"
+MenuColumn::entry-touch TouchArea (20, 46) 152x26
+#10  (20, 72) 0x0
+MenuColumn::row Rectangle (20, 72) 152x26
+Rectangle#2 Rectangle (20, 72) 152x26 role=ListItem label="Open Recent"
+HorizontalLayout#2 HorizontalLayout (20, 72) 152x26 layout=HorizontalLayout
+Text#4 Text (28, 72) 120x26 role=Text label="Open Recent"
+Rectangle#3 Rectangle (154, 72) 10x26
+Icon#1 Icon (154, 80) 10x10 role=Image
+MenuColumn::entry-touch TouchArea (20, 72) 152x26
+#11  (20, 98) 0x0
+#12  (20, 98) 0x0
+#13  (20, 98) 0x0
+MenuColumn::row Rectangle (20, 98) 152x9
+Separator#1 Separator (20, 102) 152x1
+#14  (20, 107) 0x0
+MenuColumn::row Rectangle (20, 107) 152x26
+Rectangle#4 Rectangle (20, 107) 152x26 role=ListItem label="Quit"
+HorizontalLayout#3 HorizontalLayout (20, 107) 152x26 layout=HorizontalLayout
+Text#5 Text (28, 107) 136x26 role=Text label="Quit"
+MenuColumn::entry-touch TouchArea (20, 107) 152x26
+MenuColumn#1 MenuColumn (176, 42) 220x68 role=List
+MenuColumn::flick Flickable (176, 42) 220x68
+#15  (176, 42) 220x68
+MenuColumn::entries VerticalLayout (176, 42) 220x68 layout=VerticalLayout
+#16  (180, 46) 0x0
+#17  (180, 46) 0x0
+#18  (180, 46) 0x0
+MenuColumn::row Rectangle (180, 46) 212x26
+Rectangle#5 Rectangle (180, 46) 212x26 role=ListItem label="notes.md"
+HorizontalLayout#4 HorizontalLayout (180, 46) 212x26 layout=HorizontalLayout
+Text#6 Text (188, 46) 196x26 role=Text label="notes.md"
+MenuColumn::entry-touch TouchArea (180, 46) 212x26
+#19  (180, 72) 0x0
+MenuColumn::row Rectangle (180, 72) 212x26
+Rectangle#6 Rectangle (180, 72) 212x26 role=ListItem label="todo.md"
+HorizontalLayout#5 HorizontalLayout (180, 72) 212x26 layout=HorizontalLayout
+Text#7 Text (188, 72) 196x26 role=Text label="todo.md"
+MenuColumn::entry-touch TouchArea (180, 72) 212x26
+#20  (180, 98) 0x0
+#21  (180, 98) 0x0

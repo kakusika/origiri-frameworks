@@ -5,6 +5,6 @@ IconButton#1 IconButton (16, 16) 30x30 role=Button label="Open menu"
 #1  (23, 23) 16x16
 Icon#1 Icon (23, 23) 16x16 role=Image
 IconButton::touch TouchArea (16, 16) 30x30
-IconButton::fs FocusScope (16, 16) 30x30
+IconButton::fs KeyFocusScope (16, 16) 30x30
 #2  (16, 16) 0x0
 focus order: IconButton::fs

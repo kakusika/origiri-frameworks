@@ -62,3 +62,45 @@ export component ToolBarMixedSpecimen inherits Window {
         }
     }
 }
+
+// An app toolbar whose content fills it: buttons, a separator and a status
+// label that elides (probed at narrow and wide widths).
+export component ToolBarFit inherits Window {
+    preferred-width: 820px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        ToolBar {
+            ActionButton {
+                text: "New Window";
+                primary: true;
+            }
+
+            ToolBarSeparator { }
+
+            ActionButton {
+                text: "Normal Status";
+            }
+
+            ActionButton {
+                text: "Busy Status";
+            }
+
+            ActionButton {
+                text: "Error Status";
+                destructive: true;
+            }
+
+            Text {
+                text: "Interactive Desktop Shell Canvas";
+                color: Tokens.text-disabled;
+                font-size: Tokens.font-size-small;
+                min-width: 0px;
+                horizontal-stretch: 1;
+                overflow: elide;
+                horizontal-alignment: right;
+                vertical-alignment: center;
+            }
+        }
+    }
+}

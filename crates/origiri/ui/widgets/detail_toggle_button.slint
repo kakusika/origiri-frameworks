@@ -1,4 +1,5 @@
 import { Tokens } from "@origiri/tokens.slint";
+import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { CornerBadge } from "@origiri/widgets/badge.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
@@ -52,11 +53,14 @@ export component DetailToggleButton inherits Rectangle {
     layout := HorizontalLayout {
         padding: Tokens.spacing-medium;
         spacing: Tokens.spacing-medium;
-        alignment: center;
 
-        if root.has-icon: VerticalLayout {
-            alignment: center;
+        // Fixed-size parts are centered by hand, rounded to whole pixels
+        // (a layout's `alignment: center` leaves half pixels).
+        if root.has-icon: Rectangle {
+            width: 22px;
+
             Icon {
+                y: round((parent.height - self.height) / 2 / 1px) * 1px;
                 source: root.icon;
                 color: !root.enabled ? Tokens.text-disabled-on-surface : (root.checked ? Tokens.accent : Tokens.text-secondary-on-surface);
                 width: 22px;
@@ -87,9 +91,11 @@ export component DetailToggleButton inherits Rectangle {
             }
         }
 
-        VerticalLayout {
-            alignment: center;
+        Rectangle {
+            width: 16px;
+
             check-circle := Rectangle {
+                y: round((parent.height - self.height) / 2 / 1px) * 1px;
                 width: 16px;
                 height: 16px;
                 border-radius: 8px;
@@ -109,7 +115,7 @@ export component DetailToggleButton inherits Rectangle {
         }
     }
 
-    fs := FocusScope {
+    fs := KeyFocusScope {
         width: 100%;
         height: 100%;
         enabled: root.enabled;
@@ -127,7 +133,7 @@ export component DetailToggleButton inherits Rectangle {
         mouse-cursor: root.enabled ? pointer : default;
         pointer-event(event) => {
             if (event.kind == PointerEventKind.down && root.enabled) {
-                fs.focus();
+                fs.focus-by-pointer();
             }
         }
         clicked => { root.toggle(); }

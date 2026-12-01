@@ -3,5 +3,5 @@ ImageViewer#1 ImageViewer (16, 16) 268x200
 #1  (16, 16) 268x200
 ImageViewer::img Image (16, 16) 268x200 role=Image
 ImageViewer::touch TouchArea (16, 16) 268x200
-ImageViewer::fs FocusScope (16, 16) 268x200
+ImageViewer::fs KeyFocusScope (16, 16) 268x200
 #2  (16, 16) 0x0

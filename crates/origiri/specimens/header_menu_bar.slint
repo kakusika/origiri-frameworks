@@ -22,3 +22,27 @@ export component HeaderMenuBarSpecimen inherits Window {
         }
     }
 }
+
+// More titles than room: the last ones move into "...".
+export component HeaderMenuBarOverflow inherits Window {
+    in property <[HeaderMenuItem]> items: [{ id: "file", label: "File", enabled: true }, { id: "edit", label: "Edit", enabled: true }, { id: "view", label: "View", enabled: true }, { id: "window", label: "Window", enabled: true }, { id: "help", label: "Help", enabled: true }];
+
+    preferred-width: 420px;
+    preferred-height: 180px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        // A narrow window's header.
+        HorizontalLayout {
+            alignment: start;
+
+            HeaderMenuBar {
+                width: 200px;
+                items: root.items;
+            }
+        }
+    }
+}

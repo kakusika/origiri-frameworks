@@ -1,0 +1,9 @@
+VerticalLayout#1 VerticalLayout (0, 0) 240x64 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 208x32 layout=HorizontalLayout
+ActionButton#1 ActionButton (16, 16) 51x32 role=Button label="Save"
+ActionButton::frame Rectangle (16, 16) 51x32
+ActionButton::layout HorizontalLayout (16, 16) 51x32 layout=HorizontalLayout
+Text#1 Text (24, 16) 35x32 role=Text label="Save"
+ActionButton::fs KeyFocusScope (16, 16) 51x32
+ActionButton::touch TouchArea (16, 16) 51x32
+#1  (16, 16) 0x0

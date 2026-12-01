@@ -13,6 +13,6 @@ SideTitleBar::label Text (74, 26) 22x18 role=Text label="File"
 #2  (58, 56) 0x0
 Rectangle#4 Rectangle (58, 56) 74x26
 SideTitleBar::label Text (74, 60) 42x18 role=Text label="Search"
-SideTitleBar::fs FocusScope (16, 16) 38x72
+SideTitleBar::fs KeyFocusScope (16, 16) 38x72
 #3  (16, 16) 0x0
 Rectangle#5 Rectangle (54, 16) 170x72

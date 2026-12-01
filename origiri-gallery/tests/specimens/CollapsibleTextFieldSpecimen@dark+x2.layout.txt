@@ -6,5 +6,5 @@ CollapsibleTextField#1 CollapsibleTextField (16, 16) 40x32
 Icon#1 Icon (28, 24) 16x16 role=Image
 #3  (16, 16) 0x0
 CollapsibleTextField::collapsed-touch TouchArea (16, 16) 40x32 role=Button label="Filter"
-CollapsibleTextField::fs FocusScope (16, 16) 40x32
+CollapsibleTextField::fs KeyFocusScope (16, 16) 40x32
 #4  (16, 16) 0x0

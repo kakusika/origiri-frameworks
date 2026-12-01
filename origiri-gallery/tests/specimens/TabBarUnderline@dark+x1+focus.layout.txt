@@ -20,6 +20,6 @@ Rectangle#4 Rectangle (234.66667, 16) 109.333336x36 role=Tab label="Outline"
 HorizontalLayout#4 HorizontalLayout (234.66667, 16) 109.333336x36 layout=HorizontalLayout
 Text#3 Text (263.33334, 16) 52x36 role=Text label="Outline"
 TabBar::tab-touch TouchArea (234.66667, 16) 109.333336x36
-TabBar::fs FocusScope (16, 16) 328x36 focused
+TabBar::fs KeyFocusScope (16, 16) 328x36 focused
 #4  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 328x36

@@ -1,4 +1,5 @@
 import { Tokens } from "@origiri/tokens.slint";
+import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 // Clickable path breadcrumb -- ported from origiri/qml/views/
@@ -88,7 +89,7 @@ export component Breadcrumb inherits Rectangle {
                                 mouse-cursor: pointer;
                                 pointer-event(event) => {
                                     if (event.kind == PointerEventKind.down) {
-                                        fs.focus();
+                                        fs.focus-by-pointer();
                                     }
                                 }
                                 clicked => { root.navigated(seg.path); }
@@ -118,7 +119,7 @@ export component Breadcrumb inherits Rectangle {
         }
     }
 
-    fs := FocusScope {
+    fs := KeyFocusScope {
         enabled: true;
         key-pressed(event) => {
             if (event.text == Key.LeftArrow) {

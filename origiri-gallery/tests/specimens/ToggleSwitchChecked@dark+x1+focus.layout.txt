@@ -7,6 +7,6 @@ VerticalLayout#2 VerticalLayout (213, 16) 38x24 layout=VerticalLayout
 ToggleSwitch::track Rectangle (213, 17) 38x22
 ToggleSwitch::knob Rectangle (232, 20) 16x16
 ToggleSwitch::switch-touch TouchArea (16, 16) 235x24
-ToggleSwitch::fs FocusScope (16, 16) 235x24 focused
+ToggleSwitch::fs KeyFocusScope (16, 16) 235x24 focused
 #1  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 235x24

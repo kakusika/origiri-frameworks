@@ -15,7 +15,7 @@ IconButton#1 IconButton (232, 22) 24x24 role=Button label="Open menu"
 #2  (236, 26) 16x16
 Icon#2 Icon (236, 26) 16x16 role=Image
 IconButton::touch TouchArea (232, 22) 24x24
-IconButton::fs FocusScope (232, 22) 24x24
+IconButton::fs KeyFocusScope (232, 22) 24x24
 #3  (232, 22) 0x0
 Rectangle#2 Rectangle (20, 49) 240x28 role=ListItem label="Notes"
 PaneManager::touch TouchArea (20, 49) 240x28
@@ -29,7 +29,7 @@ IconButton#2 IconButton (232, 51) 24x24 role=Button label="Open menu"
 #4  (236, 55) 16x16
 Icon#4 Icon (236, 55) 16x16 role=Image
 IconButton::touch TouchArea (232, 51) 24x24
-IconButton::fs FocusScope (232, 51) 24x24
+IconButton::fs KeyFocusScope (232, 51) 24x24
 #5  (232, 51) 0x0
 Rectangle#3 Rectangle (20, 78) 240x28 role=ListItem label="Tabs"
 PaneManager::touch TouchArea (20, 78) 240x28
@@ -43,7 +43,7 @@ IconButton#3 IconButton (232, 80) 24x24 role=Button label="Open menu"
 #6  (236, 84) 16x16
 Icon#6 Icon (236, 84) 16x16 role=Image
 IconButton::touch TouchArea (232, 80) 24x24
-IconButton::fs FocusScope (232, 80) 24x24
+IconButton::fs KeyFocusScope (232, 80) 24x24
 #7  (232, 80) 0x0
 Rectangle#4 Rectangle (20, 107) 240x28 role=ListItem label="Board"
 PaneManager::touch TouchArea (20, 107) 240x28
@@ -57,8 +57,8 @@ IconButton#4 IconButton (232, 109) 24x24 role=Button label="Open menu"
 #8  (236, 113) 16x16
 Icon#8 Icon (236, 113) 16x16 role=Image
 IconButton::touch TouchArea (232, 109) 24x24
-IconButton::fs FocusScope (232, 109) 24x24
+IconButton::fs KeyFocusScope (232, 109) 24x24
 #9  (232, 109) 0x0
-PaneManager::fs FocusScope (16, 16) 248x200
+PaneManager::fs KeyFocusScope (16, 16) 248x200
 #10  (16, 16) 0x0
 focus order: IconButton::fs

@@ -4,7 +4,7 @@ SidebarCategoryList::pill Rectangle (20, 20) 152x32
 VerticalLayout#2 VerticalLayout (16, 16) 160x144 layout=VerticalLayout
 Rectangle#1 Rectangle (20, 20) 152x32 role=ListItem label="General"
 Text#1 Text (28, 20) 136x32 role=Text label="General"
-SidebarCategoryList::itemArea TouchArea (20, 20) 152x32
+SidebarCategoryList::itemArea TouchArea (20, 20) 152x32 pressed
 Rectangle#2 Rectangle (20, 54) 152x32 role=ListItem label="Appearance"
 Text#2 Text (28, 54) 136x32 role=Text label="Appearance"
 SidebarCategoryList::itemArea TouchArea (20, 54) 152x32
@@ -15,6 +15,5 @@ Rectangle#4 Rectangle (20, 122) 152x32 role=ListItem label="Plugins"
 Text#4 Text (28, 122) 136x32 role=Text label="Plugins"
 SidebarCategoryList::itemArea TouchArea (20, 122) 152x32
 Rectangle#5 Rectangle (20, 156) 152x0
-SidebarCategoryList::fs FocusScope (16, 16) 160x144 focused
+SidebarCategoryList::fs KeyFocusScope (16, 16) 160x144 focused
 #1  (16, 16) 0x0
-FocusRing#1 FocusRing (16, 16) 160x144

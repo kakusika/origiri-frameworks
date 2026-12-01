@@ -1,0 +1,16 @@
+VerticalLayout#1 VerticalLayout (0, 0) 480x64 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 448x32 layout=HorizontalLayout
+ButtonGroup#1 ButtonGroup (16, 16) 246x32 role=RadioGroup
+ButtonGroup::pill Rectangle (19, 19) 80x26
+HorizontalLayout#2 HorizontalLayout (16, 16) 246x32 layout=HorizontalLayout
+Rectangle#1 Rectangle (19, 19) 80x26 role=RadioButton label="Left"
+Text#1 Text (19, 19) 80x26 role=Text label="Left"
+ButtonGroup::item-touch TouchArea (19, 19) 80x26
+Rectangle#2 Rectangle (99, 19) 80x26 role=RadioButton label="Center"
+Text#2 Text (99, 19) 80x26 role=Text label="Center"
+ButtonGroup::item-touch TouchArea (99, 19) 80x26
+Rectangle#3 Rectangle (179, 19) 80x26 role=RadioButton label="Right"
+Text#3 Text (179, 19) 80x26 role=Text label="Right"
+ButtonGroup::item-touch TouchArea (179, 19) 80x26
+ButtonGroup::fs KeyFocusScope (16, 16) 246x32
+#1  (16, 16) 0x0

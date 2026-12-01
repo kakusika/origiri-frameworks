@@ -42,9 +42,13 @@ export component IoErrorBanner inherits Rectangle {
         alignment: center;
 
         // Error icon badge
-        VerticalLayout {
-            alignment: center;
+        // Fixed-size parts are centered by hand, rounded to whole pixels
+        // (a layout's `alignment: center` leaves half pixels).
+        Rectangle {
+            width: 18px;
+
             badge := Rectangle {
+                y: round((parent.height - self.height) / 2 / 1px) * 1px;
                 width: 18px;
                 height: 18px;
                 border-radius: 9px;
@@ -70,9 +74,11 @@ export component IoErrorBanner inherits Rectangle {
             wrap: word-wrap;
         }
 
-        VerticalLayout {
-            alignment: center;
+        Rectangle {
+            width: 24px;
+
             close-btn := InlineIconButton {
+                y: round((parent.height - self.height) / 2 / 1px) * 1px;
                 icon: TablerIcons.x;
                 icon-color: Tokens.destructive;
                 icon-hover-color: Tokens.text-on-destructive;

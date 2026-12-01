@@ -1,4 +1,5 @@
 import { ListView } from "std-widgets.slint";
+import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Tokens } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { RubberBandArea } from "rubber_band_area.slint";
@@ -168,8 +169,10 @@ export component FileGrid inherits Rectangle {
     property <length> scroll-bar-room: 12px;
     // The layout, for callers that turn a marquee into the cells it covers (`select_grid_in_rect`).
     out property <int> columns: max(1, floor((self.width - root.scroll-bar-room) / root.desired-cell-width));
-    out property <length> cell-w: (self.width - root.scroll-bar-room) / root.columns;
-    out property <length> cell-h: root.cell-w * 1.15;
+    // Whole pixels, so tiles (and their borders) land on the pixel grid;
+    // the remainder (under a pixel per column) stays at the right.
+    out property <length> cell-w: floor((self.width - root.scroll-bar-room) / root.columns / 1px) * 1px;
+    out property <length> cell-h: round(root.cell-w * 1.15 / 1px) * 1px;
     property <length> gap: 6px;
     property <int> row-count: ceil(root.cells.length / root.columns);
 
@@ -226,7 +229,7 @@ export component FileGrid inherits Rectangle {
                             drop-hover: target.has-drag;
 
                             pressed => {
-                                grid-fs.focus();
+                                grid-fs.focus-by-pointer();
                                 root.tile-pressed(row * root.columns + col);
                             }
                             double-clicked => { root.tile-double-clicked(row * root.columns + col); }
@@ -260,7 +263,7 @@ export component FileGrid inherits Rectangle {
         }
     }
 
-    grid-fs := FocusScope {
+    grid-fs := KeyFocusScope {
         key-pressed(event) => {
             if (event.text == Key.LeftArrow) {
                 root.move-selection(-1);

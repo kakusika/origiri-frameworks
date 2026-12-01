@@ -8,7 +8,7 @@ HorizontalLayout#1 HorizontalLayout (16, 16) 368x30 layout=HorizontalLayout
 Rectangle#1 Rectangle (16, 16) 160x30 role=Button label="Sort by Name"
 Rectangle#2 Rectangle (16, 45) 160x1
 TableView::head-touch TouchArea (16, 16) 160x30
-TableView::head-fs FocusScope (16, 16) 160x30
+TableView::head-fs KeyFocusScope (16, 16) 160x30
 #3  (16, 16) 0x0
 HorizontalLayout#2 HorizontalLayout (16, 16) 160x30 layout=HorizontalLayout
 Text#1 Text (20, 16) 138x30 role=Text label="Name"
@@ -19,7 +19,7 @@ TableView::grip TouchArea (170, 16) 6x30
 Rectangle#4 Rectangle (176, 16) 80x30 role=Button label="Sort by Size"
 Rectangle#5 Rectangle (176, 45) 80x1
 TableView::head-touch TouchArea (176, 16) 80x30
-TableView::head-fs FocusScope (176, 16) 80x30
+TableView::head-fs KeyFocusScope (176, 16) 80x30
 #4  (176, 16) 0x0
 HorizontalLayout#3 HorizontalLayout (176, 16) 80x30 layout=HorizontalLayout
 Text#2 Text (180, 16) 72x30 role=Text label="Size"
@@ -28,7 +28,7 @@ TableView::grip TouchArea (250, 16) 6x30
 Rectangle#7 Rectangle (256, 16) 120x30 role=Button label="Sort by Modified"
 Rectangle#8 Rectangle (256, 45) 120x1
 TableView::head-touch TouchArea (256, 16) 120x30
-TableView::head-fs FocusScope (256, 16) 120x30
+TableView::head-fs KeyFocusScope (256, 16) 120x30
 #5  (256, 16) 0x0
 HorizontalLayout#4 HorizontalLayout (256, 16) 120x30 layout=HorizontalLayout
 Text#3 Text (260, 16) 112x30 role=Text label="Modified"
@@ -75,6 +75,6 @@ Rectangle#21 Rectangle (256, 102) 120x28
 Text#12 Text (260, 102) 112x28 role=Text label="Mon"
 #16  (16, 46) 0x0
 #17  (16, 46) 0x0
-TableView::rows-fs FocusScope (16, 16) 368x160
+TableView::rows-fs KeyFocusScope (16, 16) 368x160
 #18  (16, 16) 0x0
 focus order: TableView::head-fs

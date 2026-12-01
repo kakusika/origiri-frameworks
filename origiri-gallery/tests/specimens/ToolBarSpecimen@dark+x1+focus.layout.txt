@@ -2,24 +2,24 @@ VerticalLayout#1 VerticalLayout (0, 0) 320x72 layout=VerticalLayout
 ToolBar#1 ToolBar (16, 16) 288x40
 #1  (16, 16) 288x40
 HorizontalLayout#1 HorizontalLayout (16, 16) 288x40 layout=HorizontalLayout
-IconButton#1 IconButton (108.5, 20) 30x30 role=Button label="New file"
-#2  (115.5, 27) 16x16
-Icon#1 Icon (115.5, 27) 16x16 role=Image
-IconButton::touch TouchArea (108.5, 20) 30x30
-IconButton::fs FocusScope (108.5, 20) 30x30 focused
-#3  (108.5, 20) 0x0
-FocusRing#1 FocusRing (108.5, 20) 30x30
-IconButton#2 IconButton (142.5, 20) 30x30 role=Button label="Open folder"
-#4  (149.5, 27) 16x16
-Icon#2 Icon (149.5, 27) 16x16 role=Image
-IconButton::touch TouchArea (142.5, 20) 30x30
-IconButton::fs FocusScope (142.5, 20) 30x30
-#5  (142.5, 20) 0x0
-ToolBarSeparator#1 ToolBarSeparator (176.5, 20) 1x32
-ToolBarSeparator::line Rectangle (176.5, 27) 1x18
-IconButton#3 IconButton (181.5, 20) 30x30 role=Button label="Search"
-#6  (188.5, 27) 16x16
-Icon#3 Icon (188.5, 27) 16x16 role=Image
-IconButton::touch TouchArea (181.5, 20) 30x30
-IconButton::fs FocusScope (181.5, 20) 30x30
-#7  (181.5, 20) 0x0
+IconButton#1 IconButton (24, 20) 30x30 role=Button label="New file"
+#2  (31, 27) 16x16
+Icon#1 Icon (31, 27) 16x16 role=Image
+IconButton::touch TouchArea (24, 20) 30x30
+IconButton::fs KeyFocusScope (24, 20) 30x30 focused
+#3  (24, 20) 0x0
+FocusRing#1 FocusRing (24, 20) 30x30
+IconButton#2 IconButton (58, 20) 30x30 role=Button label="Open folder"
+#4  (65, 27) 16x16
+Icon#2 Icon (65, 27) 16x16 role=Image
+IconButton::touch TouchArea (58, 20) 30x30
+IconButton::fs KeyFocusScope (58, 20) 30x30
+#5  (58, 20) 0x0
+ToolBarSeparator#1 ToolBarSeparator (92, 20) 1x32
+ToolBarSeparator::line Rectangle (92, 27) 1x18
+IconButton#3 IconButton (97, 20) 30x30 role=Button label="Search"
+#6  (104, 27) 16x16
+Icon#3 Icon (104, 27) 16x16 role=Image
+IconButton::touch TouchArea (97, 20) 30x30
+IconButton::fs KeyFocusScope (97, 20) 30x30
+#7  (97, 20) 0x0

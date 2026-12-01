@@ -1,4 +1,5 @@
 import { Tokens } from "@origiri/tokens.slint";
+import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { MenuState } from "@origiri/impl/menu_state.slint";
 import { Separator } from "@origiri/widgets/separator.slint";
@@ -32,6 +33,10 @@ export struct MenuBarMenu {
     chevron: bool,
     bold: bool,
     items: [MenuEntry],
+    // Stays in the bar when menus overflow (its label elides instead of
+    // moving into "..."), e.g. the menu that names what the bar belongs
+    // to. Pin leading menus only.
+    pinned: bool,
 }
 
 // One column of a menu popover: the entries nested under `parent` (0 = the top level, else 1 + the
@@ -42,87 +47,251 @@ component MenuColumn inherits Rectangle {
     in property <int> parent: 0;
     // The entry of this column whose submenu is open (drawn as pressed), or -1.
     in property <int> open-child: -1;
+    // The keyboard cursor (drawn like hover), or -1.
+    in property <int> cursor: -1;
     in property <length> column-max-height: 420px;
     // What the entries need, for sizing the popover.
-    out property <length> content-width: list.preferred-width + 8px;
+    out property <length> content-width: entries.preferred-width + 8px;
     // (entry index, has-submenu): the pointer is over an entry.
     callback hovered(int, bool);
     // (entry index): a leaf entry was clicked.
     callback chosen(int);
 
-    height: min(list.preferred-height + 8px, root.column-max-height);
+    height: min(entries.preferred-height + 8px, root.column-max-height);
     background: Tokens.surface-raised;
     border-width: Tokens.border-width;
     border-color: Tokens.border-on-raised;
     border-radius: Tokens.corner-radius;
+    accessible-role: list;
 
-    Flickable {
+    flick := Flickable {
         x: 0px;
         y: 0px;
         width: parent.width;
         height: parent.height;
-        content-height: list.preferred-height + 8px;
+        content-height: entries.preferred-height + 8px;
 
-        list := VerticalLayout {
+        entries := VerticalLayout {
             padding: Tokens.spacing-small;
             spacing: 0px;
             alignment: start;
 
             // Slint has no `for ... : if ...`, so entries of other columns stay in the list with no
             // height (and no input, being invisible).
-            for entry[j] in root.items: Rectangle {
-                visible: entry.nested-in == root.parent;
-                height: entry.nested-in != root.parent ? 0px : (entry.separator ? 9px : 26px);
-                background: ((entry-touch.has-hover || root.open-child == j) && entry.enabled && !entry.separator) ? Tokens.hover-on-raised : transparent;
-                border-radius: 3px;
+            for entry[j] in root.items: row := Rectangle {
+                property <bool> mine: entry.nested-in == root.parent;
+                property <bool> cursor-here: root.cursor == j;
+                visible: row.mine;
+                height: !row.mine ? 0px : (entry.separator ? 9px : 26px);
+
+                // Keep the keyboard cursor in view (`entries` padding included).
+                changed cursor-here => {
+                    if self.cursor-here {
+                        if self.y + self.height > flick.height - flick.content-y {
+                            flick.content-y = flick.height - self.y - self.height - Tokens.spacing-small;
+                        } else if self.y < -flick.content-y {
+                            flick.content-y = Tokens.spacing-small - self.y;
+                        }
+                    }
+                }
 
                 if entry.separator: Separator {
                     y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                 }
 
-                // A layout directly in the entry, so the entry reports its
-                // text width and the popover can size to the widest one.
-                HorizontalLayout {
-                    padding-left: Tokens.spacing-medium;
-                    padding-right: Tokens.spacing-medium;
-                    spacing: Tokens.spacing-small * 1.5;
+                if !entry.separator: Rectangle {
+                    accessible-role: list-item;
+                    accessible-label: entry.label;
+                    accessible-enabled: entry.enabled;
+                    accessible-item-selected: row.cursor-here;
+                    accessible-expandable: entry.has-submenu;
+                    accessible-expanded: root.open-child == j;
+                    background: ((entry-touch.has-hover || root.open-child == j || row.cursor-here) && entry.enabled) ? Tokens.hover-on-raised : transparent;
+                    border-radius: 3px;
 
-                    Text {
-                        text: entry.separator ? "" : entry.label;
-                        color: !entry.enabled ? Tokens.text-disabled-on-raised : (entry.selected ? Tokens.accent : Tokens.text-primary);
-                        font-size: Tokens.font-size-small;
-                        font-weight: entry.selected ? 600 : 400;
-                        vertical-alignment: center;
-                    }
+                    // A layout directly in the entry, so the entry reports its
+                    // text width and the popover can size to the widest one.
+                    HorizontalLayout {
+                        padding-left: Tokens.spacing-medium;
+                        padding-right: Tokens.spacing-medium;
+                        spacing: Tokens.spacing-small * 1.5;
 
-                    if entry.has-submenu: Rectangle {
-                        width: 10px;
-                        Icon {
-                            source: TablerIcons.chevron-right;
-                            color: Tokens.text-secondary-on-raised;
+                        Text {
+                            text: entry.label;
+                            color: !entry.enabled ? Tokens.text-disabled-on-raised : (entry.selected ? Tokens.accent : Tokens.text-primary);
+                            font-size: Tokens.font-size-small;
+                            font-weight: entry.selected ? 600 : 400;
+                            vertical-alignment: center;
+                        }
+
+                        if entry.has-submenu: Rectangle {
                             width: 10px;
-                            height: 10px;
-                            x: round(((parent.width - self.width) / 2) / 1px) * 1px;
-                            y: round(((parent.height - self.height) / 2) / 1px) * 1px;
+                            Icon {
+                                source: TablerIcons.chevron-right;
+                                color: Tokens.text-secondary-on-raised;
+                                width: 10px;
+                                height: 10px;
+                                x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                                y: round(((parent.height - self.height) / 2) / 1px) * 1px;
+                            }
                         }
                     }
-                }
 
-                entry-touch := TouchArea {
-                    enabled: entry.enabled && !entry.separator;
-                    mouse-cursor: (entry.enabled && !entry.separator) ? pointer : default;
-                    changed has-hover => {
-                        if self.has-hover {
-                            root.hovered(j, entry.has-submenu);
+                    entry-touch := TouchArea {
+                        enabled: entry.enabled;
+                        mouse-cursor: entry.enabled ? pointer : default;
+                        changed has-hover => {
+                            if self.has-hover {
+                                root.hovered(j, entry.has-submenu);
+                            }
                         }
-                    }
-                    clicked => {
-                        if !entry.has-submenu {
-                            root.chosen(j);
+                        clicked => {
+                            if !entry.has-submenu {
+                                root.chosen(j);
+                            }
                         }
                     }
                 }
             }
+        }
+    }
+}
+
+// The overflow ("...") menu's first column: the bar's menus that did not fit, from `first` on. Each
+// opens its entries in the next column.
+component OverflowColumn inherits Rectangle {
+    in property <[MenuBarMenu]> menus;
+    in property <int> first;
+    // The menu whose column is open (drawn as pressed), or -1.
+    in property <int> open-child: -1;
+    // The keyboard cursor (drawn like hover), or -1.
+    in property <int> cursor: -1;
+    out property <length> content-width: entries.preferred-width + 8px;
+    // (menu index): the pointer is over a menu's row.
+    callback hovered(int);
+
+    height: entries.preferred-height + 8px;
+    background: Tokens.surface-raised;
+    border-width: Tokens.border-width;
+    border-color: Tokens.border-on-raised;
+    border-radius: Tokens.corner-radius;
+    accessible-role: list;
+
+    entries := VerticalLayout {
+        padding: Tokens.spacing-small;
+        alignment: start;
+
+        for menu[i] in root.menus: row := Rectangle {
+            property <bool> hidden-menu: i >= root.first;
+            visible: row.hidden-menu;
+            height: row.hidden-menu ? 26px : 0px;
+            accessible-role: list-item;
+            accessible-label: menu.label;
+            accessible-item-selected: root.cursor == i;
+            accessible-expandable: true;
+            accessible-expanded: root.open-child == i;
+            background: (touch.has-hover || root.open-child == i || root.cursor == i) ? Tokens.hover-on-raised : transparent;
+            border-radius: 3px;
+
+            HorizontalLayout {
+                padding-left: Tokens.spacing-medium;
+                padding-right: Tokens.spacing-medium;
+                spacing: Tokens.spacing-small * 1.5;
+
+                if menu.has-icon: Rectangle {
+                    width: 13px;
+
+                    Icon {
+                        source: menu.icon;
+                        color: Tokens.text-primary;
+                        width: 13px;
+                        height: 13px;
+                        x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
+                    }
+                }
+
+                Text {
+                    text: menu.label;
+                    color: Tokens.text-primary;
+                    font-size: Tokens.font-size-small;
+                    font-weight: menu.bold ? 600 : 400;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                }
+
+                Rectangle {
+                    width: 10px;
+                    Icon {
+                        source: TablerIcons.chevron-right;
+                        color: Tokens.text-secondary-on-raised;
+                        width: 10px;
+                        height: 10px;
+                        x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
+                    }
+                }
+            }
+
+            touch := TouchArea {
+                mouse-cursor: pointer;
+                changed has-hover => {
+                    if self.has-hover {
+                        root.hovered(i);
+                    }
+                }
+                clicked => { root.hovered(i); }
+            }
+        }
+    }
+}
+
+// A menu button's content (icon, label, chevron): shared by the bar's
+// buttons and its measuring row, so both have the same natural width.
+component MenuButtonFace inherits HorizontalLayout {
+    in property <MenuBarMenu> menu;
+
+    padding-left: Tokens.spacing-small * 1.5;
+    padding-right: Tokens.spacing-small * 1.5;
+    spacing: Tokens.spacing-small;
+    alignment: center;
+
+    if menu.has-icon: Rectangle {
+        width: 13px;
+
+        Icon {
+            source: menu.icon;
+            color: menu.label == "" ? Tokens.text-primary : Tokens.text-secondary;
+            width: 13px;
+            height: 13px;
+            x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+            y: round(((parent.height - self.height) / 2) / 1px) * 1px;
+        }
+    }
+
+    if menu.label != "": Text {
+        text: menu.label;
+        // A pinned menu shrinks (see `MenuBarMenu.pinned`): only the
+        // label gives way.
+        overflow: elide;
+        min-width: 0px;
+        horizontal-stretch: 1;
+        color: menu.bold ? Tokens.text-primary : Tokens.text-secondary;
+        font-size: Tokens.font-size-small;
+        font-weight: menu.bold ? 600 : 400;
+        vertical-alignment: center;
+    }
+
+    if menu.chevron: Rectangle {
+        width: 10px;
+
+        Icon {
+            source: TablerIcons.chevron-down;
+            color: Tokens.text-secondary;
+            width: 10px;
+            height: 10px;
+            x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+            y: round(((parent.height - self.height) / 2) / 1px) * 1px;
         }
     }
 }
@@ -132,6 +301,16 @@ component MenuColumn inherits Rectangle {
 // ordinary child elements, not PopupWindows -- Slint routes no pointer
 // events outside an open PopupWindow, so hover-switching would be
 // impossible, and its close is not observable.
+//
+// Menus that do not fit leave the bar from the right end into an overflow
+// ("...") menu, the way app bars and toolbars collapse (Material, Fluent):
+// the "..." lists them, each opening its entries in the next column.
+//
+// Keyboard (WAI-ARIA menubar pattern): Left/Right move between the bar's
+// buttons, Enter/Space/Down open a menu (Up: on its last entry). In an open
+// menu Up/Down move the cursor, Right opens a submenu (or the next menu),
+// Left closes a submenu (or opens the previous menu), Enter/Space choose,
+// Escape closes.
 //
 // Requirements on the caller:
 // - Give the bar's container a `z` above whatever it should overlap (the
@@ -149,28 +328,325 @@ export component MenuBar inherits Rectangle {
     callback triggered(string, string);
 
     accessible-role: tab-list;
+    // Fits as many buttons as there is room for; the rest go to "...".
+    // Sized by the measuring row (natural widths): the buttons themselves
+    // depend on the bar's width (a pinned one shrinks).
+    min-width: root.more-width;
+    preferred-width: measure.preferred-width;
+    min-height: measure.min-height;
+    preferred-height: measure.preferred-height;
 
-    // Keyboard cursor over the items (arrow keys), drawn like hover.
-    property <int> cursor: 0;
+    // --- Overflow ---------------------------------------------------------
 
-    function move-cursor(index: int) {
-        if (index >= 0 && index < root.menus.length) {
-            root.cursor = index;
-        }
-    }
+    property <length> gap: Tokens.spacing-small / 2;
+    // The "..." button's width.
+    property <length> more-width: 24px;
+    property <bool> overflowing: measure.preferred-width > root.width + 1px;
+    // Buttons must end left of this to stay in the bar (room for "...").
+    property <length> limit: root.width - root.more-width - root.gap;
+    // The first menu that does not fit and where "..." sits; written by
+    // the buttons (which alone know their laid-out position).
+    property <int> first-hidden: root.menus.length;
+    property <length> more-x: 0px;
+    // Menus from this index on are in the overflow menu.
+    property <int> hidden-from: root.overflowing ? root.first-hidden : root.menus.length;
+    // `MenuState.index` of the overflow menu.
+    property <int> overflow-index: root.menus.length;
 
-    function activate(index: int) {
-        if (true && index >= 0 && index < root.menus.length) {
-            if (root.any-open && MenuState.index == index) {
-                MenuState.close();
-            } else {
-                MenuState.open(root.owner, index);
-            }
-        }
-    }
-
+    // --- Open state -------------------------------------------------------
 
     property <bool> any-open: MenuState.owner == root.owner && MenuState.index >= 0;
+    property <bool> overflow-open: root.any-open && MenuState.index == root.overflow-index;
+    // In the overflow menu: the hidden menu whose column is open, or -1.
+    property <int> pick: -1;
+    // The menu whose entries the popover shows (-1: none yet).
+    property <int> shown-menu: !root.any-open ? -1 : (root.overflow-open ? root.pick : MenuState.index);
+    property <[MenuEntry]> shown-items: root.shown-menu >= 0 ? root.menus[root.shown-menu].items : [];
+    // x of the open button (written by the buttons).
+    property <length> open-x: 0px;
+    // Submenu levels the popover may show: the overflow column takes one.
+    property <int> max-level: root.overflow-open ? 2 : 3;
+
+    // --- Keyboard ---------------------------------------------------------
+
+    // Keyboard cursor over the bar's buttons (an index, or
+    // `overflow-index` for "..."), drawn like hover.
+    property <int> cursor: 0;
+    // Keyboard cursors in the open columns (-1: none): `kov` in the
+    // overflow column, `k0`..`k3` in the entry columns by nesting level.
+    property <int> kov: -1;
+    property <int> k0: -1;
+    property <int> k1: -1;
+    property <int> k2: -1;
+    property <int> k3: -1;
+
+    // Whether entry `k` of the shown menu is a selectable entry of the
+    // column under `parent`.
+    pure function selectable(k: int, parent: int) -> bool {
+        k >= 0 && k < root.shown-items.length && root.shown-items[k].nested-in == parent && !root.shown-items[k].separator
+    }
+
+    // The first selectable entry under `parent` at `from`, `from + step`,
+    // ... (512 entries at most: Slint functions cannot loop or recurse,
+    // so the scan is unrolled in three tiers of eight), or -1.
+    pure function scan8(from: int, step: int, parent: int) -> int {
+        root.selectable(from, parent) ? from
+            : root.selectable(from + step, parent) ? from + step
+            : root.selectable(from + step * 2, parent) ? from + step * 2
+            : root.selectable(from + step * 3, parent) ? from + step * 3
+            : root.selectable(from + step * 4, parent) ? from + step * 4
+            : root.selectable(from + step * 5, parent) ? from + step * 5
+            : root.selectable(from + step * 6, parent) ? from + step * 6
+            : root.selectable(from + step * 7, parent) ? from + step * 7
+            : -1
+    }
+
+    pure function scan64(from: int, step: int, parent: int) -> int {
+        let a = root.scan8(from, step, parent);
+        let b = a >= 0 ? a : root.scan8(from + step * 8, step, parent);
+        let c = b >= 0 ? b : root.scan8(from + step * 16, step, parent);
+        let d = c >= 0 ? c : root.scan8(from + step * 24, step, parent);
+        let e = d >= 0 ? d : root.scan8(from + step * 32, step, parent);
+        let f = e >= 0 ? e : root.scan8(from + step * 40, step, parent);
+        let g = f >= 0 ? f : root.scan8(from + step * 48, step, parent);
+        g >= 0 ? g : root.scan8(from + step * 56, step, parent)
+    }
+
+    pure function scan(from: int, step: int, parent: int) -> int {
+        let a = root.scan64(from, step, parent);
+        let b = a >= 0 ? a : root.scan64(from + step * 64, step, parent);
+        let c = b >= 0 ? b : root.scan64(from + step * 128, step, parent);
+        let d = c >= 0 ? c : root.scan64(from + step * 192, step, parent);
+        let e = d >= 0 ? d : root.scan64(from + step * 256, step, parent);
+        let f = e >= 0 ? e : root.scan64(from + step * 320, step, parent);
+        let g = f >= 0 ? f : root.scan64(from + step * 384, step, parent);
+        g >= 0 ? g : root.scan64(from + step * 448, step, parent)
+    }
+
+    pure function first-of(parent: int) -> int {
+        root.scan(0, 1, parent)
+    }
+
+    pure function last-of(parent: int) -> int {
+        root.scan(root.shown-items.length - 1, -1, parent)
+    }
+
+    // The deepest entry level holding a keyboard cursor, or -1 (none: in
+    // the overflow column, or opened by the pointer).
+    pure function level() -> int {
+        root.k3 >= 0 ? 3 : (root.k2 >= 0 ? 2 : (root.k1 >= 0 ? 1 : (root.k0 >= 0 ? 0 : -1)))
+    }
+
+    pure function cursor-at(level: int) -> int {
+        level == 0 ? root.k0 : (level == 1 ? root.k1 : (level == 2 ? root.k2 : root.k3))
+    }
+
+    // The entry whose submenu level `level` lists (0 = the top level).
+    pure function parent-at(level: int) -> int {
+        level == 0 ? 0 : (level == 1 ? MenuState.sub0 + 1 : (level == 2 ? MenuState.sub1 + 1 : MenuState.sub2 + 1))
+    }
+
+    // Sets the cursor of `level`, closing deeper submenus and cursors.
+    function set-cursor(level: int, entry: int) {
+        if (level == 0) {
+            root.k0 = entry;
+            MenuState.sub0 = -1;
+        }
+        if (level <= 1) {
+            if (level == 1) {
+                root.k1 = entry;
+            } else {
+                root.k1 = -1;
+            }
+            MenuState.sub1 = -1;
+        }
+        if (level <= 2) {
+            if (level == 2) {
+                root.k2 = entry;
+            } else {
+                root.k2 = -1;
+            }
+            MenuState.sub2 = -1;
+        }
+        if (level == 3) {
+            root.k3 = entry;
+        } else {
+            root.k3 = -1;
+        }
+    }
+
+    // Opens the submenu of entry `entry` at `level`, cursor on its first entry.
+    function open-submenu(level: int, entry: int) {
+        if (level == 0) {
+            MenuState.sub0 = entry;
+        } else if (level == 1) {
+            MenuState.sub1 = entry;
+        } else {
+            MenuState.sub2 = entry;
+        }
+        root.set-cursor(level + 1, root.first-of(entry + 1));
+    }
+
+    // The bar slot after (`step` 1) or before (-1) `slot`: the visible
+    // buttons, then "..." when menus overflow; -1 at either end.
+    pure function next-slot(slot: int, step: int) -> int {
+        slot == root.overflow-index
+            ? (step < 0 && root.hidden-from > 0 ? root.hidden-from - 1 : -1)
+            : (slot + step >= 0 && slot + step < root.hidden-from
+                ? slot + step
+                : (step > 0 && root.overflowing ? root.overflow-index : -1))
+    }
+
+    // Opens the menu at bar `slot` from the keyboard, cursor on its first
+    // (or `last`) entry.
+    function open-slot(slot: int, last: bool) {
+        if (slot < 0) {
+            return;
+        }
+        root.cursor = slot;
+        root.pick = -1;
+        MenuState.open(root.owner, slot);
+        root.set-cursor(0, -1);
+        if (slot == root.overflow-index) {
+            root.kov = last ? root.menus.length - 1 : root.hidden-from;
+        } else {
+            root.kov = -1;
+            root.k0 = last ? root.last-of(0) : root.first-of(0);
+        }
+    }
+
+    // Opens the hidden menu `index`'s column (overflow menu).
+    function pick-menu(index: int, cursor: bool) {
+        root.pick = index;
+        root.kov = index;
+        root.set-cursor(0, -1);
+        if (cursor) {
+            root.k0 = root.first-of(0);
+        }
+    }
+
+    // Closes the picked menu's column; the cursor returns to its row.
+    function unpick() {
+        root.kov = root.pick;
+        root.pick = -1;
+        root.set-cursor(0, -1);
+    }
+
+    function close() {
+        MenuState.close();
+        root.pick = -1;
+        root.kov = -1;
+        root.set-cursor(0, -1);
+    }
+
+    function choose(entry: int) {
+        let menu = root.menus[root.shown-menu].id;
+        let item = root.shown-items[entry].id;
+        root.close();
+        fs.focus();
+        root.triggered(menu, item);
+    }
+
+    function key(event: KeyEvent) -> EventResult {
+        if (!root.any-open) {
+            if (event.text == Key.LeftArrow || event.text == Key.RightArrow) {
+                let next = root.next-slot(root.cursor, event.text == Key.LeftArrow ? -1 : 1);
+                if (next >= 0) {
+                    root.cursor = next;
+                }
+                return accept;
+            }
+            if (event.text == Key.Return || event.text == Key.Space || event.text == Key.DownArrow) {
+                root.open-slot(root.cursor, false);
+                return accept;
+            }
+            if (event.text == Key.UpArrow) {
+                root.open-slot(root.cursor, true);
+                return accept;
+            }
+            return reject;
+        }
+        if (event.text == Key.Escape) {
+            let level = root.level();
+            if (level > 0) {
+                root.set-cursor(level - 1, root.cursor-at(level - 1));
+            } else if (root.overflow-open && root.pick >= 0) {
+                root.unpick();
+            } else {
+                root.close();
+                fs.focus();
+            }
+            return accept;
+        }
+        let level = root.level();
+        // In the overflow column: its rows are the hidden menus.
+        if (root.overflow-open && level < 0) {
+            if (event.text == Key.DownArrow || event.text == Key.UpArrow) {
+                let at = root.kov < 0 ? (event.text == Key.DownArrow ? root.hidden-from : root.menus.length - 1)
+                    : root.kov + (event.text == Key.DownArrow ? 1 : -1);
+                if (at >= root.hidden-from && at < root.menus.length) {
+                    root.pick = -1;
+                    root.kov = at;
+                }
+                return accept;
+            }
+            if ((event.text == Key.RightArrow || event.text == Key.Return || event.text == Key.Space) && root.kov >= 0) {
+                root.pick-menu(root.kov, true);
+                return accept;
+            }
+            if (event.text == Key.LeftArrow) {
+                root.open-slot(root.next-slot(root.overflow-index, -1), false);
+                return accept;
+            }
+            if (event.text == Key.RightArrow) {
+                return accept;
+            }
+            return reject;
+        }
+        // In an entry column (opened by the pointer: the top level).
+        let at-level = max(level, 0);
+        let parent = root.parent-at(at-level);
+        let current = root.cursor-at(at-level);
+        if (event.text == Key.DownArrow || event.text == Key.UpArrow) {
+            let down = event.text == Key.DownArrow;
+            let next = current < 0 ? (down ? root.first-of(parent) : root.last-of(parent)) : root.scan(current + (down ? 1 : -1), down ? 1 : -1, parent);
+            if (next >= 0) {
+                root.set-cursor(at-level, next);
+            }
+            return accept;
+        }
+        // Out of range (no cursor) reads as an empty, disabled entry.
+        let entry = root.shown-items[current];
+        if (event.text == Key.RightArrow) {
+            if (current >= 0 && entry.has-submenu && entry.enabled && at-level < root.max-level) {
+                root.open-submenu(at-level, current);
+            } else if (!root.overflow-open) {
+                root.open-slot(root.next-slot(MenuState.index, 1), false);
+            }
+            return accept;
+        }
+        if (event.text == Key.LeftArrow) {
+            if (at-level > 0) {
+                root.set-cursor(at-level - 1, root.cursor-at(at-level - 1));
+            } else if (root.overflow-open) {
+                root.unpick();
+            } else {
+                root.open-slot(root.next-slot(MenuState.index, -1), false);
+            }
+            return accept;
+        }
+        if ((event.text == Key.Return || event.text == Key.Space) && current >= 0 && entry.enabled) {
+            if (entry.has-submenu) {
+                if (at-level < root.max-level) {
+                    root.open-submenu(at-level, current);
+                }
+            } else {
+                root.choose(current);
+            }
+            return accept;
+        }
+        reject
+    }
 
     // Click-away layer: swallows a press anywhere else and closes. It sits
     // below the buttons and popover in this subtree, so they still receive
@@ -182,190 +658,296 @@ export component MenuBar inherits Rectangle {
         height: 100000px;
         pointer-event(event) => {
             if event.kind == PointerEventKind.down {
-                MenuState.close();
+                root.close();
             }
         }
     }
 
-    HorizontalLayout {
-        spacing: Tokens.spacing-small / 2;
-        // Buttons keep their natural width instead of stretching to fill.
-        alignment: start;
+    // The buttons; those past `limit` are cut off here and hidden.
+    strip := Rectangle {
+        x: 0px;
+        y: 0px;
+        width: root.width;
+        height: root.height;
+        clip: true;
 
-        for menu[i] in root.menus: btn := Rectangle {
-            accessible-role: button;
-            accessible-label: menu.label;
-            accessible-item-index: i;
-            accessible-item-count: root.menus.length;
-            accessible-expandable: true;
-            accessible-expanded: btn.open;
-            // 24px: minimum pointer target (WCAG 2.5.8).
-            min-height: 24px;
-            accessible-action-default => { root.activate(i); }
-            property <bool> open: root.any-open && MenuState.index == i;
+        // Every button at its natural width, never drawn: what the bar
+        // would like to be.
+        measure := HorizontalLayout {
+            x: 0px;
+            y: 0px;
+            width: self.preferred-width;
+            height: parent.height;
+            spacing: root.gap;
+            visible: false;
 
-            border-radius: Tokens.corner-radius;
-            background: btn.open ? Tokens.selected : ((touch.has-hover || (fs.has-focus && i == root.cursor)) ? Tokens.hover : transparent);
-
-            HorizontalLayout {
-                padding-left: Tokens.spacing-small * 1.5;
-                padding-right: Tokens.spacing-small * 1.5;
-                spacing: Tokens.spacing-small;
-                alignment: center;
-
-                if menu.has-icon: Rectangle {
-                    width: 13px;
-
-                    Icon {
-                        source: menu.icon;
-                        color: menu.label == "" ? Tokens.text-primary : Tokens.text-secondary;
-                        width: 13px;
-                        height: 13px;
-                        x: round(((parent.width - self.width) / 2) / 1px) * 1px;
-                        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
-                    }
-                }
-
-                if menu.label != "": Text {
-                    text: menu.label;
-                    color: menu.bold ? Tokens.text-primary : Tokens.text-secondary;
-                    font-size: Tokens.font-size-small;
-                    font-weight: menu.bold ? 600 : 400;
-                    vertical-alignment: center;
-                }
-
-                if menu.chevron: Rectangle {
-                    width: 10px;
-
-                    Icon {
-                        source: TablerIcons.chevron-down;
-                        color: Tokens.text-secondary;
-                        width: 10px;
-                        height: 10px;
-                        x: round(((parent.width - self.width) / 2) / 1px) * 1px;
-                        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
-                    }
-                }
+            for menu in root.menus: MenuButtonFace { // lint-allow: never drawn, only measured
+                menu: menu;
+                // As the buttons: the minimum pointer target.
+                min-height: 24px;
             }
+        }
 
-            touch := TouchArea {
-                mouse-cursor: pointer;
-                pointer-event(event) => {
+        row := HorizontalLayout {
+            x: 0px;
+            y: 0px;
+            width: max(parent.width, self.preferred-width);
+            height: parent.height;
+            spacing: root.gap;
+            // Buttons keep their natural width instead of stretching to fill.
+            alignment: start;
+
+            for menu[i] in root.menus: btn := Rectangle {
+                property <bool> fits: menu.pinned || !root.overflowing || self.x + self.width <= root.limit;
+                // The first button that does not fit: "..." takes its place.
+                property <length> cut-x: (root.overflowing && !self.fits && self.x - root.gap <= root.limit) ? self.x : -1px;
+                property <bool> open: root.any-open && MenuState.index == i;
+
+                visible: btn.fits;
+                accessible-role: button;
+                accessible-label: menu.label;
+                accessible-item-index: i;
+                accessible-item-count: root.hidden-from;
+                accessible-expandable: true;
+                accessible-expanded: btn.open;
+                accessible-action-default => {
+                    if btn.open {
+                        root.close();
+                    } else {
+                        root.open-slot(i, false);
+                    }
+                }
+                // 24px: minimum pointer target (WCAG 2.5.8).
+                min-height: 24px;
+                // A pinned menu leaves room for "..." and elides.
+                max-width: (menu.pinned && root.overflowing) ? max(24px, root.limit) : 100000px;
+                border-radius: Tokens.corner-radius;
+                background: btn.open ? Tokens.selected : ((touch.has-hover || (fs.has-focus && i == root.cursor)) ? Tokens.hover : transparent);
+
+                // Geometry the bar needs from its laid-out buttons.
+                init => {
+                    if self.cut-x >= 0 {
+                        root.first-hidden = i;
+                        root.more-x = self.cut-x;
+                    }
+                    if self.open {
+                        root.open-x = self.x;
+                    }
+                }
+                changed cut-x => {
+                    if self.cut-x >= 0 {
+                        root.first-hidden = i;
+                        root.more-x = self.cut-x;
+                    }
+                }
+                changed open => {
+                    if self.open {
+                        root.open-x = self.x;
+                    }
+                }
+
+                MenuButtonFace {
+                    menu: menu;
+                }
+
+                touch := TouchArea {
+                    mouse-cursor: pointer;
+                    pointer-event(event) => {
                         if (event.kind == PointerEventKind.down) {
-                            fs.focus();
+                            fs.focus-by-pointer();
+                            root.cursor = i;
                         }
                     }
                     clicked => {
-                    if btn.open {
-                        MenuState.close();
-                    } else {
-                        MenuState.open(root.owner, i);
+                        if btn.open {
+                            root.close();
+                        } else {
+                            root.close();
+                            MenuState.open(root.owner, i);
+                        }
                     }
-                }
-                changed has-hover => {
-                    if self.has-hover && root.any-open && MenuState.index != i {
-                        MenuState.open(root.owner, i);
+                    changed has-hover => {
+                        if self.has-hover && root.any-open && MenuState.index != i {
+                            root.close();
+                            MenuState.open(root.owner, i);
+                        }
                     }
                 }
             }
+        }
 
-            if btn.open: popover := Rectangle {
-                // Column widths: the top level sizes to its entries, nested ones are fixed.
-                property <length> nested-width: 220px;
-                property <length> col0-width: max(160px, col0.content-width);
-                property <int> depth: MenuState.sub0 < 0 ? 1 : (MenuState.sub1 < 0 ? 2 : (MenuState.sub2 < 0 ? 3 : 4));
-                property <length> total-width: self.col0-width + (self.depth - 1) * self.nested-width;
+        // "...": the menus that did not fit.
+        if root.overflowing: more := Rectangle {
+            x: root.more-x;
+            y: 0px;
+            width: root.more-width;
+            height: parent.height;
+            accessible-role: button;
+            accessible-label: "More menus";
+            accessible-expandable: true;
+            accessible-expanded: root.overflow-open;
+            accessible-action-default => {
+                if root.overflow-open {
+                    root.close();
+                } else {
+                    root.open-slot(root.overflow-index, false);
+                }
+            }
+            border-radius: Tokens.corner-radius;
+            background: root.overflow-open ? Tokens.selected : ((more-touch.has-hover || (fs.has-focus && root.cursor == root.overflow-index)) ? Tokens.hover : transparent);
 
-                x: min(0px, root.container-right - (btn.absolute-position.x + self.total-width));
-                y: parent.height + 2px;
-                width: self.total-width;
-                height: col0.height;
+            Icon {
+                source: TablerIcons.dots;
+                color: Tokens.text-secondary;
+                width: 13px;
+                height: 13px;
+                x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                y: round(((parent.height - self.height) / 2) / 1px) * 1px;
+            }
 
-                col0 := MenuColumn {
-                    x: 0px;
-                    y: 0px;
-                    width: popover.col0-width;
-                    items: menu.items;
-                    parent: 0;
-                    open-child: MenuState.sub0;
-                    hovered(j, sub) => {
-                        MenuState.sub0 = sub ? j : -1;
-                        MenuState.sub1 = -1;
-                        MenuState.sub2 = -1;
-                    }
-                    chosen(j) => {
-                        MenuState.close();
-                        root.triggered(menu.id, menu.items[j].id);
+            more-touch := TouchArea {
+                mouse-cursor: pointer;
+                pointer-event(event) => {
+                    if (event.kind == PointerEventKind.down) {
+                        fs.focus-by-pointer();
+                        root.cursor = root.overflow-index;
                     }
                 }
-
-                if MenuState.sub0 >= 0: col1 := MenuColumn {
-                    x: popover.col0-width;
-                    y: 0px;
-                    width: popover.nested-width;
-                    items: menu.items;
-                    parent: MenuState.sub0 + 1;
-                    open-child: MenuState.sub1;
-                    hovered(j, sub) => {
-                        MenuState.sub1 = sub ? j : -1;
-                        MenuState.sub2 = -1;
-                    }
-                    chosen(j) => {
-                        MenuState.close();
-                        root.triggered(menu.id, menu.items[j].id);
+                clicked => {
+                    if root.overflow-open {
+                        root.close();
+                    } else {
+                        root.close();
+                        MenuState.open(root.owner, root.overflow-index);
                     }
                 }
-
-                if MenuState.sub0 >= 0 && MenuState.sub1 >= 0: col2 := MenuColumn {
-                    x: popover.col0-width + popover.nested-width;
-                    y: 0px;
-                    width: popover.nested-width;
-                    items: menu.items;
-                    parent: MenuState.sub1 + 1;
-                    open-child: MenuState.sub2;
-                    hovered(j, sub) => { MenuState.sub2 = sub ? j : -1; }
-                    chosen(j) => {
-                        MenuState.close();
-                        root.triggered(menu.id, menu.items[j].id);
-                    }
-                }
-
-                if MenuState.sub0 >= 0 && MenuState.sub1 >= 0 && MenuState.sub2 >= 0: col3 := MenuColumn {
-                    x: popover.col0-width + popover.nested-width * 2;
-                    y: 0px;
-                    width: popover.nested-width;
-                    items: menu.items;
-                    parent: MenuState.sub2 + 1;
-                    chosen(j) => {
-                        MenuState.close();
-                        root.triggered(menu.id, menu.items[j].id);
+                changed has-hover => {
+                    if self.has-hover && root.any-open && !root.overflow-open {
+                        root.close();
+                        MenuState.open(root.owner, root.overflow-index);
                     }
                 }
             }
         }
     }
 
-    fs := FocusScope {
+    fs := KeyFocusScope {
         enabled: true;
         key-pressed(event) => {
-            if (event.text == Key.LeftArrow) {
-                root.move-cursor(root.cursor - 1);
-                return accept;
-            }
-            if (event.text == Key.RightArrow) {
-                root.move-cursor(root.cursor + 1);
-                return accept;
-            }
-            if (event.text == Key.Return || event.text == Key.Space) {
-                root.activate(root.cursor);
-                return accept;
-            }
-            reject
+            root.key(event)
         }
     }
 
     FocusRing {
         shown: fs.has-focus;
         border-radius: Tokens.corner-radius;
+    }
+
+    // The open menu's popover. Outside `strip` so the bar's clip does not
+    // cut it off. Columns: in the overflow menu, the hidden menus first;
+    // then the open menu's entries, one column per open submenu level.
+    if root.any-open: popover := Rectangle {
+        property <bool> ov: root.overflow-open;
+        property <length> nested-width: 220px;
+        property <length> first-width: popover.ov ? max(160px, ovcol.content-width) : max(160px, col0.content-width);
+        // Entry columns shown (0 in the overflow menu before a pick).
+        property <int> levels: root.shown-menu < 0 ? 0 : (MenuState.sub0 < 0 ? 1 : (MenuState.sub1 < 0 ? 2 : (MenuState.sub2 < 0 || popover.ov ? 3 : 4)));
+        property <length> total-width: popover.ov ? popover.first-width + popover.levels * popover.nested-width : popover.first-width + (popover.levels - 1) * popover.nested-width;
+        // x of entry level 0 / of deeper level n.
+        property <length> level0-x: popover.ov ? popover.first-width : 0px;
+        property <length> nested-x: popover.ov ? popover.first-width + popover.nested-width : popover.first-width;
+
+        // Pulled back left to stay within `container-right`, but never
+        // past the window's left edge.
+        x: max(-root.absolute-position.x, min(root.overflow-open ? root.more-x : root.open-x, root.container-right - root.absolute-position.x - self.total-width));
+        y: root.height + 2px;
+        width: self.total-width;
+        height: popover.ov ? ovcol.height : col0.height;
+
+        // Keyboard focus moves into the menu while it is open.
+        init => { pfs.focus(); }
+
+        pfs := KeyFocusScope {
+            x: 0px;
+            y: 0px;
+            width: popover.total-width;
+            height: parent.height;
+            key-pressed(event) => {
+                root.key(event)
+            }
+        }
+
+        ovcol := OverflowColumn {
+            x: 0px;
+            y: 0px;
+            width: popover.ov ? popover.first-width : 0px;
+            visible: popover.ov;
+            menus: root.menus;
+            first: root.hidden-from;
+            open-child: root.pick;
+            cursor: root.k0 < 0 ? root.kov : -1;
+            hovered(i) => {
+                if (root.pick != i) {
+                    root.pick-menu(i, false);
+                }
+            }
+        }
+
+        col0 := MenuColumn {
+            x: popover.level0-x;
+            y: 0px;
+            width: popover.ov ? popover.nested-width : popover.first-width;
+            visible: root.shown-menu >= 0;
+            items: root.shown-items;
+            parent: 0;
+            open-child: MenuState.sub0;
+            cursor: root.k1 < 0 ? root.k0 : -1;
+            hovered(j, sub) => {
+                root.set-cursor(0, j);
+                MenuState.sub0 = sub ? j : -1;
+            }
+            chosen(j) => { root.choose(j); }
+        }
+
+        if root.shown-menu >= 0 && MenuState.sub0 >= 0: MenuColumn {
+            x: popover.nested-x;
+            y: 0px;
+            width: popover.nested-width;
+            items: root.shown-items;
+            parent: MenuState.sub0 + 1;
+            open-child: MenuState.sub1;
+            cursor: root.k2 < 0 ? root.k1 : -1;
+            hovered(j, sub) => {
+                root.set-cursor(1, j);
+                MenuState.sub1 = sub ? j : -1;
+            }
+            chosen(j) => { root.choose(j); }
+        }
+
+        if root.shown-menu >= 0 && MenuState.sub0 >= 0 && MenuState.sub1 >= 0: MenuColumn {
+            x: popover.nested-x + popover.nested-width;
+            y: 0px;
+            width: popover.nested-width;
+            items: root.shown-items;
+            parent: MenuState.sub1 + 1;
+            open-child: popover.ov ? -1 : MenuState.sub2;
+            cursor: root.k3 < 0 ? root.k2 : -1;
+            hovered(j, sub) => {
+                root.set-cursor(2, j);
+                MenuState.sub2 = (sub && !popover.ov) ? j : -1;
+            }
+            chosen(j) => { root.choose(j); }
+        }
+
+        if !popover.ov && root.shown-menu >= 0 && MenuState.sub0 >= 0 && MenuState.sub1 >= 0 && MenuState.sub2 >= 0: MenuColumn {
+            x: popover.nested-x + popover.nested-width * 2;
+            y: 0px;
+            width: popover.nested-width;
+            items: root.shown-items;
+            parent: MenuState.sub2 + 1;
+            cursor: root.k3;
+            hovered(j, sub) => { root.set-cursor(3, j); }
+            chosen(j) => { root.choose(j); }
+        }
     }
 }

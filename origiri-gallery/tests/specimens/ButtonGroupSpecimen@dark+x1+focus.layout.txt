@@ -12,6 +12,6 @@ ButtonGroup::item-touch TouchArea (99, 19) 80x26
 Rectangle#3 Rectangle (179, 19) 80x26 role=RadioButton label="Right"
 Text#3 Text (179, 19) 80x26 role=Text label="Right"
 ButtonGroup::item-touch TouchArea (179, 19) 80x26
-ButtonGroup::fs FocusScope (16, 16) 246x32 focused
+ButtonGroup::fs KeyFocusScope (16, 16) 246x32 focused
 #1  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 246x32

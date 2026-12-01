@@ -36,44 +36,44 @@ Rectangle#16 Rectangle (40, 133) 26x26 role=RadioButton label="Color 14"
 ColorSwatchRow::swatch-touch TouchArea (40, 133) 26x26
 Rectangle#17 Rectangle (72, 133) 26x26 role=RadioButton label="Color 15"
 ColorSwatchRow::swatch-touch TouchArea (72, 133) 26x26
-ColorSwatchRow::fs FocusScope (8, 69) 204x90 focused
+ColorSwatchRow::fs KeyFocusScope (8, 69) 204x90 focused
 #2  (8, 69) 0x0
 FocusRing#1 FocusRing (8, 69) 204x90
 Rectangle#18 Rectangle (8, 163) 204x1
 OptionSlider#1 OptionSlider (8, 168) 204x46 role=Slider label="H"
-OptionSlider::fs FocusScope (8, 168) 204x46
+OptionSlider::fs KeyFocusScope (8, 168) 204x46
 VerticalLayout#3 VerticalLayout (8, 168) 204x46 layout=VerticalLayout
 HorizontalLayout#1 HorizontalLayout (8, 168) 204x18 layout=HorizontalLayout
 Text#2 Text (8, 168) 185x18 role=Text label="H"
 Text#3 Text (193, 168) 19x18 role=Text label="0.6"
 OptionSlider::track Rectangle (8, 190) 204x24
 Rectangle#19 Rectangle (8, 199) 204x6
-Rectangle#20 Rectangle (8, 199) 120.8x6
-OptionSlider::handle Rectangle (120.8, 194) 16x16
+Rectangle#20 Rectangle (8, 199) 121x6
+OptionSlider::handle Rectangle (121, 194) 16x16
 OptionSlider::slider-touch TouchArea (8, 190) 204x24
 #3  (8, 168) 0x0
 OptionSlider#2 OptionSlider (8, 218) 204x46 role=Slider label="S"
-OptionSlider::fs FocusScope (8, 218) 204x46
+OptionSlider::fs KeyFocusScope (8, 218) 204x46
 VerticalLayout#4 VerticalLayout (8, 218) 204x46 layout=VerticalLayout
 HorizontalLayout#2 HorizontalLayout (8, 218) 204x18 layout=HorizontalLayout
 Text#4 Text (8, 218) 185x18 role=Text label="S"
 Text#5 Text (193, 218) 19x18 role=Text label="0.8"
 OptionSlider::track Rectangle (8, 240) 204x24
 Rectangle#21 Rectangle (8, 249) 204x6
-Rectangle#22 Rectangle (8, 249) 158.4x6
-OptionSlider::handle Rectangle (158.4, 244) 16x16
+Rectangle#22 Rectangle (8, 249) 158x6
+OptionSlider::handle Rectangle (158, 244) 16x16
 OptionSlider::slider-touch TouchArea (8, 240) 204x24
 #4  (8, 218) 0x0
 OptionSlider#3 OptionSlider (8, 268) 204x46 role=Slider label="V"
-OptionSlider::fs FocusScope (8, 268) 204x46
+OptionSlider::fs KeyFocusScope (8, 268) 204x46
 VerticalLayout#5 VerticalLayout (8, 268) 204x46 layout=VerticalLayout
 HorizontalLayout#3 HorizontalLayout (8, 268) 204x18 layout=HorizontalLayout
 Text#6 Text (8, 268) 185x18 role=Text label="V"
 Text#7 Text (193, 268) 19x18 role=Text label="0.9"
 OptionSlider::track Rectangle (8, 290) 204x24
 Rectangle#23 Rectangle (8, 299) 204x6
-Rectangle#24 Rectangle (8, 299) 177.2x6
-OptionSlider::handle Rectangle (177.2, 294) 16x16
+Rectangle#24 Rectangle (8, 299) 177x6
+OptionSlider::handle Rectangle (177, 294) 16x16
 OptionSlider::slider-touch TouchArea (8, 290) 204x24
 #5  (8, 268) 0x0
 HorizontalLayout#4 HorizontalLayout (8, 318) 204x28 layout=HorizontalLayout
@@ -87,14 +87,14 @@ AppButton#1 AppButton (72, 350) 72x30 role=Button label="Cancel"
 AppButton::frame Rectangle (72, 350) 72x30
 AppButton::label Text (72, 350) 72x30 role=Text label="Cancel"
 AppButton::area TouchArea (72, 350) 72x30
-AppButton::fs FocusScope (72, 350) 72x30
+AppButton::fs KeyFocusScope (72, 350) 72x30
 #6  (72, 350) 0x0
 VerticalLayout#8 VerticalLayout (148, 350) 64x30 layout=VerticalLayout
 AppButton#2 AppButton (148, 350) 64x30 role=Button label="OK"
 AppButton::frame Rectangle (148, 350) 64x30
 AppButton::label Text (148, 350) 64x30 role=Text label="OK"
 AppButton::area TouchArea (148, 350) 64x30
-AppButton::fs FocusScope (148, 350) 64x30
+AppButton::fs KeyFocusScope (148, 350) 64x30
 #7  (148, 350) 0x0
 Rectangle#26 Rectangle (16, 16) 288x360
 ColorPickerPopupSpecimen::popup ColorPickerPopup (0, 0) 220x388

@@ -1,0 +1,37 @@
+// Where the user's last input came from. Focus rings show only after
+// keyboard input -- like CSS `:focus-visible`: a click focuses a widget
+// without drawing a ring, a Tab or any key press afterwards draws it.
+export global InputModality {
+    in-out property <bool> keyboard: true;
+}
+
+// The FocusScope of a clickable widget.
+//
+// Slint's FocusScope takes focus on a press itself (`focus-on-click`) and
+// *consumes* that press when it does: laid over (or inside) the widget's
+// TouchArea, the first click only focused and never reached the TouchArea,
+// so every button needed two clicks. This scope never takes the press; the
+// widget's TouchArea calls `focus-by-pointer()` on pointer down instead.
+//
+// It also keeps `InputModality` current: keys and Tab navigation mark
+// keyboard input, `focus-by-pointer` marks pointer input.
+export component KeyFocusScope inherits FocusScope {
+    focus-on-click: false;
+
+    capture-key-pressed(event) => {
+        InputModality.keyboard = true;
+        reject
+    }
+
+    focus-gained(reason) => {
+        if (reason == FocusReason.tab-navigation) {
+            InputModality.keyboard = true;
+        }
+    }
+
+    // Focuses the scope for a pointer press (no focus ring).
+    public function focus-by-pointer() {
+        InputModality.keyboard = false;
+        self.focus();
+    }
+}

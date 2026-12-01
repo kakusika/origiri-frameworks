@@ -3,6 +3,6 @@ HorizontalLayout#1 HorizontalLayout (16, 16) 36x36 layout=HorizontalLayout
 RoundButton#1 RoundButton (16, 16) 36x36 role=Button label="A"
 Icon#1 Icon (26, 26) 16.2x16.2 role=Image
 RoundButton::touch TouchArea (16, 16) 36x36
-RoundButton::fs FocusScope (16, 16) 36x36 focused
+RoundButton::fs KeyFocusScope (16, 16) 36x36 focused
 #1  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 36x36

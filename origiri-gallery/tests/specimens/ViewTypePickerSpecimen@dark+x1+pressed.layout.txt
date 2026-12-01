@@ -13,7 +13,7 @@ Text#2 Text (12, 40) 216x24 role=Text label="Views"
 Rectangle#4 Rectangle (8, 66) 224x30
 Rectangle#5 Rectangle (8, 66) 224x30 role=ListItem label="Markdown"
 Text#3 Text (16, 66) 208x30 role=Text label="Markdown"
-ViewTypePicker::item-area TouchArea (8, 66) 224x30
+ViewTypePicker::item-area TouchArea (8, 66) 224x30 pressed
 Rectangle#6 Rectangle (8, 98) 224x30
 Rectangle#7 Rectangle (8, 98) 224x30 role=ListItem label="Canvas"
 Text#4 Text (16, 98) 208x30 role=Text label="Canvas"

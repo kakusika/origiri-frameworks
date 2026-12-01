@@ -95,7 +95,7 @@ export component ThemedMenu inherits PopupWindow {
         border-radius: Tokens.corner-radius;
         accessible-role: list;
 
-Flickable {
+        flick := Flickable {
             x: 0px;
             y: 0px;
             width: parent.width;
@@ -105,8 +105,21 @@ Flickable {
             layout := VerticalLayout {
                 padding: Tokens.spacing-small;
 
-                for row[i] in root.items: Rectangle {
+                for row[i] in root.items: row-rect := Rectangle {
+                    property <bool> cursor-here: i == root.cursor;
                     height: row.kind == "separator" ? 9px : 28px;
+
+                    // Keep the keyboard cursor in view (`layout` padding
+                    // included) when the menu scrolls.
+                    changed cursor-here => {
+                        if self.cursor-here {
+                            if self.y + self.height > flick.height - flick.content-y {
+                                flick.content-y = flick.height - self.y - self.height - Tokens.spacing-small;
+                            } else if self.y < -flick.content-y {
+                                flick.content-y = Tokens.spacing-small - self.y;
+                            }
+                        }
+                    }
 
                     if row.kind == "separator": Separator {
                         y: round(((parent.height - self.height) / 2) / 1px) * 1px;
@@ -141,7 +154,6 @@ Flickable {
                             padding-left: Tokens.spacing-medium;
                             padding-right: Tokens.spacing-medium;
                             spacing: Tokens.spacing-small;
-                            alignment: center;
 
                             if row.has-icon: VerticalLayout {
                                 alignment: center;
@@ -213,7 +225,6 @@ Flickable {
                                             padding-left: Tokens.spacing-medium;
                                             padding-right: Tokens.spacing-medium;
                                             spacing: Tokens.spacing-small;
-                                            alignment: center;
 
                                             if sub.has-icon: VerticalLayout {
                                                 alignment: center;

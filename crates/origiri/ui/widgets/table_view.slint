@@ -1,4 +1,5 @@
 import { ListView } from "std-widgets.slint";
+import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Tokens } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
@@ -60,9 +61,14 @@ export component TableView inherits Rectangle {
 
                     head-touch := TouchArea {
                         mouse-cursor: pointer;
+                        pointer-event(event) => {
+                            if (event.kind == PointerEventKind.down) {
+                                head-fs.focus-by-pointer();
+                            }
+                        }
                         clicked => { root.sort-requested(i); }
 
-                        head-fs := FocusScope {
+                        head-fs := KeyFocusScope {
                             key-pressed(event) => {
                                 if (event.text == Key.Space || event.text == Key.Return) {
                                     root.sort-requested(i);
@@ -140,7 +146,7 @@ export component TableView inherits Rectangle {
                     row-touch := TouchArea {
                         pointer-event(event) => {
                             if (event.kind == PointerEventKind.down) {
-                                rows-fs.focus();
+                                rows-fs.focus-by-pointer();
                             }
                         }
                         clicked => { root.row-clicked(r); }
@@ -172,7 +178,7 @@ export component TableView inherits Rectangle {
 
     // Rows: one Tab stop. The consumer owns `selected-row`, so keys ask for a
     // row the same way a click does.
-    rows-fs := FocusScope {
+    rows-fs := KeyFocusScope {
         key-pressed(event) => {
             if (event.text == Key.UpArrow && root.selected-row > 0) {
                 root.row-clicked(root.selected-row - 1);

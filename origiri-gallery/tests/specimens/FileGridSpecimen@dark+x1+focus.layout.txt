@@ -3,58 +3,58 @@ FileGrid#1 FileGrid (16, 16) 388x240
 FileGrid::list ListView (16, 16) 388x240 role=List
 ScrollView::flickable Flickable (16, 16) 388x240
 #1  (16, 16) 388x0
-Rectangle#1 Rectangle (16, 16) 388x144.13333
-Rectangle#2 Rectangle (16, 16) 388x144.13333
-FileGrid::target DropArea (22, 22) 113.333336x132.13333
-DragArea#1 DragArea (22, 22) 113.333336x132.13333
-FileTile#1 FileTile (22, 22) 113.333336x132.13333 role=ListItem label="Projects"
-#2  (22, 22) 113.333336x132.13333
-VerticalLayout#2 VerticalLayout (22, 22) 113.333336x132.13333 layout=VerticalLayout
-FileTile::thumb Rectangle (26, 26) 105.333336x102.13333
-#3  (26, 26) 105.333336x102.13333
-Icon#1 Icon (59, 58) 40.02667x38.810665 role=Image
-Text#1 Text (26, 132.13333) 105.333336x18 role=Text label="Projects"
-FileTile::area TouchArea (22, 22) 113.333336x132.13333
-Rectangle#3 Rectangle (16, 16) 388x144.13333
-FileGrid::target DropArea (147.33333, 22) 113.333336x132.13333
-DragArea#2 DragArea (147.33333, 22) 113.333336x132.13333
-FileTile#2 FileTile (147.33333, 22) 113.333336x132.13333 role=ListItem label="notes.md"
-#4  (147.33333, 22) 113.333336x132.13333
-VerticalLayout#3 VerticalLayout (147.33333, 22) 113.333336x132.13333 layout=VerticalLayout
-FileTile::thumb Rectangle (151.33333, 26) 105.333336x102.13333
-#5  (151.33333, 26) 105.333336x102.13333
-Icon#2 Icon (184.33333, 58) 40.02667x38.810665 role=Image
-Text#2 Text (151.33333, 132.13333) 105.333336x18 role=Text label="notes.md"
-FileTile::area TouchArea (147.33333, 22) 113.333336x132.13333
-Rectangle#4 Rectangle (16, 16) 388x144.13333
-FileGrid::target DropArea (272.66666, 22) 113.333336x132.13333
-DragArea#3 DragArea (272.66666, 22) 113.333336x132.13333
-FileTile#3 FileTile (272.66666, 22) 113.333336x132.13333 role=ListItem label="photo.png"
-#6  (272.66666, 22) 113.333336x132.13333
-VerticalLayout#4 VerticalLayout (272.66666, 22) 113.333336x132.13333 layout=VerticalLayout
-FileTile::thumb Rectangle (276.66666, 26) 105.333336x102.13333
-#7  (276.66666, 26) 105.333336x102.13333
-Icon#3 Icon (309.66666, 58) 40.02667x38.810665 role=Image
-Text#3 Text (276.66666, 132.13333) 105.333336x18 role=Text label="photo.png"
-FileTile::area TouchArea (272.66666, 22) 113.333336x132.13333
-Rectangle#5 Rectangle (16, 160.13333) 388x144.13333
-Rectangle#6 Rectangle (16, 160.13333) 388x144.13333
-FileGrid::target DropArea (22, 166.13333) 113.333336x132.13333
-DragArea#4 DragArea (22, 166.13333) 113.333336x132.13333
-FileTile#4 FileTile (22, 166.13333) 113.333336x132.13333 role=ListItem label="broken"
-#8  (22, 166.13333) 113.333336x132.13333
-VerticalLayout#5 VerticalLayout (22, 166.13333) 113.333336x132.13333 layout=VerticalLayout
-FileTile::thumb Rectangle (26, 170.13333) 105.333336x102.13333
-#9  (26, 170.13333) 105.333336x102.13333
-Icon#4 Icon (59, 202.13333) 40.02667x38.810665 role=Image
-Rectangle#7 Rectangle (114.333336, 255.26666) 14x14
-FileTile::area TouchArea (22, 166.13333) 113.333336x132.13333
-Rectangle#8 Rectangle (16, 160.13333) 388x144.13333
-Rectangle#9 Rectangle (16, 160.13333) 388x144.13333
+Rectangle#1 Rectangle (16, 16) 388x144
+Rectangle#2 Rectangle (16, 16) 388x144
+FileGrid::target DropArea (22, 22) 113x132
+DragArea#1 DragArea (22, 22) 113x132
+FileTile#1 FileTile (22, 22) 113x132 role=ListItem label="Projects"
+#2  (22, 22) 113x132
+VerticalLayout#2 VerticalLayout (22, 22) 113x132 layout=VerticalLayout
+FileTile::thumb Rectangle (26, 26) 105x102
+#3  (26, 26) 105x102
+Icon#1 Icon (59, 58) 39.9x38.76 role=Image
+Text#1 Text (26, 132) 105x18 role=Text label="Projects"
+FileTile::area TouchArea (22, 22) 113x132
+Rectangle#3 Rectangle (16, 16) 388x144
+FileGrid::target DropArea (147, 22) 113x132
+DragArea#2 DragArea (147, 22) 113x132
+FileTile#2 FileTile (147, 22) 113x132 role=ListItem label="notes.md"
+#4  (147, 22) 113x132
+VerticalLayout#3 VerticalLayout (147, 22) 113x132 layout=VerticalLayout
+FileTile::thumb Rectangle (151, 26) 105x102
+#5  (151, 26) 105x102
+Icon#2 Icon (184, 58) 39.9x38.76 role=Image
+Text#2 Text (151, 132) 105x18 role=Text label="notes.md"
+FileTile::area TouchArea (147, 22) 113x132
+Rectangle#4 Rectangle (16, 16) 388x144
+FileGrid::target DropArea (272, 22) 113x132
+DragArea#3 DragArea (272, 22) 113x132
+FileTile#3 FileTile (272, 22) 113x132 role=ListItem label="photo.png"
+#6  (272, 22) 113x132
+VerticalLayout#4 VerticalLayout (272, 22) 113x132 layout=VerticalLayout
+FileTile::thumb Rectangle (276, 26) 105x102
+#7  (276, 26) 105x102
+Icon#3 Icon (309, 58) 39.9x38.76 role=Image
+Text#3 Text (276, 132) 105x18 role=Text label="photo.png"
+FileTile::area TouchArea (272, 22) 113x132
+Rectangle#5 Rectangle (16, 160) 388x144
+Rectangle#6 Rectangle (16, 160) 388x144
+FileGrid::target DropArea (22, 166) 113x132
+DragArea#4 DragArea (22, 166) 113x132
+FileTile#4 FileTile (22, 166) 113x132 role=ListItem label="broken"
+#8  (22, 166) 113x132
+VerticalLayout#5 VerticalLayout (22, 166) 113x132 layout=VerticalLayout
+FileTile::thumb Rectangle (26, 170) 105x102
+#9  (26, 170) 105x102
+Icon#4 Icon (59, 202) 39.9x38.76 role=Image
+Rectangle#7 Rectangle (114, 255) 14x14
+FileTile::area TouchArea (22, 166) 113x132
+Rectangle#8 Rectangle (16, 160) 388x144
+Rectangle#9 Rectangle (16, 160) 388x144
 #10  (16, 16) 0x0
 ScrollView::vertical-bar ScrollBar (390, 16) 14x240
 #11  (390, 16) 14x240
-ScrollBar::thumb Rectangle (398, 32) 2x173.17299
+ScrollBar::thumb Rectangle (398, 32) 2x173.33333
 ScrollBar::touch-area TouchArea (390, 16) 14x240
 #12  (393, 20) 8x6 opacity=0
 ScrollBar::up-scroll-button ScrollViewButton (393, 20) 8x6 opacity=0
@@ -65,6 +65,6 @@ ScrollBar::down-scroll-button ScrollViewButton (393, 246) 8x6 opacity=0
 #15  (393, 246) 8x6 opacity=0
 ScrollViewButton::icon Image (393, 246) 8x6 opacity=0
 #16  (16, 16) 0x0
-FileGrid::grid-fs FocusScope (16, 16) 388x240 focused
+FileGrid::grid-fs KeyFocusScope (16, 16) 388x240 focused
 #17  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 388x240

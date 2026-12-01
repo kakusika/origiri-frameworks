@@ -163,7 +163,9 @@ export component PaneHost inherits Rectangle {
             has-icon: true,
             chevron: true,
             bold: true,
-            items: root.picker-items
+            items: root.picker-items,
+            // Names the pane: stays in a narrow header (eliding).
+            pinned: true
         };
     }
 
@@ -287,7 +289,8 @@ export component PaneHost inherits Rectangle {
                 BarStart {
                     // 1. Drag Grip
                     grip := TouchArea {
-                        width: 16px;
+                        // 24px: minimum pointer target (WCAG 2.5.8).
+                        width: 24px;
                         pointer-event(event) => {
                             if (event.kind == PointerEventKind.down) {
                                 root.drag-armed-group = cell.child-id;
@@ -320,6 +323,10 @@ export component PaneHost inherits Rectangle {
                     // button opens that one instead.
                     VerticalLayout {
                         alignment: center;
+                        // Bar slots overlap: stop short of the end controls
+                        // (the menus that do not fit collapse into "...").
+                        // Start padding + grip + spacing precede this.
+                        max-width: max(0px, maximize-btn.x - Tokens.spacing-small - (Tokens.spacing-small + grip.width + Tokens.spacing-small));
 
                         MenuBar {
                             // 24px: the menu buttons' minimum pointer target.

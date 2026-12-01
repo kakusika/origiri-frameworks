@@ -8,7 +8,7 @@ IconButton#1 IconButton (20, 17) 30x30 role=Button label="Open menu"
 #1  (27, 24) 16x16
 Icon#1 Icon (27, 24) 16x16 role=Image
 IconButton::touch TouchArea (20, 17) 30x30
-IconButton::fs FocusScope (20, 17) 30x30
+IconButton::fs KeyFocusScope (20, 17) 30x30
 #2  (20, 17) 0x0
 VerticalLayout#3 VerticalLayout (54, 16) 6x32 layout=VerticalLayout
 DragHandle#1 DragHandle (54, 27) 6x10

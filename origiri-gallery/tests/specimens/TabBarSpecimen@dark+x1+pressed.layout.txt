@@ -6,7 +6,7 @@ Rectangle#1 Rectangle (19, 19) 107.333336x30 role=Tab label="Files"
 #1  (19, 19) 107.333336x30
 HorizontalLayout#2 HorizontalLayout (19, 19) 107.333336x30 layout=HorizontalLayout
 Text#1 Text (55.666668, 19) 34x30 role=Text label="Files"
-TabBar::tab-touch TouchArea (19, 19) 107.333336x30
+TabBar::tab-touch TouchArea (19, 19) 107.333336x30 pressed
 Rectangle#2 Rectangle (126.333336, 19) 107.333336x30 role=Tab label="Search"
 #2  (126.333336, 19) 107.333336x30
 HorizontalLayout#3 HorizontalLayout (126.333336, 19) 107.333336x30 layout=HorizontalLayout
@@ -20,6 +20,5 @@ Rectangle#4 Rectangle (233.66667, 19) 107.333336x30 role=Tab label="Outline"
 HorizontalLayout#4 HorizontalLayout (233.66667, 19) 107.333336x30 layout=HorizontalLayout
 Text#3 Text (261.33334, 19) 52x30 role=Text label="Outline"
 TabBar::tab-touch TouchArea (233.66667, 19) 107.333336x30
-TabBar::fs FocusScope (16, 16) 328x36 focused
+TabBar::fs KeyFocusScope (16, 16) 328x36 focused
 #4  (16, 16) 0x0
-FocusRing#1 FocusRing (16, 16) 328x36

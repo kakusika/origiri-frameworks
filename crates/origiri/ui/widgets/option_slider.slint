@@ -1,4 +1,5 @@
 import { Tokens } from "@origiri/tokens.slint";
+import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 export component OptionSlider inherits Rectangle {
@@ -35,7 +36,7 @@ export component OptionSlider inherits Rectangle {
     // the track hung 4px below the widget).
     height: (root.label == "" ? 0px : 18px + Tokens.spacing-small) + 24px;
 
-    fs := FocusScope {
+    fs := KeyFocusScope {
         width: 100%;
         height: 100%;
         key-pressed(event) => {
@@ -106,7 +107,8 @@ export component OptionSlider inherits Rectangle {
                 border-width: slider-touch.pressed ? Tokens.border-width * 3 : (slider-touch.has-hover ? Tokens.border-width * 2 : Tokens.border-width);
                 border-color: slider-touch.pressed ? Tokens.accent : Tokens.border;
                 y: round(((parent.height - self.height) / 2) / 1px) * 1px;
-                x: (parent.width - self.width) * track.progress;
+                // On whole pixels, so its border stays sharp.
+                x: round((parent.width - self.width) * track.progress / 1px) * 1px;
                 animate width {
                     duration: Tokens.anim-very-short * 1ms;
                     easing: cubic-bezier(0.2, 0.9, 0.3, 1.2);
@@ -123,7 +125,7 @@ export component OptionSlider inherits Rectangle {
                 mouse-cursor: pointer;
                 pointer-event(event) => {
                     if (event.kind == PointerEventKind.down) {
-                        fs.focus();
+                        fs.focus-by-pointer();
                     }
                 }
                 moved => {

@@ -1,4 +1,5 @@
 import { Tokens } from "@origiri/tokens.slint";
+import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 // A row of clickable color swatches (theme accent-color picker) -- plain
@@ -73,7 +74,7 @@ export component ColorSwatchRow {
                 mouse-cursor: pointer;
                 pointer-event(event) => {
                     if (event.kind == PointerEventKind.down) {
-                        fs.focus();
+                        fs.focus-by-pointer();
                     }
                 }
                 clicked => { root.picked(i); }
@@ -81,7 +82,7 @@ export component ColorSwatchRow {
         }
     }
 
-    fs := FocusScope {
+    fs := KeyFocusScope {
         key-pressed(event) => {
             if (event.text == Key.LeftArrow) {
                 root.pick-by(-1);

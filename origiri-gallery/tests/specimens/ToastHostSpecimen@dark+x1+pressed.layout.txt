@@ -10,7 +10,6 @@ VerticalLayout#2 VerticalLayout (214, 57) 24x38 layout=VerticalLayout
 ToastNotification::close-btn InlineIconButton (214, 64) 24x24 role=Button label="Dismiss notification"
 Rectangle#2 Rectangle (214, 64) 24x24
 InlineIconButton::glyph Icon (220, 70) 12x12 role=Image
-InlineIconButton::fs FocusScope (214, 64) 24x24 focused
-InlineIconButton::touch TouchArea (214, 64) 24x24
+InlineIconButton::fs KeyFocusScope (214, 64) 24x24 focused
+InlineIconButton::touch TouchArea (214, 64) 24x24 pressed
 #2  (214, 64) 0x0
-FocusRing#1 FocusRing (214, 64) 24x24

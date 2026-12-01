@@ -1,7 +1,9 @@
 // Specimens for MenuBar (run by origiri-hyohon).
 
 import { Tokens } from "@origiri/tokens.slint";
+import { MenuState } from "@origiri/impl/menu_state.slint";
 import { MenuBar, MenuBarMenu, MenuEntry } from "@origiri/widgets/menu_bar.slint";
+import { TablerIcons } from "@origiri-icons/icons.slint";
 
 export { Tokens }
 
@@ -18,6 +20,98 @@ export component MenuBarSpecimen inherits Window {
         MenuBar {
             owner: "specimen";
             menus: root.menus;
+        }
+    }
+}
+
+// Menus with a submenu and a separator (keyboard probes walk it).
+export component MenuBarNested inherits Window {
+    in property <[MenuBarMenu]> menus: [{ id: "file", label: "File", items: [{ id: "new", label: "New", enabled: true }, { id: "recent", label: "Open Recent", enabled: true, has-submenu: true }, { id: "a", label: "notes.md", enabled: true, nested-in: 2 }, { id: "b", label: "todo.md", enabled: true, nested-in: 2 }, { separator: true }, { id: "quit", label: "Quit", enabled: true }] }, { id: "edit", label: "Edit", items: [{ id: "undo", label: "Undo", enabled: true }] }];
+
+    preferred-width: 480px;
+    preferred-height: 220px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        MenuBar {
+            owner: "specimen";
+            menus: root.menus;
+        }
+    }
+}
+
+// A menu open on a submenu: the popover hangs below the bar.
+export component MenuBarOpen inherits MenuBarNested {
+    init => {
+        MenuState.open("specimen", 0);
+        MenuState.sub0 = 1;
+    }
+}
+
+// More menus than room: the last ones move into "...".
+export component MenuBarOverflow inherits Window {
+    in property <[MenuBarMenu]> menus: [{ id: "file", label: "File", items: [{ id: "new", label: "New", enabled: true }] }, { id: "edit", label: "Edit", items: [{ id: "undo", label: "Undo", enabled: true }] }, { id: "view", label: "View", items: [{ id: "zoom", label: "Zoom", enabled: true }] }, { id: "window", label: "Window", items: [{ id: "tile", label: "Tile", enabled: true }] }, { id: "help", label: "Help", items: [{ id: "about", label: "About", enabled: true }] }];
+
+    preferred-width: 480px;
+    preferred-height: 200px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        // A narrow bar (a pane header) in a wider window.
+        HorizontalLayout {
+            alignment: start;
+
+            MenuBar {
+                width: 168px;
+                owner: "specimen";
+                menus: root.menus;
+                // Popovers stay inside the window.
+                container-right: root.width;
+            }
+        }
+    }
+}
+
+// The "..." menu open: the hidden menus, each opening its entries.
+export component MenuBarMoreOpen inherits MenuBarOverflow {
+    init => { MenuState.open("specimen", 5); }
+}
+
+// A pinned first menu (it names what the bar belongs to) stays when the
+// rest move into "...", eliding its label to leave room for "...".
+export component MenuBarPinned inherits Window {
+    in property <[MenuBarMenu]> menus: [{ id: "type", label: "Explorer", icon: TablerIcons.folder, has-icon: true, chevron: true, bold: true, pinned: true, items: [{ id: "grid", label: "File grid", enabled: true }] }, { id: "edit", label: "Edit", items: [{ id: "undo", label: "Undo", enabled: true }] }, { id: "view", label: "View", items: [{ id: "zoom", label: "Zoom", enabled: true }] }];
+
+    preferred-width: 240px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+            spacing: Tokens.spacing-large;
+
+            // Room for the pinned menu and "...".
+            MenuBar {
+                width: 120px;
+                owner: "wide";
+                menus: root.menus;
+            }
+
+            // Not even room for the pinned menu: it elides.
+            MenuBar {
+                width: 72px;
+                owner: "narrow";
+                menus: root.menus;
+            }
         }
     }
 }

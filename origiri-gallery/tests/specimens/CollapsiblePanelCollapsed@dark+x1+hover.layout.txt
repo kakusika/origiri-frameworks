@@ -1,12 +1,12 @@
 VerticalLayout#1 VerticalLayout (0, 0) 360x192 layout=VerticalLayout
 Rectangle#1 Rectangle (16, 16) 328x160
-CollapsiblePanel#1 CollapsiblePanel (165, 81) 30x30
-#1  (165, 81) 0x0
-Rectangle#2 Rectangle (165, 81) 30x30
-IconButton#1 IconButton (165, 81) 30x30 role=Button label="Expand panel"
-#2  (172, 88) 16x16
-Icon#1 Icon (172, 88) 16x16 role=Image
-IconButton::touch TouchArea (165, 81) 30x30
-IconButton::fs FocusScope (165, 81) 30x30
-#3  (165, 81) 0x0
-#4  (165, 81) 0x0
+CollapsiblePanel#1 CollapsiblePanel (314, 16) 30x30
+#1  (314, 16) 0x0
+Rectangle#2 Rectangle (314, 16) 30x30
+IconButton#1 IconButton (314, 16) 30x30 role=Button label="Expand panel"
+#2  (321, 23) 16x16
+Icon#1 Icon (321, 23) 16x16 role=Image
+IconButton::touch TouchArea (314, 16) 30x30
+IconButton::fs KeyFocusScope (314, 16) 30x30
+#3  (314, 16) 0x0
+#4  (314, 16) 0x0

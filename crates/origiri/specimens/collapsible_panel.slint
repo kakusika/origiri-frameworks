@@ -19,7 +19,10 @@ export component CollapsiblePanelSpecimen inherits Window {
         Rectangle {
             height: 160px;
 
+            // Docked to its side of the area, as in an app.
             CollapsiblePanel {
+                x: root.docked-right ? parent.width - self.width : 0px;
+                y: 0px;
                 expanded: root.expanded;
                 docked-right: root.docked-right;
 

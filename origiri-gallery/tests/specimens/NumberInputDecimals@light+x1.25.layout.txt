@@ -11,5 +11,5 @@ NumberInput::drag-touch TouchArea (41, 17) 90x28
 NumberInput::step-up-rect Rectangle (131, 17) 24x28
 NumberInput::step-up-text Icon (137, 25) 12x12 role=Image
 NumberInput::step-up-touch TouchArea (131, 17) 24x28
-NumberInput::fs FocusScope (16, 16) 140x30
+NumberInput::fs KeyFocusScope (16, 16) 140x30
 #2  (16, 16) 0x0

@@ -24,6 +24,35 @@ export component ThemedMenuSpecimen inherits Window {
                 x: 0px;
                 y: 0px;
                 items: root.items;
+                // The caller caps the menu to the space it has: here, the
+                // slot. Longer lists scroll inside the menu.
+                column-max-height: parent.height;
+            }
+        }
+    }
+}
+
+// More items than the cap: the menu scrolls, and the keyboard cursor
+// stays in view.
+export component ThemedMenuLong inherits Window {
+    in property <[MenuItemEntry]> items: [{ kind: "item", label: "One", enabled: true }, { kind: "item", label: "Two", enabled: true }, { kind: "item", label: "Three", enabled: true }, { kind: "item", label: "Four", enabled: true }, { kind: "separator" }, { kind: "item", label: "Five", enabled: true }, { kind: "item", label: "Six", enabled: true }, { kind: "item", label: "Seven", enabled: true }, { kind: "item", label: "Eight", enabled: true }, { kind: "item", label: "Nine", enabled: true }];
+
+    preferred-width: 260px;
+    background: Tokens.background;
+    init => { menu.show(); }
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        Rectangle {
+            height: 120px;
+
+            menu := ThemedMenu {
+                x: 0px;
+                y: 0px;
+                items: root.items;
+                column-max-height: parent.height;
             }
         }
     }

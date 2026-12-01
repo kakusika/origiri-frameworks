@@ -15,6 +15,6 @@ Rectangle#4 Rectangle (20, 122) 152x32 role=ListItem label="Plugins"
 Text#4 Text (28, 122) 136x32 role=Text label="Plugins"
 SidebarCategoryList::itemArea TouchArea (20, 122) 152x32
 Rectangle#5 Rectangle (20, 156) 152x0
-SidebarCategoryList::fs FocusScope (16, 16) 160x144
+SidebarCategoryList::fs KeyFocusScope (16, 16) 160x144
 #1  (16, 16) 0x0
 focus order: SidebarCategoryList::fs

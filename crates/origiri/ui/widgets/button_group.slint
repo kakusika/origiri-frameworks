@@ -1,4 +1,5 @@
 import { Tokens } from "@origiri/tokens.slint";
+import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon } from "@origiri-icons/icons.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
@@ -9,6 +10,13 @@ export struct ButtonGroupItem {
     has-icon: bool,
 }
 
+// A segmented control: one choice out of a few, all visible at once.
+//
+// Meant for two to five options (Apple's HIG caps segmented controls at
+// about five to seven, other design systems at four or five): it cannot
+// wrap or scroll. For more, or a variable number, use a DropdownButton.
+// When the row is narrower than it would like, segments shrink evenly (to
+// the 24px minimum pointer target) and their labels elide.
 export component ButtonGroup inherits Rectangle {
     in property <[ButtonGroupItem]> items: [];
     in-out property <int> selected-index: 0;
@@ -26,8 +34,12 @@ export component ButtonGroup inherits Rectangle {
 
 
     height: 32px;
-    property <length> btn-width: 80px;
-    width: root.items.length * root.btn-width + 6px;
+    // 3px track inset on each side.
+    preferred-width: root.items.length * 80px + 6px;
+    min-width: root.items.length * 24px + 6px;
+    max-width: self.preferred-width;
+    // Each segment's width (the row shares the track evenly).
+    property <length> btn-width: (root.width - 6px) / max(1, root.items.length);
     background: Tokens.surface-raised;
     border-radius: Tokens.corner-radius + 1px;
     border-width: Tokens.border-width;
@@ -61,7 +73,10 @@ export component ButtonGroup inherits Rectangle {
             accessible-item-index: i;
             accessible-item-count: root.items.length;
             accessible-action-default => { root.select(i); }
-            width: root.btn-width;
+            // Segments share the row evenly; the pill follows `btn-width`.
+            preferred-width: 80px;
+            min-width: 24px;
+            horizontal-stretch: 1;
             border-radius: Tokens.corner-radius;
             background: (i != root.selected-index && item-touch.has-hover) ? Tokens.hover-on-raised : transparent;
             animate background { duration: Tokens.anim-very-short * 1ms; }
@@ -75,6 +90,7 @@ export component ButtonGroup inherits Rectangle {
                 font-weight: i == root.selected-index ? 600 : 400;
                 vertical-alignment: center;
                 horizontal-alignment: center;
+                overflow: elide;
                 animate color { duration: Tokens.anim-very-short * 1ms; }
             }
 
@@ -99,6 +115,7 @@ export component ButtonGroup inherits Rectangle {
 
                 if item.text != "": Text {
                     height: 100%;
+                    overflow: elide;
                     text: item.text;
                     color: i == root.selected-index ? Tokens.text-on-accent : (item-touch.has-hover ? Tokens.text-primary : Tokens.text-secondary-on-raised);
                     font-size: Tokens.font-size-normal;
@@ -114,7 +131,7 @@ export component ButtonGroup inherits Rectangle {
                 mouse-cursor: root.enabled ? pointer : default;
                 pointer-event(event) => {
                     if (event.kind == PointerEventKind.down) {
-                        fs.focus();
+                        fs.focus-by-pointer();
                     }
                 }
                 clicked => { root.select(i); }
@@ -122,7 +139,7 @@ export component ButtonGroup inherits Rectangle {
         }
     }
 
-    fs := FocusScope {
+    fs := KeyFocusScope {
         enabled: root.enabled;
         key-pressed(event) => {
             if (event.text == Key.LeftArrow) {
