@@ -18,7 +18,11 @@
 mod accent;
 
 #[cfg_attr(target_os = "linux", path = "full_palette/linux.rs")]
-#[cfg_attr(not(target_os = "linux"), path = "full_palette/none.rs")]
+#[cfg_attr(target_os = "windows", path = "full_palette/windows.rs")]
+#[cfg_attr(
+    not(any(target_os = "linux", target_os = "windows")),
+    path = "full_palette/none.rs"
+)]
 mod full_palette;
 
 use crate::palette::{PalettePreset, RgbColor};
@@ -58,6 +62,6 @@ pub fn detect() -> OsTheme {
     OsTheme {
         color_scheme,
         accent: accent::detect(),
-        full_palette: full_palette::detect(),
+        full_palette: full_palette::detect(color_scheme),
     }
 }

@@ -26,6 +26,7 @@
 mod blender;
 mod catppuccin;
 mod flexoki;
+pub(crate) mod fluent;
 mod origiri;
 mod tokyonight;
 
@@ -34,6 +35,7 @@ use super::{PalettePreset, RgbColor};
 use blender::BLENDER_VARIANTS;
 use catppuccin::CATPPUCCIN_VARIANTS;
 use flexoki::FLEXOKI_VARIANTS;
+use fluent::FLUENT_VARIANTS;
 use origiri::ORIGIRI_VARIANTS;
 use tokyonight::TOKYONIGHT_VARIANTS;
 
@@ -61,6 +63,11 @@ pub const SCHEMES: &[SchemeInfo] = &[
         id: "origiri",
         name: "Origiri",
         variants: ORIGIRI_VARIANTS,
+    },
+    SchemeInfo {
+        id: "fluent",
+        name: "Fluent",
+        variants: FLUENT_VARIANTS,
     },
     SchemeInfo {
         id: "blender",

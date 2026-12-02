@@ -13,7 +13,7 @@ use crate::palette::{PalettePreset, RgbColor};
 /// GNOME/libadwaita has no equivalent: it hardcodes its own palette and
 /// exposes only the accent (already covered by `super::accent`) and
 /// light/dark, not a full set of named colors.
-pub(crate) fn detect() -> Option<PalettePreset> {
+pub(crate) fn detect(_color_scheme: crate::os::ColorScheme) -> Option<PalettePreset> {
     let path = directories::BaseDirs::new()?
         .config_dir()
         .join("kdeglobals");
