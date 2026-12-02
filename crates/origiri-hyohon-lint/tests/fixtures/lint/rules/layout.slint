@@ -18,6 +18,7 @@ export component Layout inherits Rectangle {
         Rectangle {
             width: parent.width; // expect: parent-size-in-padded-layout
         }
+
         if true: Rectangle {
             height: parent.height - 4px; // expect: parent-size-in-padded-layout
         }
@@ -31,8 +32,14 @@ export component Layout inherits Rectangle {
 
     HorizontalLayout {
         Rectangle { }
-        Rectangle { height: 100%; }
-        Rectangle { height: 24px; } // expect: hl-centering
+
+        Rectangle {
+            height: 100%;
+        }
+
+        Rectangle { // expect: hl-centering
+            height: 24px;
+        }
         DragHandle { } // expect: hl-centering
         VerticalLayout {
             alignment: center;
@@ -43,16 +50,20 @@ export component Layout inherits Rectangle {
             height: 24px;
             y: 4px;
         }
+
         DragHandle {
             vertical-stretch: 1;
         }
+
         for i in 3: DragHandle { // expect: hl-centering
         }
     }
 
     BarStart {
         DragHandle { } // expect: hl-centering
-        DragHandle { y: 0px; }
+        DragHandle {
+            y: 0px;
+        }
     }
 
     Rectangle {
@@ -60,16 +71,19 @@ export component Layout inherits Rectangle {
             vertical-alignment: center;
             text: "a";
         }
+
         Text {
             x: 4px;
             height: 100%;
             text: "b";
         }
+
         Text {
             width: 40px;
             y: 2px;
             text: "c";
         }
+
         Text {
             text: "d";
         }

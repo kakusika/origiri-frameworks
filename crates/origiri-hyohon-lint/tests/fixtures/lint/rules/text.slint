@@ -10,35 +10,53 @@ export component ClippedBar {
 export component Text_ inherits Rectangle {
     HorizontalLayout {
         clip: true;
-        Text { text: "a"; } // expect: clipped-text-elides
-        Text { text: "b"; overflow: elide; }
-        Text { text: "c"; wrap: word-wrap; }
+        Text { // expect: clipped-text-elides
+            text: "a";
+        }
+        Text {
+            text: "b";
+            overflow: elide;
+        }
+
+        Text {
+            text: "c";
+            wrap: word-wrap;
+        }
     }
 
     Rectangle {
         clip: true;
         HorizontalLayout {
-            Text { text: "d"; } // expect: clipped-text-elides
+            Text { // expect: clipped-text-elides
+                text: "d";
+            }
         }
     }
 
     HorizontalLayout {
-        Text { text: "e"; }
+        Text {
+            text: "e";
+        }
     }
 
     ClippedBar {
-        Text { text: "f"; } // expect: clipped-text-elides
+        Text { // expect: clipped-text-elides
+            text: "f";
+        }
     }
 
     Text {
         text: "Close ×"; // expect: ui-glyph-text
     }
+
     Text {
         text: true ? "‹" : "a"; // expect: ui-glyph-text
     }
+
     Text {
         text: "×"; // lint-allow: multiplication sign in a formula
     }
+
     Rectangle {
         accessible-label: "×";
     }

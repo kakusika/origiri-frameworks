@@ -1,8 +1,8 @@
 [book]
 title = "Origiri Frameworks docs"
-lang = "en"
-dest = "dist"
+lang  = "en"
+dest  = "dist"
 
 [build]
-base = "/origiri-frameworks"
+base  = "/origiri-frameworks"
 kinds = ["*", "!config", "!index"]

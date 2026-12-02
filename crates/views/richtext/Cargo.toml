@@ -1,8 +1,8 @@
 [package]
-name = "origiri-richtext"
+name              = "origiri-richtext"
 version.workspace = true
 edition.workspace = true
-readme = "README.md"
+readme            = "README.md"
 # Exposes `ui/` to the consuming app's Slint build as
 # `DEP_ORIGIRI_RICHTEXT_UI_DIR` (same mechanism mumeum-text-editor uses).
 links = "origiri_richtext"

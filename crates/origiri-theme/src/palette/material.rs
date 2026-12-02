@@ -237,7 +237,11 @@ pub fn resolve_material_colors(
         destructive_pressed: error,
         success,
         warning,
-        on_background: with_m3_tokens(ground_tokens_fn(background_rgb, on_surface_rgb, primary_rgb)),
+        on_background: with_m3_tokens(ground_tokens_fn(
+            background_rgb,
+            on_surface_rgb,
+            primary_rgb,
+        )),
         on_surface: with_m3_tokens(ground_tokens_fn(surface_rgb, on_surface_rgb, primary_rgb)),
         on_raised: with_m3_tokens(ground_tokens_fn(raised_rgb, on_surface_rgb, primary_rgb)),
     }

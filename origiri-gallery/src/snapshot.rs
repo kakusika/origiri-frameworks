@@ -35,9 +35,7 @@ thread_local! {
 struct SoftwarePlatform;
 
 impl slint::platform::Platform for SoftwarePlatform {
-    fn create_window_adapter(
-        &self,
-    ) -> Result<Rc<dyn WindowAdapter>, slint::PlatformError> {
+    fn create_window_adapter(&self) -> Result<Rc<dyn WindowAdapter>, slint::PlatformError> {
         let window = THREAD_WINDOW.with(|cell| {
             cell.borrow().clone().unwrap_or_else(|| {
                 let w = MinimalSoftwareWindow::new(RepaintBufferType::NewBuffer);
@@ -59,7 +57,8 @@ impl slint::platform::Platform for SoftwarePlatform {
 /// Safe to call multiple times across parallel or sequential `#[test]` functions:
 /// if the calling thread already has `SoftwarePlatform` installed, `AlreadySet`
 /// is ignored and a fresh `MinimalSoftwareWindow` is bound for the next component.
-pub fn init_software_platform() -> Result<Rc<MinimalSoftwareWindow>, slint::platform::SetPlatformError> {
+pub fn init_software_platform()
+-> Result<Rc<MinimalSoftwareWindow>, slint::platform::SetPlatformError> {
     let _ = slint::platform::set_platform(Box::new(SoftwarePlatform));
     let window = MinimalSoftwareWindow::new(RepaintBufferType::NewBuffer);
     THREAD_WINDOW.with(|cell| {
@@ -180,7 +179,12 @@ pub fn read_png(path: &Path) -> Result<(u32, u32, Vec<Rgb8Pixel>), Box<dyn std::
     let mut decoder = png::Decoder::new(reader);
     decoder.set_transformations(png::Transformations::EXPAND | png::Transformations::STRIP_16);
     let mut png_reader = decoder.read_info()?;
-    let mut buf = vec![0; png_reader.output_buffer_size().ok_or("missing PNG buffer size")?];
+    let mut buf = vec![
+        0;
+        png_reader
+            .output_buffer_size()
+            .ok_or("missing PNG buffer size")?
+    ];
     let info = png_reader.next_frame(&mut buf)?;
     let bytes = &buf[..info.buffer_size()];
 
@@ -229,10 +233,7 @@ pub fn compare_buffers(actual: &[Rgb8Pixel], expected: &[Rgb8Pixel]) -> Snapshot
 ///
 /// If `update` is `false` and `golden_dir` does not exist yet or contains no
 /// `.png` files, verification is skipped cleanly so pre-baseline test runs pass.
-pub fn verify_snapshots(
-    golden_dir: &Path,
-    update: bool,
-) -> Result<(), Box<dyn std::error::Error>> {
+pub fn verify_snapshots(golden_dir: &Path, update: bool) -> Result<(), Box<dyn std::error::Error>> {
     if update {
         return run(golden_dir);
     }
@@ -262,29 +263,30 @@ pub fn verify_snapshots(
     app.show()?;
 
     let mut mismatches = Vec::new();
-    let mut check_frame = |name: String, width: u32, height: u32| -> Result<(), Box<dyn std::error::Error>> {
-        let actual = render_settled_frame(&window, width, height);
-        let golden_path = golden_dir.join(&name);
-        if !golden_path.exists() {
-            mismatches.push(format!("{name}: missing golden snapshot"));
-            return Ok(());
-        }
-        let (gw, gh, expected) = read_png(&golden_path)?;
-        if gw != width || gh != height {
-            mismatches.push(format!(
-                "{name}: dimension mismatch (actual {width}x{height} vs golden {gw}x{gh})"
-            ));
-            return Ok(());
-        }
-        let diff = compare_buffers(&actual, &expected);
-        if diff.diff_pixels > 0 {
-            mismatches.push(format!(
-                "{name}: {}/{} pixels differ (max channel delta = {})",
-                diff.diff_pixels, diff.total_pixels, diff.max_channel_diff
-            ));
-        }
-        Ok(())
-    };
+    let mut check_frame =
+        |name: String, width: u32, height: u32| -> Result<(), Box<dyn std::error::Error>> {
+            let actual = render_settled_frame(&window, width, height);
+            let golden_path = golden_dir.join(&name);
+            if !golden_path.exists() {
+                mismatches.push(format!("{name}: missing golden snapshot"));
+                return Ok(());
+            }
+            let (gw, gh, expected) = read_png(&golden_path)?;
+            if gw != width || gh != height {
+                mismatches.push(format!(
+                    "{name}: dimension mismatch (actual {width}x{height} vs golden {gw}x{gh})"
+                ));
+                return Ok(());
+            }
+            let diff = compare_buffers(&actual, &expected);
+            if diff.diff_pixels > 0 {
+                mismatches.push(format!(
+                    "{name}: {}/{} pixels differ (max channel delta = {})",
+                    diff.diff_pixels, diff.total_pixels, diff.max_channel_diff
+                ));
+            }
+            Ok(())
+        };
 
     for &(tab_index, slug) in TABS {
         app.set_current_tab(tab_index);

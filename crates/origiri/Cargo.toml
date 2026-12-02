@@ -1,6 +1,6 @@
 [package]
-name = "origiri"
+name              = "origiri"
 version.workspace = true
 edition.workspace = true
-links = "origiri"
-build = "build.rs"
+links             = "origiri"
+build             = "build.rs"

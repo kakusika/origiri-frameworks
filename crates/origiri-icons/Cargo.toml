@@ -1,9 +1,9 @@
 [package]
-name = "origiri-icons"
+name              = "origiri-icons"
 version.workspace = true
 edition.workspace = true
-links = "origiri_icons"
-build = "build.rs"
+links             = "origiri_icons"
+build             = "build.rs"
 
 [dependencies]
 # Decompresses what build.rs gzip-compresses -- default features (no

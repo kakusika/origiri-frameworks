@@ -1,5 +1,5 @@
 [package]
-name = "origiri-selection"
+name              = "origiri-selection"
 version.workspace = true
 edition.workspace = true
 

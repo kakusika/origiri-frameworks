@@ -1,10 +1,10 @@
 [package]
-name = "origiri-panes"
+name              = "origiri-panes"
 version.workspace = true
 edition.workspace = true
-readme = "README.md"
+readme            = "README.md"
 
 [dependencies]
 #= Crates.io
-serde = { workspace = true }
+serde      = { workspace = true }
 serde_json = { workspace = true }

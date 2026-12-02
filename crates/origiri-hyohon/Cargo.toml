@@ -1,15 +1,15 @@
 [package]
-name = "origiri-hyohon"
+name              = "origiri-hyohon"
 version.workspace = true
 edition.workspace = true
-description = "Storybook-style specimen runner for Slint: every observation over every specimen x condition."
+description       = "Storybook-style specimen runner for Slint: every observation over every specimen x condition."
 
 # Must stay toolkit-generic: no dependency on any `origiri-*` crate.
 # Project-specific rules and conditions plug in from the consuming test.
 
 [dependencies]
 i-slint-backend-testing = { workspace = true }
-i-slint-core = { workspace = true }
-png = { workspace = true }
-slint = { workspace = true, features = ["renderer-software"] }
-slint-interpreter = { workspace = true }
+i-slint-core            = { workspace = true }
+png                     = { workspace = true }
+slint                   = { workspace = true, features = ["renderer-software"] }
+slint-interpreter       = { workspace = true }
