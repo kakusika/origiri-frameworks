@@ -1,0 +1,51 @@
+component GoodList inherits Rectangle {
+    width: 120px;
+    height: layout.preferred-height;
+
+    layout := VerticalLayout {
+        padding: 4px;
+
+        for _ in 2: item := Rectangle {
+            height: 20px;
+        }
+    }
+}
+
+component AsymmetricList inherits Rectangle {
+    width: 120px;
+    height: layout.preferred-height + 8px;
+
+    layout := VerticalLayout {
+        padding: 4px;
+        alignment: start;
+
+        for _ in 2: item := Rectangle {
+            height: 20px;
+        }
+    }
+}
+
+component ClippedList inherits Rectangle {
+    width: 120px;
+    height: 36px;
+    clip: true;
+
+    layout := VerticalLayout {
+        x: 0px;
+        y: 0px;
+        width: parent.width;
+        padding: 4px;
+
+        for _ in 2: item := Rectangle {
+            height: 20px;
+        }
+    }
+}
+
+export component ListSpecimen inherits Window {
+    VerticalLayout {
+        GoodList { }
+        AsymmetricList { }
+        ClippedList { }
+    }
+}

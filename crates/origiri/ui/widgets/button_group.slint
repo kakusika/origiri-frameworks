@@ -8,154 +8,128 @@ export struct ButtonGroupItem {
     text: string,
     icon: image,
     has-icon: bool,
+    disabled: bool,
+    active: bool,
 }
 
-// A segmented control: one choice out of a few, all visible at once.
-//
-// Meant for two to five options (Apple's HIG caps segmented controls at
-// about five to seven, other design systems at four or five): it cannot
-// wrap or scroll. For more, or a variable number, use a DropdownButton.
-// When the row is narrower than it would like, segments shrink evenly (to
+// Slint port of origiri/qml/widgets/buttons/ActionButtonGroup.qml.
+// A connected strip of action buttons (e.g. toolbar / tool-shelf actions).
+// Unlike ToggleGroup (exclusive mode switching with a sliding pill), each
+// segment is an independent action button separated by a 1px divider.
+// When the row is narrower than its content, segments shrink evenly (to
 // the 24px minimum pointer target) and their labels elide.
 export component ButtonGroup inherits Rectangle {
     in property <[ButtonGroupItem]> items: [];
-    in-out property <int> selected-index: 0;
     in property <bool> enabled: true;
-    callback selected(int, string);
+    callback clicked(int, string);
 
-    accessible-role: radio-group;
+    accessible-role: list;
 
-    function select(index: int) {
-        if (root.enabled && index >= 0 && index < root.items.length) {
-            root.selected-index = index;
-            root.selected(index, root.items[index].id);
+    function activate(index: int) {
+        if (root.enabled && index >= 0 && index < root.items.length && !root.items[index].disabled) {
+            root.clicked(index, root.items[index].id);
         }
     }
-
 
     height: 32px;
-    // 3px track inset on each side.
-    preferred-width: root.items.length * 80px + 6px;
-    min-width: root.items.length * 24px + 6px;
+    preferred-width: layout.preferred-width;
+    min-width: root.items.length * 24px + max(0, root.items.length - 1) * 1px + 2px;
     max-width: self.preferred-width;
-    // Each segment's width (the row shares the track evenly).
-    property <length> btn-width: (root.width - 6px) / max(1, root.items.length);
-    background: Tokens.surface-raised;
-    border-radius: Tokens.corner-radius + 1px;
+    background: Tokens.surface;
+    border-radius: Tokens.corner-radius;
     border-width: Tokens.border-width;
-    border-color: Tokens.border-on-raised;
+    border-color: Tokens.border-on-surface;
+    clip: true;
 
-    // Single continuous sliding indicator
-    if root.selected-index >= 0 && root.selected-index < root.items.length: pill := Rectangle {
-        x: 3px + root.selected-index * root.btn-width;
-        y: 3px;
-        width: root.btn-width;
-        height: parent.height - 6px;
-        border-radius: Tokens.corner-radius;
-        background: root.enabled ? Tokens.accent : Tokens.border-hover;
-
-        animate x {
-            duration: Tokens.anim-short * 1ms;
-            easing: cubic-bezier(0.2, 0.9, 0.3, 1.0);
-        }
-        animate width { duration: Tokens.anim-very-short * 1ms; }
-    }
-
-    HorizontalLayout {
-        padding: 3px; // lint-allow: 3px inset inside pill track
+    layout := HorizontalLayout {
+        padding: Tokens.border-width;
         spacing: 0px;
 
-        for item[i] in root.items: Rectangle {
-            accessible-role: radio-button;
-            accessible-label: item.text;
-            accessible-item-selectable: true;
-            accessible-item-selected: i == root.selected-index;
-            accessible-item-index: i;
-            accessible-item-count: root.items.length;
-            accessible-action-default => { root.select(i); }
-            // Segments share the row evenly; the pill follows `btn-width`.
-            preferred-width: 80px;
-            min-width: 24px;
+        for item[i] in root.items: HorizontalLayout {
+            spacing: 0px;
             horizontal-stretch: 1;
-            border-radius: Tokens.corner-radius;
-            background: (i != root.selected-index && item-touch.has-hover) ? Tokens.hover-on-raised : transparent;
-            animate background { duration: Tokens.anim-very-short * 1ms; }
 
-            if !item.has-icon: Text {
-                width: 100%;
-                height: 100%;
-                text: item.text;
-                color: i == root.selected-index ? Tokens.text-on-accent : (item-touch.has-hover ? Tokens.text-primary : Tokens.text-secondary-on-raised);
-                font-size: Tokens.font-size-normal;
-                font-weight: i == root.selected-index ? 600 : 400;
-                vertical-alignment: center;
-                horizontal-alignment: center;
-                overflow: elide;
-                animate color { duration: Tokens.anim-very-short * 1ms; }
+            if i > 0: Rectangle {
+                width: 1px;
+                background: Tokens.border-on-surface;
             }
 
-            if item.has-icon: HorizontalLayout {
-                width: 100%;
-                height: 100%;
-                spacing: Tokens.spacing-small;
-                alignment: center;
+            btn := Rectangle {
+                property <bool> item-enabled: root.enabled && !item.disabled;
 
-                Rectangle {
-                    width: 14px;
-                    height: 100%;
+                accessible-role: button;
+                accessible-label: item.text;
+                accessible-enabled: btn.item-enabled;
+                accessible-action-default => { root.activate(i); }
+                min-width: 24px;
+                horizontal-stretch: 1;
+                background: !btn.item-enabled ? transparent :
+                    item.active ? Tokens.selected-on-surface :
+                    (touch.has-hover ? Tokens.hover-on-surface : transparent);
 
-                    Icon {
-                        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
-                        source: item.icon;
-                        color: i == root.selected-index ? Tokens.text-on-accent : (item-touch.has-hover ? Tokens.text-primary : Tokens.text-secondary-on-raised);
-                        width: 14px;
-                        height: 14px;
+                animate background {
+                    duration: Tokens.anim-very-short * 1ms;
+                    easing: ease-out;
+                }
+
+                HorizontalLayout {
+                    padding-left: Tokens.spacing-medium;
+                    padding-right: Tokens.spacing-medium;
+                    spacing: Tokens.spacing-small;
+                    alignment: center;
+
+                    if item.has-icon: VerticalLayout {
+                        alignment: center;
+                        Icon {
+                            source: item.icon;
+                            color: !btn.item-enabled ? Tokens.text-disabled-on-surface :
+                                item.active ? Tokens.accent : Tokens.text-primary;
+                            width: 16px;
+                            height: 16px;
+                            vertical-alignment: center;
+                        }
+                    }
+
+                    if item.text != "": Text {
+                        text: item.text;
+                        color: !btn.item-enabled ? Tokens.text-disabled-on-surface :
+                            item.active ? Tokens.accent : Tokens.text-primary;
+                        font-size: Tokens.font-size-normal;
+                        font-weight: item.active ? 600 : 400;
+                        vertical-alignment: center;
+                        overflow: elide;
                     }
                 }
 
-                if item.text != "": Text {
+                fs := KeyFocusScope {
+                    width: 100%;
                     height: 100%;
-                    overflow: elide;
-                    text: item.text;
-                    color: i == root.selected-index ? Tokens.text-on-accent : (item-touch.has-hover ? Tokens.text-primary : Tokens.text-secondary-on-raised);
-                    font-size: Tokens.font-size-normal;
-                    font-weight: i == root.selected-index ? 600 : 400;
-                    vertical-alignment: center;
-                    horizontal-alignment: center;
-                    animate color { duration: Tokens.anim-very-short * 1ms; }
-                }
-            }
-
-            item-touch := TouchArea {
-                enabled: root.enabled;
-                mouse-cursor: root.enabled ? pointer : default;
-                pointer-event(event) => {
-                    if (event.kind == PointerEventKind.down) {
-                        fs.focus-by-pointer();
+                    enabled: btn.item-enabled;
+                    key-pressed(event) => {
+                        if (event.text == Key.Space || event.text == Key.Return) {
+                            root.activate(i);
+                            return accept;
+                        }
+                        reject
                     }
                 }
-                clicked => { root.select(i); }
+
+                touch := TouchArea {
+                    enabled: btn.item-enabled;
+                    mouse-cursor: btn.item-enabled ? pointer : default;
+                    pointer-event(event) => {
+                        if (event.kind == PointerEventKind.down && btn.item-enabled) {
+                            fs.focus-by-pointer();
+                        }
+                    }
+                    clicked => { root.activate(i); }
+                }
+
+                FocusRing {
+                    shown: fs.has-focus;
+                    border-radius: 0px;
+                }
             }
         }
-    }
-
-    fs := KeyFocusScope {
-        enabled: root.enabled;
-        key-pressed(event) => {
-            if (event.text == Key.LeftArrow) {
-                root.select(root.selected-index - 1);
-                return accept;
-            }
-            if (event.text == Key.RightArrow) {
-                root.select(root.selected-index + 1);
-                return accept;
-            }
-            reject
-        }
-    }
-
-    FocusRing {
-        shown: fs.has-focus;
-        border-radius: root.border-radius;
     }
 }

@@ -51,13 +51,13 @@ component MenuColumn inherits Rectangle {
     in property <int> cursor: -1;
     in property <length> column-max-height: 420px;
     // What the entries need, for sizing the popover.
-    out property <length> content-width: entries.preferred-width + 8px;
+    out property <length> content-width: entries.preferred-width;
     // (entry index, has-submenu): the pointer is over an entry.
     callback hovered(int, bool);
     // (entry index): a leaf entry was clicked.
     callback chosen(int);
 
-    height: min(entries.preferred-height + 8px, root.column-max-height);
+    height: min(entries.preferred-height, root.column-max-height);
     background: Tokens.surface-raised;
     border-width: Tokens.border-width;
     border-color: Tokens.border-on-raised;
@@ -69,7 +69,7 @@ component MenuColumn inherits Rectangle {
         y: 0px;
         width: parent.width;
         height: parent.height;
-        content-height: entries.preferred-height + 8px;
+        content-height: entries.preferred-height;
 
         entries := VerticalLayout {
             padding: Tokens.spacing-small;
@@ -166,11 +166,11 @@ component OverflowColumn inherits Rectangle {
     in property <int> open-child: -1;
     // The keyboard cursor (drawn like hover), or -1.
     in property <int> cursor: -1;
-    out property <length> content-width: entries.preferred-width + 8px;
+    out property <length> content-width: entries.preferred-width;
     // (menu index): the pointer is over a menu's row.
     callback hovered(int);
 
-    height: entries.preferred-height + 8px;
+    height: entries.preferred-height;
     background: Tokens.surface-raised;
     border-width: Tokens.border-width;
     border-color: Tokens.border-on-raised;

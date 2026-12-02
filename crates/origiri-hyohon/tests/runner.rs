@@ -413,3 +413,33 @@ fn centered_reports_off_centre_items_border_contact_and_unmatched_declarations()
     );
     assert_eq!(messages[1].0, "unmatched/Row > Missing");
 }
+
+#[test]
+fn symmetric_padding_reports_asymmetry_skips_clipped_and_reports_unmatched() {
+    let report = Hyohon::new(fixtures())
+        .specimens("symmetric_padding")
+        .observe(
+            observe::SymmetricPadding::default()
+                .vertical("GoodList", ["GoodList::item"])
+                .vertical("AsymmetricList", ["AsymmetricList::item"])
+                .vertical("ClippedList", ["ClippedList::item"])
+                .vertical("GoodList", ["Missing"]),
+        )
+        .run();
+    let messages: Vec<_> = report
+        .findings
+        .iter()
+        .filter(|f| f.rule == "symmetric-padding")
+        .map(|f| (f.key.clone(), f.message.clone()))
+        .collect();
+    assert_eq!(messages.len(), 2, "{messages:#?}");
+    assert_eq!(messages[0].0, "ListSpecimen/AsymmetricList#1");
+    assert!(
+        messages[0]
+            .1
+            .contains("vertical padding is asymmetric (top gap 4, bottom gap 12)"),
+        "{}",
+        messages[0].1
+    );
+    assert_eq!(messages[1].0, "unmatched/GoodList > Missing");
+}

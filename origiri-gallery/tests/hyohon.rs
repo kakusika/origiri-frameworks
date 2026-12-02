@@ -300,6 +300,16 @@ fn centering() -> observe::Centered {
         )
 }
 
+/// Containers whose list items must have equal top and bottom padding
+/// when not scrolled.
+fn symmetric_padding() -> observe::SymmetricPadding {
+    observe::SymmetricPadding::default()
+        .vertical("MenuColumn", ["MenuColumn::row"])
+        .vertical("OverflowColumn", ["OverflowColumn::row"])
+        .vertical("ThemedMenu::flick", ["ThemedMenu::row-rect"])
+        .vertical("HeaderMenuBar::titles", ["HeaderMenuBar::entry"])
+}
+
 #[test]
 fn specimens() {
     let workspace_root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..");
@@ -333,6 +343,7 @@ fn specimens() {
         })
         .observe(centering())
         .observe(containment())
+        .observe(symmetric_padding())
         // Overlays and states that must not move what is around them.
         .observe(
             observe::LayoutNeutral::default()

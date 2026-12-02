@@ -14,6 +14,7 @@ mod hit_target;
 mod layout_neutral;
 mod overflow;
 mod press;
+mod symmetric_padding;
 
 use std::path::Path;
 
@@ -30,6 +31,7 @@ pub use hit_target::HitTarget;
 pub use layout_neutral::LayoutNeutral;
 pub use overflow::Overflow;
 pub use press::PressReaches;
+pub use symmetric_padding::SymmetricPadding;
 
 use crate::frame::Frame;
 use crate::specimen::{DiagnosticRecord, Specimen};

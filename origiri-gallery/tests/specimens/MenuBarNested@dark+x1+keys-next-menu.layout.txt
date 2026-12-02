@@ -17,14 +17,14 @@ Text#2 Text (58, 16) 25x24 role=Text label="Edit"
 MenuBar::touch TouchArea (52, 16) 37x24
 MenuBar::fs KeyFocusScope (16, 16) 448x24
 #5  (16, 16) 0x0
-MenuBar::popover Rectangle (52, 42) 160x42
-MenuBar::pfs KeyFocusScope (52, 42) 160x42 focused
+MenuBar::popover Rectangle (52, 42) 160x34
+MenuBar::pfs KeyFocusScope (52, 42) 160x34 focused
 #6  (52, 42) 0x0
 #7  (52, 42) 0x0
-MenuBar::col0 MenuColumn (52, 42) 160x42 role=List
-MenuColumn::flick Flickable (52, 42) 160x42
-#8  (52, 42) 160x42
-MenuColumn::entries VerticalLayout (52, 42) 160x42 layout=VerticalLayout
+MenuBar::col0 MenuColumn (52, 42) 160x34 role=List
+MenuColumn::flick Flickable (52, 42) 160x34
+#8  (52, 42) 160x34
+MenuColumn::entries VerticalLayout (52, 42) 160x34 layout=VerticalLayout
 #9  (56, 46) 0x0
 MenuColumn::row Rectangle (56, 46) 152x26
 Rectangle#1 Rectangle (56, 46) 152x26 role=ListItem label="Undo"

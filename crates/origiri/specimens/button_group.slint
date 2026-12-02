@@ -6,8 +6,7 @@ import { ButtonGroup, ButtonGroupItem } from "@origiri/widgets/button_group.slin
 export { Tokens }
 
 export component ButtonGroupSpecimen inherits Window {
-    in property <[ButtonGroupItem]> items: [{ id: "l", text: "Left" }, { id: "c", text: "Center" }, { id: "r", text: "Right" }];
-    in property <int> selected-index: 0;
+    in property <[ButtonGroupItem]> items: [{ id: "cut", text: "Cut" }, { id: "copy", text: "Copy", active: true }, { id: "paste", text: "Paste" }];
     in property <bool> enabled: true;
 
     background: Tokens.background;
@@ -21,7 +20,6 @@ export component ButtonGroupSpecimen inherits Window {
 
             ButtonGroup {
                 items: root.items;
-                selected-index: root.selected-index;
                 enabled: root.enabled;
             }
         }

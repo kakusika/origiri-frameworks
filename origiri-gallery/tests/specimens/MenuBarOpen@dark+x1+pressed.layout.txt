@@ -17,14 +17,14 @@ Text#2 Text (58, 16) 25x24 role=Text label="Edit"
 MenuBar::touch TouchArea (52, 16) 37x24
 MenuBar::fs KeyFocusScope (16, 16) 448x24 focused
 #5  (16, 16) 0x0
-MenuBar::popover Rectangle (16, 42) 380x103
-MenuBar::pfs KeyFocusScope (16, 42) 380x103
+MenuBar::popover Rectangle (16, 42) 380x95
+MenuBar::pfs KeyFocusScope (16, 42) 380x95
 #6  (16, 42) 0x0
 #7  (16, 42) 0x0
-MenuBar::col0 MenuColumn (16, 42) 160x103 role=List
-MenuColumn::flick Flickable (16, 42) 160x103
-#8  (16, 42) 160x103
-MenuColumn::entries VerticalLayout (16, 42) 160x103 layout=VerticalLayout
+MenuBar::col0 MenuColumn (16, 42) 160x95 role=List
+MenuColumn::flick Flickable (16, 42) 160x95
+#8  (16, 42) 160x95
+MenuColumn::entries VerticalLayout (16, 42) 160x95 layout=VerticalLayout
 #9  (20, 46) 0x0
 MenuColumn::row Rectangle (20, 46) 152x26
 Rectangle#1 Rectangle (20, 46) 152x26 role=ListItem label="New"
@@ -50,10 +50,10 @@ Rectangle#4 Rectangle (20, 107) 152x26 role=ListItem label="Quit"
 HorizontalLayout#3 HorizontalLayout (20, 107) 152x26 layout=HorizontalLayout
 Text#5 Text (28, 107) 136x26 role=Text label="Quit"
 MenuColumn::entry-touch TouchArea (20, 107) 152x26
-MenuColumn#1 MenuColumn (176, 42) 220x68 role=List
-MenuColumn::flick Flickable (176, 42) 220x68
-#15  (176, 42) 220x68
-MenuColumn::entries VerticalLayout (176, 42) 220x68 layout=VerticalLayout
+MenuColumn#1 MenuColumn (176, 42) 220x60 role=List
+MenuColumn::flick Flickable (176, 42) 220x60
+#15  (176, 42) 220x60
+MenuColumn::entries VerticalLayout (176, 42) 220x60 layout=VerticalLayout
 #16  (180, 46) 0x0
 #17  (180, 46) 0x0
 #18  (180, 46) 0x0

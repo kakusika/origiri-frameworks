@@ -19,6 +19,7 @@ export component ToggleGroup inherits Rectangle {
     height: 32px;
     preferred-width: root.items.length * 90px + 6px;
     min-width: 0px;
+    max-width: self.preferred-width;
     clip: true;
     accessible-role: tab-list;
     // `item-w` reads the group's own width; nothing inside the group's layout

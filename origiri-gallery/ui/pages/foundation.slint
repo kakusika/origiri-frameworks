@@ -38,7 +38,6 @@ export component FoundationPage inherits Rectangle {
     property <string> demo-input: "Origiri Slint UI";
     property <float> demo-progress: 0.68;
     property <string> selected-chip: "Notes";
-    property <int> demo-button-group: 0;
     property <int> demo-tab: 0;
     property <int> demo-sidebar-idx: 0;
 
@@ -152,7 +151,7 @@ export component FoundationPage inherits Rectangle {
                     VerticalLayout {
                         spacing: Tokens.spacing-small;
                         Text {
-                            text: "ButtonGroup (Segmented Selection)";
+                            text: "ButtonGroup (Action Button Group)";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
                             color: Tokens.text-secondary;
@@ -160,13 +159,12 @@ export component FoundationPage inherits Rectangle {
 
                         ButtonGroup {
                             items: [
-                                { id: "left", text: "Left", icon: TablerIcons.folder, has-icon: false },
-                                { id: "center", text: "Center", icon: TablerIcons.file, has-icon: false },
-                                { id: "right", text: "Right", icon: TablerIcons.maximize, has-icon: false },
+                                { id: "open", text: "Open", icon: TablerIcons.folder, has-icon: true },
+                                { id: "new", text: "New", icon: TablerIcons.file, has-icon: true, active: true },
+                                { id: "max", text: "Maximize", icon: TablerIcons.maximize, has-icon: true },
                             ];
-                            selected-index <=> root.demo-button-group;
-                            selected(idx, id) => {
-                                root.status = "ButtonGroup: selected " + id + " (index " + idx + ")";
+                            clicked(idx, id) => {
+                                root.status = "ButtonGroup: clicked " + id + " (index " + idx + ")";
                             }
                         }
                     }

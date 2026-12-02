@@ -27,14 +27,14 @@ Icon#1 Icon (140, 22) 13x13 role=Image
 MenuBar::more-touch TouchArea (134, 16) 24x24
 MenuBar::fs KeyFocusScope (16, 16) 168x24 focused
 #7  (16, 16) 0x0
-MenuBar::popover Rectangle (16, 42) 160x42
-MenuBar::pfs KeyFocusScope (16, 42) 160x42
+MenuBar::popover Rectangle (16, 42) 160x34
+MenuBar::pfs KeyFocusScope (16, 42) 160x34
 #8  (16, 42) 0x0
 #9  (16, 42) 0x0
-MenuBar::col0 MenuColumn (16, 42) 160x42 role=List
-MenuColumn::flick Flickable (16, 42) 160x42
-#10  (16, 42) 160x42
-MenuColumn::entries VerticalLayout (16, 42) 160x42 layout=VerticalLayout
+MenuBar::col0 MenuColumn (16, 42) 160x34 role=List
+MenuColumn::flick Flickable (16, 42) 160x34
+#10  (16, 42) 160x34
+MenuColumn::entries VerticalLayout (16, 42) 160x34 layout=VerticalLayout
 #11  (20, 46) 0x0
 MenuColumn::row Rectangle (20, 46) 152x26
 Rectangle#1 Rectangle (20, 46) 152x26 role=ListItem label="New"

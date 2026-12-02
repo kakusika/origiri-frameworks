@@ -27,11 +27,11 @@ Icon#1 Icon (140, 22) 13x13 role=Image
 MenuBar::more-touch TouchArea (134, 16) 24x24
 MenuBar::fs KeyFocusScope (16, 16) 168x24
 #7  (16, 16) 0x0
-MenuBar::popover Rectangle (100, 42) 380x68
-MenuBar::pfs KeyFocusScope (100, 42) 380x68 focused
+MenuBar::popover Rectangle (100, 42) 380x60
+MenuBar::pfs KeyFocusScope (100, 42) 380x60 focused
 #8  (100, 42) 0x0
-MenuBar::ovcol OverflowColumn (100, 42) 160x68 role=List
-OverflowColumn::entries VerticalLayout (100, 42) 160x68 layout=VerticalLayout
+MenuBar::ovcol OverflowColumn (100, 42) 160x60 role=List
+OverflowColumn::entries VerticalLayout (100, 42) 160x60 layout=VerticalLayout
 #9  (104, 46) 0x0
 #10  (104, 46) 0x0
 #11  (104, 46) 0x0
@@ -50,10 +50,10 @@ Rectangle#2 Rectangle (238, 72) 10x26
 Icon#3 Icon (238, 80) 10x10 role=Image
 OverflowColumn::touch TouchArea (104, 72) 152x26
 #14  (100, 42) 0x0
-MenuBar::col0 MenuColumn (260, 42) 220x42 role=List
-MenuColumn::flick Flickable (260, 42) 220x42
-#15  (260, 42) 220x42
-MenuColumn::entries VerticalLayout (260, 42) 220x42 layout=VerticalLayout
+MenuBar::col0 MenuColumn (260, 42) 220x34 role=List
+MenuColumn::flick Flickable (260, 42) 220x34
+#15  (260, 42) 220x34
+MenuColumn::entries VerticalLayout (260, 42) 220x34 layout=VerticalLayout
 #16  (264, 46) 0x0
 MenuColumn::row Rectangle (264, 46) 212x26
 Rectangle#3 Rectangle (264, 46) 212x26 role=ListItem label="Tile"
