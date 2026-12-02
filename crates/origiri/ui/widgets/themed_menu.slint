@@ -56,9 +56,20 @@ export component ThemedMenu inherits PopupWindow {
     close-policy: PopupClosePolicy.close-on-click-outside;
 
     // Keyboard: the menu takes focus when it opens; Up/Down move a cursor
-    // (drawn like hover, separators skipped), Enter/Space choose an item,
-    // Escape closes.
+    // (drawn like hover, separators skipped), Right/Enter/Space open a
+    // submenu, Left closes it, Enter/Space choose an item, Escape closes.
+    // Pointer: hovering a submenu row opens it inline inside this popup so
+    // hover-switching across rows keeps working.
     property <int> cursor: -1;
+    property <int> open-submenu-index: -1;
+    property <length> open-submenu-y: 0px;
+    property <int> sub-cursor: -1;
+    property <[SubmenuEntry]> open-submenu-items: (root.open-submenu-index >= 0 && root.open-submenu-index < root.items.length)
+        ? root.items[root.open-submenu-index].submenu : [];
+
+    property <length> col0-width: max(180px, layout.preferred-width + Tokens.spacing-small * 2);
+    property <length> col0-height: min(layout.preferred-height, root.column-max-height);
+    property <length> col1-width: max(160px, sub-layout.preferred-width + Tokens.spacing-small * 2);
 
     function step-cursor(delta: int) {
         // Separators are never adjacent, so one extra hop skips them.
@@ -69,9 +80,30 @@ export component ThemedMenu inherits PopupWindow {
         }
     }
 
+    function open-submenu(index: int, with-keyboard: bool) {
+        if (index >= 0 && index < root.items.length && root.items[index].kind == "submenu" && root.items[index].enabled) {
+            root.open-submenu-index = index;
+            root.sub-cursor = with-keyboard && root.items[index].submenu.length > 0 ? 0 : -1;
+        }
+    }
+
     function choose(index: int) {
-        if (index >= 0 && index < root.items.length && root.items[index].kind == "item" && root.items[index].enabled) {
-            root.triggered(index);
+        if (index >= 0 && index < root.items.length && root.items[index].enabled) {
+            if (root.items[index].kind == "submenu") {
+                root.open-submenu(index, true);
+            } else if (root.items[index].kind == "item") {
+                root.triggered(index);
+                root.close();
+            }
+        }
+    }
+
+    function choose-sub(sub-index: int) {
+        if (root.open-submenu-index >= 0
+            && sub-index >= 0
+            && sub-index < root.open-submenu-items.length
+            && root.open-submenu-items[sub-index].enabled) {
+            root.submenu-triggered(root.open-submenu-index, sub-index);
             root.close();
         }
     }
@@ -79,16 +111,26 @@ export component ThemedMenu inherits PopupWindow {
     // The popup needs a size of its own: on close, Slint repaints only the
     // area the popup covered, and an unsized popup covers nothing, leaving a
     // stale image of the menu behind.
-    width: max(180px, layout.preferred-width + Tokens.spacing-small * 2);
-    height: min(layout.preferred-height, root.column-max-height);
+    width: root.open-submenu-index >= 0 ? root.col0-width + 4px + root.col1-width : root.col0-width;
+    height: root.open-submenu-index >= 0 ? max(root.col0-height, root.open-submenu-y + sub-panel.height) : root.col0-height;
 
-    Rectangle {
+    // Close when clicking transparent slack around the submenu column.
+    if root.open-submenu-index >= 0: TouchArea {
+        x: 0px;
+        y: 0px;
+        width: parent.width;
+        height: parent.height;
+        clicked => { root.close(); }
+    }
+
+    col0 := Rectangle {
         // Explicit x/y: a PopupWindow has no size of its own, and a child
         // without them is centered in it, which would center the menu on the
         // popup's (x, y) instead of hanging it from there.
         x: 0px;
         y: 0px;
-        width: max(180px, layout.preferred-width + Tokens.spacing-small * 2);
+        width: root.col0-width;
+        height: root.col0-height;
         background: Tokens.surface-raised;
         border-width: Tokens.border-width;
         border-color: Tokens.border-on-raised;
@@ -107,7 +149,14 @@ export component ThemedMenu inherits PopupWindow {
 
                 for row[i] in root.items: row-rect := Rectangle {
                     property <bool> cursor-here: i == root.cursor;
+                    property <bool> is-open-submenu: i == root.open-submenu-index;
                     height: row.kind == "separator" ? 9px : 28px;
+
+                    changed is-open-submenu => {
+                        if (self.is-open-submenu) {
+                            root.open-submenu-y = max(0px, self.y + flick.content-y);
+                        }
+                    }
 
                     // Keep the keyboard cursor in view (`layout` padding
                     // included) when the menu scrolls.
@@ -125,18 +174,6 @@ export component ThemedMenu inherits PopupWindow {
                         y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                     }
 
-                    // `row-touch`/`submenu-popup` below are declared
-                    // unconditionally (not gated behind `if row.kind ==
-                    // "submenu"`) even though `submenu-popup` only ever
-                    // shows for a submenu row -- Slint's `if` creates its
-                    // own id scope, so a conditionally-declared
-                    // `submenu-popup` isn't reachable from `row-touch`'s own
-                    // `clicked` handler (or vice versa for a shared
-                    // `has-hover` background binding) unless both live
-                    // inside the exact same `if` block. `row.submenu` is
-                    // just an empty list for a non-submenu row, so the
-                    // unused, never-shown `submenu-popup` per such row costs
-                    // nothing but a little overhead.
                     if row.kind != "separator": Rectangle {
                         height: 28px;
                         accessible-role: list-item;
@@ -144,8 +181,10 @@ export component ThemedMenu inherits PopupWindow {
                         accessible-enabled: row.enabled;
                         accessible-item-selectable: true;
                         accessible-item-selected: i == root.cursor;
+                        accessible-expandable: row.kind == "submenu";
+                        accessible-expanded: i == root.open-submenu-index;
                         accessible-action-default => { root.choose(i); }
-                        background: ((row-touch.has-hover || i == root.cursor) || row.selected) ? Tokens.hover-on-raised : transparent;
+                        background: ((row-touch.has-hover || i == root.cursor || i == root.open-submenu-index) || row.selected) ? Tokens.hover-on-raised : transparent;
                         border-radius: Tokens.corner-radius;
 
                         animate background { duration: 80ms; }
@@ -187,74 +226,22 @@ export component ThemedMenu inherits PopupWindow {
                         row-touch := TouchArea {
                             enabled: row.enabled;
                             mouse-cursor: row.enabled ? pointer : default;
+                            changed has-hover => {
+                                if (self.has-hover) {
+                                    if (row.kind == "submenu") {
+                                        root.open-submenu(i, false);
+                                    } else {
+                                        root.open-submenu-index = -1;
+                                        root.sub-cursor = -1;
+                                    }
+                                }
+                            }
                             clicked => {
                                 if (row.kind == "submenu") {
-                                    submenu-popup.show();
+                                    root.open-submenu(i, false);
                                 } else {
                                     root.triggered(i);
                                     root.close();
-                                }
-                            }
-                        }
-
-                        submenu-popup := PopupWindow {
-                            x: parent.width + 4px;
-                            y: 0px;
-                            width: max(160px, sub-layout.preferred-width + Tokens.spacing-small * 2);
-                            close-policy: PopupClosePolicy.close-on-click-outside;
-
-                            Rectangle {
-                                width: max(160px, sub-layout.preferred-width + Tokens.spacing-small * 2);
-                                background: Tokens.surface-raised;
-                                border-width: Tokens.border-width;
-                                border-color: Tokens.border-on-raised;
-                                border-radius: Tokens.corner-radius;
-
-                                sub-layout := VerticalLayout {
-                                    padding: Tokens.spacing-small;
-                                    spacing: Tokens.spacing-small / 2;
-
-                                    for sub[j] in row.submenu: Rectangle {
-                                        height: 28px;
-                                        background: (sub-touch.has-hover || sub.selected) ? Tokens.hover-on-raised : transparent;
-                                        border-radius: Tokens.corner-radius;
-
-                                        animate background { duration: 80ms; }
-
-                                        HorizontalLayout {
-                                            padding-left: Tokens.spacing-medium;
-                                            padding-right: Tokens.spacing-medium;
-                                            spacing: Tokens.spacing-small;
-
-                                            if sub.has-icon: VerticalLayout {
-                                                alignment: center;
-                                                Icon {
-                                                    source: sub.icon;
-                                                    color: sub.enabled ? Tokens.text-primary : Tokens.text-disabled-on-raised;
-                                                    width: 14px;
-                                                    height: 14px;
-                                                }
-                                            }
-
-                                            Text {
-                                                text: sub.label;
-                                                color: !sub.enabled ? Tokens.text-disabled-on-raised : sub.selected ? Tokens.accent : Tokens.text-primary;
-                                                font-size: Tokens.font-size-normal;
-                                                vertical-alignment: center;
-                                                horizontal-stretch: 1;
-                                            }
-                                        }
-
-                                        sub-touch := TouchArea {
-                                            enabled: sub.enabled;
-                                            mouse-cursor: sub.enabled ? pointer : default;
-                                            clicked => {
-                                                root.submenu-triggered(i, j);
-                                                submenu-popup.close();
-                                                root.close();
-                                            }
-                                        }
-                                    }
                                 }
                             }
                         }
@@ -265,14 +252,42 @@ export component ThemedMenu inherits PopupWindow {
 
         menu-fs := FocusScope {
             init => { self.focus(); }
-    // Arriving by Tab shows where the keyboard is; a pointer-opened menu
-    // keeps nothing highlighted, like a desktop menu.
-    focus-gained(reason) => {
-        if (reason == FocusReason.tab-navigation && root.cursor < 0) {
-            root.step-cursor(1);
-        }
-    }
+            // Arriving by Tab shows where the keyboard is; a pointer-opened menu
+            // keeps nothing highlighted, like a desktop menu.
+            focus-gained(reason) => {
+                if (reason == FocusReason.tab-navigation && root.cursor < 0) {
+                    root.step-cursor(1);
+                }
+            }
             key-pressed(event) => {
+                if (root.open-submenu-index >= 0) {
+                    if (event.text == Key.DownArrow) {
+                        if (root.sub-cursor + 1 < root.open-submenu-items.length) {
+                            root.sub-cursor += 1;
+                        }
+                        return accept;
+                    }
+                    if (event.text == Key.UpArrow) {
+                        if (root.sub-cursor > 0) {
+                            root.sub-cursor -= 1;
+                        }
+                        return accept;
+                    }
+                    if (event.text == Key.LeftArrow) {
+                        root.open-submenu-index = -1;
+                        root.sub-cursor = -1;
+                        return accept;
+                    }
+                    if (event.text == Key.Return || event.text == Key.Space) {
+                        root.choose-sub(root.sub-cursor);
+                        return accept;
+                    }
+                    if (event.text == Key.Escape) {
+                        root.close();
+                        return accept;
+                    }
+                    return reject;
+                }
                 if (event.text == Key.DownArrow) {
                     root.step-cursor(1);
                     return accept;
@@ -280,6 +295,13 @@ export component ThemedMenu inherits PopupWindow {
                 if (event.text == Key.UpArrow) {
                     root.step-cursor(-1);
                     return accept;
+                }
+                if (event.text == Key.RightArrow) {
+                    if (root.cursor >= 0 && root.cursor < root.items.length && root.items[root.cursor].kind == "submenu") {
+                        root.open-submenu(root.cursor, true);
+                        return accept;
+                    }
+                    return reject;
                 }
                 if (event.text == Key.Return || event.text == Key.Space) {
                     root.choose(root.cursor);
@@ -290,6 +312,64 @@ export component ThemedMenu inherits PopupWindow {
                     return accept;
                 }
                 reject
+            }
+        }
+    }
+
+    sub-panel := Rectangle {
+        visible: root.open-submenu-index >= 0;
+        x: root.col0-width + 4px;
+        y: root.open-submenu-y;
+        width: root.col1-width;
+        height: sub-layout.preferred-height;
+        background: Tokens.surface-raised;
+        border-width: Tokens.border-width;
+        border-color: Tokens.border-on-raised;
+        border-radius: Tokens.corner-radius;
+
+        sub-layout := VerticalLayout {
+            padding: Tokens.spacing-small;
+            spacing: Tokens.spacing-small / 2;
+
+            for sub[j] in root.open-submenu-items: Rectangle {
+                height: 28px;
+                background: (sub-touch.has-hover || j == root.sub-cursor || sub.selected) ? Tokens.hover-on-raised : transparent;
+                border-radius: Tokens.corner-radius;
+
+                animate background { duration: 80ms; }
+
+                HorizontalLayout {
+                    padding-left: Tokens.spacing-medium;
+                    padding-right: Tokens.spacing-medium;
+                    spacing: Tokens.spacing-small;
+
+                    if sub.has-icon: VerticalLayout {
+                        alignment: center;
+                        Icon {
+                            source: sub.icon;
+                            color: sub.enabled ? Tokens.text-primary : Tokens.text-disabled-on-raised;
+                            width: 14px;
+                            height: 14px;
+                        }
+                    }
+
+                    Text {
+                        text: sub.label;
+                        color: !sub.enabled ? Tokens.text-disabled-on-raised : sub.selected ? Tokens.accent : Tokens.text-primary;
+                        font-size: Tokens.font-size-normal;
+                        vertical-alignment: center;
+                        horizontal-stretch: 1;
+                    }
+                }
+
+                sub-touch := TouchArea {
+                    enabled: sub.enabled;
+                    mouse-cursor: sub.enabled ? pointer : default;
+                    clicked => {
+                        root.submenu-triggered(root.open-submenu-index, j);
+                        root.close();
+                    }
+                }
             }
         }
     }

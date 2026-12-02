@@ -2,6 +2,7 @@ import { Tokens } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { Bar, BarStart, BarEnd } from "bar.slint";
 import { MenuBar, MenuBarMenu, MenuEntry } from "menu_bar.slint";
+import { MenuState } from "@origiri/impl/menu_state.slint";
 import { Separator } from "separator.slint";
 import { InlineIconButton } from "@origiri/impl/inline_icon_button.slint";
 
@@ -30,6 +31,7 @@ export component PaneHost inherits Rectangle {
     in property <int> maximized-leaf-id: -1;
     in property <string> background-image-path: "";
     in property <float> background-pane-opacity: 1.0;
+    out property <bool> menu-open: MenuState.index >= 0;
     in property <string> editor-mode: "source";
 
     callback relayout(length, length);
@@ -179,7 +181,10 @@ export component PaneHost inherits Rectangle {
     for cell in root.cells: Rectangle {
         // Headers and tab strips carry popovers that hang below them; raise
         // them above the other cells so the popovers are not painted over.
-        z: (cell.kind == "header" || cell.kind == "tab-add") ? 1000 : 0;
+        // Raise the cell whose MenuBar is currently open above all other
+        // headers so its click-away layer catches clicks on sibling panes.
+        z: (MenuState.index >= 0 && (MenuState.owner == "pane-" + cell.id || MenuState.owner == "tabs-" + cell.id)) ? 1100
+            : ((cell.kind == "header" || cell.kind == "tab-add") ? 1000 : 0);
         x: cell.x;
         y: cell.y;
         width: cell.width;

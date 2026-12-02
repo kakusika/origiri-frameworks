@@ -26,24 +26,22 @@ export component TableView inherits Rectangle {
     callback row-clicked(int);
     callback row-double-clicked(int);
 
+    property <bool> resizing: false;
+
     clip: true;
     background: Tokens.surface;
 
-    Flickable {
-        x: 0px;
-        y: 0px;
-        width: parent.width;
-        height: parent.height;
-        content-width: max(parent.width, root.total-width);
-        content-height: self.height;
+    VerticalLayout {
+        // Header row: kept outside body-flick so column-resize grips receive
+        // pointer down immediately without Flickable delaying/stealing drags.
+        Rectangle {
+            height: root.header-height;
+            clip: true;
 
-        VerticalLayout {
-            width: max(root.total-width, parent.content-width);
-            height: parent.content-height;
-
-            // Header row: click to sort, drag right edge handle to resize column
             HorizontalLayout {
-                height: root.header-height;
+                x: body-flick.content-x;
+                width: max(root.total-width, parent.width);
+                height: parent.height;
 
                 for name[i] in root.columns: Rectangle {
     accessible-role: button;
@@ -60,7 +58,7 @@ export component TableView inherits Rectangle {
                     }
 
                     head-touch := TouchArea {
-                        mouse-cursor: pointer;
+                        mouse-cursor: root.resizing ? col-resize : pointer;
                         pointer-event(event) => {
                             if (event.kind == PointerEventKind.down) {
                                 head-fs.focus-by-pointer();
@@ -110,14 +108,22 @@ export component TableView inherits Rectangle {
                         }
                     }
 
-                    // Column resize handle on right edge
+                    // Column resize handle on right edge (12px hit target)
                     Rectangle {
                         x: parent.width - self.width;
-                        width: 6px;
-                        background: grip.has-hover ? Tokens.accent : transparent;
+                        width: 12px;
+
+                        Rectangle {
+                            x: parent.width - self.width;
+                            width: 3px;
+                            background: (grip.has-hover || grip.pressed) ? Tokens.accent : transparent;
+                        }
 
                         grip := TouchArea {
                             mouse-cursor: col-resize;
+                            changed pressed => {
+                                root.resizing = self.pressed;
+                            }
                             moved => {
                                 if self.pressed {
                                     root.column-resized(i, self.mouse-x - self.pressed-x);
@@ -127,10 +133,19 @@ export component TableView inherits Rectangle {
                     }
                 }
             }
+        }
 
-            // Virtualized row list via ListView
+        // Virtualized row list via ListView
+        body-flick := Flickable {
+            vertical-stretch: 1;
+            content-width: max(parent.width, root.total-width);
+            content-height: self.height;
+
             ListView {
-                vertical-stretch: 1;
+                x: 0px;
+                y: 0px;
+                width: max(root.total-width, parent.content-width);
+                height: parent.content-height;
 
                 for row[r] in root.rows: Rectangle {
     accessible-role: list-item;
@@ -144,6 +159,7 @@ export component TableView inherits Rectangle {
                     background: r == root.selected-row ? Tokens.selected : (row-touch.has-hover ? Tokens.hover-on-surface : (mod(r, 2) == 1 ? Tokens.surface-raised : transparent));
 
                     row-touch := TouchArea {
+                        mouse-cursor: root.resizing ? col-resize : default;
                         pointer-event(event) => {
                             if (event.kind == PointerEventKind.down) {
                                 rows-fs.focus-by-pointer();

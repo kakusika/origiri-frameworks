@@ -1,33 +1,34 @@
 VerticalLayout#1 VerticalLayout (0, 0) 260x252 layout=VerticalLayout
-Rectangle#1 Rectangle (0, 0) 180x129 role=List
+ThemedMenu::col0 Rectangle (0, 0) 180x129 role=List
 ThemedMenu::flick Flickable (0, 0) 180x129
 #1  (0, 0) 180x129
 ThemedMenu::layout VerticalLayout (0, 0) 180x129 layout=VerticalLayout
 ThemedMenu::row-rect Rectangle (4, 4) 172x28
-Rectangle#2 Rectangle (4, 4) 172x28 role=ListItem label="Cut"
+Rectangle#1 Rectangle (4, 4) 172x28 role=ListItem label="Cut"
 HorizontalLayout#1 HorizontalLayout (4, 4) 172x28 layout=HorizontalLayout
 Text#1 Text (12, 4) 156x28 role=Text label="Cut"
 ThemedMenu::row-touch TouchArea (4, 4) 172x28
 ThemedMenu::row-rect Rectangle (4, 32) 172x28
-Rectangle#3 Rectangle (4, 32) 172x28 role=ListItem label="Copy"
+Rectangle#2 Rectangle (4, 32) 172x28 role=ListItem label="Copy"
 HorizontalLayout#2 HorizontalLayout (4, 32) 172x28 layout=HorizontalLayout
 Text#2 Text (12, 32) 156x28 role=Text label="Copy"
 ThemedMenu::row-touch TouchArea (4, 32) 172x28
 ThemedMenu::row-rect Rectangle (4, 60) 172x9
 Separator#1 Separator (4, 64) 172x1
 ThemedMenu::row-rect Rectangle (4, 69) 172x28
-Rectangle#4 Rectangle (4, 69) 172x28 role=ListItem label="Paste"
+Rectangle#3 Rectangle (4, 69) 172x28 role=ListItem label="Paste"
 HorizontalLayout#3 HorizontalLayout (4, 69) 172x28 layout=HorizontalLayout
 Text#3 Text (12, 69) 156x28 role=Text label="Paste"
 ThemedMenu::row-touch TouchArea (4, 69) 172x28
 ThemedMenu::row-rect Rectangle (4, 97) 172x28
-Rectangle#5 Rectangle (4, 97) 172x28 role=ListItem label="More"
+Rectangle#4 Rectangle (4, 97) 172x28 role=ListItem label="More"
 HorizontalLayout#4 HorizontalLayout (4, 97) 172x28 layout=HorizontalLayout
 Text#4 Text (12, 97) 140x28 role=Text label="More"
 VerticalLayout#2 VerticalLayout (156, 97) 12x28 layout=VerticalLayout
 Icon#1 Icon (156, 105) 12x12 role=Image
 ThemedMenu::row-touch TouchArea (4, 97) 172x28
 ThemedMenu::menu-fs FocusScope (0, 0) 180x129 focused
-Rectangle#6 Rectangle (16, 16) 228x220
+#2  (0, 0) 0x0
+Rectangle#5 Rectangle (16, 16) 228x220
 ThemedMenuSpecimen::menu ThemedMenu (0, 0) 180x129
 focus order: ThemedMenu::menu-fs

@@ -99,7 +99,10 @@ export component RegionsPage inherits Rectangle {
                     submenu: []
                 },
             ];
-            triggered(i) => { root.status = "FileMenu triggered item " + i; }
+            triggered(i) => {
+                menu-bar.active-index = -1;
+                root.status = "FileMenu triggered item " + i;
+            }
         }
 
         // 2. ToolBar

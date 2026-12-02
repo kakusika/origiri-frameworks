@@ -89,6 +89,11 @@ export component OrigiriPage inherits Rectangle {
         { is-header: false, label: "File Browser", view-type: "file-grid" },
     ];
 
+    property <length> table-col0: 140px;
+    property <length> table-col1: 80px;
+    property <length> table-col2: 80px;
+    property <length> table-col3: 100px;
+
     VerticalLayout {
         x: 0px;
         y: 0px;
@@ -100,6 +105,21 @@ export component OrigiriPage inherits Rectangle {
             vertical-stretch: 1;
             content-width: self.width;
             content-height: content.preferred-height + Tokens.spacing-large;
+
+            bg-focus := FocusScope {
+                x: 0px;
+                y: 0px;
+                width: max(flick.width, content.width);
+                height: max(flick.height, content.preferred-height);
+
+                TouchArea {
+                    pointer-event(event) => {
+                        if (event.kind == PointerEventKind.down) {
+                            bg-focus.focus();
+                        }
+                    }
+                }
+            }
 
             content := VerticalLayout {
                 x: 0px;
@@ -942,8 +962,8 @@ export component OrigiriPage inherits Rectangle {
 
                         TableView {
                             columns: ["Name", "Kind", "Size", "Status"];
-                            widths: [140px, 80px, 80px, 100px];
-                            total-width: 400px;
+                            widths: [root.table-col0, root.table-col1, root.table-col2, root.table-col3];
+                            total-width: root.table-col0 + root.table-col1 + root.table-col2 + root.table-col3;
                             sort-column: 0;
                             sort-descending: false;
                             rows: [
@@ -954,6 +974,17 @@ export component OrigiriPage inherits Rectangle {
                             ];
                             sort-requested(col) => {
                                 root.status = "TableView: sort column " + col;
+                            }
+                            column-resized(col, delta) => {
+                                if (col == 0) {
+                                    root.table-col0 = max(48px, root.table-col0 + delta);
+                                } else if (col == 1) {
+                                    root.table-col1 = max(48px, root.table-col1 + delta);
+                                } else if (col == 2) {
+                                    root.table-col2 = max(48px, root.table-col2 + delta);
+                                } else if (col == 3) {
+                                    root.table-col3 = max(48px, root.table-col3 + delta);
+                                }
                             }
                             row-clicked(row-idx) => {
                                 root.status = "TableView: row " + row-idx + " clicked";

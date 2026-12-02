@@ -178,7 +178,11 @@ export component AppWindow inherits Window {
         height: 100%;
 
         TouchArea {
-            clicked => { root-focus.focus(); }
+            pointer-event(event) => {
+                if (event.kind == PointerEventKind.down) {
+                    root-focus.focus();
+                }
+            }
         }
     }
 
