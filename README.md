@@ -19,8 +19,8 @@ Origiri Frameworks provides a composable, high-performance UI foundation designe
 - **`crates/origiri-hyohon-lint`**: Source-level companion to `origiri-hyohon`: lints `.slint` files on Slint's own syntax tree (design-token use, whole and rounded pixels, layout and text-fit rules, with `// lint-allow: <reason>` suppressions) and lists the components a library exports; the only crate that touches Slint's internal compiler.
 - **`crates/origiri-config`**: Application settings, session state, and vault workspace persistence.
 - **`crates/origiri-viewport`**: Hardware-accelerated offscreen Vulkan context and image rendering bridge for Slint viewports.
-- **`crates/views/richtext-flow` (`origiri-richtext-flow`)**: Pure-Rust document model (blocks of styled text runs and atomic embedded elements) and line-breaking engine for mixed text + element content.
-- **`crates/views/richtext` (`origiri-richtext`)**: `FlowView` Slint component embedding real widgets per element via `ComponentFactory`; ships `.slint` source only (see its README for why).
+- **`views/richtext-flow` (`origiri-richtext-flow`)**: Pure-Rust document model (blocks of styled text runs and atomic embedded elements) and line-breaking engine for mixed text + element content.
+- **`views/richtext` (`origiri-richtext`)**: `FlowView` Slint component embedding real widgets per element via `ComponentFactory`; ships `.slint` source only (see its README for why).
 
 ### Gallery
 
