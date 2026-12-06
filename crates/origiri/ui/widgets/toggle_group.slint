@@ -1,6 +1,7 @@
 import { Tokens } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 export struct ToggleItem {
     id: string,
@@ -27,8 +28,8 @@ export component ToggleGroup inherits Rectangle {
     property <length> item-w: root.items.length > 0 ? floor(min(90px, max(0px, (root.width - 6px) / root.items.length)) / 1px) * 1px : 0px;
     background: Tokens.surface-raised;
     border-radius: Tokens.corner-radius + 2px;
-    border-width: fs.has-focus ? Tokens.border-width * 2 : Tokens.border-width;
-    border-color: fs.has-focus ? Tokens.accent : Tokens.border-on-raised;
+    border-width: Tokens.border-width;
+    border-color: Tokens.border-on-raised;
 
     // Single continuous sliding indicator
     if root.selected-index >= 0 && root.selected-index < root.items.length: pill := Rectangle {
@@ -143,5 +144,10 @@ export component ToggleGroup inherits Rectangle {
                 clicked => { root.select(i); }
             }
         }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: root.border-radius;
     }
 }

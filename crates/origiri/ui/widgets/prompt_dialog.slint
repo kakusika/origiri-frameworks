@@ -30,15 +30,11 @@ export component PromptDialog inherits ModalDialog {
     Rectangle {
         height: 32px;
         border-radius: Tokens.corner-radius;
-        border-width: text-field.has-focus ? Tokens.border-width * 2 : Tokens.border-width;
+        border-width: Tokens.border-width;
         border-color: text-field.has-focus ? Tokens.accent : (field-touch.has-hover ? Tokens.border-hover-on-surface : Tokens.border-on-surface);
         background: Tokens.surface;
 
         animate border-color {
-            duration: Tokens.anim-very-short * 1ms;
-            easing: ease-out;
-        }
-        animate border-width {
             duration: Tokens.anim-very-short * 1ms;
             easing: ease-out;
         }

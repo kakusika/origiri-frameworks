@@ -33,7 +33,7 @@ export component DetailToggleButton inherits Rectangle {
     height: max(48px, layout.preferred-height);
     min-width: 180px;
     border-radius: Tokens.corner-radius + 2px;
-    border-width: root.checked ? Tokens.border-width * 2 : Tokens.border-width;
+    border-width: Tokens.border-width;
     border-color: !root.enabled ? Tokens.border-on-surface :
         root.checked ? Tokens.accent :
         (touch.has-hover ? Tokens.accent-strong-on-surface : Tokens.border-on-surface);

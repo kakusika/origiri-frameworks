@@ -182,6 +182,15 @@ fn toolbar_widths() -> Vec<Only<Size>> {
         .collect()
 }
 
+/// Widgets placed in a taller-than-natural slot: verifies they do not stretch
+/// vertically and leave asymmetric bottom padding.
+fn tall_heights() -> Vec<Only<Size>> {
+    vec![Only::specimens(
+        ["SidebarCategoryList", "ToggleGroup", "TabBar"],
+        Size::Height(320.0),
+    )]
+}
+
 /// Content that must stay inside its container's padding, in every frame.
 fn containment() -> observe::Contained {
     observe::Contained::default()
@@ -308,6 +317,9 @@ fn symmetric_padding() -> observe::SymmetricPadding {
         .vertical("OverflowColumn", ["OverflowColumn::row"])
         .vertical("ThemedMenu::flick", ["ThemedMenu::row-rect"])
         .vertical("HeaderMenuBar::titles", ["HeaderMenuBar::entry"])
+        .vertical("SidebarCategoryList", ["SidebarCategoryList::itemArea"])
+        .vertical("ToggleGroup", ["ToggleGroup::item-btn"])
+        .vertical("TabBar", ["TabBar::tab-touch"])
 }
 
 #[test]
@@ -334,6 +346,7 @@ fn specimens() {
         .probes(Interaction::all())
         .probes(slot_widths())
         .probes(toolbar_widths())
+        .probes(tall_heights())
         .probes(menu_keys())
         .observe_all(observe::Standard {
             accessibility: observe::Accessibility::default().pointer_only(POINTER_ONLY),

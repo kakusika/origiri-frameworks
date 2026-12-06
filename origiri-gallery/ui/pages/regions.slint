@@ -2,8 +2,8 @@ import { Tokens } from "@origiri/tokens.slint";
 import { TablerIcons } from "@origiri-icons/icons.slint";
 import {
     AppButton,
-    HeaderMenuBar,
-    HeaderMenuItem,
+    MenuBar,
+    MenuBarMenu,
     Bar,
     BarStart,
     BarCenter,
@@ -21,87 +21,118 @@ import {
     FloatingWindow,
     ActionButton,
     IconButton,
-    ThemedMenu,
 } from "@origiri/widgets.slint";
 
-// Live showcase of Origiri Regions & Shell architecture (HeaderMenuBar, ToolBar, StatusBar, FloatingWindow).
+// Live showcase of Origiri Regions & Shell architecture (MenuBar, ToolBar, StatusBar, FloatingWindow).
 export component RegionsPage inherits Rectangle {
     property <string> status: "Ready";
     property <string> status-type: "normal";
 
-    property <[HeaderMenuItem]> menu-items: [
-        { id: "file", label: "File", enabled: true },
-        { id: "edit", label: "Edit", enabled: true },
-        { id: "view", label: "View", enabled: true },
-        { id: "window", label: "Window", enabled: true },
-        { id: "help", label: "Help", enabled: true },
+    property <[MenuBarMenu]> menu-bar-menus: [
+        {
+            id: "file",
+            label: "File",
+            icon: @image-url(""),
+            has-icon: false,
+            chevron: false,
+            bold: false,
+            pinned: false,
+            items: [
+                { id: "new", label: "New Project", enabled: true, selected: false, separator: false, nested-in: 0, has-submenu: false },
+                { id: "open", label: "Open File...", enabled: true, selected: false, separator: false, nested-in: 0, has-submenu: false },
+                { id: "sep-1", label: "", enabled: true, selected: false, separator: true, nested-in: 0, has-submenu: false },
+                { id: "save-all", label: "Save All", enabled: true, selected: false, separator: false, nested-in: 0, has-submenu: false },
+                { id: "quit", label: "Quit", enabled: true, selected: false, separator: false, nested-in: 0, has-submenu: false },
+            ],
+        },
+        {
+            id: "edit",
+            label: "Edit",
+            icon: @image-url(""),
+            has-icon: false,
+            chevron: false,
+            bold: false,
+            pinned: false,
+            items: [
+                { id: "undo", label: "Undo", enabled: true, selected: false, separator: false, nested-in: 0, has-submenu: false },
+                { id: "redo", label: "Redo", enabled: true, selected: false, separator: false, nested-in: 0, has-submenu: false },
+                { id: "sep-1", label: "", enabled: true, selected: false, separator: true, nested-in: 0, has-submenu: false },
+                { id: "cut", label: "Cut", enabled: true, selected: false, separator: false, nested-in: 0, has-submenu: false },
+                { id: "copy", label: "Copy", enabled: true, selected: false, separator: false, nested-in: 0, has-submenu: false },
+                { id: "paste", label: "Paste", enabled: true, selected: false, separator: false, nested-in: 0, has-submenu: false },
+            ],
+        },
+        {
+            id: "view",
+            label: "View",
+            icon: @image-url(""),
+            has-icon: false,
+            chevron: false,
+            bold: false,
+            pinned: false,
+            items: [
+                { id: "inspector", label: "Property Inspector", enabled: true, selected: true, separator: false, nested-in: 0, has-submenu: false },
+                { id: "console", label: "Live Event Console", enabled: true, selected: true, separator: false, nested-in: 0, has-submenu: false },
+                { id: "sep-1", label: "", enabled: true, selected: false, separator: true, nested-in: 0, has-submenu: false },
+                { id: "reset-layout", label: "Reset Layout", enabled: true, selected: false, separator: false, nested-in: 0, has-submenu: false },
+            ],
+        },
+        {
+            id: "window",
+            label: "Window",
+            icon: @image-url(""),
+            has-icon: false,
+            chevron: false,
+            bold: false,
+            pinned: false,
+            items: [
+                { id: "minimize", label: "Minimize", enabled: true, selected: false, separator: false, nested-in: 0, has-submenu: false },
+                { id: "zoom", label: "Zoom", enabled: true, selected: false, separator: false, nested-in: 0, has-submenu: false },
+            ],
+        },
+        {
+            id: "help",
+            label: "Help",
+            icon: @image-url(""),
+            has-icon: false,
+            chevron: false,
+            bold: false,
+            pinned: false,
+            items: [
+                { id: "docs", label: "Documentation", enabled: true, selected: false, separator: false, nested-in: 0, has-submenu: false },
+                { id: "about", label: "About Origiri", enabled: true, selected: false, separator: false, nested-in: 0, has-submenu: false },
+            ],
+        },
     ];
 
     VerticalLayout {
         spacing: Tokens.spacing-small;
 
         // 1. Header Menu Bar
-        menu-bar := HeaderMenuBar {
-            items: root.menu-items;
-            menu-clicked(idx, id, mx, my) => {
-                root.status = "HeaderMenu: opened " + id;
-                file-menu.show();
-            }
-        }
+        Rectangle {
+            z: 10;
+            height: 30px;
+            background: Tokens.surface;
+            border-width: Tokens.border-width;
+            border-color: Tokens.border-on-surface;
 
-        file-menu := ThemedMenu {
-            x: 10px;
-            y: 30px;
-            items: [
-                {
-                    kind: "item",
-                    label: "New Project",
-                    icon: @image-url(""),
-                    has-icon: false,
-                    enabled: true,
-                    selected: false,
-                    submenu: []
-                },
-                {
-                    kind: "item",
-                    label: "Open File...",
-                    icon: @image-url(""),
-                    has-icon: false,
-                    enabled: true,
-                    selected: false,
-                    submenu: []
-                },
-                {
-                    kind: "separator",
-                    label: "",
-                    icon: @image-url(""),
-                    has-icon: false,
-                    enabled: true,
-                    selected: false,
-                    submenu: []
-                },
-                {
-                    kind: "item",
-                    label: "Save All",
-                    icon: @image-url(""),
-                    has-icon: false,
-                    enabled: true,
-                    selected: false,
-                    submenu: []
-                },
-                {
-                    kind: "item",
-                    label: "Quit",
-                    icon: @image-url(""),
-                    has-icon: false,
-                    enabled: true,
-                    selected: false,
-                    submenu: []
-                },
-            ];
-            triggered(i) => {
-                menu-bar.active-index = -1;
-                root.status = "FileMenu triggered item " + i;
+            HorizontalLayout {
+                padding-left: Tokens.spacing-small;
+                padding-right: Tokens.spacing-small;
+                alignment: start;
+
+                VerticalLayout {
+                    alignment: center;
+
+                    MenuBar {
+                        owner: "regions-menu-bar";
+                        container-right: root.width;
+                        menus: root.menu-bar-menus;
+                        triggered(menu-id, item-id) => {
+                            root.status = "MenuBar: " + menu-id + " / " + item-id;
+                        }
+                    }
+                }
             }
         }
 

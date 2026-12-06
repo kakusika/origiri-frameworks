@@ -14,3 +14,4 @@ ToggleGroup::item-touch TouchArea (86, 19) 67x26
 ToggleGroup::item-btn Rectangle (153, 19) 67x26 role=Tab label="Gamma"
 Text#3 Text (153, 19) 67x26 role=Text label="Gamma"
 ToggleGroup::item-touch TouchArea (153, 19) 67x26
+#2  (16, 16) 0x0

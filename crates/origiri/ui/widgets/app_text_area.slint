@@ -11,15 +11,11 @@ export component AppTextArea inherits Rectangle {
 
     min-height: 72px;
     border-radius: Tokens.corner-radius;
-    border-width: input.has-focus ? Tokens.border-width * 2 : Tokens.border-width;
+    border-width: Tokens.border-width;
     border-color: !root.enabled ? Tokens.border-on-surface : input.has-focus ? Tokens.accent : (touch.has-hover ? Tokens.border-hover-on-surface : Tokens.border-on-surface);
     background: !root.enabled ? Tokens.background : Tokens.surface;
 
     animate border-color {
-        duration: Tokens.anim-very-short * 1ms;
-        easing: ease-out;
-    }
-    animate border-width {
         duration: Tokens.anim-very-short * 1ms;
         easing: ease-out;
     }

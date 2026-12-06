@@ -18,7 +18,7 @@ export component CollapsibleSection inherits Rectangle {
     border-radius: Tokens.corner-radius;
     border-width: Tokens.border-width;
     border-color: Tokens.border-on-surface;
-    height: header.height + (root.expanded ? body.preferred-height + Tokens.spacing-medium : 0px);
+    height: header.height + (root.expanded ? body.preferred-height : 0px);
     clip: true;
 
     animate height {

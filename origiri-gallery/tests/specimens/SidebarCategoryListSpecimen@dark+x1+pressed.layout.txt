@@ -1,7 +1,7 @@
-VerticalLayout#1 VerticalLayout (0, 0) 192x176 layout=VerticalLayout
-SidebarCategoryList#1 SidebarCategoryList (16, 16) 160x144 role=List
+VerticalLayout#1 VerticalLayout (0, 0) 192x174 layout=VerticalLayout
+SidebarCategoryList#1 SidebarCategoryList (16, 16) 160x142 role=List
 SidebarCategoryList::pill Rectangle (20, 20) 152x32
-VerticalLayout#2 VerticalLayout (16, 16) 160x144 layout=VerticalLayout
+SidebarCategoryList::list-layout VerticalLayout (16, 16) 160x142 layout=VerticalLayout
 Rectangle#1 Rectangle (20, 20) 152x32 role=ListItem label="General"
 Text#1 Text (28, 20) 136x32 role=Text label="General"
 SidebarCategoryList::itemArea TouchArea (20, 20) 152x32 pressed
@@ -14,6 +14,5 @@ SidebarCategoryList::itemArea TouchArea (20, 88) 152x32
 Rectangle#4 Rectangle (20, 122) 152x32 role=ListItem label="Plugins"
 Text#4 Text (28, 122) 136x32 role=Text label="Plugins"
 SidebarCategoryList::itemArea TouchArea (20, 122) 152x32
-Rectangle#5 Rectangle (20, 156) 152x0
-SidebarCategoryList::fs KeyFocusScope (16, 16) 160x144 focused
+SidebarCategoryList::fs KeyFocusScope (16, 16) 160x142 focused
 #1  (16, 16) 0x0

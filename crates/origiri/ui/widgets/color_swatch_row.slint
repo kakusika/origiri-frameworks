@@ -58,10 +58,9 @@ export component ColorSwatchRow {
             height: root.swatch-size;
             border-radius: self.height / 2;
             background: c;
-            border-width: i == root.selected-index ? Tokens.border-width * 2 : (swatch-touch.has-hover ? Tokens.border-width * 2 : Tokens.border-width);
+            border-width: Tokens.border-width;
             border-color: i == root.selected-index ? Tokens.text-primary : (swatch-touch.has-hover ? Tokens.text-secondary : Tokens.border);
 
-            animate border-width { duration: 100ms; }
             animate border-color { duration: 100ms; }
 
             accessible-role: radio-button;

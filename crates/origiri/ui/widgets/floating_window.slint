@@ -67,7 +67,7 @@ export component FloatingWindow inherits Rectangle {
 
     background: Tokens.surface-raised;
     border-radius: root.is-maximized ? 0px : Tokens.corner-radius + 2px;
-    border-width: root.active ? Tokens.border-width * 2 : Tokens.border-width;
+    border-width: Tokens.border-width;
     border-color: root.active ? Tokens.accent : Tokens.border-on-raised;
     clip: true;
 

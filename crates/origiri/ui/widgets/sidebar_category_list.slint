@@ -20,6 +20,8 @@ export component SidebarCategoryList inherits Rectangle {
 
 
     width: 160px;
+    preferred-height: list-layout.preferred-height;
+    max-height: self.preferred-height;
     background: Tokens.surface;
     border-width: Tokens.border-width;
     border-color: Tokens.border-on-surface;
@@ -39,9 +41,10 @@ export component SidebarCategoryList inherits Rectangle {
         }
     }
 
-    VerticalLayout {
+    list-layout := VerticalLayout {
         padding: Tokens.spacing-small;
         spacing: Tokens.spacing-small / 2;
+        alignment: start;
 
         for cat[i] in root.categories: Rectangle {
             accessible-role: list-item;
@@ -79,8 +82,6 @@ export component SidebarCategoryList inherits Rectangle {
                 clicked => { root.select(i); }
             }
         }
-
-        Rectangle { }
     }
 
     fs := KeyFocusScope {

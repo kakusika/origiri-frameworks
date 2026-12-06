@@ -43,7 +43,7 @@ export component FileTile inherits Rectangle {
 
     border-radius: Tokens.corner-radius + 2px;
     background: root.highlighted ? Tokens.selected-on-surface : (area.has-hover ? Tokens.hover-on-surface : Tokens.surface);
-    border-width: (root.highlighted || root.drop-hover || area.has-hover) ? Tokens.border-width * 2 : Tokens.border-width;
+    border-width: Tokens.border-width;
     border-color: (root.highlighted || root.drop-hover) ? Tokens.accent : (area.has-hover ? Tokens.accent : Tokens.border-on-surface);
     clip: true;
 

@@ -104,7 +104,7 @@ export component OptionSlider inherits Rectangle {
                 height: slider-touch.pressed ? 20px : (slider-touch.has-hover ? 18px : 16px);
                 border-radius: self.height / 2;
                 background: slider-touch.pressed ? Tokens.accent-hover : white;
-                border-width: slider-touch.pressed ? Tokens.border-width * 3 : (slider-touch.has-hover ? Tokens.border-width * 2 : Tokens.border-width);
+                border-width: Tokens.border-width;
                 border-color: slider-touch.pressed ? Tokens.accent : Tokens.border;
                 y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                 // On whole pixels, so its border stays sharp.

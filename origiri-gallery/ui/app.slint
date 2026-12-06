@@ -4,6 +4,8 @@ import {
     PaneCell,
     PaneOutlineRow,
     EditableListEntry,
+    TabBar,
+    TabItem,
 } from "@origiri/widgets.slint";
 import { OrigiriPage } from "pages/origiri.slint";
 import { RegionsPage } from "pages/regions.slint";
@@ -25,72 +27,6 @@ export {
     MenuBarClearanceHarness,
 } from "test_harness.slint";
 
-component NavTab inherits Rectangle {
-    in property <string> label;
-    in property <bool> active: false;
-    in property <bool> compact: false;
-    callback clicked();
-
-    border-radius: Tokens.corner-radius;
-    background: root.active ? Tokens.accent : (touch.has-hover ? Tokens.hover-on-raised : transparent);
-    animate background { duration: Tokens.anim-very-short * 1ms; }
-
-    HorizontalLayout {
-        padding-left: root.compact ? Tokens.spacing-small : Tokens.spacing-medium;
-        padding-right: root.compact ? Tokens.spacing-small : Tokens.spacing-medium;
-        padding-top: Tokens.spacing-small;
-        padding-bottom: Tokens.spacing-small;
-
-        Text {
-            text: root.label;
-            color: root.active ? Tokens.text-on-accent : Tokens.text-secondary-on-raised;
-            font-size: Tokens.font-size-normal;
-            font-weight: root.active ? 600 : 400;
-            horizontal-alignment: center;
-            vertical-alignment: center;
-        }
-    }
-
-    touch := TouchArea {
-        mouse-cursor: pointer;
-        clicked => { root.clicked(); }
-    }
-}
-
-component NavTabBar inherits Rectangle {
-    in-out property <int> current-tab: 0;
-    in property <bool> compact: false;
-
-    height: 38px;
-    background: Tokens.surface-raised;
-    border-radius: Tokens.corner-radius + 2px;
-    border-width: Tokens.border-width;
-    border-color: Tokens.border-on-raised;
-
-    HorizontalLayout {
-        padding: 3px; // lint-allow: 3px inset inside 38px pill track
-        spacing: root.compact ? Tokens.spacing-small / 2 : Tokens.spacing-small;
-
-        for tab[idx] in [
-            "Widgets",
-            "Regions & Shell",
-            "Pane System",
-            "Foundation",
-            "Viewport",
-            "Mobile",
-            "Settings",
-        ]: VerticalLayout {
-            alignment: center;
-            NavTab {
-                label: tab;
-                active: root.current-tab == idx;
-                compact: root.compact;
-                clicked => { root.current-tab = idx; }
-            }
-        }
-    }
-}
-
 // Slint Component Gallery showcasing Origiri widget libraries.
 export component AppWindow inherits Window {
     title: "Origiri Slint Component Showcase";
@@ -99,6 +35,15 @@ export component AppWindow inherits Window {
     background: Tokens.background;
 
     in-out property <int> current-tab: 0;
+    property <[TabItem]> nav-tabs: [
+        { id: "widgets", title: "Widgets", icon: @image-url(""), has-icon: false, badge: "" },
+        { id: "regions", title: "Regions & Shell", icon: @image-url(""), has-icon: false, badge: "" },
+        { id: "pane", title: "Pane System", icon: @image-url(""), has-icon: false, badge: "" },
+        { id: "foundation", title: "Foundation", icon: @image-url(""), has-icon: false, badge: "" },
+        { id: "viewport", title: "Viewport", icon: @image-url(""), has-icon: false, badge: "" },
+        { id: "mobile", title: "Mobile", icon: @image-url(""), has-icon: false, badge: "" },
+        { id: "settings", title: "Settings", icon: @image-url(""), has-icon: false, badge: "" },
+    ];
 
     // OrigiriPage property forwardings
     in-out property <[EditableListEntry]> editable-items: [
@@ -166,7 +111,7 @@ export component AppWindow inherits Window {
     callback set-anim-speed(string);
     callback reset-settings-defaults();
 
-    property <bool> compact-header: root.width < 920px;
+    property <bool> compact-header: root.width < 980px;
     out property <bool> bg-has-focus: root-focus.has-focus;
 
     init => {
@@ -248,22 +193,27 @@ export component AppWindow inherits Window {
                     if !root.compact-header: VerticalLayout {
                         alignment: center;
 
-                        NavTabBar {
-                            current-tab <=> root.current-tab;
+                        TabBar {
+                            width: 776px;
+                            tabs: root.nav-tabs;
+                            current-index <=> root.current-tab;
+                            pill-style: true;
                         }
                     }
                 }
 
                 if root.compact-header: Flickable {
-                    height: 38px;
+                    height: 36px;
                     width: 100%;
                     interactive: true;
-                    content-width: narrow-tabs.preferred-width;
-                    content-height: 38px;
+                    content-width: narrow-tabs.width;
+                    content-height: 36px;
 
-                    narrow-tabs := NavTabBar {
-                        current-tab <=> root.current-tab;
-                        compact: true;
+                    narrow-tabs := TabBar {
+                        width: 776px;
+                        tabs: root.nav-tabs;
+                        current-index <=> root.current-tab;
+                        pill-style: true;
                     }
                 }
             }
