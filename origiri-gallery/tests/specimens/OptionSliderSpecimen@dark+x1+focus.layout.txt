@@ -12,3 +12,4 @@ OptionSlider::handle Rectangle (93, 42) 16x16
 OptionSlider::slider-touch TouchArea (16, 38) 208x24
 #1  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 208x46
+Rectangle#3 Rectangle (14, 14) 212x50

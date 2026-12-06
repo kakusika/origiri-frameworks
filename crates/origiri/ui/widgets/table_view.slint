@@ -78,6 +78,7 @@ export component TableView inherits Rectangle {
 
                         FocusRing {
                             shown: head-fs.has-focus;
+                            inset: true;
                         }
                     }
 
@@ -214,6 +215,7 @@ export component TableView inherits Rectangle {
 
     FocusRing {
         shown: rows-fs.has-focus;
+        inset: true;
         border-radius: Tokens.corner-radius;
     }
 }

@@ -10,4 +10,5 @@ IconButton::touch TouchArea (314, 16) 30x30
 IconButton::fs KeyFocusScope (314, 16) 30x30 focused
 #3  (314, 16) 0x0
 FocusRing#1 FocusRing (314, 16) 30x30
+Rectangle#3 Rectangle (312, 14) 34x34
 #4  (314, 16) 0x0

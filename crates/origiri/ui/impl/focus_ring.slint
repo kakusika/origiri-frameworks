@@ -1,23 +1,43 @@
 import { Tokens } from "@origiri/tokens.slint";
 import { InputModality } from "@origiri/impl/key_focus_scope.slint";
 
-// Keyboard-focus indicator shared by button-like widgets: a ring in the
-// text color drawn over the widget's own border. The text color reads on
-// every background the widgets use -- including accent-filled (primary) and
-// already accent-bordered (checked) states, where an accent ring would
-// vanish -- and the ring never takes part in layout.
+// Keyboard-focus indicator shared by button-like widgets: a 2px outline in
+// the text color drawn outside the widget's own border (matching
+// origiri-mobile's FocusRing). Drawing outside keeps the widget's border
+// width and color untouched, works identically when `Tokens.border-width`
+// is 0px or 2px, and never participates in layout.
 //
 // Place it after the widget's content, bind `shown` to the FocusScope's
-// `has-focus`, and pass the widget's corner radius. It draws only after
-// keyboard input (see `InputModality`): a click focuses without a ring.
+// `has-focus`, and pass the widget's corner radius via `border-radius`.
+// Set `inset: true` only when the widget sits flush inside a clipping
+// parent (e.g. a segment inside ButtonGroup or CollapsibleSection::header).
 export component FocusRing inherits Rectangle {
     in property <bool> shown;
+    in property <bool> inset: false;
 
     // Positioned so it stays out of the parent's layout; an unpositioned,
     // unsized child fills its parent.
     x: 0px;
     y: 0px;
     visible: root.shown && InputModality.keyboard;
-    border-width: Tokens.border-width;
-    border-color: Tokens.text-primary;
+
+    if !root.inset: Rectangle {
+        x: -2px;
+        y: -2px;
+        width: root.width + 4px;
+        height: root.height + 4px;
+        border-radius: root.border-radius > 0px ? root.border-radius + 2px : 0px;
+        border-width: 2px; // lint-allow: fixed 2px focus outline independent of theme border-width
+        border-color: Tokens.text-primary;
+    }
+
+    if root.inset: Rectangle {
+        x: 0px;
+        y: 0px;
+        width: root.width;
+        height: root.height;
+        border-radius: root.border-radius;
+        border-width: 2px; // lint-allow: fixed 2px focus outline independent of theme border-width
+        border-color: Tokens.text-primary;
+    }
 }

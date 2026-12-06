@@ -1,8 +1,7 @@
 VerticalLayout#1 VerticalLayout (0, 0) 360x66 layout=VerticalLayout
 Breadcrumb#1 Breadcrumb (16, 16) 328x34 role=List
-#1  (16, 16) 328x34
 Flickable#1 Flickable (16, 16) 328x34
-#2  (16, 16) 328x34
+#1  (16, 16) 328x34
 Breadcrumb::layout HorizontalLayout (16, 16) 328x34 layout=HorizontalLayout
 HorizontalLayout#1 HorizontalLayout (16, 16) 61x34 layout=HorizontalLayout
 VerticalLayout#2 VerticalLayout (16, 16) 51x34 layout=VerticalLayout
@@ -25,4 +24,4 @@ Rectangle#3 Rectangle (164, 20) 62x26 role=Button label="cettila"
 Breadcrumb::seg-touch TouchArea (164, 20) 62x26
 Breadcrumb::label Text (164, 20) 62x26 role=Text label="cettila"
 Breadcrumb::fs KeyFocusScope (16, 16) 328x34
-#3  (16, 16) 0x0
+#2  (16, 16) 0x0

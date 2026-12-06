@@ -19,16 +19,17 @@ InlineIconButton::fs KeyFocusScope (236, 42) 24x24 focused
 InlineIconButton::touch TouchArea (236, 42) 24x24
 #3  (236, 42) 0x0
 FocusRing#1 FocusRing (236, 42) 24x24
+Rectangle#4 Rectangle (234, 40) 28x28
 VerticalLayout#5 VerticalLayout (262, 36) 24x36 layout=VerticalLayout
 FloatingWindow::max-btn InlineIconButton (262, 42) 24x24 role=Button label="Maximize"
-Rectangle#4 Rectangle (262, 42) 24x24
+Rectangle#5 Rectangle (262, 42) 24x24
 InlineIconButton::glyph Icon (268, 48) 12x12 role=Image
 InlineIconButton::fs KeyFocusScope (262, 42) 24x24
 InlineIconButton::touch TouchArea (262, 42) 24x24
 #4  (262, 42) 0x0
 VerticalLayout#6 VerticalLayout (288, 36) 24x36 layout=VerticalLayout
 FloatingWindow::close-btn InlineIconButton (288, 42) 24x24 role=Button label="Close window"
-Rectangle#5 Rectangle (288, 42) 24x24
+Rectangle#6 Rectangle (288, 42) 24x24
 InlineIconButton::glyph Icon (294, 48) 12x12 role=Image
 InlineIconButton::fs KeyFocusScope (288, 42) 24x24
 InlineIconButton::touch TouchArea (288, 42) 24x24

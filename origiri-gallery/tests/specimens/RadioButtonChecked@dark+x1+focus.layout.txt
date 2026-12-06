@@ -10,3 +10,4 @@ RadioButton::fs KeyFocusScope (16, 16) 90x24 focused
 RadioButton::touch TouchArea (16, 16) 90x24
 #1  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 90x24
+Rectangle#2 Rectangle (14, 14) 94x28

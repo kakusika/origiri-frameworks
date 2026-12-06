@@ -10,3 +10,4 @@ CheckBox::fs KeyFocusScope (16, 16) 151x24 focused
 CheckBox::touch TouchArea (16, 16) 151x24
 #1  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 151x24
+Rectangle#1 Rectangle (14, 14) 155x28

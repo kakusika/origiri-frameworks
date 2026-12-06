@@ -65,16 +65,22 @@ export component NumberInput inherits Rectangle {
     border-radius: Tokens.corner-radius;
     border-width: Tokens.border-width;
     border-color: root.editing ? Tokens.accent : (drag-touch.has-hover ? Tokens.border-hover-on-surface : Tokens.border-on-surface);
-    clip: true;
 
     animate border-color {
         duration: Tokens.anim-very-short * 1ms;
         easing: ease-out;
     }
 
-    HorizontalLayout {
-        padding: Tokens.border-width;
-        spacing: 0px;
+    Rectangle {
+        x: Tokens.border-width;
+        y: Tokens.border-width;
+        width: max(0px, parent.width - Tokens.border-width * 2);
+        height: max(0px, parent.height - Tokens.border-width * 2);
+        border-radius: max(0px, Tokens.corner-radius - Tokens.border-width);
+        clip: true;
+
+        HorizontalLayout {
+            spacing: 0px;
 
         // Left Step Down Arrow Button (<)
         step-down-rect := Rectangle {
@@ -230,6 +236,7 @@ export component NumberInput inherits Rectangle {
                 }
                 clicked => { root.step-up(); }
             }
+        }
         }
     }
 

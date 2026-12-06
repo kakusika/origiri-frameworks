@@ -9,3 +9,4 @@ DropdownButton::area TouchArea (16, 16) 200x30
 DropdownButton::fs KeyFocusScope (16, 16) 200x30 focused
 #1  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 200x30
+Rectangle#2 Rectangle (14, 14) 204x34

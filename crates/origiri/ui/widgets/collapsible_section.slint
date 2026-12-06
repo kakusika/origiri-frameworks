@@ -14,19 +14,25 @@ export component CollapsibleSection inherits Rectangle {
     callback toggle-requested(bool);
     in-out property <bool> expanded: true;
 
-    background: Tokens.surface;
-    border-radius: Tokens.corner-radius;
-    border-width: Tokens.border-width;
-    border-color: Tokens.border-on-surface;
     height: header.height + (root.expanded ? body.preferred-height : 0px);
-    clip: true;
 
     animate height {
         duration: Tokens.anim-short * 1ms;
         easing: cubic-bezier(0.2, 0.9, 0.3, 1.0);
     }
 
-    VerticalLayout {
+    Rectangle {
+        x: 0px;
+        y: 0px;
+        width: parent.width;
+        height: parent.height;
+        background: Tokens.surface;
+        border-radius: Tokens.corner-radius;
+        border-width: Tokens.border-width;
+        border-color: Tokens.border-on-surface;
+        clip: true;
+
+        VerticalLayout {
         header := Rectangle {
             height: 36px;
             accessible-role: button;
@@ -119,11 +125,6 @@ export component CollapsibleSection inherits Rectangle {
                     reject
                 }
             }
-
-            FocusRing {
-                shown: header-fs.has-focus;
-                border-radius: Tokens.corner-radius;
-            }
         }
 
         body := VerticalLayout {
@@ -134,5 +135,15 @@ export component CollapsibleSection inherits Rectangle {
             spacing: Tokens.spacing-small;
             @children
         }
+        }
+    }
+
+    FocusRing {
+        x: 0px;
+        y: 0px;
+        width: root.width;
+        height: header.height;
+        shown: header-fs.has-focus;
+        border-radius: Tokens.corner-radius;
     }
 }

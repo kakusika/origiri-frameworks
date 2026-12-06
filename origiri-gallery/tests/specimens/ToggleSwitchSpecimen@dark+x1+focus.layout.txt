@@ -10,3 +10,4 @@ ToggleSwitch::switch-touch TouchArea (16, 16) 235x24
 ToggleSwitch::fs KeyFocusScope (16, 16) 235x24 focused
 #1  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 235x24
+Rectangle#1 Rectangle (14, 14) 239x28

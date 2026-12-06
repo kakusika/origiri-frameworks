@@ -23,3 +23,4 @@ HeaderMenuBar::more-touch TouchArea (164, 18) 28x26
 HeaderMenuBar::fs KeyFocusScope (16, 16) 200x30 focused
 #6  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 200x30
+Rectangle#1 Rectangle (14, 14) 204x34

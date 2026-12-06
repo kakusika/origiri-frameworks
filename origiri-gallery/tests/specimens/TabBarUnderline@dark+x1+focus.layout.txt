@@ -23,3 +23,4 @@ TabBar::tab-touch TouchArea (234.66667, 16) 109.333336x36
 TabBar::fs KeyFocusScope (16, 16) 328x36 focused
 #4  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 328x36
+Rectangle#5 Rectangle (14, 14) 332x40

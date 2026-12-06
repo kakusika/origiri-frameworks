@@ -1,10 +1,11 @@
 VerticalLayout#1 VerticalLayout (0, 0) 320x68 layout=VerticalLayout
 CollapsibleSection#1 CollapsibleSection (16, 16) 288x36
+Rectangle#1 Rectangle (16, 16) 288x36
 #1  (16, 16) 288x36
 VerticalLayout#2 VerticalLayout (16, 16) 288x36 layout=VerticalLayout
 CollapsibleSection::header Rectangle (16, 16) 288x36 role=Button label="Appearance"
 HorizontalLayout#1 HorizontalLayout (16, 16) 288x36 layout=HorizontalLayout
-Rectangle#1 Rectangle (24, 16) 16x36
+Rectangle#2 Rectangle (24, 16) 16x36
 Icon#1 Icon (25, 27) 14x14 role=Image
 Text#1 Text (44, 16) 252x36 role=Text label="Appearance"
 CollapsibleSection::header-touch TouchArea (16, 16) 288x36 pressed

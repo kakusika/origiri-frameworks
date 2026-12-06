@@ -1,7 +1,8 @@
 VerticalLayout#1 VerticalLayout (0, 0) 172x62 layout=VerticalLayout
 NumberInput#1 NumberInput (16, 16) 140x30 role=Spinbox label="Size"
-#1  (16, 16) 140x30
-HorizontalLayout#1 HorizontalLayout (16, 16) 140x30 layout=HorizontalLayout
+Rectangle#1 Rectangle (17, 17) 138x28
+#1  (17, 17) 138x28
+HorizontalLayout#1 HorizontalLayout (17, 17) 138x28 layout=HorizontalLayout
 NumberInput::step-down-rect Rectangle (17, 17) 24x28
 NumberInput::step-down-text Icon (23, 25) 12x12 role=Image
 NumberInput::step-down-touch TouchArea (17, 17) 24x28 pressed

@@ -27,9 +27,10 @@ export component TabBar inherits Rectangle {
     }
 
 
+    property <length> pad: root.pill-style ? (Tokens.spacing-small / 2 + Tokens.border-width) : 0px;
     height: 36px;
     // Tabs share the bar's width equally; this is only the natural size.
-    preferred-width: root.tabs.length * 96px + (root.pill-style ? 6px : 0px);
+    preferred-width: root.tabs.length * 96px + root.pad * 2;
     min-width: 0px;
     background: root.pill-style ? Tokens.surface-raised : transparent;
     border-radius: root.pill-style ? Tokens.corner-radius + 2px : 0px;
@@ -38,14 +39,14 @@ export component TabBar inherits Rectangle {
 
     // `item-width` reads the bar's own width; nothing inside the bar's layout
     // may feed back into that width (see the positioned HorizontalLayout).
-    property <length> item-width: root.tabs.length > 0 ? (self.width - (root.pill-style ? 6px : 0px)) / root.tabs.length : 0px;
+    property <length> item-width: root.tabs.length > 0 ? (self.width - root.pad * 2) / root.tabs.length : 0px;
 
     // Single continuous sliding indicator
     if root.current-index >= 0 && root.current-index < root.tabs.length: indicator := Rectangle {
-        x: (root.pill-style ? 3px : 0px) + root.current-index * root.item-width;
-        y: root.pill-style ? 3px : parent.height - 2px;
+        x: root.pad + root.current-index * root.item-width;
+        y: root.pill-style ? root.pad : parent.height - 2px;
         width: root.item-width;
-        height: root.pill-style ? parent.height - 6px : 2px;
+        height: root.pill-style ? parent.height - root.pad * 2 : 2px;
         border-radius: root.pill-style ? Tokens.corner-radius : 1px;
         background: Tokens.accent;
 
@@ -64,7 +65,7 @@ export component TabBar inherits Rectangle {
         y: 0px;
         width: parent.width;
         height: parent.height;
-        padding: root.pill-style ? 3px : 0px; // lint-allow: 3px inset inside pill track
+        padding: root.pad;
         spacing: 0px;
 
         for tab[i] in root.tabs: Rectangle {

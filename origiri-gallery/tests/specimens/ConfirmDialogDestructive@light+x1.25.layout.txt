@@ -15,6 +15,7 @@ AppButton::area TouchArea (120, 126) 72x30
 AppButton::fs KeyFocusScope (120, 126) 72x30 focused
 #1  (120, 126) 0x0
 FocusRing#1 FocusRing (120, 126) 72x30
+Rectangle#3 Rectangle (118, 124) 76x34
 VerticalLayout#5 VerticalLayout (196, 126) 64x30 layout=VerticalLayout
 AppButton#2 AppButton (196, 126) 64x30 role=Button label="OK"
 AppButton::frame Rectangle (196, 126) 64x30
@@ -22,5 +23,5 @@ AppButton::label Text (196, 126) 64x30 role=Text label="OK"
 AppButton::area TouchArea (196, 126) 64x30
 AppButton::fs KeyFocusScope (196, 126) 64x30
 #2  (196, 126) 0x0
-Rectangle#3 Rectangle (16, 16) 288x220
+Rectangle#4 Rectangle (16, 16) 288x220
 ConfirmDialogSpecimen::dialog ConfirmDialog (16, 16) 260x156

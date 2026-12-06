@@ -14,4 +14,5 @@ IconButton::touch TouchArea (306, 24) 30x30
 IconButton::fs KeyFocusScope (306, 24) 30x30 focused
 #4  (306, 24) 0x0
 FocusRing#1 FocusRing (306, 24) 30x30
+Rectangle#3 Rectangle (304, 22) 34x34
 Text#1 Text (132, 58) 204x17 role=Text label="Panel content"

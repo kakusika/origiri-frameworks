@@ -45,8 +45,9 @@ export component ToggleSwitch {
         VerticalLayout {
             alignment: center;
             track := Rectangle {
-                width: 38px;
-                height: 22px;
+                property <length> pad: Tokens.spacing-small / 2 + Tokens.border-width;
+                width: 32px + self.pad * 2;
+                height: 16px + self.pad * 2;
                 border-radius: self.height / 2;
                 background: root.checked ? (switch-touch.has-hover ? Tokens.accent-hover : Tokens.accent) : (switch-touch.has-hover ? Tokens.hover-on-raised : Tokens.surface-raised);
                 border-width: Tokens.border-width;
@@ -59,7 +60,7 @@ export component ToggleSwitch {
                     width: switch-touch.pressed ? 20px : 16px;
                     height: 16px;
                     y: round(((parent.height - self.height) / 2) / 1px) * 1px;
-                    x: root.checked ? parent.width - self.width - 3px : 3px;
+                    x: root.checked ? parent.width - self.width - track.pad : track.pad;
                     border-radius: self.height / 2;
                     background: white;
                     animate x {

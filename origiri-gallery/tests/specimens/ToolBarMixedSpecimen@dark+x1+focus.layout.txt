@@ -11,6 +11,7 @@ ActionButton::fs KeyFocusScope (24, 20) 112x32 focused
 ActionButton::touch TouchArea (24, 20) 112x32
 #2  (24, 20) 0x0
 FocusRing#1 FocusRing (24, 20) 112x32
+Rectangle#1 Rectangle (22, 18) 116x36
 VerticalLayout#3 VerticalLayout (140, 20) 1x32 layout=VerticalLayout
 ToolBarSeparator#1 ToolBarSeparator (140, 27) 1x18
 ToolBarSeparator::line Rectangle (140, 27) 1x18

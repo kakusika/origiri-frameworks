@@ -17,15 +17,15 @@ export component ToggleGroup inherits Rectangle {
     in-out property <int> selected-index: 0;
     callback selected(int, string);
 
+    property <length> pad: Tokens.spacing-small / 2 + Tokens.border-width;
     height: 32px;
-    preferred-width: root.items.length * 90px + 6px;
+    preferred-width: root.items.length * 90px + root.pad * 2;
     min-width: 0px;
     max-width: self.preferred-width;
-    clip: true;
     accessible-role: tab-list;
     // `item-w` reads the group's own width; nothing inside the group's layout
     // may feed back into that width (see the positioned HorizontalLayout).
-    property <length> item-w: root.items.length > 0 ? floor(min(90px, max(0px, (root.width - 6px) / root.items.length)) / 1px) * 1px : 0px;
+    property <length> item-w: root.items.length > 0 ? floor(min(90px, max(0px, (root.width - root.pad * 2) / root.items.length)) / 1px) * 1px : 0px;
     background: Tokens.surface-raised;
     border-radius: Tokens.corner-radius + 2px;
     border-width: Tokens.border-width;
@@ -33,10 +33,10 @@ export component ToggleGroup inherits Rectangle {
 
     // Single continuous sliding indicator
     if root.selected-index >= 0 && root.selected-index < root.items.length: pill := Rectangle {
-        x: 3px + root.selected-index * root.item-w;
-        y: 3px;
+        x: root.pad + root.selected-index * root.item-w;
+        y: root.pad;
         width: root.item-w;
-        height: parent.height - 6px;
+        height: parent.height - root.pad * 2;
         border-radius: Tokens.corner-radius;
         background: Tokens.accent;
 
@@ -76,7 +76,7 @@ export component ToggleGroup inherits Rectangle {
         y: 0px;
         width: parent.width;
         height: parent.height;
-        padding: 3px; // lint-allow: 3px inset inside pill track
+        padding: root.pad;
         spacing: 0px;
 
         for item[i] in root.items: item-btn := Rectangle {

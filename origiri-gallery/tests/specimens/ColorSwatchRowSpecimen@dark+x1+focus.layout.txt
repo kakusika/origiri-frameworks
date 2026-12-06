@@ -24,3 +24,4 @@ ColorSwatchRow::swatch-touch TouchArea (80, 48) 26x26
 ColorSwatchRow::fs KeyFocusScope (16, 16) 248x58 focused
 #1  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 248x58
+Rectangle#11 Rectangle (14, 14) 252x62

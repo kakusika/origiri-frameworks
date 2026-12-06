@@ -10,6 +10,7 @@ ActionButton::fs KeyFocusScope (8, 4) 112x32 focused
 ActionButton::touch TouchArea (8, 4) 112x32
 #2  (8, 4) 0x0
 FocusRing#1 FocusRing (8, 4) 112x32
+Rectangle#1 Rectangle (6, 2) 116x36
 ToolBarSeparator#1 ToolBarSeparator (124, 4) 1x32
 ToolBarSeparator::line Rectangle (124, 11) 1x18
 ActionButton#2 ActionButton (129, 4) 117x32 role=Button label="Normal Status"

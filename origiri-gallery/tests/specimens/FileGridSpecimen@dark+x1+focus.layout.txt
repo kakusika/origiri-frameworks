@@ -68,3 +68,4 @@ ScrollViewButton::icon Image (393, 246) 8x6 opacity=0
 FileGrid::grid-fs KeyFocusScope (16, 16) 388x240 focused
 #17  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 388x240
+Rectangle#10 Rectangle (14, 14) 392x244

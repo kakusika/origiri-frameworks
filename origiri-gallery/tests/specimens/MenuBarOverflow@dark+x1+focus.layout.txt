@@ -27,3 +27,4 @@ MenuBar::more-touch TouchArea (134, 16) 24x24
 MenuBar::fs KeyFocusScope (16, 16) 168x24 focused
 #7  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 168x24
+Rectangle#1 Rectangle (14, 14) 172x28

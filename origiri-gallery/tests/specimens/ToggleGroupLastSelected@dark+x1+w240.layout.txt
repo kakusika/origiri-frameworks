@@ -1,7 +1,6 @@
 VerticalLayout#1 VerticalLayout (0, 0) 240x64 layout=VerticalLayout
 HorizontalLayout#1 HorizontalLayout (16, 16) 208x32 layout=HorizontalLayout
 ToggleGroup#1 ToggleGroup (16, 16) 208x32 role=TabList
-#1  (16, 16) 208x32
 ToggleGroup::pill Rectangle (153, 19) 67x26
 ToggleGroup::fs KeyFocusScope (16, 16) 208x32
 HorizontalLayout#2 HorizontalLayout (16, 16) 208x32 layout=HorizontalLayout
@@ -14,4 +13,4 @@ ToggleGroup::item-touch TouchArea (86, 19) 67x26
 ToggleGroup::item-btn Rectangle (153, 19) 67x26 role=Tab label="Gamma"
 Text#3 Text (153, 19) 67x26 role=Text label="Gamma"
 ToggleGroup::item-touch TouchArea (153, 19) 67x26
-#2  (16, 16) 0x0
+#1  (16, 16) 0x0

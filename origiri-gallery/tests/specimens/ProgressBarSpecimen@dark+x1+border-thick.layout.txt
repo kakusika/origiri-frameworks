@@ -1,0 +1,5 @@
+VerticalLayout#1 VerticalLayout (0, 0) 240x42 layout=VerticalLayout
+ProgressBar#1 ProgressBar (16, 16) 208x10
+Rectangle#1 Rectangle (18, 18) 204x6
+#1  (18, 18) 204x6
+ProgressBar::fill Rectangle (18, 18) 81.6x6

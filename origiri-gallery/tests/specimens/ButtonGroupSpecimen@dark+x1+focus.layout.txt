@@ -11,8 +11,9 @@ ButtonGroup::fs KeyFocusScope (17, 17) 41x30 focused
 ButtonGroup::touch TouchArea (17, 17) 41x30
 #2  (17, 17) 0x0
 FocusRing#1 FocusRing (17, 17) 41x30
+Rectangle#1 Rectangle (17, 17) 41x30
 HorizontalLayout#4 HorizontalLayout (58, 17) 54x30 layout=HorizontalLayout
-Rectangle#1 Rectangle (58, 17) 1x30
+Rectangle#2 Rectangle (58, 17) 1x30
 ButtonGroup::btn Rectangle (59, 17) 53x30 role=Button label="Copy"
 HorizontalLayout#5 HorizontalLayout (59, 17) 53x30 layout=HorizontalLayout
 Text#2 Text (67, 17) 37x30 role=Text label="Copy"
@@ -20,7 +21,7 @@ ButtonGroup::fs KeyFocusScope (59, 17) 53x30
 ButtonGroup::touch TouchArea (59, 17) 53x30
 #3  (59, 17) 0x0
 HorizontalLayout#6 HorizontalLayout (112, 17) 55x30 layout=HorizontalLayout
-Rectangle#2 Rectangle (112, 17) 1x30
+Rectangle#3 Rectangle (112, 17) 1x30
 ButtonGroup::btn Rectangle (113, 17) 54x30 role=Button label="Paste"
 HorizontalLayout#7 HorizontalLayout (113, 17) 54x30 layout=HorizontalLayout
 Text#3 Text (121, 17) 38x30 role=Text label="Paste"

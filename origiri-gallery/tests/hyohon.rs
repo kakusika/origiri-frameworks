@@ -191,6 +191,35 @@ fn tall_heights() -> Vec<Only<Size>> {
     )]
 }
 
+/// Overrides `Tokens.border-width` to `BorderWidth::Thick` (2px).
+struct ThickBorders;
+
+impl Condition for ThickBorders {
+    fn label(&self) -> String {
+        "border-thick".to_string()
+    }
+
+    fn prepare(&self, stage: &mut Stage) -> Result<(), String> {
+        stage.set_global("Tokens", "border-width", Value::Number(2.0))
+    }
+}
+
+/// Tight-inset widgets verified under `BorderWidth::Thick` (2px) so inner
+/// fills and pills never collide with or get crushed by the outer border.
+fn thick_borders() -> Vec<Only<ThickBorders>> {
+    const TIGHT_INSET: &[&str] = &[
+        "ProgressBar",
+        "ToggleGroup",
+        "TabBar",
+        "SidebarCategoryList",
+        "ToggleSwitch",
+        "ButtonGroup",
+        "ValueSlider",
+        "NumberInput",
+    ];
+    vec![Only::specimens(TIGHT_INSET.iter().copied(), ThickBorders)]
+}
+
 /// Content that must stay inside its container's padding, in every frame.
 fn containment() -> observe::Contained {
     observe::Contained::default()
@@ -347,6 +376,7 @@ fn specimens() {
         .probes(slot_widths())
         .probes(toolbar_widths())
         .probes(tall_heights())
+        .probes(thick_borders())
         .probes(menu_keys())
         .observe_all(observe::Standard {
             accessibility: observe::Accessibility::default().pointer_only(POINTER_ONLY),

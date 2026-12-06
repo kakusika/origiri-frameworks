@@ -7,3 +7,4 @@ AppButton::area TouchArea (16, 16) 64x30
 AppButton::fs KeyFocusScope (16, 16) 64x30 focused
 #1  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 64x30
+Rectangle#1 Rectangle (14, 14) 68x34

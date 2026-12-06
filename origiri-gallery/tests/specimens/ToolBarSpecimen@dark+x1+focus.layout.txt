@@ -9,6 +9,7 @@ IconButton::touch TouchArea (24, 20) 30x30
 IconButton::fs KeyFocusScope (24, 20) 30x30 focused
 #3  (24, 20) 0x0
 FocusRing#1 FocusRing (24, 20) 30x30
+Rectangle#1 Rectangle (22, 18) 34x34
 IconButton#2 IconButton (58, 20) 30x30 role=Button label="Open folder"
 #4  (65, 27) 16x16
 Icon#2 Icon (65, 27) 16x16 role=Image

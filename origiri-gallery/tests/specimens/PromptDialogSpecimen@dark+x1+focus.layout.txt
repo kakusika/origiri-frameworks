@@ -20,6 +20,7 @@ AppButton::area TouchArea (164, 158) 72x30
 AppButton::fs KeyFocusScope (164, 158) 72x30 focused
 #1  (164, 158) 0x0
 FocusRing#1 FocusRing (164, 158) 72x30
+Rectangle#4 Rectangle (162, 156) 76x34
 VerticalLayout#5 VerticalLayout (240, 158) 64x30 layout=VerticalLayout
 AppButton#2 AppButton (240, 158) 64x30 role=Button label="OK"
 AppButton::frame Rectangle (240, 158) 64x30
@@ -27,5 +28,5 @@ AppButton::label Text (240, 158) 64x30 role=Text label="OK"
 AppButton::area TouchArea (240, 158) 64x30
 AppButton::fs KeyFocusScope (240, 158) 64x30
 #2  (240, 158) 0x0
-Rectangle#4 Rectangle (16, 16) 288x240
+Rectangle#5 Rectangle (16, 16) 288x240
 PromptDialogSpecimen::dialog PromptDialog (0, 0) 320x204

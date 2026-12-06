@@ -6,3 +6,4 @@ ImageViewer::touch TouchArea (16, 16) 268x200
 ImageViewer::fs KeyFocusScope (16, 16) 268x200 focused
 #2  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 268x200
+Rectangle#1 Rectangle (16, 16) 268x200

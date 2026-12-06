@@ -14,3 +14,4 @@ InlineIconButton::fs KeyFocusScope (214, 64) 24x24 focused
 InlineIconButton::touch TouchArea (214, 64) 24x24
 #2  (214, 64) 0x0
 FocusRing#1 FocusRing (214, 64) 24x24
+Rectangle#3 Rectangle (212, 62) 28x28

@@ -22,5 +22,6 @@ AppButton::area TouchArea (196, 126) 64x30
 AppButton::fs KeyFocusScope (196, 126) 64x30 focused
 #2  (196, 126) 0x0
 FocusRing#1 FocusRing (196, 126) 64x30
-Rectangle#3 Rectangle (16, 16) 288x220
+Rectangle#3 Rectangle (194, 124) 68x34
+Rectangle#4 Rectangle (16, 16) 288x220
 ConfirmDialogSpecimen::dialog ConfirmDialog (16, 16) 260x156
