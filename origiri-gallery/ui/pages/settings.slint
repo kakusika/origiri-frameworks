@@ -131,6 +131,18 @@ export component SettingsPage inherits Rectangle {
                     VerticalLayout {
                         alignment: center;
                         AppButton {
+                            text: "Fluent";
+                            primary: root.current-scheme == "fluent";
+                            clicked => {
+                                root.set-scheme("fluent");
+                                root.status = "Scheme: Fluent";
+                            }
+                        }
+                    }
+
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
                             text: "Blender";
                             primary: root.current-scheme == "blender";
                             clicked => {
@@ -186,6 +198,22 @@ export component SettingsPage inherits Rectangle {
 
                         Text {
                             text: "Origiriテーマ: おにぎりをモチーフにした配色。ライトは「塩むすび」、ダークは上質な焼き海苔の漆黒に米粒トーンの「海苔むすび」、さらに漆黒海苔の上に白いご飯が乗るバイカラーの「海苔むすび (白米カード)」も選べます。アクセントは紀州南高梅の真紅 (#d43838) です。";
+                            color: Tokens.text-secondary-on-raised;
+                            font-size: Tokens.font-size-small;
+                            wrap: word-wrap;
+                        }
+                    }
+                }
+
+                if root.current-scheme == "fluent": Rectangle {
+                    background: Tokens.surface-raised;
+                    border-radius: Tokens.corner-radius;
+
+                    VerticalLayout {
+                        padding: Tokens.spacing-medium;
+
+                        Text {
+                            text: "Fluentテーマ: Windows 11 Fluent Design / WinUI 3 のニュートラルサーフェストークンに準拠した配色です。";
                             color: Tokens.text-secondary-on-raised;
                             font-size: Tokens.font-size-small;
                             wrap: word-wrap;

@@ -34,6 +34,13 @@ pub fn setup_app(app: &AppWindow) -> GalleryContext {
 
 fn resolve_variant(scheme: &str, is_dark: bool) -> &'static str {
     match scheme {
+        "fluent" => {
+            if is_dark {
+                "fluent-dark"
+            } else {
+                "fluent-light"
+            }
+        }
         "blender" => {
             if is_dark {
                 "blender-dark"
