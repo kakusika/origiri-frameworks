@@ -13,6 +13,7 @@ members = [
   "crates/origiri-selection",
   "crates/origiri-theme",
   "crates/origiri-viewport",
+  "views/keyboard",
   "views/richtext",
   "views/richtext-flow",
   "origiri-gallery",
@@ -32,6 +33,7 @@ origiri-config        = { path = "crates/origiri-config" }
 origiri-hyohon        = { path = "crates/origiri-hyohon" }
 origiri-hyohon-lint   = { path = "crates/origiri-hyohon-lint" }
 origiri-icons         = { path = "crates/origiri-icons" }
+origiri-keyboard      = { path = "views/keyboard" }
 origiri-mobile        = { path = "crates/origiri-mobile" }
 origiri-panes         = { path = "crates/origiri-panes" }
 origiri-richtext      = { path = "views/richtext" }

@@ -15,7 +15,11 @@ const UI_CONTROL_GLYPHS: [char; 13] = [
 fn slint_sources() {
     let workspace_root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..");
     Lint::new(workspace_root)
-        .sources(["origiri-gallery/ui", "crates/origiri/ui"])
+        .sources([
+            "origiri-gallery/ui",
+            "crates/origiri/ui",
+            "views/keyboard/ui",
+        ])
         .rule(
             rules::LengthLiterals::new(
                 "spacing-tokens",

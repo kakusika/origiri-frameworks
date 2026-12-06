@@ -1,0 +1,13 @@
+[package]
+name                   = "origiri-keyboard"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+# Exposes `ui/` to the consuming app's Slint build as
+# `DEP_ORIGIRI_KEYBOARD_UI_DIR` (same mechanism `origiri-richtext` uses).
+links = "origiri_keyboard"
+build = "build.rs"
+
+[dependencies]
+serde      = { workspace = true }
+serde_json = { workspace = true }

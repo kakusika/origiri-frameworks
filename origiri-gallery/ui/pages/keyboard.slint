@@ -1,0 +1,198 @@
+import { Tokens } from "@origiri/tokens.slint";
+import {
+    AppButton,
+    Badge,
+    Card,
+    Divider,
+    SectionLabel,
+    StatusBar,
+    ToggleSwitch,
+} from "@origiri/widgets.slint";
+import { KeyboardView, KeyboardKey } from "@origiri-keyboard/keyboard_view.slint";
+
+// Interactive showcase of origiri-keyboard's QMK geometry parser and KeyboardView.
+export component KeyboardPage inherits Rectangle {
+    in property <[KeyboardKey]> keys: [];
+    in property <float> width-u: 14.5;
+    in property <float> height-u: 4.75;
+    in property <string> active-preset: "corne_6col";
+    in property <string> active-preset-name: "Corne (6-col, 42 keys)";
+    in property <int> key-count: 0;
+    in property <string> selected-key-info: "Click any keycap to select it.";
+    in-out property <bool> sample-states-enabled: true;
+
+    callback select-preset(string);
+    callback key-clicked(string);
+    callback toggle-sample-states(bool);
+
+    VerticalLayout {
+        x: 0px;
+        y: 0px;
+        width: 100%;
+        height: 100%;
+
+        flick := Flickable {
+            width: 100%;
+            vertical-stretch: 1;
+            content-width: self.width;
+            content-height: content.preferred-height + Tokens.spacing-large;
+
+            content := VerticalLayout {
+                x: 0px;
+                y: 0px;
+                width: flick.width;
+                padding: Tokens.spacing-large;
+                spacing: Tokens.spacing-medium;
+
+                // Page Header Card
+                Card {
+                    HorizontalLayout {
+                        spacing: Tokens.spacing-medium;
+
+                        VerticalLayout {
+                            horizontal-stretch: 1;
+                            spacing: Tokens.spacing-small;
+
+                            Text {
+                                text: "Keyboard View (origiri-keyboard)";
+                                font-weight: 700;
+                                font-size: Tokens.font-size-large;
+                                color: Tokens.text-primary;
+                                overflow: elide;
+                            }
+
+                            SectionLabel {
+                                secondary: true;
+                                text: "Responsive physical keyboard canvas rendered from QMK info.json geometry and keymap.json labels.";
+                            }
+                        }
+
+                        HorizontalLayout {
+                            spacing: Tokens.spacing-small;
+
+                            VerticalLayout {
+                                alignment: center;
+                                Badge {
+                                    text: root.active-preset-name;
+                                    variant: "accent";
+                                }
+                            }
+
+                            VerticalLayout {
+                                alignment: center;
+                                Badge {
+                                    text: root.key-count + " keys";
+                                    variant: "neutral";
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Controls Card
+                Card {
+                    HorizontalLayout {
+                        spacing: Tokens.spacing-small;
+
+                        VerticalLayout {
+                            alignment: center;
+                            AppButton {
+                                text: "Corne (6-col, 42 keys)";
+                                primary: root.active-preset == "corne_6col";
+                                clicked => { root.select-preset("corne_6col"); }
+                            }
+                        }
+
+                        VerticalLayout {
+                            alignment: center;
+                            AppButton {
+                                text: "US (ANSI)";
+                                primary: root.active-preset == "us_ansi";
+                                clicked => { root.select-preset("us_ansi"); }
+                            }
+                        }
+
+                        VerticalLayout {
+                            alignment: center;
+                            AppButton {
+                                text: "JIS (Japanese)";
+                                primary: root.active-preset == "jis";
+                                clicked => { root.select-preset("jis"); }
+                            }
+                        }
+
+                        Rectangle {
+                            horizontal-stretch: 1;
+                        }
+                    }
+
+                    Divider { }
+
+                    HorizontalLayout {
+                        spacing: Tokens.spacing-medium;
+
+                        VerticalLayout {
+                            horizontal-stretch: 1;
+                            spacing: Tokens.spacing-small;
+
+                            SectionLabel {
+                                text: "Sample state highlights";
+                            }
+
+                            SectionLabel {
+                                secondary: true;
+                                text: "Display sample highlighted (with sub-label) and muted keycap states alongside selection.";
+                            }
+                        }
+
+                        VerticalLayout {
+                            alignment: center;
+                            ToggleSwitch {
+                                checked <=> root.sample-states-enabled;
+                                toggled(enabled) => {
+                                    root.toggle-sample-states(enabled);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Interactive Keyboard Canvas Card
+                Card {
+                    KeyboardView {
+                        height: 280px;
+                        keys: root.keys;
+                        width-u: root.width-u;
+                        height-u: root.height-u;
+                        key-clicked(id) => { root.key-clicked(id); }
+                    }
+
+                    HorizontalLayout {
+                        spacing: Tokens.spacing-medium;
+
+                        VerticalLayout {
+                            horizontal-stretch: 1;
+                            alignment: center;
+
+                            SectionLabel {
+                                secondary: true;
+                                text: root.selected-key-info;
+                            }
+                        }
+
+                        Text {
+                            text: (Math.round(root.width-u * 100) / 100) + "u x " + (Math.round(root.height-u * 100) / 100) + "u";
+                            color: Tokens.text-secondary-on-surface;
+                            font-size: Tokens.font-size-small;
+                            vertical-alignment: center;
+                        }
+                    }
+                }
+            }
+        }
+
+        StatusBar {
+            status-text: root.selected-key-info;
+        }
+    }
+}

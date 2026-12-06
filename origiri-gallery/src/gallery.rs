@@ -10,7 +10,9 @@ use origiri_theme::{AnimationSpeed, BorderWidth, CornerRadius, ThemeSettings};
 use serde_json::json;
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 
-use crate::{AppWindow, EditableListEntry, PaneCell, PaneOutlineRow, theme, viewport_demo};
+use crate::{
+    AppWindow, EditableListEntry, KeyboardKey, PaneCell, PaneOutlineRow, theme, viewport_demo,
+};
 
 /// Holds long-lived resources (such as repeating timers) required by the
 /// wired `AppWindow` callbacks. Keep this alive for the lifetime of the window.
@@ -26,6 +28,7 @@ pub fn setup_app(app: &AppWindow) -> GalleryContext {
     setup_editable_list(app);
     let redraw_timer = setup_viewport_demo(app);
     setup_settings(app);
+    setup_keyboard(app);
 
     GalleryContext {
         _redraw_timer: redraw_timer,
@@ -754,6 +757,198 @@ fn setup_settings(app: &AppWindow) {
                 app.set_settings_anim_speed("normal".into());
             }
             apply_fn();
+        });
+    }
+}
+
+struct KeyboardDemoState {
+    preset_id: String,
+    selected_key_id: Option<String>,
+    sample_states: bool,
+}
+
+fn short_qmk_label(code: &str, fallback: Option<&str>) -> String {
+    match code {
+        "KC_NO" | "KC_TRNS" => String::new(),
+        "KC_SPC" => "Spc".to_string(),
+        "KC_BSPC" => "Bsp".to_string(),
+        "KC_ENT" => "Ret".to_string(),
+        "KC_TAB" => "Tab".to_string(),
+        "KC_ESC" => "Esc".to_string(),
+        "KC_CAPS" => "Caps".to_string(),
+        "KC_LCTL" | "KC_RCTL" => "Ctrl".to_string(),
+        "KC_LSFT" | "KC_RSFT" => "Shift".to_string(),
+        "KC_LALT" | "KC_RALT" => "Alt".to_string(),
+        "KC_LGUI" | "KC_RGUI" => "Gui".to_string(),
+        "KC_DEL" => "Del".to_string(),
+        "KC_MINS" => "-".to_string(),
+        "KC_EQL" => "=".to_string(),
+        "KC_LBRC" => "[".to_string(),
+        "KC_RBRC" => "]".to_string(),
+        "KC_BSLS" => "\\".to_string(),
+        "KC_SCLN" => ";".to_string(),
+        "KC_QUOT" => "'".to_string(),
+        "KC_GRV" => "`".to_string(),
+        "KC_COMM" => ",".to_string(),
+        "KC_DOT" => ".".to_string(),
+        "KC_SLSH" => "/".to_string(),
+        "KC_INT1" => "Ro".to_string(),
+        "KC_INT2" => "Kana".to_string(),
+        "KC_INT3" => "Yen".to_string(),
+        "KC_INT4" => "Henk".to_string(),
+        "KC_INT5" => "Mhen".to_string(),
+        _ => {
+            if let Some(rest) = code.strip_prefix("KC_") {
+                rest.to_string()
+            } else if let Some(lbl) = fallback {
+                lbl.to_string()
+            } else {
+                code.to_string()
+            }
+        }
+    }
+}
+
+fn sample_key_decoration(code: &str) -> (&'static str, bool, bool) {
+    match code {
+        "KC_LCTL" | "KC_CAPS" => ("Esc", true, false),
+        "KC_SPC" => ("Nav", true, false),
+        "KC_ENT" => ("Sym", true, false),
+        "KC_TAB" | "KC_LGUI" | "KC_RGUI" | "KC_RALT" | "KC_RCTL" | "KC_NO" => ("", false, true),
+        _ => ("", false, false),
+    }
+}
+
+fn sync_keyboard_view(state: &KeyboardDemoState, app: &AppWindow) {
+    let presets = origiri_keyboard::builtin_presets();
+    let preset = origiri_keyboard::find_builtin_preset(&state.preset_id).unwrap_or(&presets[0]);
+    let layouts = match preset.parse_layouts() {
+        Ok(l) if !l.is_empty() => l,
+        _ => return,
+    };
+    let layout = &layouts[0];
+    let keymap = preset.parse_keymap().ok();
+    let base_layer = keymap
+        .as_ref()
+        .and_then(origiri_keyboard::QmkKeymapJson::base_layer);
+
+    let mut selected_summary: Option<String> = None;
+    let keys: Vec<KeyboardKey> = layout
+        .keys
+        .iter()
+        .enumerate()
+        .map(|(idx, geom)| {
+            let id = format!("k{idx}");
+            let code = base_layer
+                .and_then(|layer| layer.get(idx))
+                .map(String::as_str)
+                .unwrap_or("");
+            let label = if !code.is_empty() {
+                short_qmk_label(code, geom.label.as_deref())
+            } else {
+                geom.label.clone().unwrap_or_else(|| format!("K{idx}"))
+            };
+            let (sub_label, highlighted, muted) = if state.sample_states {
+                sample_key_decoration(code)
+            } else {
+                ("", false, false)
+            };
+            let selected = state.selected_key_id.as_deref() == Some(id.as_str());
+            if selected {
+                let code_info = if code.is_empty() {
+                    String::new()
+                } else {
+                    format!(" [{code}]")
+                };
+                selected_summary = Some(format!(
+                    "Selected {id}: \"{label}\"{code_info} at ({:.2}u, {:.2}u), size {:.2}u x {:.2}u",
+                    geom.x, geom.y, geom.w, geom.h
+                ));
+            }
+            KeyboardKey {
+                id: SharedString::from(id),
+                label: SharedString::from(label),
+                sub_label: SharedString::from(sub_label),
+                x: geom.x,
+                y: geom.y,
+                w: geom.w,
+                h: geom.h,
+                selected,
+                highlighted,
+                muted,
+            }
+        })
+        .collect();
+
+    app.set_keyboard_active_preset(SharedString::from(preset.id));
+    app.set_keyboard_active_preset_name(SharedString::from(preset.display_name));
+    app.set_keyboard_width_u(layout.width_u);
+    app.set_keyboard_height_u(layout.height_u);
+    app.set_keyboard_key_count(keys.len() as i32);
+    app.set_keyboard_keys(ModelRc::from(Rc::new(VecModel::from(keys))));
+    app.set_keyboard_selected_info(SharedString::from(selected_summary.unwrap_or_else(|| {
+        format!(
+            "{} ({} keys) - click any keycap to inspect it.",
+            preset.display_name,
+            layout.keys.len()
+        )
+    })));
+}
+
+fn setup_keyboard(app: &AppWindow) {
+    let presets = origiri_keyboard::builtin_presets();
+    let initial_id = presets
+        .first()
+        .map(|p| p.id.to_string())
+        .unwrap_or_else(|| "corne_6col".to_string());
+
+    let state = Rc::new(RefCell::new(KeyboardDemoState {
+        preset_id: initial_id,
+        selected_key_id: Some("k14".to_string()),
+        sample_states: true,
+    }));
+
+    sync_keyboard_view(&state.borrow(), app);
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_keyboard_select_preset(move |preset_id| {
+            let mut st = state.borrow_mut();
+            st.preset_id = preset_id.to_string();
+            st.selected_key_id = None;
+            if let Some(app) = app_weak.upgrade() {
+                sync_keyboard_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_keyboard_key_clicked(move |key_id| {
+            let mut st = state.borrow_mut();
+            let clicked = key_id.to_string();
+            if st.selected_key_id.as_deref() == Some(clicked.as_str()) {
+                st.selected_key_id = None;
+            } else {
+                st.selected_key_id = Some(clicked);
+            }
+            if let Some(app) = app_weak.upgrade() {
+                sync_keyboard_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_keyboard_toggle_sample_states(move |enabled| {
+            let mut st = state.borrow_mut();
+            st.sample_states = enabled;
+            if let Some(app) = app_weak.upgrade() {
+                sync_keyboard_view(&st, &app);
+            }
         });
     }
 }

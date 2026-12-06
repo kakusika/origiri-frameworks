@@ -21,7 +21,7 @@ fn headless_render_and_layout_invariants() {
     let sizes: &[(u32, u32, &str)] = &[(1040, 760, "desktop"), (640, 760, "narrow")];
 
     for &(width, height, label) in sizes {
-        for tab in 0..=6 {
+        for tab in 0..=7 {
             app.set_current_tab(tab);
             let buffer = snapshot::render_settled_frame(&window, width, height);
 

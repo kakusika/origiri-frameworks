@@ -1,0 +1,146 @@
+import { Tokens } from "@origiri/tokens.slint";
+import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
+
+// Pure presentation model for a single physical keycap in key-unit (`u`)
+// coordinates. Domain-agnostic: callers map their own key data into this
+// struct.
+export struct KeyboardKey {
+    id: string,
+    label: string,
+    sub-label: string,
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    selected: bool,
+    highlighted: bool,
+    muted: bool,
+}
+
+component Keycap {
+    in property <KeyboardKey> key;
+    callback clicked(string);
+
+    accessible-role: button;
+    accessible-label: root.key.sub-label != ""
+        ? root.key.label + " (" + root.key.sub-label + ")"
+        : root.key.label;
+    accessible-action-default => { root.clicked(root.key.id); }
+
+    frame := Rectangle {
+        border-radius: Tokens.corner-radius;
+        border-width: Tokens.border-width;
+        border-color: root.key.selected ? Tokens.accent :
+            (root.key.highlighted ? Tokens.accent-strong-on-surface :
+                (touch.has-hover ? Tokens.border-hover-on-surface : Tokens.border-on-surface));
+        background: touch.pressed ? Tokens.pressed-on-raised :
+            (root.key.selected ? Tokens.selected-on-surface :
+                (root.key.highlighted ? Tokens.accent-soft-on-surface :
+                    (touch.has-hover ? Tokens.hover-on-raised :
+                        (root.key.muted ? Tokens.surface : Tokens.surface-raised))));
+        clip: true;
+
+        animate background {
+            duration: Tokens.anim-very-short * 1ms;
+            easing: ease-out;
+        }
+        animate border-color {
+            duration: Tokens.anim-very-short * 1ms;
+            easing: ease-out;
+        }
+
+        VerticalLayout {
+            padding-left: Tokens.spacing-small;
+            padding-right: Tokens.spacing-small;
+            padding-top: 0px;
+            padding-bottom: 0px;
+            spacing: 0px;
+            alignment: center;
+
+            Text {
+                text: root.key.label;
+                color: root.key.muted && !root.key.selected && !root.key.highlighted
+                    ? Tokens.text-disabled-on-surface
+                    : Tokens.text-primary;
+                font-size: Tokens.font-size-small;
+                font-weight: root.key.selected || root.key.highlighted ? 600 : 400;
+                horizontal-alignment: center;
+                overflow: elide;
+            }
+
+            if root.key.sub-label != "": Text {
+                text: root.key.sub-label;
+                color: root.key.highlighted ? Tokens.accent : Tokens.text-secondary-on-surface;
+                font-size: Tokens.font-size-small;
+                font-weight: 600;
+                horizontal-alignment: center;
+                overflow: elide;
+            }
+        }
+    }
+
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        pointer-event(event) => {
+            if (event.kind == PointerEventKind.down) {
+                fs.focus-by-pointer();
+            }
+        }
+        clicked => { root.clicked(root.key.id); }
+    }
+
+    fs := KeyFocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.Space || event.text == Key.Return) {
+                root.clicked(root.key.id);
+                return accept;
+            }
+            reject
+        }
+    }
+
+    FocusRing {
+        shown: fs.has-focus;
+        border-radius: frame.border-radius;
+    }
+}
+
+// Generic responsive physical keyboard canvas rendered from normalized
+// key-unit (`u`) geometry.
+export component KeyboardView inherits Rectangle {
+    in property <[KeyboardKey]> keys: [];
+    in property <float> width-u: 14.5;
+    in property <float> height-u: 4.75;
+
+    callback key-clicked(string);
+
+    preferred-height: 240px;
+    background: Tokens.surface;
+    border-radius: Tokens.corner-radius;
+    border-width: Tokens.border-width;
+    border-color: Tokens.border-on-surface;
+    clip: true;
+
+    property <length> pad: Tokens.spacing-medium;
+    property <length> avail-w: max(self.width - pad * 2, 1px);
+    property <length> avail-h: max(self.height - pad * 2, 1px);
+    property <length> unit: floor(min(
+        avail-w / max(root.width-u, 1.0),
+        avail-h / max(root.height-u, 1.0)
+    ) / 1px) * 1px;
+    property <length> board-w: round((unit * root.width-u) / 1px) * 1px;
+    property <length> board-h: round((unit * root.height-u) / 1px) * 1px;
+    property <length> origin-x: round(((self.width - board-w) / 2) / 1px) * 1px;
+    property <length> origin-y: round(((self.height - board-h) / 2) / 1px) * 1px;
+    property <length> gap: clamp(floor((unit * 0.08) / 1px) * 1px, 2px, 4px);
+
+    for k in root.keys: Keycap {
+        key: k;
+        x: round((root.origin-x + k.x * root.unit + root.gap / 2) / 1px) * 1px;
+        y: round((root.origin-y + k.y * root.unit + root.gap / 2) / 1px) * 1px;
+        width: max(round((k.w * root.unit - root.gap) / 1px) * 1px, 4px);
+        height: max(round((k.h * root.unit - root.gap) / 1px) * 1px, 4px);
+        clicked(id) => { root.key-clicked(id); }
+    }
+}

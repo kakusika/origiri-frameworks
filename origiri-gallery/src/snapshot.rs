@@ -23,9 +23,15 @@ const TABS: &[(i32, &str)] = &[
     (4, "viewport"),
     (5, "mobile"),
     (6, "settings"),
+    (7, "keyboard"),
 ];
 
-const NARROW_TABS: &[(i32, &str)] = &[(0, "widgets"), (1, "regions"), (5, "mobile")];
+const NARROW_TABS: &[(i32, &str)] = &[
+    (0, "widgets"),
+    (1, "regions"),
+    (5, "mobile"),
+    (7, "keyboard"),
+];
 
 thread_local! {
     static THREAD_WINDOW: RefCell<Option<Rc<MinimalSoftwareWindow>>> = const { RefCell::new(None) };

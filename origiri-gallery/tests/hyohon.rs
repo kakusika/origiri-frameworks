@@ -466,3 +466,35 @@ fn mobile_specimens() {
         .run()
         .assert_clean();
 }
+
+/// The origiri-keyboard suite: `KeyboardView` specimens under origiri's dark
+/// and light themes across desktop scale factors.
+#[test]
+fn keyboard_specimens() {
+    let workspace_root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..");
+    let library_paths = origiri_build::library_paths();
+    let widgets = origiri_hyohon_lint::exported_components(
+        &workspace_root.join("views/keyboard/ui/keyboard_view.slint"),
+        &library_paths,
+    )
+    .expect("keyboard_view.slint exports");
+
+    Hyohon::new(workspace_root)
+        .library_paths(library_paths)
+        .specimens("views/keyboard/specimens")
+        .conditions(
+            Matrix::new()
+                .axis(OrigiriTheme::light_and_dark())
+                .axis(Scale::of([1.0, 1.25, 1.5, 2.0])),
+        )
+        .probes(Interaction::all())
+        .observe_all(observe::Standard::default())
+        .observe(observe::Coverage::new(widgets))
+        .golden(
+            "origiri-gallery/tests/specimens-keyboard",
+            env!("CARGO_TARGET_TMPDIR"),
+        )
+        .baseline("origiri-gallery/tests/hyohon-keyboard.baseline")
+        .run()
+        .assert_clean();
+}

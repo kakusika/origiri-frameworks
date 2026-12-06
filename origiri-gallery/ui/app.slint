@@ -14,12 +14,15 @@ import { FoundationPage } from "pages/foundation.slint";
 import { ViewportPage } from "pages/viewport.slint";
 import { MobilePage } from "pages/mobile.slint";
 import { SettingsPage } from "pages/settings.slint";
+import { KeyboardPage } from "pages/keyboard.slint";
+import { KeyboardKey } from "@origiri-keyboard/keyboard_view.slint";
 
 export {
     Tokens,
     PaneCell,
     PaneOutlineRow,
     EditableListEntry,
+    KeyboardKey,
 }
 
 export {
@@ -43,6 +46,7 @@ export component AppWindow inherits Window {
         { id: "viewport", title: "Viewport", icon: @image-url(""), has-icon: false, badge: "" },
         { id: "mobile", title: "Mobile", icon: @image-url(""), has-icon: false, badge: "" },
         { id: "settings", title: "Settings", icon: @image-url(""), has-icon: false, badge: "" },
+        { id: "keyboard", title: "Keyboard", icon: @image-url(""), has-icon: false, badge: "" },
     ];
 
     // OrigiriPage property forwardings
@@ -110,6 +114,20 @@ export component AppWindow inherits Window {
     callback set-ui-scale(float);
     callback set-anim-speed(string);
     callback reset-settings-defaults();
+
+    // KeyboardPage property forwardings
+    in-out property <[KeyboardKey]> keyboard-keys: [];
+    in-out property <float> keyboard-width-u: 14.5;
+    in-out property <float> keyboard-height-u: 4.75;
+    in-out property <string> keyboard-active-preset: "corne_6col";
+    in-out property <string> keyboard-active-preset-name: "Corne (6-col, 42 keys)";
+    in-out property <int> keyboard-key-count: 0;
+    in-out property <string> keyboard-selected-info: "Click any keycap to select it.";
+    in-out property <bool> keyboard-sample-states: true;
+
+    callback keyboard-select-preset(string);
+    callback keyboard-key-clicked(string);
+    callback keyboard-toggle-sample-states(bool);
 
     property <bool> compact-header: root.width < 980px;
     out property <bool> bg-has-focus: root-focus.has-focus;
@@ -297,6 +315,21 @@ export component AppWindow inherits Window {
             set-ui-scale(u) => { root.set-ui-scale(u); }
             set-anim-speed(a) => { root.set-anim-speed(a); }
             reset-defaults => { root.reset-settings-defaults(); }
+        }
+        if root.current-tab == 7: KeyboardPage {
+            horizontal-stretch: 1;
+            vertical-stretch: 1;
+            keys: root.keyboard-keys;
+            width-u: root.keyboard-width-u;
+            height-u: root.keyboard-height-u;
+            active-preset: root.keyboard-active-preset;
+            active-preset-name: root.keyboard-active-preset-name;
+            key-count: root.keyboard-key-count;
+            selected-key-info: root.keyboard-selected-info;
+            sample-states-enabled <=> root.keyboard-sample-states;
+            select-preset(id) => { root.keyboard-select-preset(id); }
+            key-clicked(id) => { root.keyboard-key-clicked(id); }
+            toggle-sample-states(enabled) => { root.keyboard-toggle-sample-states(enabled); }
         }
     }
 }

@@ -1,0 +1,86 @@
+// Specimens for KeyboardView (run by origiri-hyohon).
+//
+// Every `export component ... inherits Window` here is one specimen; its root
+// `in property`s are its args. Variants are plain inheritance.
+
+import { Tokens } from "@origiri/tokens.slint";
+import { KeyboardView, KeyboardKey } from "@origiri-keyboard/keyboard_view.slint";
+
+export { Tokens }
+
+export component KeyboardViewSpecimen inherits Window {
+    in property <[KeyboardKey]> keys: [
+        // Left half (Corne-style column stagger)
+        { id: "k0", label: "Tab", sub-label: "", x: 0.0, y: 0.375, w: 1.0, h: 1.0, muted: true },
+        { id: "k1", label: "Q", sub-label: "", x: 1.0, y: 0.25, w: 1.0, h: 1.0 },
+        { id: "k2", label: "W", sub-label: "", x: 2.0, y: 0.0, w: 1.0, h: 1.0 },
+        { id: "k3", label: "E", sub-label: "", x: 3.0, y: 0.125, w: 1.0, h: 1.0 },
+        { id: "k4", label: "Ctrl", sub-label: "Esc", x: 0.0, y: 1.375, w: 1.0, h: 1.0, highlighted: true },
+        { id: "k5", label: "A", sub-label: "", x: 1.0, y: 1.25, w: 1.0, h: 1.0 },
+        { id: "k6", label: "S", sub-label: "", x: 2.0, y: 1.0, w: 1.0, h: 1.0, selected: true },
+        { id: "k7", label: "D", sub-label: "", x: 3.0, y: 1.125, w: 1.0, h: 1.0 },
+        // Left thumbs
+        { id: "k8", label: "Gui", sub-label: "", x: 2.0, y: 2.375, w: 1.0, h: 1.0, muted: true },
+        { id: "k9", label: "Spc", sub-label: "Nav", x: 3.0, y: 2.5, w: 1.5, h: 1.0, highlighted: true },
+        // Right half (mirrored column stagger)
+        { id: "k10", label: "I", sub-label: "", x: 6.5, y: 0.125, w: 1.0, h: 1.0 },
+        { id: "k11", label: "O", sub-label: "", x: 7.5, y: 0.0, w: 1.0, h: 1.0 },
+        { id: "k12", label: "P", sub-label: "", x: 8.5, y: 0.25, w: 1.0, h: 1.0 },
+        { id: "k13", label: "Bsp", sub-label: "", x: 9.5, y: 0.375, w: 1.0, h: 1.0, muted: true },
+        { id: "k14", label: "J", sub-label: "", x: 6.5, y: 1.125, w: 1.0, h: 1.0 },
+        { id: "k15", label: "K", sub-label: "", x: 7.5, y: 1.0, w: 1.0, h: 1.0 },
+        { id: "k16", label: "L", sub-label: "", x: 8.5, y: 1.25, w: 1.0, h: 1.0 },
+        { id: "k17", label: ";", sub-label: "", x: 9.5, y: 1.375, w: 1.0, h: 1.0 },
+        // Right thumbs
+        { id: "k18", label: "Ret", sub-label: "Sym", x: 6.0, y: 2.5, w: 1.5, h: 1.0, highlighted: true },
+        { id: "k19", label: "Alt", sub-label: "", x: 7.5, y: 2.375, w: 1.0, h: 1.0, muted: true },
+    ];
+
+    property <float> board-width-u: 10.5;
+    property <float> board-height-u: 3.5;
+    property <length> board-height: 220px;
+
+    preferred-width: 600px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        KeyboardView {
+            height: root.board-height;
+            keys: root.keys;
+            width-u: root.board-width-u;
+            height-u: root.board-height-u;
+        }
+    }
+}
+
+export component KeyboardViewCompact inherits Window {
+    in property <[KeyboardKey]> keys: [
+        { id: "c0", label: "Tab", sub-label: "", x: 0.0, y: 0.0, w: 1.5, h: 1.0, muted: true },
+        { id: "c1", label: "Q", sub-label: "", x: 1.5, y: 0.0, w: 1.0, h: 1.0 },
+        { id: "c2", label: "W", sub-label: "", x: 2.5, y: 0.0, w: 1.0, h: 1.0, selected: true },
+        { id: "c3", label: "E", sub-label: "", x: 3.5, y: 0.0, w: 1.0, h: 1.0 },
+        { id: "c4", label: "Bsp", sub-label: "", x: 4.5, y: 0.0, w: 2.0, h: 1.0 },
+        { id: "c5", label: "Ctrl", sub-label: "Esc", x: 0.0, y: 1.0, w: 1.75, h: 1.0, highlighted: true },
+        { id: "c6", label: "A", sub-label: "", x: 1.75, y: 1.0, w: 1.0, h: 1.0 },
+        { id: "c7", label: "S", sub-label: "", x: 2.75, y: 1.0, w: 1.0, h: 1.0 },
+        { id: "c8", label: "Ret", sub-label: "Fn", x: 3.75, y: 1.0, w: 2.75, h: 1.0, highlighted: true },
+    ];
+
+    preferred-width: 380px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        KeyboardView {
+            height: 140px;
+            keys: root.keys;
+            width-u: 6.5;
+            height-u: 2.0;
+        }
+    }
+}
