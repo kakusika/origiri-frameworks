@@ -7,6 +7,10 @@ use std::f32::consts::{PI, TAU};
 /// the square overlay window (`window_size = outer_radius * 2 + margin * 2`).
 pub const RADIAL_WINDOW_MARGIN: f32 = 10.0;
 
+/// Default sector label-width threshold (in logical pixels) below which
+/// icon-bearing sectors automatically collapse to compact icon-only mode.
+pub const DEFAULT_COMPACT_LABEL_THRESHOLD: f32 = 64.0;
+
 /// Geometry of a circular radial menu in logical pixels.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct RadialGeometry {
@@ -101,6 +105,12 @@ impl RadialGeometry {
         }
         let chord = 2.0 * self.item_ring_radius * (PI / (count as f32)).sin();
         (chord - self.sector_gap - 8.0).clamp(44.0, max_width)
+    }
+
+    /// Returns `true` when sectors are narrower than `threshold` logical pixels
+    /// and should collapse to compact icon-only presentation.
+    pub fn is_compact(&self, count: usize, threshold: f32) -> bool {
+        self.item_label_width(count) < threshold
     }
 
     /// Generates an SVG path string for the annular sector wedge of `index` out of `count`.
@@ -250,5 +260,18 @@ mod tests {
             p_zero.starts_with(&expected_prefix),
             "expected zero-gap path to start with '{expected_prefix}', got '{p_zero}'"
         );
+    }
+
+    #[test]
+    fn is_compact_triggers_for_narrow_rings_and_dense_wheels() {
+        let wide = RadialGeometry::default();
+        assert!(!wide.is_compact(4, DEFAULT_COMPACT_LABEL_THRESHOLD));
+
+        // Dense wheel with many sectors collapses below threshold.
+        assert!(wide.is_compact(10, DEFAULT_COMPACT_LABEL_THRESHOLD));
+
+        // Compact wheel with narrow ring collapses even with fewer sectors.
+        let narrow = RadialGeometry::from_radii(32.0, 36.0, 96.0, 4.0);
+        assert!(narrow.is_compact(6, DEFAULT_COMPACT_LABEL_THRESHOLD));
     }
 }

@@ -3586,6 +3586,7 @@ dependencies = [
  "origiri-icons",
  "origiri-keyboard",
  "origiri-mobile",
+ "origiri-overlay",
  "origiri-panes",
  "origiri-theme",
  "origiri-viewport",

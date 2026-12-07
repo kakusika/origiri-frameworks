@@ -10,4 +10,4 @@
 
 pub mod radial;
 
-pub use radial::{RADIAL_WINDOW_MARGIN, RadialGeometry};
+pub use radial::{DEFAULT_COMPACT_LABEL_THRESHOLD, RADIAL_WINDOW_MARGIN, RadialGeometry};

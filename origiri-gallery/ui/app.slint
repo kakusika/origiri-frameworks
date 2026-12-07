@@ -16,6 +16,8 @@ import { MobilePage } from "pages/mobile.slint";
 import { SettingsPage } from "pages/settings.slint";
 import { KeyboardPage } from "pages/keyboard.slint";
 import { KeyboardKey } from "@origiri-keyboard/keyboard_view.slint";
+import { OverlayPage, OverlayDemoIcons } from "pages/overlay.slint";
+import { RadialItemData } from "@origiri-overlay/radial_menu.slint";
 
 export {
     Tokens,
@@ -23,6 +25,8 @@ export {
     PaneOutlineRow,
     EditableListEntry,
     KeyboardKey,
+    RadialItemData,
+    OverlayDemoIcons,
 }
 
 export {
@@ -47,6 +51,7 @@ export component AppWindow inherits Window {
         { id: "mobile", title: "Mobile", icon: @image-url(""), has-icon: false, badge: "" },
         { id: "settings", title: "Settings", icon: @image-url(""), has-icon: false, badge: "" },
         { id: "keyboard", title: "Keyboard", icon: @image-url(""), has-icon: false, badge: "" },
+        { id: "overlay", title: "Overlay", icon: @image-url(""), has-icon: false, badge: "" },
     ];
 
     // OrigiriPage property forwardings
@@ -128,6 +133,36 @@ export component AppWindow inherits Window {
     callback keyboard-select-preset(string);
     callback keyboard-key-clicked(string);
     callback keyboard-toggle-sample-states(bool);
+
+    // OverlayPage property forwardings
+    in-out property <[RadialItemData]> overlay-items: [];
+    in-out property <string> overlay-hovered-label: "";
+    in-out property <string> overlay-hovered-subtitle: "";
+    in-out property <bool> overlay-has-selection: false;
+    in-out property <length> overlay-center-radius: 44px;
+    in-out property <length> overlay-outer-radius: 170px;
+    in-out property <length> overlay-canvas-size: 360px;
+    in-out property <int> overlay-sector-count: 4;
+    in-out property <bool> overlay-show-icons: true;
+    in-out property <bool> overlay-icon-only: false;
+    in-out property <bool> overlay-is-compact: false;
+    in-out property <float> overlay-center-radius-val: 44;
+    in-out property <float> overlay-inner-radius-val: 48;
+    in-out property <float> overlay-outer-radius-val: 170;
+    in-out property <float> overlay-sector-gap-val: 4;
+    in-out property <float> overlay-compact-threshold-val: 64;
+    in-out property <string> overlay-status-text: "Hover sectors to preview; click to confirm.";
+
+    callback overlay-set-sector-count(int);
+    callback overlay-set-show-icons(bool);
+    callback overlay-set-icon-only(bool);
+    callback overlay-set-center-radius(float);
+    callback overlay-set-inner-radius(float);
+    callback overlay-set-outer-radius(float);
+    callback overlay-set-sector-gap(float);
+    callback overlay-set-compact-threshold(float);
+    callback overlay-pointer-moved(length, length);
+    callback overlay-pointer-clicked(length, length);
 
     property <bool> compact-header: root.width < 980px;
     out property <bool> bg-has-focus: root-focus.has-focus;
@@ -330,6 +365,37 @@ export component AppWindow inherits Window {
             select-preset(id) => { root.keyboard-select-preset(id); }
             key-clicked(id) => { root.keyboard-key-clicked(id); }
             toggle-sample-states(enabled) => { root.keyboard-toggle-sample-states(enabled); }
+        }
+        if root.current-tab == 8: OverlayPage {
+            horizontal-stretch: 1;
+            vertical-stretch: 1;
+            items: root.overlay-items;
+            hovered-label: root.overlay-hovered-label;
+            hovered-subtitle: root.overlay-hovered-subtitle;
+            has-selection: root.overlay-has-selection;
+            center-radius: root.overlay-center-radius;
+            outer-radius: root.overlay-outer-radius;
+            canvas-size: root.overlay-canvas-size;
+            sector-count: root.overlay-sector-count;
+            show-icons: root.overlay-show-icons;
+            icon-only: root.overlay-icon-only;
+            is-compact: root.overlay-is-compact;
+            center-radius-val: root.overlay-center-radius-val;
+            inner-radius-val: root.overlay-inner-radius-val;
+            outer-radius-val: root.overlay-outer-radius-val;
+            sector-gap-val: root.overlay-sector-gap-val;
+            compact-threshold-val: root.overlay-compact-threshold-val;
+            status-text: root.overlay-status-text;
+            set-sector-count(c) => { root.overlay-set-sector-count(c); }
+            set-show-icons(v) => { root.overlay-set-show-icons(v); }
+            set-icon-only(v) => { root.overlay-set-icon-only(v); }
+            set-center-radius(v) => { root.overlay-set-center-radius(v); }
+            set-inner-radius(v) => { root.overlay-set-inner-radius(v); }
+            set-outer-radius(v) => { root.overlay-set-outer-radius(v); }
+            set-sector-gap(v) => { root.overlay-set-sector-gap(v); }
+            set-compact-threshold(v) => { root.overlay-set-compact-threshold(v); }
+            pointer-moved(dx, dy) => { root.overlay-pointer-moved(dx, dy); }
+            pointer-clicked(dx, dy) => { root.overlay-pointer-clicked(dx, dy); }
         }
     }
 }

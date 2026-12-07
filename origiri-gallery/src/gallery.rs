@@ -11,7 +11,8 @@ use serde_json::json;
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 
 use crate::{
-    AppWindow, EditableListEntry, KeyboardKey, PaneCell, PaneOutlineRow, theme, viewport_demo,
+    AppWindow, EditableListEntry, KeyboardKey, OverlayDemoIcons, PaneCell, PaneOutlineRow,
+    RadialItemData, theme, viewport_demo,
 };
 
 /// Holds long-lived resources (such as repeating timers) required by the
@@ -29,6 +30,7 @@ pub fn setup_app(app: &AppWindow) -> GalleryContext {
     let redraw_timer = setup_viewport_demo(app);
     setup_settings(app);
     setup_keyboard(app);
+    setup_overlay(app);
 
     GalleryContext {
         _redraw_timer: redraw_timer,
@@ -948,6 +950,277 @@ fn setup_keyboard(app: &AppWindow) {
             st.sample_states = enabled;
             if let Some(app) = app_weak.upgrade() {
                 sync_keyboard_view(&st, &app);
+            }
+        });
+    }
+}
+
+struct OverlayDemoState {
+    sector_count: usize,
+    show_icons: bool,
+    icon_only: bool,
+    center_radius: f32,
+    inner_radius: f32,
+    outer_radius: f32,
+    sector_gap: f32,
+    compact_threshold: f32,
+    hovered_index: Option<usize>,
+    last_clicked: Option<String>,
+}
+
+const OVERLAY_DEMO_ITEMS: [(&str, &str); 10] = [
+    ("Home", "Local PC"),
+    ("Peers", "2 online"),
+    ("Shortcuts", "Key chords"),
+    ("Remap", "Active"),
+    ("Display", "Monitor 1"),
+    ("Copy", "Ctrl+C"),
+    ("Pin HUD", "Floating"),
+    ("Settings", "Config"),
+    ("Timer", "Focus"),
+    ("Metrics", "Live RTT"),
+];
+
+impl OverlayDemoState {
+    fn geometry(&self) -> origiri_overlay::RadialGeometry {
+        origiri_overlay::RadialGeometry::from_radii(
+            self.center_radius,
+            self.inner_radius,
+            self.outer_radius,
+            self.sector_gap,
+        )
+    }
+}
+
+fn sync_overlay_view(state: &OverlayDemoState, app: &AppWindow) {
+    let geom = state.geometry();
+    let count = state.sector_count.clamp(1, OVERLAY_DEMO_ITEMS.len());
+    let label_width = geom.item_label_width(count);
+    let icon_palette = app.global::<OverlayDemoIcons>().get_palette();
+
+    let items: Vec<RadialItemData> = (0..count)
+        .map(|i| {
+            let (label, subtitle) = OVERLAY_DEMO_ITEMS[i];
+            let (cx, cy) = geom.item_center(i, count);
+            let icon = icon_palette.row_data(i).unwrap_or_default();
+            RadialItemData {
+                label: SharedString::from(label),
+                subtitle: SharedString::from(subtitle),
+                icon,
+                has_icon: state.show_icons,
+                cx,
+                cy,
+                label_width,
+                wedge_path: SharedString::from(geom.sector_wedge_svg(i, count)),
+                selected: state.hovered_index == Some(i),
+            }
+        })
+        .collect();
+
+    let (hovered_label, hovered_subtitle) = state
+        .hovered_index
+        .and_then(|i| OVERLAY_DEMO_ITEMS.get(i).copied())
+        .unwrap_or(("", ""));
+
+    let is_compact = state.show_icons && geom.is_compact(count, state.compact_threshold);
+
+    app.set_overlay_items(ModelRc::from(Rc::new(VecModel::from(items))));
+    app.set_overlay_hovered_label(SharedString::from(hovered_label));
+    app.set_overlay_hovered_subtitle(SharedString::from(hovered_subtitle));
+    app.set_overlay_has_selection(state.hovered_index.is_some());
+    app.set_overlay_center_radius(geom.center_radius);
+    app.set_overlay_outer_radius(geom.outer_wedge_radius);
+    app.set_overlay_canvas_size(geom.window_size);
+    app.set_overlay_sector_count(count as i32);
+    app.set_overlay_show_icons(state.show_icons);
+    app.set_overlay_icon_only(state.icon_only);
+    app.set_overlay_is_compact(is_compact);
+    app.set_overlay_center_radius_val(state.center_radius);
+    app.set_overlay_inner_radius_val(state.inner_radius);
+    app.set_overlay_outer_radius_val(state.outer_radius);
+    app.set_overlay_sector_gap_val(state.sector_gap);
+    app.set_overlay_compact_threshold_val(state.compact_threshold);
+
+    let status = match (&state.last_clicked, state.hovered_index) {
+        (Some(clicked), Some(idx)) => format!(
+            "Last clicked: {clicked} | Hovering: {} | label_width: {label_width:.0}px",
+            OVERLAY_DEMO_ITEMS[idx].0
+        ),
+        (Some(clicked), None) => format!(
+            "Last clicked: {clicked} | Center dead-zone | label_width: {label_width:.0}px"
+        ),
+        (None, Some(idx)) => format!(
+            "Hovering: {} ({}) | label_width: {label_width:.0}px",
+            OVERLAY_DEMO_ITEMS[idx].0, OVERLAY_DEMO_ITEMS[idx].1
+        ),
+        (None, None) => format!(
+            "Hover sectors to preview; click to confirm. (label_width: {label_width:.0}px)"
+        ),
+    };
+    app.set_overlay_status_text(SharedString::from(status));
+}
+
+fn setup_overlay(app: &AppWindow) {
+    let state = Rc::new(RefCell::new(OverlayDemoState {
+        sector_count: 6,
+        show_icons: true,
+        icon_only: false,
+        center_radius: 44.0,
+        inner_radius: 48.0,
+        outer_radius: 170.0,
+        sector_gap: 4.0,
+        compact_threshold: origiri_overlay::DEFAULT_COMPACT_LABEL_THRESHOLD,
+        hovered_index: Some(0),
+        last_clicked: None,
+    }));
+
+    sync_overlay_view(&state.borrow(), app);
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_set_sector_count(move |count| {
+            let mut st = state.borrow_mut();
+            st.sector_count = (count.max(1) as usize).min(OVERLAY_DEMO_ITEMS.len());
+            if st.hovered_index.is_some_and(|i| i >= st.sector_count) {
+                st.hovered_index = None;
+            }
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_set_show_icons(move |show| {
+            let mut st = state.borrow_mut();
+            st.show_icons = show;
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_set_icon_only(move |only| {
+            let mut st = state.borrow_mut();
+            st.icon_only = only;
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_set_center_radius(move |val| {
+            let mut st = state.borrow_mut();
+            st.center_radius = val.round().clamp(16.0, 120.0);
+            if st.inner_radius < st.center_radius {
+                st.inner_radius = st.center_radius.max(20.0);
+            }
+            if st.outer_radius < st.inner_radius + 32.0 {
+                st.outer_radius = (st.inner_radius + 32.0).min(240.0);
+            }
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_set_inner_radius(move |val| {
+            let mut st = state.borrow_mut();
+            st.inner_radius = val.round().clamp(20.0, 160.0);
+            if st.center_radius > st.inner_radius {
+                st.center_radius = st.inner_radius;
+            }
+            if st.outer_radius < st.inner_radius + 32.0 {
+                st.outer_radius = (st.inner_radius + 32.0).min(240.0);
+            }
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_set_outer_radius(move |val| {
+            let mut st = state.borrow_mut();
+            st.outer_radius = val.round().clamp(80.0, 240.0);
+            if st.outer_radius < st.inner_radius + 32.0 {
+                st.inner_radius = (st.outer_radius - 32.0).max(20.0);
+                if st.center_radius > st.inner_radius {
+                    st.center_radius = st.inner_radius;
+                }
+            }
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_set_sector_gap(move |val| {
+            let mut st = state.borrow_mut();
+            st.sector_gap = val.round().clamp(0.0, 24.0);
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_set_compact_threshold(move |val| {
+            let mut st = state.borrow_mut();
+            st.compact_threshold = val.round().clamp(32.0, 120.0);
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_pointer_moved(move |dx, dy| {
+            let mut st = state.borrow_mut();
+            let hit = st.geometry().sector_at(dx, dy, st.sector_count);
+            if st.hovered_index != hit {
+                st.hovered_index = hit;
+                if let Some(app) = app_weak.upgrade() {
+                    sync_overlay_view(&st, &app);
+                }
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_pointer_clicked(move |dx, dy| {
+            let mut st = state.borrow_mut();
+            let hit = st.geometry().sector_at(dx, dy, st.sector_count);
+            st.hovered_index = hit;
+            st.last_clicked = Some(match hit {
+                Some(idx) => OVERLAY_DEMO_ITEMS[idx].0.to_string(),
+                None => "Center (Cancel)".to_string(),
+            });
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
             }
         });
     }

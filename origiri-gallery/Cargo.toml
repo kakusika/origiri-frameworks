@@ -12,6 +12,7 @@ origiri          = { workspace = true }
 origiri-icons    = { workspace = true }
 origiri-keyboard = { workspace = true }
 origiri-mobile   = { workspace = true }
+origiri-overlay  = { workspace = true }
 origiri-panes    = { workspace = true }
 origiri-theme    = { workspace = true, features = ["os"] }
 origiri-viewport = { workspace = true }

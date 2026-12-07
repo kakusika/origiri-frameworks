@@ -1,8 +1,11 @@
 import { Tokens } from "@origiri/tokens.slint";
+import { Icon } from "@origiri-icons/icons.slint";
 
 export struct RadialItemData {
     label: string,
     subtitle: string,
+    icon: image,
+    has-icon: bool,
     cx: length,
     cy: length,
     label-width: length,
@@ -14,10 +17,15 @@ export component RadialMenu inherits Rectangle {
     in property <[RadialItemData]> items: [];
     in property <string> center-title: "";
     in property <string> center-hint: "";
+    in property <string> hovered-label: "";
+    in property <string> hovered-subtitle: "";
     in property <bool> has-selection: false;
     in property <length> center-radius: 44px;
     in property <length> outer-radius: 170px;
     in property <length> canvas-size: 360px;
+    in property <length> icon-size: 18px;
+    in property <bool> icon-only: false;
+    in property <length> compact-label-threshold: 64px;
 
     callback pointer-moved(length, length);
     callback pointer-clicked(length, length);
@@ -25,6 +33,9 @@ export component RadialMenu inherits Rectangle {
     private property <length> half-canvas: root.canvas-size / 2;
     private property <length> halo-radius: root.outer-radius + 4px;
     private property <float> viewbox-extent: root.canvas-size / 1px;
+    private property <bool> show-hovered-in-center: root.has-selection && root.hovered-label != "";
+    private property <string> effective-center-title: root.show-hovered-in-center ? root.hovered-label : root.center-title;
+    private property <string> effective-center-hint: root.show-hovered-in-center ? root.hovered-subtitle : root.center-hint;
 
     width: root.canvas-size;
     height: root.canvas-size;
@@ -57,17 +68,42 @@ export component RadialMenu inherits Rectangle {
         stroke-width: item.selected ? 2px : Tokens.border-width;
     }
 
-    // Labels positioned at each sector's center.
+    // Sector content positioned at each sector's center.
+    // Collapses to icon-only automatically when an item has an icon and
+    // either `icon-only` is set or `label-width < compact-label-threshold`.
     for item in root.items: Rectangle {
+        private property <bool> render-icon-only: item.has-icon && (root.icon-only || item.label-width < root.compact-label-threshold);
+        private property <length> box-height: render-icon-only ? root.icon-size + 4px : (item.has-icon ? 52px : 40px);
+
         x: item.cx - item.label-width / 2;
-        y: item.cy - 20px;
+        y: item.cy - self.box-height / 2;
         width: item.label-width;
-        height: 40px;
+        height: self.box-height;
         background: transparent;
 
-        VerticalLayout {
+        if render-icon-only: Icon {
+            source: item.icon;
+            width: root.icon-size;
+            height: root.icon-size;
+            color: item.selected ? Tokens.accent : Tokens.text-primary;
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+        }
+
+        if !render-icon-only: VerticalLayout {
             alignment: center;
-            spacing: 1px;
+            spacing: 2px;
+
+            if item.has-icon: HorizontalLayout {
+                alignment: center;
+
+                Icon {
+                    source: item.icon;
+                    width: root.icon-size;
+                    height: root.icon-size;
+                    color: item.selected ? Tokens.accent : Tokens.text-secondary-on-surface;
+                }
+            }
 
             Text {
                 text: item.label;
@@ -78,7 +114,7 @@ export component RadialMenu inherits Rectangle {
                 overflow: elide;
             }
 
-            if item.subtitle != "": Text {
+            if item.subtitle != "" && !item.has-icon: Text {
                 text: item.subtitle;
                 color: Tokens.text-secondary-on-surface;
                 font-size: 11px;
@@ -105,16 +141,16 @@ export component RadialMenu inherits Rectangle {
             spacing: 2px;
 
             Text {
-                text: root.center-title;
-                color: Tokens.text-primary;
+                text: root.effective-center-title;
+                color: root.show-hovered-in-center ? Tokens.accent : Tokens.text-primary;
                 font-size: Tokens.font-size-small;
                 font-weight: 700;
                 horizontal-alignment: center;
                 overflow: elide;
             }
 
-            if root.center-hint != "": Text {
-                text: root.center-hint;
+            if root.effective-center-hint != "": Text {
+                text: root.effective-center-hint;
                 color: Tokens.text-secondary;
                 font-size: 10px;
                 horizontal-alignment: center;

@@ -1,0 +1,315 @@
+import { Tokens } from "@origiri/tokens.slint";
+import { TablerIcons } from "@origiri-icons/icons.slint";
+import {
+    AppButton,
+    Badge,
+    Card,
+    Divider,
+    NumberInput,
+    PropertyRow,
+    SectionLabel,
+    StatusBar,
+    ToggleSwitch,
+} from "@origiri/widgets.slint";
+import { RadialMenu, RadialItemData } from "@origiri-overlay/radial_menu.slint";
+
+// Small curated icon palette exposed to gallery Rust code without exporting all TablerIcons.
+export global OverlayDemoIcons {
+    out property <[image]> palette: [
+        TablerIcons.home,
+        TablerIcons.users,
+        TablerIcons.keyboard,
+        TablerIcons.toggle-left,
+        TablerIcons.device-desktop,
+        TablerIcons.copy,
+        TablerIcons.pin,
+        TablerIcons.adjustments,
+        TablerIcons.alarm,
+        TablerIcons.activity,
+    ];
+}
+
+// Interactive showcase of origiri-overlay's RadialGeometry and RadialMenu.
+export component OverlayPage inherits Rectangle {
+    in property <[RadialItemData]> items: [];
+    in property <string> center-title: "OVERLAY";
+    in property <string> center-hint: "Hover or click";
+    in property <string> hovered-label: "";
+    in property <string> hovered-subtitle: "";
+    in property <bool> has-selection: false;
+    in property <length> center-radius: 44px;
+    in property <length> outer-radius: 170px;
+    in property <length> canvas-size: 360px;
+
+    in property <int> sector-count: 4;
+    in property <bool> show-icons: true;
+    in property <bool> icon-only: false;
+    in property <bool> is-compact: false;
+    in property <float> center-radius-val: 44;
+    in property <float> inner-radius-val: 48;
+    in property <float> outer-radius-val: 170;
+    in property <float> sector-gap-val: 4;
+    in property <float> compact-threshold-val: 64;
+    in property <string> status-text: "Hover sectors to preview; click to confirm.";
+
+    callback set-sector-count(int);
+    callback set-show-icons(bool);
+    callback set-icon-only(bool);
+    callback set-center-radius(float);
+    callback set-inner-radius(float);
+    callback set-outer-radius(float);
+    callback set-sector-gap(float);
+    callback set-compact-threshold(float);
+    callback pointer-moved(length, length);
+    callback pointer-clicked(length, length);
+
+    VerticalLayout {
+        x: 0px;
+        y: 0px;
+        width: 100%;
+        height: 100%;
+
+        flick := Flickable {
+            width: 100%;
+            vertical-stretch: 1;
+            content-width: self.width;
+            content-height: content.preferred-height + Tokens.spacing-large;
+
+            content := VerticalLayout {
+                x: 0px;
+                y: 0px;
+                width: flick.width;
+                padding: Tokens.spacing-large;
+                spacing: Tokens.spacing-medium;
+
+                // Header Card
+                Card {
+                    HorizontalLayout {
+                        spacing: Tokens.spacing-medium;
+
+                        VerticalLayout {
+                            horizontal-stretch: 1;
+                            spacing: Tokens.spacing-small;
+
+                            Text {
+                                text: "Overlay View (origiri-overlay)";
+                                font-weight: 700;
+                                font-size: Tokens.font-size-large;
+                                color: Tokens.text-primary;
+                                overflow: elide;
+                            }
+
+                            SectionLabel {
+                                secondary: true;
+                                text: "Radial menu with configurable radii, sector gap, icon support, and automatic compact icon-only fallback.";
+                            }
+                        }
+
+                        HorizontalLayout {
+                            horizontal-stretch: 0;
+                            spacing: Tokens.spacing-small;
+
+                            VerticalLayout {
+                                alignment: center;
+                                Badge {
+                                    text: root.sector-count + " sectors";
+                                    variant: "accent";
+                                }
+                            }
+
+                            VerticalLayout {
+                                alignment: center;
+                                Badge {
+                                    text: (root.icon-only || root.is-compact) ? "Icon-Only" : "Icon + Label";
+                                    variant: (root.icon-only || root.is-compact) ? "success" : "neutral";
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Interactive Canvas + Controls side-by-side
+                HorizontalLayout {
+                    spacing: Tokens.spacing-medium;
+
+                    // Live RadialMenu Preview Card
+                    Card {
+                        horizontal-stretch: 1;
+
+                        VerticalLayout {
+                            spacing: Tokens.spacing-medium;
+                            alignment: center;
+
+                            HorizontalLayout {
+                                alignment: center;
+
+                                RadialMenu {
+                                    items: root.items;
+                                    center-title: root.center-title;
+                                    center-hint: root.center-hint;
+                                    hovered-label: root.hovered-label;
+                                    hovered-subtitle: root.hovered-subtitle;
+                                    has-selection: root.has-selection;
+                                    center-radius: root.center-radius;
+                                    outer-radius: root.outer-radius;
+                                    canvas-size: root.canvas-size;
+                                    icon-only: root.icon-only;
+                                    compact-label-threshold: root.compact-threshold-val * 1px;
+
+                                    pointer-moved(dx, dy) => { root.pointer-moved(dx, dy); }
+                                    pointer-clicked(dx, dy) => { root.pointer-clicked(dx, dy); }
+                                }
+                            }
+                        }
+                    }
+
+                    // Controls Card
+                    Card {
+                        width: 310px;
+                        horizontal-stretch: 0;
+
+                        SectionLabel {
+                            text: "Radial Geometry & Display";
+                        }
+
+                        PropertyRow {
+                            label: "Sectors";
+
+                            HorizontalLayout {
+                                spacing: Tokens.spacing-small;
+
+                                AppButton {
+                                    text: "4";
+                                    primary: root.sector-count == 4;
+                                    clicked => { root.set-sector-count(4); }
+                                }
+
+                                AppButton {
+                                    text: "6";
+                                    primary: root.sector-count == 6;
+                                    clicked => { root.set-sector-count(6); }
+                                }
+
+                                AppButton {
+                                    text: "8";
+                                    primary: root.sector-count == 8;
+                                    clicked => { root.set-sector-count(8); }
+                                }
+
+                                AppButton {
+                                    text: "10";
+                                    primary: root.sector-count == 10;
+                                    clicked => { root.set-sector-count(10); }
+                                }
+                            }
+                        }
+
+                        PropertyRow {
+                            label: "Show Icons";
+
+                            ToggleSwitch {
+                                checked: root.show-icons;
+                                toggled(v) => { root.set-show-icons(v); }
+                            }
+                        }
+
+                        PropertyRow {
+                            label: "Force Icon-Only";
+
+                            ToggleSwitch {
+                                checked: root.icon-only;
+                                toggled(v) => { root.set-icon-only(v); }
+                            }
+                        }
+
+                        Divider { }
+
+                        PropertyRow {
+                            label: "Center Radius";
+
+                            NumberInput {
+                                width: 130px;
+                                value: root.center-radius-val;
+                                minimum: 16;
+                                maximum: 120;
+                                step: 1;
+                                decimals: 0;
+                                suffix: "px";
+                                label: "Center Radius";
+                                value-changed(v) => { root.set-center-radius(v); }
+                            }
+                        }
+
+                        PropertyRow {
+                            label: "Inner Radius";
+
+                            NumberInput {
+                                width: 130px;
+                                value: root.inner-radius-val;
+                                minimum: 20;
+                                maximum: 160;
+                                step: 1;
+                                decimals: 0;
+                                suffix: "px";
+                                label: "Inner Radius";
+                                value-changed(v) => { root.set-inner-radius(v); }
+                            }
+                        }
+
+                        PropertyRow {
+                            label: "Outer Radius";
+
+                            NumberInput {
+                                width: 130px;
+                                value: root.outer-radius-val;
+                                minimum: 80;
+                                maximum: 240;
+                                step: 1;
+                                decimals: 0;
+                                suffix: "px";
+                                label: "Outer Radius";
+                                value-changed(v) => { root.set-outer-radius(v); }
+                            }
+                        }
+
+                        PropertyRow {
+                            label: "Sector Gap";
+
+                            NumberInput {
+                                width: 130px;
+                                value: root.sector-gap-val;
+                                minimum: 0;
+                                maximum: 24;
+                                step: 1;
+                                decimals: 0;
+                                suffix: "px";
+                                label: "Sector Gap";
+                                value-changed(v) => { root.set-sector-gap(v); }
+                            }
+                        }
+
+                        PropertyRow {
+                            label: "Compact Threshold";
+
+                            NumberInput {
+                                width: 130px;
+                                value: root.compact-threshold-val;
+                                minimum: 32;
+                                maximum: 120;
+                                step: 1;
+                                decimals: 0;
+                                suffix: "px";
+                                label: "Compact Threshold";
+                                value-changed(v) => { root.set-compact-threshold(v); }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        StatusBar {
+            status-text: root.status-text;
+        }
+    }
+}
