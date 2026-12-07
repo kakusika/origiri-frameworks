@@ -1,0 +1,73 @@
+// Specimens for RadialMenu (run by origiri-hyohon).
+//
+// Every `export component ... inherits Window` here is one specimen; its root
+// `in property`s are its args. Variants are plain inheritance.
+
+import { Tokens } from "@origiri/tokens.slint";
+import { RadialMenu, RadialItemData } from "@origiri-overlay/radial_menu.slint";
+
+export { Tokens }
+
+export component RadialMenuSpecimen inherits Window {
+    in property <[RadialItemData]> items: [
+        {
+            label: "North",
+            subtitle: "Top",
+            cx: 180px,
+            cy: 68px,
+            label-width: 92px,
+            wedge-path: "M 61.21 58.39 A 170.00 170.00 0 0 1 298.79 58.39 L 212.50 144.67 A 48.00 48.00 0 0 0 147.50 144.67 Z",
+            selected: true,
+        },
+        {
+            label: "East",
+            subtitle: "Right",
+            cx: 292px,
+            cy: 180px,
+            label-width: 92px,
+            wedge-path: "M 301.61 61.21 A 170.00 170.00 0 0 1 301.61 298.79 L 215.33 212.50 A 48.00 48.00 0 0 0 215.33 147.50 Z",
+            selected: false,
+        },
+        {
+            label: "South",
+            subtitle: "Bottom",
+            cx: 180px,
+            cy: 292px,
+            label-width: 92px,
+            wedge-path: "M 298.79 301.61 A 170.00 170.00 0 0 1 61.21 301.61 L 147.50 215.33 A 48.00 48.00 0 0 0 212.50 215.33 Z",
+            selected: false,
+        },
+        {
+            label: "West",
+            subtitle: "Left",
+            cx: 68px,
+            cy: 180px,
+            label-width: 92px,
+            wedge-path: "M 58.39 298.79 A 170.00 170.00 0 0 1 58.39 61.21 L 144.67 147.50 A 48.00 48.00 0 0 0 144.67 212.50 Z",
+            selected: false,
+        },
+    ];
+    in property <string> center-title: "MENU";
+    in property <string> center-hint: "Select";
+    in property <bool> has-selection: true;
+
+    preferred-width: 400px;
+    preferred-height: 400px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+
+            RadialMenu {
+                items: root.items;
+                center-title: root.center-title;
+                center-hint: root.center-hint;
+                has-selection: root.has-selection;
+            }
+        }
+    }
+}

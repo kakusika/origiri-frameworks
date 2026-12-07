@@ -123,9 +123,36 @@ pub fn keyboard_ui_dir() -> Option<PathBuf> {
     None
 }
 
+/// Returns the path to the `@origiri-overlay` Slint UI library directory,
+/// or `None` if the calling crate doesn't depend on `origiri-overlay` --
+/// unlike `ui_dir()`, this doesn't panic, since most consumers don't need
+/// the overlay view.
+pub fn overlay_ui_dir() -> Option<PathBuf> {
+    if let Ok(dir) = std::env::var("DEP_ORIGIRI_OVERLAY_UI_DIR") {
+        let path = PathBuf::from(dir);
+        if path.exists() {
+            return Some(path);
+        }
+    }
+    if let Ok(manifest) = std::env::var("CARGO_MANIFEST_DIR") {
+        let manifest_path = PathBuf::from(manifest);
+        for rel in &[
+            "../views/overlay/ui",
+            "../../views/overlay/ui",
+            "../../../origiri-frameworks/views/overlay/ui",
+        ] {
+            let candidate = manifest_path.join(rel);
+            if candidate.exists() {
+                return Some(candidate);
+            }
+        }
+    }
+    None
+}
+
 /// Returns a HashMap mapping `"origiri"` and `"origiri-icons"` to their UI
-/// directory paths, plus `"origiri-mobile"` and `"origiri-keyboard"` when
-/// those are also available.
+/// directory paths, plus `"origiri-mobile"`, `"origiri-keyboard"`, and
+/// `"origiri-overlay"` when those are also available.
 pub fn library_paths() -> HashMap<String, PathBuf> {
     let mut paths = HashMap::new();
     paths.insert("origiri".to_string(), ui_dir());
@@ -135,6 +162,9 @@ pub fn library_paths() -> HashMap<String, PathBuf> {
     }
     if let Some(keyboard_dir) = keyboard_ui_dir() {
         paths.insert("origiri-keyboard".to_string(), keyboard_dir);
+    }
+    if let Some(overlay_dir) = overlay_ui_dir() {
+        paths.insert("origiri-overlay".to_string(), overlay_dir);
     }
     paths
 }
@@ -155,5 +185,14 @@ mod tests {
 
         let paths = library_paths();
         assert_eq!(paths.get("origiri-keyboard"), Some(&dir));
+    }
+
+    #[test]
+    fn discovers_overlay_ui_dir_and_registers_library_path() {
+        let dir = overlay_ui_dir().expect("views/overlay/ui should be discoverable");
+        assert!(dir.join("radial_menu.slint").is_file());
+
+        let paths = library_paths();
+        assert_eq!(paths.get("origiri-overlay"), Some(&dir));
     }
 }

@@ -1,0 +1,9 @@
+[package]
+name                   = "origiri-overlay"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+# Exposes `ui/` to the consuming app's Slint build as
+# `DEP_ORIGIRI_OVERLAY_UI_DIR` (same mechanism `origiri-keyboard` uses).
+links = "origiri_overlay"
+build = "build.rs"
