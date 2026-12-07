@@ -11,6 +11,10 @@ pub const RADIAL_WINDOW_MARGIN: f32 = 10.0;
 /// icon-bearing sectors automatically collapse to compact icon-only mode.
 pub const DEFAULT_COMPACT_LABEL_THRESHOLD: f32 = 64.0;
 
+/// Default stroke/border thickness in logical pixels for the central hub circle
+/// and its pointer-tracking directional rim arc.
+pub const DEFAULT_HUB_RIM_WIDTH: f32 = 4.0;
+
 /// Geometry of a circular radial menu in logical pixels.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct RadialGeometry {
@@ -113,6 +117,21 @@ impl RadialGeometry {
         self.item_label_width(count) < threshold
     }
 
+    /// Generates an SVG arc path along the centerline of the center circle's
+    /// inner border (`center_radius - DEFAULT_HUB_RIM_WIDTH / 2`) centered on
+    /// the pointer's exact direction `(dx, dy)` with angular span `360° / count`.
+    ///
+    /// Returns an empty string when `count == 0` or the pointer is inside the
+    /// center dead-zone (`dx^2 + dy^2 <= center_radius^2`).
+    pub fn indicator_arc_svg(&self, dx: f32, dy: f32, count: usize) -> String {
+        if count == 0 || dx * dx + dy * dy <= self.center_radius * self.center_radius {
+            return String::new();
+        }
+        let half = self.half();
+        let arc_radius = (self.center_radius - DEFAULT_HUB_RIM_WIDTH * 0.5).max(1.0);
+        hub_indicator_arc_svg(half, half, arc_radius, dx, dy, count)
+    }
+
     /// Generates an SVG path string for the annular sector wedge of `index` out of `count`.
     pub fn sector_wedge_svg(&self, index: usize, count: usize) -> String {
         if count == 0 {
@@ -165,6 +184,42 @@ impl RadialGeometry {
              L {ix1:.2} {iy1:.2} A {r_in:.2} {r_in:.2} 0 {large_arc_in} 0 {ix0:.2} {iy0:.2} Z"
         )
     }
+}
+
+/// Builds an SVG arc path on a circle of `(cx, cy, radius)` centered on the
+/// pointer direction `(dx, dy)` with angular sweep `TAU / count`.
+///
+/// Returns an empty string when `count == 0`, `radius <= 0.0`, or `(dx, dy)` is
+/// the zero vector.
+pub fn hub_indicator_arc_svg(
+    cx: f32,
+    cy: f32,
+    radius: f32,
+    dx: f32,
+    dy: f32,
+    count: usize,
+) -> String {
+    if count == 0 || radius <= 0.0 || (dx == 0.0 && dy == 0.0) {
+        return String::new();
+    }
+    if count == 1 {
+        return format!(
+            "M {cx:.2} {top:.2} A {radius:.2} {radius:.2} 0 1 1 {cx:.2} {bot:.2} \
+             A {radius:.2} {radius:.2} 0 1 1 {cx:.2} {top:.2}",
+            top = cy - radius,
+            bot = cy + radius,
+        );
+    }
+    let angle = dx.atan2(-dy);
+    let half_sweep = (TAU / (count as f32)) * 0.5;
+    let a0 = angle - half_sweep;
+    let a1 = angle + half_sweep;
+    let x0 = cx + radius * a0.sin();
+    let y0 = cy - radius * a0.cos();
+    let x1 = cx + radius * a1.sin();
+    let y1 = cy - radius * a1.cos();
+    let large_arc = usize::from((a1 - a0) > PI);
+    format!("M {x0:.2} {y0:.2} A {radius:.2} {radius:.2} 0 {large_arc} 1 {x1:.2} {y1:.2}")
 }
 
 #[cfg(test)]
@@ -273,5 +328,20 @@ mod tests {
         // Compact wheel with narrow ring collapses even with fewer sectors.
         let narrow = RadialGeometry::from_radii(32.0, 36.0, 96.0, 4.0);
         assert!(narrow.is_compact(6, DEFAULT_COMPACT_LABEL_THRESHOLD));
+    }
+
+    #[test]
+    fn indicator_arc_svg_tracks_pointer_angle_outside_dead_zone() {
+        let geom = RadialGeometry::default();
+        assert!(geom.indicator_arc_svg(0.0, 0.0, 4).is_empty());
+        assert!(geom.indicator_arc_svg(0.0, -44.0, 4).is_empty());
+        assert!(geom.indicator_arc_svg(0.0, -100.0, 0).is_empty());
+
+        let north = geom.indicator_arc_svg(0.0, -100.0, 4);
+        let slightly_east = geom.indicator_arc_svg(20.0, -100.0, 4);
+        assert!(north.starts_with("M "));
+        assert!(north.contains(" A 42.00 42.00 0 0 1 "));
+        // Arc follows continuous pointer angle even within the same sector.
+        assert_ne!(north, slightly_east);
     }
 }

@@ -11,8 +11,8 @@ use serde_json::json;
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 
 use crate::{
-    AppWindow, EditableListEntry, KeyboardKey, OverlayDemoIcons, PaneCell, PaneOutlineRow,
-    RadialItemData, theme, viewport_demo,
+    AppWindow, EditableListEntry, KeyboardKey, OverlayDemoIcons, PaletteSlotData, PaneCell,
+    PaneOutlineRow, PieItemData, RadialItemData, theme, viewport_demo,
 };
 
 /// Holds long-lived resources (such as repeating timers) required by the
@@ -956,6 +956,8 @@ fn setup_keyboard(app: &AppWindow) {
 }
 
 struct OverlayDemoState {
+    mode: i32,
+    // RadialMenu state
     sector_count: usize,
     show_icons: bool,
     icon_only: bool,
@@ -965,7 +967,28 @@ struct OverlayDemoState {
     sector_gap: f32,
     compact_threshold: f32,
     hovered_index: Option<usize>,
+    radial_pointer: Option<(f32, f32)>,
     last_clicked: Option<String>,
+    // PieMenu state
+    pie_sector_count: usize,
+    pie_show_icons: bool,
+    pie_center_radius: f32,
+    pie_orbit_radius: f32,
+    pie_item_width: f32,
+    pie_item_height: f32,
+    pie_item_gap: f32,
+    pie_hovered_index: Option<usize>,
+    pie_pointer: Option<(f32, f32)>,
+    pie_last_clicked: Option<String>,
+    // RadialPalette state
+    palette_slot_count: usize,
+    palette_inner_radius: f32,
+    palette_slot_radius: f32,
+    palette_slot_gap: f32,
+    palette_active_index: usize,
+    palette_hovered_index: Option<usize>,
+    palette_center_enabled: bool,
+    palette_center_value: f32,
 }
 
 const OVERLAY_DEMO_ITEMS: [(&str, &str); 10] = [
@@ -981,6 +1004,8 @@ const OVERLAY_DEMO_ITEMS: [(&str, &str); 10] = [
     ("Metrics", "Live RTT"),
 ];
 
+const PIE_DEMO_SHORTCUTS: [&str; 8] = ["1", "2", "3", "4", "5", "6", "7", "8"];
+
 impl OverlayDemoState {
     fn geometry(&self) -> origiri_overlay::RadialGeometry {
         origiri_overlay::RadialGeometry::from_radii(
@@ -990,13 +1015,34 @@ impl OverlayDemoState {
             self.sector_gap,
         )
     }
+
+    fn pie_geometry(&self) -> origiri_overlay::PieGeometry {
+        origiri_overlay::PieGeometry::new(
+            self.pie_center_radius,
+            self.pie_orbit_radius,
+            self.pie_item_width,
+            self.pie_item_height,
+        )
+        .with_gap(self.pie_item_gap)
+    }
+
+    fn palette_geometry(&self) -> origiri_overlay::PaletteGeometry {
+        origiri_overlay::PaletteGeometry::new(
+            self.palette_inner_radius,
+            self.palette_slot_radius,
+            self.palette_slot_gap,
+        )
+    }
 }
 
 fn sync_overlay_view(state: &OverlayDemoState, app: &AppWindow) {
+    app.set_overlay_mode(state.mode);
+    let icon_palette = app.global::<OverlayDemoIcons>().get_palette();
+
+    // --- RadialMenu ---
     let geom = state.geometry();
     let count = state.sector_count.clamp(1, OVERLAY_DEMO_ITEMS.len());
     let label_width = geom.item_label_width(count);
-    let icon_palette = app.global::<OverlayDemoIcons>().get_palette();
 
     let items: Vec<RadialItemData> = (0..count)
         .map(|i| {
@@ -1024,10 +1070,16 @@ fn sync_overlay_view(state: &OverlayDemoState, app: &AppWindow) {
 
     let is_compact = state.show_icons && geom.is_compact(count, state.compact_threshold);
 
+    let radial_arc = state
+        .radial_pointer
+        .map(|(dx, dy)| geom.indicator_arc_svg(dx, dy, count))
+        .unwrap_or_default();
+
     app.set_overlay_items(ModelRc::from(Rc::new(VecModel::from(items))));
     app.set_overlay_hovered_label(SharedString::from(hovered_label));
     app.set_overlay_hovered_subtitle(SharedString::from(hovered_subtitle));
     app.set_overlay_has_selection(state.hovered_index.is_some());
+    app.set_overlay_indicator_arc_path(SharedString::from(radial_arc));
     app.set_overlay_center_radius(geom.center_radius);
     app.set_overlay_outer_radius(geom.outer_wedge_radius);
     app.set_overlay_canvas_size(geom.window_size);
@@ -1041,27 +1093,155 @@ fn sync_overlay_view(state: &OverlayDemoState, app: &AppWindow) {
     app.set_overlay_sector_gap_val(state.sector_gap);
     app.set_overlay_compact_threshold_val(state.compact_threshold);
 
-    let status = match (&state.last_clicked, state.hovered_index) {
-        (Some(clicked), Some(idx)) => format!(
-            "Last clicked: {clicked} | Hovering: {} | label_width: {label_width:.0}px",
-            OVERLAY_DEMO_ITEMS[idx].0
-        ),
-        (Some(clicked), None) => format!(
-            "Last clicked: {clicked} | Center dead-zone | label_width: {label_width:.0}px"
-        ),
-        (None, Some(idx)) => format!(
-            "Hovering: {} ({}) | label_width: {label_width:.0}px",
-            OVERLAY_DEMO_ITEMS[idx].0, OVERLAY_DEMO_ITEMS[idx].1
-        ),
-        (None, None) => format!(
-            "Hover sectors to preview; click to confirm. (label_width: {label_width:.0}px)"
-        ),
+    // --- PieMenu ---
+    let pie_geom = state.pie_geometry();
+    let pie_count = state.pie_sector_count.clamp(1, PIE_DEMO_SHORTCUTS.len());
+    let (pie_cw, pie_ch) = pie_geom.canvas_size_for(pie_count);
+    let pie_centers = pie_geom.item_centers(pie_count);
+    let pie_items: Vec<PieItemData> = pie_centers
+        .into_iter()
+        .enumerate()
+        .map(|(i, (cx, cy))| {
+            let (label, _) = OVERLAY_DEMO_ITEMS[i];
+            let icon = icon_palette.row_data(i).unwrap_or_default();
+            PieItemData {
+                label: SharedString::from(label),
+                shortcut: SharedString::from(PIE_DEMO_SHORTCUTS[i]),
+                icon,
+                has_icon: state.pie_show_icons,
+                cx,
+                cy,
+                selected: state.pie_hovered_index == Some(i),
+            }
+        })
+        .collect();
+    let pie_arc = state
+        .pie_pointer
+        .map(|(dx, dy)| pie_geom.indicator_arc_svg_for(dx, dy, pie_count))
+        .unwrap_or_default();
+
+    app.set_overlay_pie_items(ModelRc::from(Rc::new(VecModel::from(pie_items))));
+    app.set_overlay_pie_has_selection(state.pie_hovered_index.is_some());
+    app.set_overlay_pie_center_radius(pie_geom.center_radius);
+    app.set_overlay_pie_item_width(pie_geom.item_width);
+    app.set_overlay_pie_item_height(pie_geom.item_height);
+    app.set_overlay_pie_canvas_width(pie_cw);
+    app.set_overlay_pie_canvas_height(pie_ch);
+    app.set_overlay_pie_indicator_arc_path(SharedString::from(pie_arc));
+    app.set_overlay_pie_sector_count(pie_count as i32);
+    app.set_overlay_pie_show_icons(state.pie_show_icons);
+    app.set_overlay_pie_center_radius_val(state.pie_center_radius);
+    app.set_overlay_pie_orbit_radius_val(state.pie_orbit_radius);
+    app.set_overlay_pie_item_width_val(state.pie_item_width);
+    app.set_overlay_pie_item_gap_val(state.pie_item_gap);
+
+    // --- RadialPalette ---
+    let pal_geom = state.palette_geometry();
+    let pal_count = state.palette_slot_count.clamp(4, 40);
+    let pal_active = state.palette_active_index.min(pal_count - 1);
+    let pal_rings = pal_geom.ring_count(pal_count);
+    let pal_outer = pal_geom.outer_backing_radius(pal_count);
+    let pal_canvas = pal_geom.canvas_size_for(pal_count);
+    let icon_count = icon_palette.row_count().max(1);
+    let slot_label = |i: usize| -> String {
+        OVERLAY_DEMO_ITEMS
+            .get(i)
+            .map(|(l, _)| (*l).to_string())
+            .unwrap_or_else(|| format!("Preset {}", i + 1))
+    };
+    let pal_slots: Vec<PaletteSlotData> = pal_geom
+        .slot_positions(pal_count)
+        .into_iter()
+        .enumerate()
+        .map(|(i, pos)| {
+            let icon = icon_palette.row_data(i % icon_count).unwrap_or_default();
+            PaletteSlotData {
+                label: SharedString::from(slot_label(i)),
+                icon,
+                has_icon: true,
+                cx: pos.cx,
+                cy: pos.cy,
+                active: i == pal_active,
+            }
+        })
+        .collect();
+
+    app.set_overlay_palette_slots(ModelRc::from(Rc::new(VecModel::from(pal_slots))));
+    app.set_overlay_palette_inner_radius(pal_geom.inner_radius);
+    app.set_overlay_palette_outer_radius(pal_outer);
+    app.set_overlay_palette_slot_radius(pal_geom.slot_radius);
+    app.set_overlay_palette_canvas_size(pal_canvas);
+    app.set_overlay_palette_slot_count(pal_count as i32);
+    app.set_overlay_palette_ring_count(pal_rings as i32);
+    app.set_overlay_palette_inner_radius_val(state.palette_inner_radius);
+    app.set_overlay_palette_slot_gap_val(state.palette_slot_gap);
+    app.set_overlay_palette_slot_radius_val(state.palette_slot_radius);
+    app.set_overlay_palette_active_label(SharedString::from(slot_label(pal_active)));
+    app.set_overlay_palette_center_enabled(state.palette_center_enabled);
+    app.set_overlay_palette_center_value(state.palette_center_value);
+
+    // --- StatusBar ---
+    let status = match state.mode {
+        1 => match (&state.pie_last_clicked, state.pie_hovered_index) {
+            (Some(clicked), Some(idx)) => format!(
+                "Pie Menu | Last clicked: {clicked} | Hovering: {} [{}]",
+                OVERLAY_DEMO_ITEMS[idx].0, PIE_DEMO_SHORTCUTS[idx]
+            ),
+            (Some(clicked), None) => {
+                format!("Pie Menu | Last clicked: {clicked} | Center hub dead-zone")
+            }
+            (None, Some(idx)) => format!(
+                "Pie Menu | Hovering: {} [{}] | Click to confirm",
+                OVERLAY_DEMO_ITEMS[idx].0, PIE_DEMO_SHORTCUTS[idx]
+            ),
+            (None, None) => {
+                "Pie Menu | Move pointer outside the hub to aim; click to confirm.".to_string()
+            }
+        },
+        2 => {
+            let active_name = slot_label(pal_active);
+            let enabled_str = if state.palette_center_enabled {
+                "ON"
+            } else {
+                "OFF"
+            };
+            match state.palette_hovered_index {
+                Some(idx) if idx < pal_count => format!(
+                    "Radial Palette | Active: {active_name} ({enabled_str}, {:.0}%) | Hovering slot: {}",
+                    state.palette_center_value,
+                    slot_label(idx)
+                ),
+                _ => format!(
+                    "Radial Palette | Active: {active_name} ({enabled_str}, {:.0}%) | Click outer slots or interact with center controls.",
+                    state.palette_center_value
+                ),
+            }
+        }
+        _ => match (&state.last_clicked, state.hovered_index) {
+            (Some(clicked), Some(idx)) => format!(
+                "Last clicked: {clicked} | Hovering: {} | label_width: {label_width:.0}px",
+                OVERLAY_DEMO_ITEMS[idx].0
+            ),
+            (Some(clicked), None) => format!(
+                "Last clicked: {clicked} | Center dead-zone | label_width: {label_width:.0}px"
+            ),
+            (None, Some(idx)) => format!(
+                "Hovering: {} ({}) | label_width: {label_width:.0}px",
+                OVERLAY_DEMO_ITEMS[idx].0, OVERLAY_DEMO_ITEMS[idx].1
+            ),
+            (None, None) => format!(
+                "Hover sectors to preview; click to confirm. (label_width: {label_width:.0}px)"
+            ),
+        },
     };
     app.set_overlay_status_text(SharedString::from(status));
 }
 
 fn setup_overlay(app: &AppWindow) {
+    let pie_default = origiri_overlay::PieGeometry::default();
+    let pal_default = origiri_overlay::PaletteGeometry::default();
     let state = Rc::new(RefCell::new(OverlayDemoState {
+        mode: 0,
         sector_count: 6,
         show_icons: true,
         icon_only: false,
@@ -1071,10 +1251,41 @@ fn setup_overlay(app: &AppWindow) {
         sector_gap: 4.0,
         compact_threshold: origiri_overlay::DEFAULT_COMPACT_LABEL_THRESHOLD,
         hovered_index: Some(0),
+        radial_pointer: Some((0.0, -100.0)),
         last_clicked: None,
+        pie_sector_count: 6,
+        pie_show_icons: true,
+        pie_center_radius: pie_default.center_radius,
+        pie_orbit_radius: pie_default.orbit_radius,
+        pie_item_width: pie_default.item_width,
+        pie_item_height: pie_default.item_height,
+        pie_item_gap: pie_default.item_gap,
+        pie_hovered_index: Some(0),
+        pie_pointer: Some((0.0, -100.0)),
+        pie_last_clicked: None,
+        palette_slot_count: 20,
+        palette_inner_radius: pal_default.inner_radius,
+        palette_slot_radius: pal_default.slot_radius,
+        palette_slot_gap: pal_default.slot_gap,
+        palette_active_index: 0,
+        palette_hovered_index: None,
+        palette_center_enabled: true,
+        palette_center_value: 80.0,
     }));
 
     sync_overlay_view(&state.borrow(), app);
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_set_mode(move |mode| {
+            let mut st = state.borrow_mut();
+            st.mode = mode.clamp(0, 2);
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
 
     {
         let state = state.clone();
@@ -1198,11 +1409,17 @@ fn setup_overlay(app: &AppWindow) {
         let app_weak = app.as_weak();
         app.on_overlay_pointer_moved(move |dx, dy| {
             let mut st = state.borrow_mut();
-            let hit = st.geometry().sector_at(dx, dy, st.sector_count);
-            if st.hovered_index != hit {
-                st.hovered_index = hit;
-                if let Some(app) = app_weak.upgrade() {
+            st.radial_pointer = Some((dx, dy));
+            let geom = st.geometry();
+            let count = st.sector_count.clamp(1, OVERLAY_DEMO_ITEMS.len());
+            let hit = geom.sector_at(dx, dy, count);
+            if let Some(app) = app_weak.upgrade() {
+                if st.hovered_index != hit {
+                    st.hovered_index = hit;
                     sync_overlay_view(&st, &app);
+                } else {
+                    let arc = geom.indicator_arc_svg(dx, dy, count);
+                    app.set_overlay_indicator_arc_path(SharedString::from(arc));
                 }
             }
         });
@@ -1219,6 +1436,235 @@ fn setup_overlay(app: &AppWindow) {
                 Some(idx) => OVERLAY_DEMO_ITEMS[idx].0.to_string(),
                 None => "Center (Cancel)".to_string(),
             });
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    // --- PieMenu callbacks ---
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_pie_set_sector_count(move |count| {
+            let mut st = state.borrow_mut();
+            st.pie_sector_count = (count.max(1) as usize).min(PIE_DEMO_SHORTCUTS.len());
+            if st
+                .pie_hovered_index
+                .is_some_and(|i| i >= st.pie_sector_count)
+            {
+                st.pie_hovered_index = None;
+            }
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_pie_set_show_icons(move |show| {
+            let mut st = state.borrow_mut();
+            st.pie_show_icons = show;
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_pie_set_center_radius(move |val| {
+            let mut st = state.borrow_mut();
+            st.pie_center_radius = val.round().clamp(14.0, 60.0);
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_pie_set_orbit_radius(move |val| {
+            let mut st = state.borrow_mut();
+            st.pie_orbit_radius = val.round().clamp(36.0, 160.0);
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_pie_set_item_width(move |val| {
+            let mut st = state.borrow_mut();
+            st.pie_item_width = val.round().clamp(84.0, 180.0);
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_pie_set_item_gap(move |val| {
+            let mut st = state.borrow_mut();
+            st.pie_item_gap = val.round().clamp(0.0, 20.0);
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_pie_pointer_moved(move |dx, dy| {
+            let mut st = state.borrow_mut();
+            st.pie_pointer = Some((dx, dy));
+            let geom = st.pie_geometry();
+            let count = st.pie_sector_count.clamp(1, PIE_DEMO_SHORTCUTS.len());
+            let hit = geom.sector_at(dx, dy, count);
+            if let Some(app) = app_weak.upgrade() {
+                if st.pie_hovered_index != hit {
+                    st.pie_hovered_index = hit;
+                    sync_overlay_view(&st, &app);
+                } else {
+                    let arc = geom.indicator_arc_svg_for(dx, dy, count);
+                    app.set_overlay_pie_indicator_arc_path(SharedString::from(arc));
+                }
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_pie_pointer_clicked(move |dx, dy| {
+            let mut st = state.borrow_mut();
+            let hit = st.pie_geometry().sector_at(dx, dy, st.pie_sector_count);
+            st.pie_hovered_index = hit;
+            st.pie_last_clicked = Some(match hit {
+                Some(idx) => OVERLAY_DEMO_ITEMS[idx].0.to_string(),
+                None => "Hub (Cancel)".to_string(),
+            });
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    // --- RadialPalette callbacks ---
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_palette_set_slot_count(move |count| {
+            let mut st = state.borrow_mut();
+            st.palette_slot_count = (count.max(4) as usize).min(40);
+            if st.palette_active_index >= st.palette_slot_count {
+                st.palette_active_index = 0;
+            }
+            if st
+                .palette_hovered_index
+                .is_some_and(|i| i >= st.palette_slot_count)
+            {
+                st.palette_hovered_index = None;
+            }
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_palette_set_inner_radius(move |val| {
+            let mut st = state.borrow_mut();
+            st.palette_inner_radius = val.round().clamp(64.0, 140.0);
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_palette_set_slot_gap(move |val| {
+            let mut st = state.borrow_mut();
+            st.palette_slot_gap = val.round().clamp(2.0, 20.0);
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_palette_set_slot_radius(move |val| {
+            let mut st = state.borrow_mut();
+            st.palette_slot_radius = val.round().clamp(14.0, 28.0);
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_palette_slot_clicked(move |idx| {
+            let mut st = state.borrow_mut();
+            let idx = idx as usize;
+            if idx < st.palette_slot_count {
+                st.palette_active_index = idx;
+                if let Some(app) = app_weak.upgrade() {
+                    sync_overlay_view(&st, &app);
+                }
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_palette_slot_hovered(move |idx| {
+            let mut st = state.borrow_mut();
+            let idx = idx as usize;
+            if idx < st.palette_slot_count && st.palette_hovered_index != Some(idx) {
+                st.palette_hovered_index = Some(idx);
+                if let Some(app) = app_weak.upgrade() {
+                    sync_overlay_view(&st, &app);
+                }
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_palette_center_toggled(move |enabled| {
+            let mut st = state.borrow_mut();
+            st.palette_center_enabled = enabled;
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_palette_center_value_changed(move |val| {
+            let mut st = state.borrow_mut();
+            st.palette_center_value = val.round().clamp(1.0, 100.0);
             if let Some(app) = app_weak.upgrade() {
                 sync_overlay_view(&st, &app);
             }

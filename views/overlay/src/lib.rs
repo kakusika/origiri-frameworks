@@ -1,5 +1,6 @@
-//! Pure OS-independent radial menu polar geometry, hit-testing, SVG wedge path
-//! generation, and Slint radial menu component (`@origiri-overlay/radial_menu.slint`).
+//! Pure OS-independent polar geometry, hit-testing, SVG wedge path
+//! generation, and Slint overlay components (`@origiri-overlay/radial_menu.slint`,
+//! `@origiri-overlay/pie_menu.slint`, `@origiri-overlay/radial_palette.slint`).
 //!
 //! Following the same pattern as `origiri-keyboard`, this crate has no `slint`
 //! dependency and does not run `slint-build` itself: Slint's generated types
@@ -8,6 +9,13 @@
 //! which `origiri-build::configure()` registers as the `@origiri-overlay`
 //! import library path.
 
+pub mod palette;
+pub mod pie;
 pub mod radial;
 
-pub use radial::{DEFAULT_COMPACT_LABEL_THRESHOLD, RADIAL_WINDOW_MARGIN, RadialGeometry};
+pub use palette::{PALETTE_CANVAS_MARGIN, PaletteGeometry, PaletteSlotPosition};
+pub use pie::{DEFAULT_PIE_ITEM_GAP, PIE_CANVAS_MARGIN, PieGeometry};
+pub use radial::{
+    DEFAULT_COMPACT_LABEL_THRESHOLD, DEFAULT_HUB_RIM_WIDTH, RADIAL_WINDOW_MARGIN, RadialGeometry,
+    hub_indicator_arc_svg,
+};

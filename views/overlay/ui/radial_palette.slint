@@ -1,0 +1,104 @@
+import { Tokens } from "@origiri/tokens.slint";
+import { Icon } from "@origiri-icons/icons.slint";
+
+export struct PaletteSlotData {
+    label: string,
+    icon: image,
+    has-icon: bool,
+    cx: length,
+    cy: length,
+    active: bool,
+}
+
+export component RadialPalette inherits Rectangle {
+    in property <[PaletteSlotData]> slots: [];
+    in property <length> inner-radius: 96px;
+    in property <length> outer-radius: 162px;
+    in property <length> slot-radius: 20px;
+    in property <length> canvas-size: 348px;
+    in property <length> icon-size: 18px;
+
+    callback slot-clicked(int);
+    callback slot-hovered(int);
+
+    private property <length> half-canvas: root.canvas-size / 2;
+
+    width: root.canvas-size;
+    height: root.canvas-size;
+    background: transparent;
+
+    // Outer backing circle enclosing all concentric slot rings.
+    Rectangle {
+        x: root.half-canvas - root.outer-radius;
+        y: root.half-canvas - root.outer-radius;
+        width: root.outer-radius * 2;
+        height: root.outer-radius * 2;
+        border-radius: root.outer-radius;
+        background: Tokens.surface;
+        border-width: Tokens.border-width;
+        border-color: Tokens.border-on-surface;
+        opacity: 0.92;
+    }
+
+    // Circular center stage hosting arbitrary interactive @children.
+    Rectangle {
+        x: root.half-canvas - root.inner-radius;
+        y: root.half-canvas - root.inner-radius;
+        width: root.inner-radius * 2;
+        height: root.inner-radius * 2;
+        border-radius: root.inner-radius;
+        background: Tokens.background;
+        border-width: Tokens.border-width;
+        border-color: Tokens.border-on-surface;
+        clip: true;
+
+        @children
+    }
+
+    // Outer ring of circular slot buttons.
+    for slot[idx] in root.slots: Rectangle {
+        x: slot.cx - root.slot-radius;
+        y: slot.cy - root.slot-radius;
+        width: root.slot-radius * 2;
+        height: root.slot-radius * 2;
+        border-radius: root.slot-radius;
+        background: slot.active ? Tokens.selected-on-surface : (slot-ta.has-hover ? Tokens.hover-on-surface : Tokens.surface);
+        border-width: slot.active ? 2px : Tokens.border-width;
+        border-color: slot.active ? Tokens.accent : Tokens.border-on-surface;
+
+        slot-ta := TouchArea {
+            width: 100%;
+            height: 100%;
+            mouse-cursor: pointer;
+
+            clicked => {
+                root.slot-clicked(idx);
+            }
+
+            moved => {
+                root.slot-hovered(idx);
+            }
+        }
+
+        if slot.has-icon: Icon {
+            source: slot.icon;
+            width: root.icon-size;
+            height: root.icon-size;
+            color: slot.active ? Tokens.accent : Tokens.text-primary;
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+        }
+
+        if !slot.has-icon: Text {
+            width: 100%;
+            height: 100%;
+            text: slot.label;
+            color: slot.active ? Tokens.accent : Tokens.text-primary;
+            font-size: Tokens.font-size-small;
+            font-weight: slot.active ? 700 : 500;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+    }
+}

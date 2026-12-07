@@ -1,0 +1,62 @@
+// Specimens for RadialPalette (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { TablerIcons } from "@origiri-icons/icons.slint";
+import { RadialPalette, PaletteSlotData } from "@origiri-overlay/radial_palette.slint";
+
+export { Tokens }
+
+export component RadialPaletteSpecimen inherits Window {
+    in property <[PaletteSlotData]> slots: [
+        { label: "1", icon: TablerIcons.home, has-icon: true, cx: 160px, cy: 38px, active: true },
+        { label: "2", icon: TablerIcons.users, has-icon: true, cx: 246.27px, cy: 73.73px, active: false },
+        { label: "3", icon: TablerIcons.keyboard, has-icon: true, cx: 282px, cy: 160px, active: false },
+        { label: "4", icon: TablerIcons.toggle-left, has-icon: true, cx: 246.27px, cy: 246.27px, active: false },
+        { label: "5", icon: TablerIcons.device-desktop, has-icon: true, cx: 160px, cy: 282px, active: false },
+        { label: "6", icon: TablerIcons.copy, has-icon: true, cx: 73.73px, cy: 246.27px, active: false },
+        { label: "7", icon: TablerIcons.pin, has-icon: true, cx: 38px, cy: 160px, active: false },
+        { label: "8", icon: TablerIcons.adjustments, has-icon: true, cx: 73.73px, cy: 73.73px, active: false },
+    ];
+
+    preferred-width: 360px;
+    preferred-height: 360px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+
+            RadialPalette {
+                slots: root.slots;
+                inner-radius: 96px;
+                outer-radius: 148px;
+                slot-radius: 20px;
+                canvas-size: 320px;
+
+                VerticalLayout {
+                    alignment: center;
+                    spacing: Tokens.spacing-small;
+                    padding: Tokens.spacing-medium;
+
+                    Text {
+                        text: "Preset 1";
+                        color: Tokens.accent;
+                        font-size: Tokens.font-size-normal;
+                        font-weight: 700;
+                        horizontal-alignment: center;
+                    }
+
+                    Text {
+                        text: "Center @children";
+                        color: Tokens.text-secondary;
+                        font-size: Tokens.font-size-small;
+                        horizontal-alignment: center;
+                    }
+                }
+            }
+        }
+    }
+}

@@ -12,6 +12,8 @@ import {
     ToggleSwitch,
 } from "@origiri/widgets.slint";
 import { RadialMenu, RadialItemData } from "@origiri-overlay/radial_menu.slint";
+import { PieMenu, PieItemData } from "@origiri-overlay/pie_menu.slint";
+import { RadialPalette, PaletteSlotData } from "@origiri-overlay/radial_palette.slint";
 
 // Small curated icon palette exposed to gallery Rust code without exporting all TablerIcons.
 export global OverlayDemoIcons {
@@ -29,14 +31,19 @@ export global OverlayDemoIcons {
     ];
 }
 
-// Interactive showcase of origiri-overlay's RadialGeometry and RadialMenu.
+// Interactive showcase of origiri-overlay's RadialMenu, PieMenu, and RadialPalette.
 export component OverlayPage inherits Rectangle {
+    // Active overlay mode: 0 = Radial Menu, 1 = Pie Menu, 2 = Radial Palette
+    in property <int> mode: 0;
+
+    // RadialMenu state
     in property <[RadialItemData]> items: [];
     in property <string> center-title: "OVERLAY";
     in property <string> center-hint: "Hover or click";
     in property <string> hovered-label: "";
     in property <string> hovered-subtitle: "";
     in property <bool> has-selection: false;
+    in property <string> indicator-arc-path: "";
     in property <length> center-radius: 44px;
     in property <length> outer-radius: 170px;
     in property <length> canvas-size: 360px;
@@ -50,7 +57,41 @@ export component OverlayPage inherits Rectangle {
     in property <float> outer-radius-val: 170;
     in property <float> sector-gap-val: 4;
     in property <float> compact-threshold-val: 64;
+
+    // PieMenu state
+    in property <[PieItemData]> pie-items: [];
+    in property <bool> pie-has-selection: false;
+    in property <length> pie-center-radius: 28px;
+    in property <length> pie-item-width: 128px;
+    in property <length> pie-item-height: 34px;
+    in property <length> pie-canvas-width: 456px;
+    in property <length> pie-canvas-height: 268px;
+    in property <string> pie-indicator-arc-path: "";
+    in property <int> pie-sector-count: 6;
+    in property <bool> pie-show-icons: true;
+    in property <float> pie-center-radius-val: 28;
+    in property <float> pie-orbit-radius-val: 84;
+    in property <float> pie-item-width-val: 128;
+    in property <float> pie-item-gap-val: 8;
+
+    // RadialPalette state
+    in property <[PaletteSlotData]> palette-slots: [];
+    in property <length> palette-inner-radius: 96px;
+    in property <length> palette-outer-radius: 194px;
+    in property <length> palette-slot-radius: 20px;
+    in property <length> palette-canvas-size: 412px;
+    in property <int> palette-slot-count: 20;
+    in property <int> palette-ring-count: 2;
+    in property <float> palette-inner-radius-val: 96;
+    in property <float> palette-slot-gap-val: 6;
+    in property <float> palette-slot-radius-val: 20;
+    in property <string> palette-active-label: "Home";
+    in property <bool> palette-center-enabled: true;
+    in property <float> palette-center-value: 80;
+
     in property <string> status-text: "Hover sectors to preview; click to confirm.";
+
+    callback set-mode(int);
 
     callback set-sector-count(int);
     callback set-show-icons(bool);
@@ -62,6 +103,24 @@ export component OverlayPage inherits Rectangle {
     callback set-compact-threshold(float);
     callback pointer-moved(length, length);
     callback pointer-clicked(length, length);
+
+    callback pie-set-sector-count(int);
+    callback pie-set-show-icons(bool);
+    callback pie-set-center-radius(float);
+    callback pie-set-orbit-radius(float);
+    callback pie-set-item-width(float);
+    callback pie-set-item-gap(float);
+    callback pie-pointer-moved(length, length);
+    callback pie-pointer-clicked(length, length);
+
+    callback palette-set-slot-count(int);
+    callback palette-set-inner-radius(float);
+    callback palette-set-slot-gap(float);
+    callback palette-set-slot-radius(float);
+    callback palette-slot-clicked(int);
+    callback palette-slot-hovered(int);
+    callback palette-center-toggled(bool);
+    callback palette-center-value-changed(float);
 
     VerticalLayout {
         x: 0px;
@@ -82,47 +141,89 @@ export component OverlayPage inherits Rectangle {
                 padding: Tokens.spacing-large;
                 spacing: Tokens.spacing-medium;
 
-                // Header Card
+                // Header Card with 3-button mode selector
                 Card {
-                    HorizontalLayout {
+                    VerticalLayout {
                         spacing: Tokens.spacing-medium;
 
-                        VerticalLayout {
-                            horizontal-stretch: 1;
-                            spacing: Tokens.spacing-small;
+                        HorizontalLayout {
+                            spacing: Tokens.spacing-medium;
 
-                            Text {
-                                text: "Overlay View (origiri-overlay)";
-                                font-weight: 700;
-                                font-size: Tokens.font-size-large;
-                                color: Tokens.text-primary;
-                                overflow: elide;
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                spacing: Tokens.spacing-small;
+
+                                Text {
+                                    text: "Overlay View (origiri-overlay)";
+                                    font-weight: 700;
+                                    font-size: Tokens.font-size-large;
+                                    color: Tokens.text-primary;
+                                    overflow: elide;
+                                }
+
+                                SectionLabel {
+                                    secondary: true;
+                                    text: root.mode == 0
+                                        ? "Radial menu with configurable radii, sector gap, icon support, and automatic compact icon-only fallback."
+                                        : (root.mode == 1
+                                            ? "Pie menu with directional hub indicator and non-overlapping radial pill cards."
+                                            : "Circular radial palette with automatic multi-ring staggered slots and an interactive @children center stage.");
+                                }
                             }
 
-                            SectionLabel {
-                                secondary: true;
-                                text: "Radial menu with configurable radii, sector gap, icon support, and automatic compact icon-only fallback.";
+                            HorizontalLayout {
+                                horizontal-stretch: 0;
+                                spacing: Tokens.spacing-small;
+
+                                VerticalLayout {
+                                    alignment: center;
+                                    Badge {
+                                        text: root.mode == 0
+                                            ? (root.sector-count + " sectors")
+                                            : (root.mode == 1
+                                                ? (root.pie-sector-count + " items")
+                                                : (root.palette-slot-count + " slots"));
+                                        variant: "accent";
+                                    }
+                                }
+
+                                if root.mode == 0: VerticalLayout {
+                                    alignment: center;
+                                    Badge {
+                                        text: (root.icon-only || root.is-compact) ? "Icon-Only" : "Icon + Label";
+                                        variant: (root.icon-only || root.is-compact) ? "success" : "neutral";
+                                    }
+                                }
+
+                                if root.mode == 2: VerticalLayout {
+                                    alignment: center;
+                                    Badge {
+                                        text: root.palette-ring-count == 1 ? "1 ring" : (root.palette-ring-count + " rings");
+                                        variant: "neutral";
+                                    }
+                                }
                             }
                         }
 
                         HorizontalLayout {
-                            horizontal-stretch: 0;
                             spacing: Tokens.spacing-small;
 
-                            VerticalLayout {
-                                alignment: center;
-                                Badge {
-                                    text: root.sector-count + " sectors";
-                                    variant: "accent";
-                                }
+                            AppButton {
+                                text: "Radial Menu";
+                                primary: root.mode == 0;
+                                clicked => { root.set-mode(0); }
                             }
 
-                            VerticalLayout {
-                                alignment: center;
-                                Badge {
-                                    text: (root.icon-only || root.is-compact) ? "Icon-Only" : "Icon + Label";
-                                    variant: (root.icon-only || root.is-compact) ? "success" : "neutral";
-                                }
+                            AppButton {
+                                text: "Pie Menu";
+                                primary: root.mode == 1;
+                                clicked => { root.set-mode(1); }
+                            }
+
+                            AppButton {
+                                text: "Radial Palette";
+                                primary: root.mode == 2;
+                                clicked => { root.set-mode(2); }
                             }
                         }
                     }
@@ -132,7 +233,7 @@ export component OverlayPage inherits Rectangle {
                 HorizontalLayout {
                     spacing: Tokens.spacing-medium;
 
-                    // Live RadialMenu Preview Card
+                    // Live Preview Card
                     Card {
                         horizontal-stretch: 1;
 
@@ -143,13 +244,14 @@ export component OverlayPage inherits Rectangle {
                             HorizontalLayout {
                                 alignment: center;
 
-                                RadialMenu {
+                                if root.mode == 0: RadialMenu {
                                     items: root.items;
                                     center-title: root.center-title;
                                     center-hint: root.center-hint;
                                     hovered-label: root.hovered-label;
                                     hovered-subtitle: root.hovered-subtitle;
                                     has-selection: root.has-selection;
+                                    indicator-arc-path: root.indicator-arc-path;
                                     center-radius: root.center-radius;
                                     outer-radius: root.outer-radius;
                                     canvas-size: root.canvas-size;
@@ -159,12 +261,85 @@ export component OverlayPage inherits Rectangle {
                                     pointer-moved(dx, dy) => { root.pointer-moved(dx, dy); }
                                     pointer-clicked(dx, dy) => { root.pointer-clicked(dx, dy); }
                                 }
+
+                                if root.mode == 1: PieMenu {
+                                    items: root.pie-items;
+                                    has-selection: root.pie-has-selection;
+                                    center-radius: root.pie-center-radius;
+                                    item-width: root.pie-item-width;
+                                    item-height: root.pie-item-height;
+                                    canvas-width: root.pie-canvas-width;
+                                    canvas-height: root.pie-canvas-height;
+                                    indicator-arc-path: root.pie-indicator-arc-path;
+
+                                    pointer-moved(dx, dy) => { root.pie-pointer-moved(dx, dy); }
+                                    pointer-clicked(dx, dy) => { root.pie-pointer-clicked(dx, dy); }
+                                }
+
+                                if root.mode == 2: RadialPalette {
+                                    slots: root.palette-slots;
+                                    inner-radius: root.palette-inner-radius;
+                                    outer-radius: root.palette-outer-radius;
+                                    slot-radius: root.palette-slot-radius;
+                                    canvas-size: root.palette-canvas-size;
+
+                                    slot-clicked(idx) => { root.palette-slot-clicked(idx); }
+                                    slot-hovered(idx) => { root.palette-slot-hovered(idx); }
+
+                                    VerticalLayout {
+                                        alignment: center;
+                                        spacing: Tokens.spacing-small;
+                                        padding: 18px;
+
+                                        Text {
+                                            text: root.palette-active-label;
+                                            color: Tokens.accent;
+                                            font-size: Tokens.font-size-normal;
+                                            font-weight: 700;
+                                            horizontal-alignment: center;
+                                            overflow: elide;
+                                        }
+
+                                        HorizontalLayout {
+                                            alignment: center;
+                                            spacing: Tokens.spacing-small;
+
+                                            Text {
+                                                text: "Enabled";
+                                                color: Tokens.text-secondary;
+                                                font-size: Tokens.font-size-small;
+                                                vertical-alignment: center;
+                                            }
+
+                                            ToggleSwitch {
+                                                checked: root.palette-center-enabled;
+                                                toggled(v) => { root.palette-center-toggled(v); }
+                                            }
+                                        }
+
+                                        HorizontalLayout {
+                                            alignment: center;
+
+                                            NumberInput {
+                                                width: 112px;
+                                                value: root.palette-center-value;
+                                                minimum: 1;
+                                                maximum: 100;
+                                                step: 5;
+                                                decimals: 0;
+                                                suffix: "%";
+                                                label: "Opacity";
+                                                value-changed(v) => { root.palette-center-value-changed(v); }
+                                            }
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
 
-                    // Controls Card
-                    Card {
+                    // Controls Card — Radial Menu
+                    if root.mode == 0: Card {
                         width: 310px;
                         horizontal-stretch: 0;
 
@@ -301,6 +476,192 @@ export component OverlayPage inherits Rectangle {
                                 suffix: "px";
                                 label: "Compact Threshold";
                                 value-changed(v) => { root.set-compact-threshold(v); }
+                            }
+                        }
+                    }
+
+                    // Controls Card — Pie Menu
+                    if root.mode == 1: Card {
+                        width: 310px;
+                        horizontal-stretch: 0;
+
+                        SectionLabel {
+                            text: "Pie Menu Geometry";
+                        }
+
+                        PropertyRow {
+                            label: "Sectors";
+
+                            HorizontalLayout {
+                                spacing: Tokens.spacing-small;
+
+                                AppButton {
+                                    text: "4";
+                                    primary: root.pie-sector-count == 4;
+                                    clicked => { root.pie-set-sector-count(4); }
+                                }
+
+                                AppButton {
+                                    text: "6";
+                                    primary: root.pie-sector-count == 6;
+                                    clicked => { root.pie-set-sector-count(6); }
+                                }
+
+                                AppButton {
+                                    text: "8";
+                                    primary: root.pie-sector-count == 8;
+                                    clicked => { root.pie-set-sector-count(8); }
+                                }
+                            }
+                        }
+
+                        PropertyRow {
+                            label: "Show Icons";
+
+                            ToggleSwitch {
+                                checked: root.pie-show-icons;
+                                toggled(v) => { root.pie-set-show-icons(v); }
+                            }
+                        }
+
+                        Divider { }
+
+                        PropertyRow {
+                            label: "Center Radius";
+
+                            NumberInput {
+                                width: 130px;
+                                value: root.pie-center-radius-val;
+                                minimum: 14;
+                                maximum: 60;
+                                step: 1;
+                                decimals: 0;
+                                suffix: "px";
+                                label: "Center Radius";
+                                value-changed(v) => { root.pie-set-center-radius(v); }
+                            }
+                        }
+
+                        PropertyRow {
+                            label: "Orbit Radius";
+
+                            NumberInput {
+                                width: 130px;
+                                value: root.pie-orbit-radius-val;
+                                minimum: 36;
+                                maximum: 160;
+                                step: 2;
+                                decimals: 0;
+                                suffix: "px";
+                                label: "Orbit Radius";
+                                value-changed(v) => { root.pie-set-orbit-radius(v); }
+                            }
+                        }
+
+                        PropertyRow {
+                            label: "Item Width";
+
+                            NumberInput {
+                                width: 130px;
+                                value: root.pie-item-width-val;
+                                minimum: 84;
+                                maximum: 180;
+                                step: 2;
+                                decimals: 0;
+                                suffix: "px";
+                                label: "Item Width";
+                                value-changed(v) => { root.pie-set-item-width(v); }
+                            }
+                        }
+
+                        PropertyRow {
+                            label: "Item Gap";
+
+                            NumberInput {
+                                width: 130px;
+                                value: root.pie-item-gap-val;
+                                minimum: 0;
+                                maximum: 20;
+                                step: 1;
+                                decimals: 0;
+                                suffix: "px";
+                                label: "Item Gap";
+                                value-changed(v) => { root.pie-set-item-gap(v); }
+                            }
+                        }
+                    }
+
+                    // Controls Card — Radial Palette
+                    if root.mode == 2: Card {
+                        width: 310px;
+                        horizontal-stretch: 0;
+
+                        SectionLabel {
+                            text: "Radial Palette Geometry";
+                        }
+
+                        PropertyRow {
+                            label: "Slots";
+
+                            NumberInput {
+                                width: 130px;
+                                value: root.palette-slot-count;
+                                minimum: 4;
+                                maximum: 40;
+                                step: 1;
+                                decimals: 0;
+                                label: "Slots";
+                                value-changed(v) => { root.palette-set-slot-count(Math.round(v)); }
+                            }
+                        }
+
+                        Divider { }
+
+                        PropertyRow {
+                            label: "Inner Radius";
+
+                            NumberInput {
+                                width: 130px;
+                                value: root.palette-inner-radius-val;
+                                minimum: 64;
+                                maximum: 140;
+                                step: 2;
+                                decimals: 0;
+                                suffix: "px";
+                                label: "Inner Radius";
+                                value-changed(v) => { root.palette-set-inner-radius(v); }
+                            }
+                        }
+
+                        PropertyRow {
+                            label: "Slot Radius";
+
+                            NumberInput {
+                                width: 130px;
+                                value: root.palette-slot-radius-val;
+                                minimum: 14;
+                                maximum: 28;
+                                step: 1;
+                                decimals: 0;
+                                suffix: "px";
+                                label: "Slot Radius";
+                                value-changed(v) => { root.palette-set-slot-radius(v); }
+                            }
+                        }
+
+                        PropertyRow {
+                            label: "Slot Gap";
+
+                            NumberInput {
+                                width: 130px;
+                                value: root.palette-slot-gap-val;
+                                minimum: 2;
+                                maximum: 20;
+                                step: 1;
+                                decimals: 0;
+                                suffix: "px";
+                                label: "Slot Gap";
+                                value-changed(v) => { root.palette-set-slot-gap(v); }
                             }
                         }
                     }

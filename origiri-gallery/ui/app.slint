@@ -18,6 +18,8 @@ import { KeyboardPage } from "pages/keyboard.slint";
 import { KeyboardKey } from "@origiri-keyboard/keyboard_view.slint";
 import { OverlayPage, OverlayDemoIcons } from "pages/overlay.slint";
 import { RadialItemData } from "@origiri-overlay/radial_menu.slint";
+import { PieItemData } from "@origiri-overlay/pie_menu.slint";
+import { PaletteSlotData } from "@origiri-overlay/radial_palette.slint";
 
 export {
     Tokens,
@@ -26,6 +28,8 @@ export {
     EditableListEntry,
     KeyboardKey,
     RadialItemData,
+    PieItemData,
+    PaletteSlotData,
     OverlayDemoIcons,
 }
 
@@ -135,10 +139,12 @@ export component AppWindow inherits Window {
     callback keyboard-toggle-sample-states(bool);
 
     // OverlayPage property forwardings
+    in-out property <int> overlay-mode: 0;
     in-out property <[RadialItemData]> overlay-items: [];
     in-out property <string> overlay-hovered-label: "";
     in-out property <string> overlay-hovered-subtitle: "";
     in-out property <bool> overlay-has-selection: false;
+    in-out property <string> overlay-indicator-arc-path: "";
     in-out property <length> overlay-center-radius: 44px;
     in-out property <length> overlay-outer-radius: 170px;
     in-out property <length> overlay-canvas-size: 360px;
@@ -151,8 +157,39 @@ export component AppWindow inherits Window {
     in-out property <float> overlay-outer-radius-val: 170;
     in-out property <float> overlay-sector-gap-val: 4;
     in-out property <float> overlay-compact-threshold-val: 64;
+
+    in-out property <[PieItemData]> overlay-pie-items: [];
+    in-out property <bool> overlay-pie-has-selection: false;
+    in-out property <length> overlay-pie-center-radius: 28px;
+    in-out property <length> overlay-pie-item-width: 128px;
+    in-out property <length> overlay-pie-item-height: 34px;
+    in-out property <length> overlay-pie-canvas-width: 456px;
+    in-out property <length> overlay-pie-canvas-height: 268px;
+    in-out property <string> overlay-pie-indicator-arc-path: "";
+    in-out property <int> overlay-pie-sector-count: 6;
+    in-out property <bool> overlay-pie-show-icons: true;
+    in-out property <float> overlay-pie-center-radius-val: 28;
+    in-out property <float> overlay-pie-orbit-radius-val: 84;
+    in-out property <float> overlay-pie-item-width-val: 128;
+    in-out property <float> overlay-pie-item-gap-val: 8;
+
+    in-out property <[PaletteSlotData]> overlay-palette-slots: [];
+    in-out property <length> overlay-palette-inner-radius: 96px;
+    in-out property <length> overlay-palette-outer-radius: 194px;
+    in-out property <length> overlay-palette-slot-radius: 20px;
+    in-out property <length> overlay-palette-canvas-size: 412px;
+    in-out property <int> overlay-palette-slot-count: 20;
+    in-out property <int> overlay-palette-ring-count: 2;
+    in-out property <float> overlay-palette-inner-radius-val: 96;
+    in-out property <float> overlay-palette-slot-gap-val: 6;
+    in-out property <float> overlay-palette-slot-radius-val: 20;
+    in-out property <string> overlay-palette-active-label: "Home";
+    in-out property <bool> overlay-palette-center-enabled: true;
+    in-out property <float> overlay-palette-center-value: 80;
+
     in-out property <string> overlay-status-text: "Hover sectors to preview; click to confirm.";
 
+    callback overlay-set-mode(int);
     callback overlay-set-sector-count(int);
     callback overlay-set-show-icons(bool);
     callback overlay-set-icon-only(bool);
@@ -163,6 +200,24 @@ export component AppWindow inherits Window {
     callback overlay-set-compact-threshold(float);
     callback overlay-pointer-moved(length, length);
     callback overlay-pointer-clicked(length, length);
+
+    callback overlay-pie-set-sector-count(int);
+    callback overlay-pie-set-show-icons(bool);
+    callback overlay-pie-set-center-radius(float);
+    callback overlay-pie-set-orbit-radius(float);
+    callback overlay-pie-set-item-width(float);
+    callback overlay-pie-set-item-gap(float);
+    callback overlay-pie-pointer-moved(length, length);
+    callback overlay-pie-pointer-clicked(length, length);
+
+    callback overlay-palette-set-slot-count(int);
+    callback overlay-palette-set-inner-radius(float);
+    callback overlay-palette-set-slot-gap(float);
+    callback overlay-palette-set-slot-radius(float);
+    callback overlay-palette-slot-clicked(int);
+    callback overlay-palette-slot-hovered(int);
+    callback overlay-palette-center-toggled(bool);
+    callback overlay-palette-center-value-changed(float);
 
     property <bool> compact-header: root.width < 980px;
     out property <bool> bg-has-focus: root-focus.has-focus;
@@ -369,10 +424,12 @@ export component AppWindow inherits Window {
         if root.current-tab == 8: OverlayPage {
             horizontal-stretch: 1;
             vertical-stretch: 1;
+            mode: root.overlay-mode;
             items: root.overlay-items;
             hovered-label: root.overlay-hovered-label;
             hovered-subtitle: root.overlay-hovered-subtitle;
             has-selection: root.overlay-has-selection;
+            indicator-arc-path: root.overlay-indicator-arc-path;
             center-radius: root.overlay-center-radius;
             outer-radius: root.overlay-outer-radius;
             canvas-size: root.overlay-canvas-size;
@@ -385,7 +442,38 @@ export component AppWindow inherits Window {
             outer-radius-val: root.overlay-outer-radius-val;
             sector-gap-val: root.overlay-sector-gap-val;
             compact-threshold-val: root.overlay-compact-threshold-val;
+
+            pie-items: root.overlay-pie-items;
+            pie-has-selection: root.overlay-pie-has-selection;
+            pie-center-radius: root.overlay-pie-center-radius;
+            pie-item-width: root.overlay-pie-item-width;
+            pie-item-height: root.overlay-pie-item-height;
+            pie-canvas-width: root.overlay-pie-canvas-width;
+            pie-canvas-height: root.overlay-pie-canvas-height;
+            pie-indicator-arc-path: root.overlay-pie-indicator-arc-path;
+            pie-sector-count: root.overlay-pie-sector-count;
+            pie-show-icons: root.overlay-pie-show-icons;
+            pie-center-radius-val: root.overlay-pie-center-radius-val;
+            pie-orbit-radius-val: root.overlay-pie-orbit-radius-val;
+            pie-item-width-val: root.overlay-pie-item-width-val;
+            pie-item-gap-val: root.overlay-pie-item-gap-val;
+
+            palette-slots: root.overlay-palette-slots;
+            palette-inner-radius: root.overlay-palette-inner-radius;
+            palette-outer-radius: root.overlay-palette-outer-radius;
+            palette-slot-radius: root.overlay-palette-slot-radius;
+            palette-canvas-size: root.overlay-palette-canvas-size;
+            palette-slot-count: root.overlay-palette-slot-count;
+            palette-ring-count: root.overlay-palette-ring-count;
+            palette-inner-radius-val: root.overlay-palette-inner-radius-val;
+            palette-slot-gap-val: root.overlay-palette-slot-gap-val;
+            palette-slot-radius-val: root.overlay-palette-slot-radius-val;
+            palette-active-label: root.overlay-palette-active-label;
+            palette-center-enabled: root.overlay-palette-center-enabled;
+            palette-center-value: root.overlay-palette-center-value;
+
             status-text: root.overlay-status-text;
+            set-mode(m) => { root.overlay-set-mode(m); }
             set-sector-count(c) => { root.overlay-set-sector-count(c); }
             set-show-icons(v) => { root.overlay-set-show-icons(v); }
             set-icon-only(v) => { root.overlay-set-icon-only(v); }
@@ -396,6 +484,24 @@ export component AppWindow inherits Window {
             set-compact-threshold(v) => { root.overlay-set-compact-threshold(v); }
             pointer-moved(dx, dy) => { root.overlay-pointer-moved(dx, dy); }
             pointer-clicked(dx, dy) => { root.overlay-pointer-clicked(dx, dy); }
+
+            pie-set-sector-count(c) => { root.overlay-pie-set-sector-count(c); }
+            pie-set-show-icons(v) => { root.overlay-pie-set-show-icons(v); }
+            pie-set-center-radius(v) => { root.overlay-pie-set-center-radius(v); }
+            pie-set-orbit-radius(v) => { root.overlay-pie-set-orbit-radius(v); }
+            pie-set-item-width(v) => { root.overlay-pie-set-item-width(v); }
+            pie-set-item-gap(v) => { root.overlay-pie-set-item-gap(v); }
+            pie-pointer-moved(dx, dy) => { root.overlay-pie-pointer-moved(dx, dy); }
+            pie-pointer-clicked(dx, dy) => { root.overlay-pie-pointer-clicked(dx, dy); }
+
+            palette-set-slot-count(c) => { root.overlay-palette-set-slot-count(c); }
+            palette-set-inner-radius(v) => { root.overlay-palette-set-inner-radius(v); }
+            palette-set-slot-gap(v) => { root.overlay-palette-set-slot-gap(v); }
+            palette-set-slot-radius(v) => { root.overlay-palette-set-slot-radius(v); }
+            palette-slot-clicked(idx) => { root.overlay-palette-slot-clicked(idx); }
+            palette-slot-hovered(idx) => { root.overlay-palette-slot-hovered(idx); }
+            palette-center-toggled(v) => { root.overlay-palette-center-toggled(v); }
+            palette-center-value-changed(v) => { root.overlay-palette-center-value-changed(v); }
         }
     }
 }

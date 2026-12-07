@@ -20,6 +20,8 @@ export component RadialMenu inherits Rectangle {
     in property <string> hovered-label: "";
     in property <string> hovered-subtitle: "";
     in property <bool> has-selection: false;
+    in property <string> indicator-arc-path: "";
+    in property <length> rim-width: 4px;
     in property <length> center-radius: 44px;
     in property <length> outer-radius: 170px;
     in property <length> canvas-size: 360px;
@@ -131,9 +133,9 @@ export component RadialMenu inherits Rectangle {
         width: root.center-radius * 2;
         height: root.center-radius * 2;
         border-radius: root.center-radius;
-        background: root.has-selection ? Tokens.surface-raised : Tokens.background;
-        border-width: 2px;
-        border-color: root.has-selection ? Tokens.accent : Tokens.border;
+        background: Tokens.background;
+        border-width: root.rim-width;
+        border-color: (root.has-selection && root.indicator-arc-path == "") ? Tokens.accent : Tokens.surface;
 
         VerticalLayout {
             alignment: center;
@@ -157,6 +159,47 @@ export component RadialMenu inherits Rectangle {
                 overflow: elide;
             }
         }
+    }
+
+    // Continuous pointer-tracking directional arc along the center circle rim.
+    if root.has-selection && root.indicator-arc-path != "": Path {
+        x: 0px;
+        y: 0px;
+        width: root.canvas-size;
+        height: root.canvas-size;
+        viewbox-x: 0;
+        viewbox-y: 0;
+        viewbox-width: root.viewbox-extent;
+        viewbox-height: root.viewbox-extent;
+        commands: root.indicator-arc-path;
+        fill: transparent;
+        stroke: Tokens.accent;
+        // Extend slightly underneath the outer/inner borders so anti-aliased edges leave no seam.
+        stroke-width: root.rim-width + Tokens.border-width;
+    }
+
+    // Crisp outer and inner borders framing the rim track, matching standard button/card border width.
+    Rectangle {
+        x: root.half-canvas - (root.center-radius + Tokens.border-width);
+        y: root.half-canvas - (root.center-radius + Tokens.border-width);
+        width: (root.center-radius + Tokens.border-width) * 2;
+        height: (root.center-radius + Tokens.border-width) * 2;
+        border-radius: root.center-radius + Tokens.border-width;
+        background: transparent;
+        border-width: Tokens.border-width;
+        border-color: Tokens.border-on-surface;
+    }
+
+    Rectangle {
+        private property <length> inner-border-radius: max(0px, root.center-radius - root.rim-width);
+        x: root.half-canvas - self.inner-border-radius;
+        y: root.half-canvas - self.inner-border-radius;
+        width: self.inner-border-radius * 2;
+        height: self.inner-border-radius * 2;
+        border-radius: self.inner-border-radius;
+        background: transparent;
+        border-width: Tokens.border-width;
+        border-color: Tokens.border-on-surface;
     }
 
     TouchArea {

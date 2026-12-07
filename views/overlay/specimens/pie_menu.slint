@@ -1,0 +1,71 @@
+// Specimens for PieMenu (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { TablerIcons } from "@origiri-icons/icons.slint";
+import { PieMenu, PieItemData } from "@origiri-overlay/pie_menu.slint";
+
+export { Tokens }
+
+export component PieMenuSpecimen inherits Window {
+    in property <[PieItemData]> items: [
+        {
+            label: "Home",
+            shortcut: "1",
+            icon: TablerIcons.home,
+            has-icon: true,
+            cx: 228px,
+            cy: 33px,
+            selected: true,
+        },
+        {
+            label: "Display",
+            shortcut: "2",
+            icon: TablerIcons.device-desktop,
+            has-icon: true,
+            cx: 376px,
+            cy: 134px,
+            selected: false,
+        },
+        {
+            label: "Settings",
+            shortcut: "3",
+            icon: TablerIcons.adjustments,
+            has-icon: true,
+            cx: 228px,
+            cy: 235px,
+            selected: false,
+        },
+        {
+            label: "Metrics",
+            shortcut: "4",
+            icon: TablerIcons.activity,
+            has-icon: true,
+            cx: 80px,
+            cy: 134px,
+            selected: false,
+        },
+    ];
+    in property <bool> has-selection: true;
+    in property <string> indicator-arc-path: "M 209.62 115.62 A 26.00 26.00 0 0 1 246.38 115.62";
+
+    preferred-width: 492px;
+    preferred-height: 310px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+
+            PieMenu {
+                items: root.items;
+                has-selection: root.has-selection;
+                indicator-arc-path: root.indicator-arc-path;
+                canvas-width: 456px;
+                canvas-height: 268px;
+            }
+        }
+    }
+}
