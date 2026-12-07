@@ -9,15 +9,13 @@ path = "src/main.rs"
 
 [dependencies]
 origiri          = { workspace = true }
-origiri-icons    = { workspace = true }
 origiri-keyboard = { workspace = true }
-origiri-mobile   = { workspace = true }
 origiri-overlay  = { workspace = true }
 origiri-panes    = { workspace = true }
 origiri-theme    = { workspace = true, features = ["os"] }
 origiri-viewport = { workspace = true }
 
-#= Crates.io
+# --- Crates.io ---
 png        = { workspace = true }
 serde_json = { workspace = true }
 slint      = { workspace = true, features = ["renderer-software"] }
@@ -27,9 +25,9 @@ wgpu       = { workspace = true }
 origiri-build       = { workspace = true }
 origiri-hyohon      = { workspace = true }
 origiri-hyohon-lint = { workspace = true }
+origiri-mobile      = { workspace = true }
 
 [build-dependencies]
 origiri-build = { workspace = true }
-
-#= Crates.io
+# --- Crates.io ---
 slint-build = { workspace = true }

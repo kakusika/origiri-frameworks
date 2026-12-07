@@ -9,6 +9,9 @@
 
 use std::io::Read;
 
+/// Absolute path to this crate's Slint UI library directory (`@origiri-icons`).
+pub const UI_DIR: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/ui");
+
 include!(concat!(env!("OUT_DIR"), "/icon_lookup.rs"));
 
 /// Decompressed svg bytes for `pkg`'s `slug` icon (e.g. `icon_svg("tabler",

@@ -4,6 +4,9 @@
 //! `links` + `cargo:UI_DIR=...` build-script convention and `ui/` file
 //! split.
 
+/// Absolute path to this crate's Slint UI library directory (`@origiri-mobile`).
+pub const UI_DIR: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/ui");
+
 /// The single list of mobile color tokens: each `ThemeColors` setter and
 /// the `origiri_theme::ColorTokens` field it takes. Keep it in step with
 /// `ui/tokens.slint`'s `ThemeColors`. The Slint property name is the setter

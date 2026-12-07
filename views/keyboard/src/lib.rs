@@ -8,6 +8,9 @@
 //! which `origiri-build::configure()` registers as the `@origiri-keyboard`
 //! import library path.
 
+/// Absolute path to this crate's Slint UI library directory (`@origiri-keyboard`).
+pub const UI_DIR: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/ui");
+
 pub mod presets;
 pub mod qmk;
 

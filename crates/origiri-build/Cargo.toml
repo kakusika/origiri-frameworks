@@ -4,5 +4,7 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
-#= Crates.io
+origiri       = { workspace = true }
+origiri-icons = { workspace = true }
+# --- Crates.io ---
 slint-build = { workspace = true }

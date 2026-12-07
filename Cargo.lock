@@ -3561,6 +3561,8 @@ version = "0.1.0"
 name = "origiri-build"
 version = "0.1.0"
 dependencies = [
+ "origiri",
+ "origiri-icons",
  "slint-build",
 ]
 
@@ -3583,7 +3585,6 @@ dependencies = [
  "origiri-build",
  "origiri-hyohon",
  "origiri-hyohon-lint",
- "origiri-icons",
  "origiri-keyboard",
  "origiri-mobile",
  "origiri-overlay",

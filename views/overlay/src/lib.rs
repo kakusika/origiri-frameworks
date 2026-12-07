@@ -9,6 +9,9 @@
 //! which `origiri-build::configure()` registers as the `@origiri-overlay`
 //! import library path.
 
+/// Absolute path to this crate's Slint UI library directory (`@origiri-overlay`).
+pub const UI_DIR: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/ui");
+
 pub mod palette;
 pub mod pie;
 pub mod radial;

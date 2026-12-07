@@ -6,6 +6,9 @@
 //! plain Slint structs and have no Rust-level dependency on
 //! `origiri-panes`.
 
+/// Absolute path to this crate's Slint UI library directory (`@origiri`).
+pub const UI_DIR: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/ui");
+
 /// The single list of color tokens: each `Tokens` setter and the
 /// `origiri_theme::ColorTokens` field it takes. Keep it in step with
 /// `ui/tokens.slint`. The Slint property name is the setter name without

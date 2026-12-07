@@ -3,9 +3,9 @@ use std::path::PathBuf;
 
 /// Returns the path to the `@origiri` Slint UI library directory.
 ///
-/// Discovered dynamically via `DEP_ORIGIRI_UI_DIR` (or legacy `DEP_ORIGIRI_SLINT_UI_DIR`)
-/// when `origiri` is a Cargo dependency, with fallback to sibling directory layout
-/// if called outside standard build flows.
+/// Prefers `DEP_ORIGIRI_UI_DIR` (or legacy `DEP_ORIGIRI_SLINT_UI_DIR`) when
+/// explicitly provided by Cargo `links`, otherwise resolves directly from
+/// [`origiri::UI_DIR`].
 pub fn ui_dir() -> PathBuf {
     for env_var in &["DEP_ORIGIRI_UI_DIR", "DEP_ORIGIRI_SLINT_UI_DIR"] {
         if let Ok(dir) = std::env::var(env_var) {
@@ -15,33 +15,19 @@ pub fn ui_dir() -> PathBuf {
             }
         }
     }
-    if let Ok(manifest) = std::env::var("CARGO_MANIFEST_DIR") {
-        let manifest_path = PathBuf::from(manifest);
-        for rel in &[
-            "../crates/origiri/ui",
-            "../origiri/ui",
-            "../../origiri/ui",
-            "../../../origiri-frameworks/crates/origiri/ui",
-            "../origiri-slint/ui",
-            "../../origiri-slint/ui",
-            "../../../origiri-frameworks/origiri-slint/ui",
-        ] {
-            let candidate = manifest_path.join(rel);
-            if candidate.exists() {
-                return candidate;
-            }
-        }
+    let direct = PathBuf::from(origiri::UI_DIR);
+    if direct.exists() {
+        return direct;
     }
-    panic!("origiri UI directory not found. Ensure `origiri` is a dependency in Cargo.toml.");
+    panic!("origiri UI directory not found at {}", direct.display());
 }
 
 /// Returns the path to the `@origiri-icons` Slint UI library directory.
 ///
-/// Unlike `mobile_ui_dir()`, this panics when missing rather than
-/// returning `None`: `origiri`'s own `.slint` files unconditionally
-/// import `@origiri-icons`, so anything that depends on `origiri` and
-/// compiles its Slint (via `configure()`) needs this too, the same way
-/// it needs `origiri` itself.
+/// Prefers `DEP_ORIGIRI_ICONS_UI_DIR` when explicitly provided by Cargo
+/// `links`, otherwise resolves directly from [`origiri_icons::UI_DIR`] so
+/// consumers do not need `origiri-icons` in `[dependencies]` solely for Slint
+/// compilation.
 pub fn icons_ui_dir() -> PathBuf {
     if let Ok(dir) = std::env::var("DEP_ORIGIRI_ICONS_UI_DIR") {
         let path = PathBuf::from(dir);
@@ -49,105 +35,84 @@ pub fn icons_ui_dir() -> PathBuf {
             return path;
         }
     }
-    if let Ok(manifest) = std::env::var("CARGO_MANIFEST_DIR") {
-        let manifest_path = PathBuf::from(manifest);
-        for rel in &[
-            "../crates/origiri-icons/ui",
-            "../origiri-icons/ui",
-            "../../origiri-icons/ui",
-            "../../../origiri-frameworks/crates/origiri-icons/ui",
-        ] {
-            let candidate = manifest_path.join(rel);
-            if candidate.exists() {
-                return candidate;
-            }
-        }
+    let direct = PathBuf::from(origiri_icons::UI_DIR);
+    if direct.exists() {
+        return direct;
     }
     panic!(
-        "origiri-icons UI directory not found. Ensure `origiri-icons` is a dependency in Cargo.toml."
+        "origiri-icons UI directory not found at {}",
+        direct.display()
     );
 }
 
-/// Returns the path to the `@origiri-mobile` Slint UI library directory,
-/// or `None` if the calling crate doesn't depend on `origiri-mobile` --
-/// unlike `ui_dir()`, this doesn't panic, since most consumers don't need
-/// the mobile widgets.
-pub fn mobile_ui_dir() -> Option<PathBuf> {
-    if let Ok(dir) = std::env::var("DEP_ORIGIRI_MOBILE_UI_DIR") {
+fn optional_ui_dir(
+    dep_env_var: &str,
+    self_relative: &str,
+    consumer_relatives: &[&str],
+) -> Option<PathBuf> {
+    if let Ok(dir) = std::env::var(dep_env_var) {
         let path = PathBuf::from(dir);
         if path.exists() {
             return Some(path);
         }
     }
+    let from_self = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(self_relative);
+    if from_self.exists() {
+        return Some(from_self);
+    }
     if let Ok(manifest) = std::env::var("CARGO_MANIFEST_DIR") {
         let manifest_path = PathBuf::from(manifest);
-        for rel in &[
+        for rel in consumer_relatives {
+            let candidate = manifest_path.join(rel);
+            if candidate.exists() {
+                return Some(candidate);
+            }
+        }
+    }
+    None
+}
+
+/// Returns the path to the `@origiri-mobile` Slint UI library directory,
+/// or `None` if unavailable.
+pub fn mobile_ui_dir() -> Option<PathBuf> {
+    optional_ui_dir(
+        "DEP_ORIGIRI_MOBILE_UI_DIR",
+        "../origiri-mobile/ui",
+        &[
             "../crates/origiri-mobile/ui",
             "../origiri-mobile/ui",
             "../../origiri-mobile/ui",
             "../../../origiri-frameworks/crates/origiri-mobile/ui",
-        ] {
-            let candidate = manifest_path.join(rel);
-            if candidate.exists() {
-                return Some(candidate);
-            }
-        }
-    }
-    None
+        ],
+    )
 }
 
 /// Returns the path to the `@origiri-keyboard` Slint UI library directory,
-/// or `None` if the calling crate doesn't depend on `origiri-keyboard` --
-/// unlike `ui_dir()`, this doesn't panic, since most consumers don't need
-/// the keyboard view.
+/// or `None` if unavailable.
 pub fn keyboard_ui_dir() -> Option<PathBuf> {
-    if let Ok(dir) = std::env::var("DEP_ORIGIRI_KEYBOARD_UI_DIR") {
-        let path = PathBuf::from(dir);
-        if path.exists() {
-            return Some(path);
-        }
-    }
-    if let Ok(manifest) = std::env::var("CARGO_MANIFEST_DIR") {
-        let manifest_path = PathBuf::from(manifest);
-        for rel in &[
+    optional_ui_dir(
+        "DEP_ORIGIRI_KEYBOARD_UI_DIR",
+        "../../views/keyboard/ui",
+        &[
             "../views/keyboard/ui",
             "../../views/keyboard/ui",
             "../../../origiri-frameworks/views/keyboard/ui",
-        ] {
-            let candidate = manifest_path.join(rel);
-            if candidate.exists() {
-                return Some(candidate);
-            }
-        }
-    }
-    None
+        ],
+    )
 }
 
 /// Returns the path to the `@origiri-overlay` Slint UI library directory,
-/// or `None` if the calling crate doesn't depend on `origiri-overlay` --
-/// unlike `ui_dir()`, this doesn't panic, since most consumers don't need
-/// the overlay view.
+/// or `None` if unavailable.
 pub fn overlay_ui_dir() -> Option<PathBuf> {
-    if let Ok(dir) = std::env::var("DEP_ORIGIRI_OVERLAY_UI_DIR") {
-        let path = PathBuf::from(dir);
-        if path.exists() {
-            return Some(path);
-        }
-    }
-    if let Ok(manifest) = std::env::var("CARGO_MANIFEST_DIR") {
-        let manifest_path = PathBuf::from(manifest);
-        for rel in &[
+    optional_ui_dir(
+        "DEP_ORIGIRI_OVERLAY_UI_DIR",
+        "../../views/overlay/ui",
+        &[
             "../views/overlay/ui",
             "../../views/overlay/ui",
             "../../../origiri-frameworks/views/overlay/ui",
-        ] {
-            let candidate = manifest_path.join(rel);
-            if candidate.exists() {
-                return Some(candidate);
-            }
-        }
-    }
-    None
+        ],
+    )
 }
 
 /// Returns a HashMap mapping `"origiri"` and `"origiri-icons"` to their UI
