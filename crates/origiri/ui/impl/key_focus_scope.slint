@@ -1,6 +1,7 @@
 // Where the user's last input came from. Focus rings show only after
-// keyboard input -- like CSS `:focus-visible`: a click focuses a widget
-// without drawing a ring, a Tab or any key press afterwards draws it.
+// Tab navigation -- like CSS `:focus-visible`: a click focuses a widget
+// without drawing a ring, and pressing unrelated keys afterwards keeps
+// it hidden until Tab moves focus.
 export global InputModality {
     in-out property <bool> keyboard: true;
 }
@@ -13,15 +14,10 @@ export global InputModality {
 // so every button needed two clicks. This scope never takes the press; the
 // widget's TouchArea calls `focus-by-pointer()` on pointer down instead.
 //
-// It also keeps `InputModality` current: keys and Tab navigation mark
-// keyboard input, `focus-by-pointer` marks pointer input.
+// It also keeps `InputModality` current: Tab navigation marks keyboard
+// input, `focus-by-pointer` marks pointer input.
 export component KeyFocusScope inherits FocusScope {
     focus-on-click: false;
-
-    capture-key-pressed(event) => {
-        InputModality.keyboard = true;
-        reject
-    }
 
     focus-gained(reason) => {
         if (reason == FocusReason.tab-navigation) {

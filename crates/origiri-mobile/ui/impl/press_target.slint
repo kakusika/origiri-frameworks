@@ -1,8 +1,9 @@
 import { Colors } from "@origiri-mobile/tokens.slint";
 
 // Where the user's last input came from. Focus rings show only after
-// keyboard input -- like CSS `:focus-visible`: a tap focuses a widget
-// without drawing a ring, a Tab or any key press afterwards draws it.
+// Tab navigation -- like CSS `:focus-visible`: a tap focuses a widget
+// without drawing a ring, and pressing unrelated keys afterwards keeps
+// it hidden until Tab moves focus.
 export global InputModality {
     in-out property <bool> keyboard: true;
 }
@@ -39,10 +40,6 @@ export component PressTarget inherits Rectangle {
     fs := FocusScope {
         enabled: root.enabled;
         focus-on-click: false;
-        capture-key-pressed(event) => {
-            InputModality.keyboard = true;
-            reject
-        }
         focus-gained(reason) => {
             if (reason == FocusReason.tab-navigation) {
                 InputModality.keyboard = true;
