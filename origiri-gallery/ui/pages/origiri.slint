@@ -902,6 +902,7 @@ export component OrigiriPage inherits Rectangle {
                         label: "Position X";
                         description: "Horizontal coordinate in world units";
                         NumberInput {
+                            accessible-label: "Position X";
                             value: 12.5;
                             value-changed(v) => { root.status = "PropertyRow: X = " + v; }
                         }
