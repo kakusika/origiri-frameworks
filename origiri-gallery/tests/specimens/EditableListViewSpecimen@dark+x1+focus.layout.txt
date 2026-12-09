@@ -32,12 +32,11 @@ EditableListView::remove-fs KeyFocusScope (248, 46) 28x28
 Rectangle#7 Rectangle (248, 76) 28x1
 EditableListView::up-touch TouchArea (248, 79) 28x28 role=Button label="Move item up"
 Rectangle#8 Rectangle (248, 79) 28x28
-#5  (255, 86) 14x14
 Icon#3 Icon (255, 86) 14x14 role=Image
 EditableListView::up-fs KeyFocusScope (248, 79) 28x28
-#6  (248, 79) 0x0
+#5  (248, 79) 0x0
 EditableListView::down-touch TouchArea (248, 109) 28x28 role=Button label="Move item down"
 Rectangle#9 Rectangle (248, 109) 28x28
 Icon#4 Icon (255, 116) 14x14 role=Image
 EditableListView::down-fs KeyFocusScope (248, 109) 28x28
-#7  (248, 109) 0x0
+#6  (248, 109) 0x0

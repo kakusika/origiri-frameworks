@@ -4,10 +4,9 @@ CollapsiblePanel#1 CollapsiblePanel (314, 16) 30x30
 #1  (314, 16) 0x0
 Rectangle#2 Rectangle (314, 16) 30x30
 IconButton#1 IconButton (314, 16) 30x30 role=Button label="Expand panel"
-#2  (321, 23) 16x16
 Icon#1 Icon (321, 23) 16x16 role=Image
 IconButton::touch TouchArea (314, 16) 30x30
 IconButton::fs KeyFocusScope (314, 16) 30x30
+#2  (314, 16) 0x0
 #3  (314, 16) 0x0
-#4  (314, 16) 0x0
 focus order: IconButton::fs

@@ -4,10 +4,9 @@ BottomPanel#1 BottomPanel (16, 186) 30x30
 #1  (16, 186) 0x0
 Rectangle#2 Rectangle (16, 186) 30x30
 IconButton#1 IconButton (16, 186) 30x30 role=Button label="Expand panel"
-#2  (23, 193) 16x16
 Icon#1 Icon (23, 193) 16x16 role=Image
 IconButton::touch TouchArea (16, 186) 30x30
 IconButton::fs KeyFocusScope (16, 186) 30x30
+#2  (16, 186) 0x0
 #3  (16, 186) 0x0
 #4  (16, 186) 0x0
-#5  (16, 186) 0x0

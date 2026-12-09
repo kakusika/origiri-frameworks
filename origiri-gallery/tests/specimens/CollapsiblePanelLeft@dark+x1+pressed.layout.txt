@@ -8,9 +8,8 @@ CollapsiblePanel::body VerticalLayout (16, 16) 220x67 layout=VerticalLayout
 HorizontalLayout#1 HorizontalLayout (24, 24) 204x30 layout=HorizontalLayout
 VerticalLayout#2 VerticalLayout (24, 24) 30x30 layout=VerticalLayout
 IconButton#1 IconButton (24, 24) 30x30 role=Button label="Collapse panel"
-#3  (31, 31) 16x16
 Icon#1 Icon (31, 31) 16x16 role=Image
 IconButton::touch TouchArea (24, 24) 30x30 pressed
 IconButton::fs KeyFocusScope (24, 24) 30x30 focused
-#4  (24, 24) 0x0
+#3  (24, 24) 0x0
 Text#1 Text (24, 58) 204x17 role=Text label="Panel content"

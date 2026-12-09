@@ -22,8 +22,11 @@ export component CollapsiblePanel inherits Rectangle {
     in property <brush> panel-color: Tokens.background;
     in property <brush> handle-color: root.panel-color;
 
-    // chevron-right points right (0deg); flipped when docked to the right.
-    property <angle> collapse-angle: root.docked-right ? 0deg : 180deg;
+    // Collapsing points toward the docked edge, expanding away from it.
+    // Direction is the icon itself, never a rotation: a rotated colorized
+    // Image does not render rotated in the software renderer.
+    property <image> collapse-icon: root.docked-right ? TablerIcons.chevron-right : TablerIcons.chevron-left;
+    property <image> expand-icon: root.docked-right ? TablerIcons.chevron-left : TablerIcons.chevron-right;
 
     width: root.expanded ? root.panel-width : 30px;
     height: root.expanded ? body.preferred-height : 30px;
@@ -43,9 +46,8 @@ export component CollapsiblePanel inherits Rectangle {
         background: root.handle-color;
 
         IconButton {
-            icon: TablerIcons.chevron-right;
+            icon: root.expand-icon;
             accessible-label: "Expand panel";
-            icon-rotation: root.collapse-angle + 180deg;
             clicked => { root.expanded = true; }
         }
     }
@@ -68,9 +70,8 @@ export component CollapsiblePanel inherits Rectangle {
                 VerticalLayout {
                     alignment: center;
                     IconButton {
-                        icon: TablerIcons.chevron-right;
+                        icon: root.collapse-icon;
                         accessible-label: "Collapse panel";
-                        icon-rotation: root.collapse-angle;
                         clicked => { root.expanded = false; }
                     }
                 }
