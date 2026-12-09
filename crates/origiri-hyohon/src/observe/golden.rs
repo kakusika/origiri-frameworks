@@ -6,6 +6,7 @@ use std::sync::Mutex;
 use super::{Findings, Observation, Suite, lock};
 use crate::element;
 use crate::frame::{Frame, Pixels};
+use crate::golden_file;
 
 /// Environment variable that switches golden observations to update mode.
 pub const UPDATE_ENV: &str = "HYOHON_UPDATE";
@@ -169,7 +170,11 @@ impl Observation for PixelGolden {
     fn observe(&self, frame: &Frame<'_>, findings: &mut Findings<'_>) {
         let path = match self.goldens.slot(frame, findings) {
             Slot::Write(path) => {
-                if let Err(e) = frame.pixels.write_png(&path) {
+                if let Err(e) = frame
+                    .pixels
+                    .encode_png()
+                    .and_then(|png| golden_file::write(&path, &png))
+                {
                     findings.report(frame.key.clone(), format!("cannot write golden: {e}"));
                 }
                 return;
@@ -177,7 +182,7 @@ impl Observation for PixelGolden {
             Slot::Compare(path) => path,
             Slot::Missing | Slot::Skip => return,
         };
-        let golden = match Pixels::read_png(&path) {
+        let golden = match golden_file::read(&path).and_then(|png| Pixels::decode_png(&png)) {
             Ok(p) => p,
             Err(e) => {
                 findings.report(frame.key.clone(), format!("cannot read golden: {e}"));
@@ -247,7 +252,7 @@ impl Observation for GeometryGolden {
         }
         let path = match self.goldens.slot(frame, findings) {
             Slot::Write(path) => {
-                if let Err(e) = fs::write(&path, &actual) {
+                if let Err(e) = golden_file::write(&path, actual.as_bytes()) {
                     findings.report(frame.key.clone(), format!("cannot write golden: {e}"));
                 }
                 return;
@@ -255,7 +260,9 @@ impl Observation for GeometryGolden {
             Slot::Compare(path) => path,
             Slot::Missing | Slot::Skip => return,
         };
-        let golden = match fs::read_to_string(&path) {
+        let golden = match golden_file::read(&path)
+            .and_then(|bytes| String::from_utf8(bytes).map_err(|e| e.to_string()))
+        {
             Ok(text) => text,
             Err(e) => {
                 findings.report(frame.key.clone(), format!("cannot read golden: {e}"));

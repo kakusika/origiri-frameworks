@@ -1,7 +1,5 @@
 //! A captured frame: one specimen under one combination of conditions.
 
-use std::fs::File;
-use std::io::{BufReader, BufWriter};
 use std::path::Path;
 
 use slint::{LogicalSize, Rgb8Pixel};
@@ -80,19 +78,22 @@ impl Pixels {
         }
     }
 
-    pub fn write_png(&self, path: &Path) -> Result<(), String> {
-        let file = File::create(path).map_err(|e| format!("{}: {e}", path.display()))?;
-        let mut encoder = png::Encoder::new(BufWriter::new(file), self.width, self.height);
+    /// Encodes the buffer as an 8-bit RGB PNG.
+    pub fn encode_png(&self) -> Result<Vec<u8>, String> {
+        let mut png = Vec::new();
+        let mut encoder = png::Encoder::new(&mut png, self.width, self.height);
         encoder.set_color(png::ColorType::Rgb);
         encoder.set_depth(png::BitDepth::Eight);
         let mut writer = encoder.write_header().map_err(|e| e.to_string())?;
         let raw: Vec<u8> = self.data.iter().flat_map(|p| [p.r, p.g, p.b]).collect();
-        writer.write_image_data(&raw).map_err(|e| e.to_string())
+        writer.write_image_data(&raw).map_err(|e| e.to_string())?;
+        writer.finish().map_err(|e| e.to_string())?;
+        Ok(png)
     }
 
-    pub fn read_png(path: &Path) -> Result<Pixels, String> {
-        let file = File::open(path).map_err(|e| format!("{}: {e}", path.display()))?;
-        let mut decoder = png::Decoder::new(BufReader::new(file));
+    /// Decodes a PNG (any bit depth; grayscale is expanded to RGB, alpha dropped).
+    pub fn decode_png(bytes: &[u8]) -> Result<Pixels, String> {
+        let mut decoder = png::Decoder::new(std::io::Cursor::new(bytes));
         decoder.set_transformations(png::Transformations::EXPAND | png::Transformations::STRIP_16);
         let mut reader = decoder.read_info().map_err(|e| e.to_string())?;
         let mut buf = vec![0; reader.output_buffer_size().ok_or("png too large")?];
@@ -110,6 +111,12 @@ impl Pixels {
             height: info.height,
             data,
         })
+    }
+
+    /// Writes the buffer to `path` as a plain PNG file (not a golden: see
+    /// [`crate::golden_file`] for those).
+    pub fn write_png(&self, path: &Path) -> Result<(), String> {
+        std::fs::write(path, self.encode_png()?).map_err(|e| format!("{}: {e}", path.display()))
     }
 }
 

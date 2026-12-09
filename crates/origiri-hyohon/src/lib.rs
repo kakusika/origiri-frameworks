@@ -52,6 +52,7 @@ mod condition;
 mod edge;
 mod element;
 mod frame;
+pub mod golden_file;
 mod interaction;
 mod internals;
 pub mod observe;

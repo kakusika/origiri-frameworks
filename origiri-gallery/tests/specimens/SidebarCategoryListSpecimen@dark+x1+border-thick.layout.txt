@@ -1,18 +1,18 @@
-VerticalLayout#1 VerticalLayout (0, 0) 192x178 layout=VerticalLayout
-SidebarCategoryList#1 SidebarCategoryList (16, 16) 160x146 role=List
-SidebarCategoryList::pill Rectangle (22, 22) 148x32
-SidebarCategoryList::list-layout VerticalLayout (16, 16) 160x146 layout=VerticalLayout
-Rectangle#1 Rectangle (22, 22) 148x32 role=ListItem label="General"
-Text#1 Text (30, 22) 132x32 role=Text label="General"
-SidebarCategoryList::itemArea TouchArea (22, 22) 148x32
-Rectangle#2 Rectangle (22, 56) 148x32 role=ListItem label="Appearance"
-Text#2 Text (30, 56) 132x32 role=Text label="Appearance"
-SidebarCategoryList::itemArea TouchArea (22, 56) 148x32
-Rectangle#3 Rectangle (22, 90) 148x32 role=ListItem label="Keyboard"
-Text#3 Text (30, 90) 132x32 role=Text label="Keyboard"
-SidebarCategoryList::itemArea TouchArea (22, 90) 148x32
-Rectangle#4 Rectangle (22, 124) 148x32 role=ListItem label="Plugins"
-Text#4 Text (30, 124) 132x32 role=Text label="Plugins"
-SidebarCategoryList::itemArea TouchArea (22, 124) 148x32
-SidebarCategoryList::fs KeyFocusScope (16, 16) 160x146
+VerticalLayout#1 VerticalLayout (0, 0) 200x178 layout=VerticalLayout
+SidebarCategoryList#1 SidebarCategoryList (16, 16) 168x146 role=List
+SidebarCategoryList::pill Rectangle (22, 22) 156x32
+SidebarCategoryList::list-layout VerticalLayout (16, 16) 168x146 layout=VerticalLayout
+Rectangle#1 Rectangle (22, 22) 156x32 role=ListItem label="General"
+Text#1 Text (30, 22) 140x32 role=Text label="General"
+SidebarCategoryList::itemArea TouchArea (22, 22) 156x32
+Rectangle#2 Rectangle (22, 56) 156x32 role=ListItem label="Appearance"
+Text#2 Text (30, 56) 140x32 role=Text label="Appearance"
+SidebarCategoryList::itemArea TouchArea (22, 56) 156x32
+Rectangle#3 Rectangle (22, 90) 156x32 role=ListItem label="Keyboard"
+Text#3 Text (30, 90) 140x32 role=Text label="Keyboard"
+SidebarCategoryList::itemArea TouchArea (22, 90) 156x32
+Rectangle#4 Rectangle (22, 124) 156x32 role=ListItem label="Plugins"
+Text#4 Text (30, 124) 140x32 role=Text label="Plugins"
+SidebarCategoryList::itemArea TouchArea (22, 124) 156x32
+SidebarCategoryList::fs KeyFocusScope (16, 16) 168x146
 #1  (16, 16) 0x0

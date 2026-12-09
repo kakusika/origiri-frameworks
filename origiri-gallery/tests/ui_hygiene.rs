@@ -8,6 +8,7 @@ use std::collections::HashSet;
 use std::path::PathBuf;
 
 use origiri_gallery::{AppWindow, MenuBarClearanceHarness, SliderFocusHarness, gallery, snapshot};
+use origiri_hyohon::{Pixels, golden_file};
 use slint::platform::{PointerEventButton, WindowEvent};
 use slint::{ComponentHandle, LogicalPosition, Model};
 
@@ -199,13 +200,51 @@ fn headless_click_away_focus_dismissal() {
     }
 }
 
+/// Whole-app VRT: every frame of the gallery snapshot set against its golden
+/// in `tests/snapshots` (Git LFS aware, via `golden_file`).
+/// `ORIGIRI_UPDATE_SNAPSHOTS=1` rewrites the goldens instead.
 #[test]
 fn golden_snapshots_match() {
-    let manifest_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    let golden_dir = manifest_dir.join("tests/snapshots");
+    let golden_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/snapshots");
     let update = std::env::var("ORIGIRI_UPDATE_SNAPSHOTS").as_deref() == Ok("1");
-    snapshot::verify_snapshots(&golden_dir, update)
-        .expect("golden snapshots must match rendered frames");
+    let mut mismatches = Vec::new();
+    snapshot::render_all(|frame| {
+        let path = golden_dir.join(&frame.name);
+        let actual = Pixels {
+            width: frame.width,
+            height: frame.height,
+            data: frame.pixels,
+        };
+        if update {
+            golden_file::write(&path, &actual.encode_png()?)?;
+            return Ok(());
+        }
+        let golden = match golden_file::read(&path).and_then(|png| Pixels::decode_png(&png)) {
+            Ok(golden) => golden,
+            Err(e) => {
+                mismatches.push(format!("{}: cannot read golden: {e}", frame.name));
+                return Ok(());
+            }
+        };
+        match actual.diff(&golden) {
+            Some(d) if d.differing == 0 => {}
+            Some(d) => mismatches.push(format!(
+                "{}: {}/{} pixels differ (max channel delta {})",
+                frame.name, d.differing, d.total, d.max_channel_delta
+            )),
+            None => mismatches.push(format!(
+                "{}: size changed: {}x{} (golden {}x{})",
+                frame.name, actual.width, actual.height, golden.width, golden.height
+            )),
+        }
+        Ok(())
+    })
+    .expect("render the gallery snapshot set");
+    assert!(
+        mismatches.is_empty(),
+        "golden snapshots differ (accept with `just update-snapshots`):\n{}",
+        mismatches.join("\n")
+    );
 }
 
 #[test]
