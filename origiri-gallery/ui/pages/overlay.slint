@@ -229,92 +229,109 @@ export component OverlayPage inherits Rectangle {
                                 HorizontalLayout {
                                     alignment: center;
 
-                                    if root.mode == 0: RadialMenu {
-                                        items: root.items;
-                                        center-title: root.center-title;
-                                        center-hint: root.center-hint;
-                                        hovered-label: root.hovered-label;
-                                        hovered-subtitle: root.hovered-subtitle;
-                                        has-selection: root.has-selection;
-                                        indicator-arc-path: root.indicator-arc-path;
-                                        center-radius: root.center-radius;
-                                        outer-radius: root.outer-radius;
-                                        canvas-size: root.canvas-size;
-                                        icon-only: root.icon-only;
-                                        compact-label-threshold: root.compact-threshold-val * 1px;
+                                    if root.mode == 0: VerticalLayout {
+                                        alignment: center;
+                                        RadialMenu {
+                                            items: root.items;
+                                            center-title: root.center-title;
+                                            center-hint: root.center-hint;
+                                            hovered-label: root.hovered-label;
+                                            hovered-subtitle: root.hovered-subtitle;
+                                            has-selection: root.has-selection;
+                                            indicator-arc-path: root.indicator-arc-path;
+                                            center-radius: root.center-radius;
+                                            outer-radius: root.outer-radius;
+                                            canvas-size: root.canvas-size;
+                                            icon-only: root.icon-only;
+                                            compact-label-threshold: root.compact-threshold-val * 1px;
 
-                                        pointer-moved(dx, dy) => { root.pointer-moved(dx, dy); }
-                                        pointer-clicked(dx, dy) => { root.pointer-clicked(dx, dy); }
+                                            pointer-moved(dx, dy) => { root.pointer-moved(dx, dy); }
+                                            pointer-clicked(dx, dy) => { root.pointer-clicked(dx, dy); }
+                                        }
                                     }
 
-                                    if root.mode == 1: PieMenu {
-                                        items: root.pie-items;
-                                        has-selection: root.pie-has-selection;
-                                        center-radius: root.pie-center-radius;
-                                        item-width: root.pie-item-width;
-                                        item-height: root.pie-item-height;
-                                        canvas-width: root.pie-canvas-width;
-                                        canvas-height: root.pie-canvas-height;
-                                        indicator-arc-path: root.pie-indicator-arc-path;
+                                    if root.mode == 1: VerticalLayout {
+                                        alignment: center;
+                                        PieMenu {
+                                            items: root.pie-items;
+                                            has-selection: root.pie-has-selection;
+                                            center-radius: root.pie-center-radius;
+                                            item-width: root.pie-item-width;
+                                            item-height: root.pie-item-height;
+                                            canvas-width: root.pie-canvas-width;
+                                            canvas-height: root.pie-canvas-height;
+                                            indicator-arc-path: root.pie-indicator-arc-path;
 
-                                        pointer-moved(dx, dy) => { root.pie-pointer-moved(dx, dy); }
-                                        pointer-clicked(dx, dy) => { root.pie-pointer-clicked(dx, dy); }
+                                            pointer-moved(dx, dy) => { root.pie-pointer-moved(dx, dy); }
+                                            pointer-clicked(dx, dy) => { root.pie-pointer-clicked(dx, dy); }
+                                        }
                                     }
 
-                                    if root.mode == 2: RadialPalette {
-                                        slots: root.palette-slots;
-                                        inner-radius: root.palette-inner-radius;
-                                        outer-radius: root.palette-outer-radius;
-                                        slot-radius: root.palette-slot-radius;
-                                        canvas-size: root.palette-canvas-size;
+                                    if root.mode == 2: VerticalLayout {
+                                        alignment: center;
+                                        RadialPalette {
+                                            slots: root.palette-slots;
+                                            inner-radius: root.palette-inner-radius;
+                                            outer-radius: root.palette-outer-radius;
+                                            slot-radius: root.palette-slot-radius;
+                                            canvas-size: root.palette-canvas-size;
 
-                                        slot-clicked(idx) => { root.palette-slot-clicked(idx); }
-                                        slot-hovered(idx) => { root.palette-slot-hovered(idx); }
+                                            slot-clicked(idx) => { root.palette-slot-clicked(idx); }
+                                            slot-hovered(idx) => { root.palette-slot-hovered(idx); }
 
-                                        VerticalLayout {
-                                            alignment: center;
-                                            spacing: Tokens.spacing-small;
-                                            padding: 18px;
-
-                                            Text {
-                                                text: root.palette-active-label;
-                                                color: Tokens.accent;
-                                                font-size: Tokens.font-size-normal;
-                                                font-weight: 700;
-                                                horizontal-alignment: center;
-                                                overflow: elide;
-                                            }
-
-                                            HorizontalLayout {
+                                            VerticalLayout {
                                                 alignment: center;
                                                 spacing: Tokens.spacing-small;
+                                                // Inset to the circle's inscribed square, so the content stays
+                                                // inside the round stage at any radius.
+                                                padding: round(root.palette-inner-radius * (1 - 1 / Math.sqrt(2)) / 1px) * 1px; // lint-allow: 1px is the rounding unit, not a spacing value
 
                                                 Text {
-                                                    text: "Enabled";
-                                                    color: Tokens.text-secondary;
-                                                    font-size: Tokens.font-size-small;
-                                                    vertical-alignment: center;
+                                                    text: root.palette-active-label;
+                                                    color: Tokens.accent;
+                                                    font-size: Tokens.font-size-normal;
+                                                    font-weight: 700;
+                                                    horizontal-alignment: center;
+                                                    overflow: elide;
                                                 }
 
-                                                ToggleSwitch {
-                                                    checked: root.palette-center-enabled;
-                                                    toggled(v) => { root.palette-center-toggled(v); }
+                                                HorizontalLayout {
+                                                    alignment: center;
+                                                    spacing: Tokens.spacing-small;
+
+                                                    Text {
+                                                        text: "Enabled";
+                                                        color: Tokens.text-secondary;
+                                                        font-size: Tokens.font-size-small;
+                                                        vertical-alignment: center;
+                                                    }
+
+                                                    VerticalLayout {
+                                                        alignment: center;
+                                                        ToggleSwitch {
+                                                            checked: root.palette-center-enabled;
+                                                            toggled(v) => { root.palette-center-toggled(v); }
+                                                        }
+                                                    }
                                                 }
-                                            }
 
-                                            HorizontalLayout {
-                                                alignment: center;
+                                                HorizontalLayout {
+                                                    alignment: center;
 
-                                                NumberInput {
-                                                    width: 112px;
-                                                    value: root.palette-center-value;
-                                                    minimum: 1;
-                                                    maximum: 100;
-                                                    step: 5;
-                                                    decimals: 0;
-                                                    suffix: "%";
-                                                    label: "Opacity";
-                                                    value-changed(v) => { root.palette-center-value-changed(v); }
+                                                    VerticalLayout {
+                                                        alignment: center;
+                                                        NumberInput {
+                                                            width: 112px;
+                                                            value: root.palette-center-value;
+                                                            minimum: 1;
+                                                            maximum: 100;
+                                                            step: 5;
+                                                            decimals: 0;
+                                                            suffix: "%";
+                                                            label: "Opacity";
+                                                            value-changed(v) => { root.palette-center-value-changed(v); }
+                                                        }
+                                                    }
                                                 }
                                             }
                                         }
@@ -339,28 +356,40 @@ export component OverlayPage inherits Rectangle {
                                 HorizontalLayout {
                                     spacing: Tokens.spacing-small;
 
-                                    AppButton {
-                                        text: "4";
-                                        primary: root.sector-count == 4;
-                                        clicked => { root.set-sector-count(4); }
+                                    VerticalLayout {
+                                        alignment: center;
+                                        AppButton {
+                                            text: "4";
+                                            primary: root.sector-count == 4;
+                                            clicked => { root.set-sector-count(4); }
+                                        }
                                     }
 
-                                    AppButton {
-                                        text: "6";
-                                        primary: root.sector-count == 6;
-                                        clicked => { root.set-sector-count(6); }
+                                    VerticalLayout {
+                                        alignment: center;
+                                        AppButton {
+                                            text: "6";
+                                            primary: root.sector-count == 6;
+                                            clicked => { root.set-sector-count(6); }
+                                        }
                                     }
 
-                                    AppButton {
-                                        text: "8";
-                                        primary: root.sector-count == 8;
-                                        clicked => { root.set-sector-count(8); }
+                                    VerticalLayout {
+                                        alignment: center;
+                                        AppButton {
+                                            text: "8";
+                                            primary: root.sector-count == 8;
+                                            clicked => { root.set-sector-count(8); }
+                                        }
                                     }
 
-                                    AppButton {
-                                        text: "10";
-                                        primary: root.sector-count == 10;
-                                        clicked => { root.set-sector-count(10); }
+                                    VerticalLayout {
+                                        alignment: center;
+                                        AppButton {
+                                            text: "10";
+                                            primary: root.sector-count == 10;
+                                            clicked => { root.set-sector-count(10); }
+                                        }
                                     }
                                 }
                             }
@@ -482,22 +511,31 @@ export component OverlayPage inherits Rectangle {
                                 HorizontalLayout {
                                     spacing: Tokens.spacing-small;
 
-                                    AppButton {
-                                        text: "4";
-                                        primary: root.pie-sector-count == 4;
-                                        clicked => { root.pie-set-sector-count(4); }
+                                    VerticalLayout {
+                                        alignment: center;
+                                        AppButton {
+                                            text: "4";
+                                            primary: root.pie-sector-count == 4;
+                                            clicked => { root.pie-set-sector-count(4); }
+                                        }
                                     }
 
-                                    AppButton {
-                                        text: "6";
-                                        primary: root.pie-sector-count == 6;
-                                        clicked => { root.pie-set-sector-count(6); }
+                                    VerticalLayout {
+                                        alignment: center;
+                                        AppButton {
+                                            text: "6";
+                                            primary: root.pie-sector-count == 6;
+                                            clicked => { root.pie-set-sector-count(6); }
+                                        }
                                     }
 
-                                    AppButton {
-                                        text: "8";
-                                        primary: root.pie-sector-count == 8;
-                                        clicked => { root.pie-set-sector-count(8); }
+                                    VerticalLayout {
+                                        alignment: center;
+                                        AppButton {
+                                            text: "8";
+                                            primary: root.pie-sector-count == 8;
+                                            clicked => { root.pie-set-sector-count(8); }
+                                        }
                                     }
                                 }
                             }
