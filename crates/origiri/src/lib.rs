@@ -22,6 +22,7 @@ macro_rules! color_token_table {
     ($callback:ident { $($prefix:tt)* }) => {
         $crate::$callback! { $($prefix)* ;
             set_background => background;
+            set_window_background => window_background;
             set_surface => surface;
             set_surface_raised => surface_raised;
             set_accent => accent;

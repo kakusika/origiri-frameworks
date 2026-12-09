@@ -225,6 +225,7 @@ pub fn resolve_material_colors(
 
         // Aliases / Compatibility roles
         background,
+        window_background: background,
         surface_raised,
         accent: primary,
         text_on_accent: on_primary,

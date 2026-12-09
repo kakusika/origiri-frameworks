@@ -10,13 +10,22 @@
 // `SpacingTokens` 1:1; keep both in sync by hand if either changes.
 export global Tokens {
     // -- Colors (Origiri Norimusubi & Umeboshi Palette; the dark preset resolved) --
-    // Every color is opaque. The three grounds come first; what is drawn on a
-    // ground (borders, hover, selection, quiet text, accent washes) is
-    // declared once per ground -- no suffix for `background`, `-on-surface`
-    // for `surface`, `-on-raised` for `surface-raised` -- already blended
-    // against it, so a view picks the set for the ground it sits on and
-    // never tints a color at the point of use.
+    // Every color is opaque, except with a system backdrop (below). The three
+    // grounds come first; what is drawn on a ground (borders, hover,
+    // selection, quiet text, accent washes) is declared once per ground -- no
+    // suffix for `background`, `-on-surface` for `surface`, `-on-raised` for
+    // `surface-raised` -- already blended against it, so a view picks the set
+    // for the ground it sits on and never tints a color at the point of use.
+    //
+    // `window-background` is what the window's own ground paints (the root
+    // `Window` and shell regions that are the background ground); everything
+    // else that needs the background color (popups, dialogs, disabled fills)
+    // paints `background`. They are equal unless the app shows a system
+    // backdrop (`ThemeSettings::backdrop`, e.g. Windows 11 Mica): then
+    // `window-background` is transparent and the background-ground washes are
+    // translucent, while `background` stays opaque.
     in-out property <color> background: #070908;
+    in-out property <color> window-background: #070908;
     in-out property <color> surface: #1c221e;
     in-out property <color> surface-raised: #2a322c;
     in-out property <color> accent: #d43838;

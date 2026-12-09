@@ -60,6 +60,15 @@ pub struct ThemeSettings {
     pub animations_enabled: bool,
     /// Multiplies the spacing tokens only (not shapes or fonts).
     pub ui_scale: f32,
+    /// The window's background ground is a system backdrop the OS draws behind
+    /// the window (Windows 11 Mica, via `origiri-windows`), not a solid color.
+    ///
+    /// Then `window_background` resolves fully transparent and the colors drawn
+    /// on the background ground (`on_background`, except its text) resolve
+    /// translucent, so they adapt to the backdrop while looking exactly as they
+    /// would on the solid `background`. Set it only while a backdrop is really
+    /// shown: elsewhere the window would show whatever is behind it.
+    pub backdrop: bool,
 }
 
 impl ThemeSettings {
@@ -93,6 +102,7 @@ impl Default for ThemeSettings {
             animation_speed: AnimationSpeed::default(),
             animations_enabled: true,
             ui_scale: 1.0,
+            backdrop: false,
         }
     }
 }

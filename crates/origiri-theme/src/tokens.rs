@@ -6,10 +6,14 @@
 use crate::palette::{self, RgbColor, contrast_ratio};
 use crate::settings::{AnimationSpeed, BorderWidth, CornerRadius, ThemeSettings};
 
-/// 8-bit RGBA. Every token this crate resolves is opaque (`a: 255`): a
-/// translucent color changes with whatever is drawn under it, so each
-/// ground gets its own pre-blended set instead (see [`GroundTokens`]). The
-/// alpha channel only exists because Slint's `Color` has one.
+/// 8-bit RGBA, straight (not premultiplied) alpha, as Slint's `Color`.
+///
+/// Every token is opaque (`a: 255`) unless [`ThemeSettings::backdrop`] is
+/// set: a translucent color changes with whatever is drawn under it, so each
+/// ground gets its own pre-blended set instead (see [`GroundTokens`]). With a
+/// backdrop the background ground is no longer a known color, so
+/// `window_background` and the washes in `on_background` turn translucent
+/// (see [`resolve`]).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Rgba {
     pub r: u8,
@@ -101,7 +105,13 @@ pub struct ColorTokens {
     pub outline_variant: Rgba,
 
     // === Origiri Desktop & Slint Roles ===
+    /// The background ground's color. Always opaque: popups, dialogs and
+    /// disabled fills that sit on top of other content paint with it too.
     pub background: Rgba,
+    /// What the window's own ground (its root, and the shell regions that are
+    /// the background ground) paints: `background`, or fully transparent while
+    /// [`ThemeSettings::backdrop`] is set.
+    pub window_background: Rgba,
     pub surface: Rgba,
     pub surface_raised: Rgba,
     pub accent: Rgba,
@@ -130,6 +140,10 @@ pub struct ColorTokens {
 /// The colors that are drawn on top of one solid ground, each already
 /// blended against that ground. A view picks the set for the ground it
 /// sits on instead of tinting a color at the point of use.
+///
+/// With [`ThemeSettings::backdrop`], `on_background`'s washes are instead the
+/// translucent colors that blend to the same result over the solid
+/// `background`; its text colors stay opaque.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct GroundTokens {
     pub border: Rgba,
@@ -159,6 +173,7 @@ impl ColorTokens {
     pub fn slint_properties(&self) -> Vec<(String, Rgba)> {
         let mut out: Vec<(String, Rgba)> = vec![
             ("background".into(), self.background),
+            ("window-background".into(), self.window_background),
             ("surface".into(), self.surface),
             ("surface-raised".into(), self.surface_raised),
             ("accent".into(), self.accent),
@@ -343,6 +358,7 @@ fn resolve_colors(preset: palette::PalettePreset, accent: RgbColor) -> ColorToke
         outline_variant,
 
         background: Rgba::opaque(composed.base),
+        window_background: Rgba::opaque(composed.base),
         surface: Rgba::opaque(composed.button),
         surface_raised: Rgba::opaque(composed.light),
         accent: Rgba::opaque(composed.highlight),
@@ -445,11 +461,83 @@ pub struct ResolvedTheme {
     pub animation: AnimationTokens,
 }
 
+/// The least-alpha color that, composited over `ground`, gives `opaque` again
+/// (to the nearest 8-bit step). Engine-agnostic: it does not need to know how
+/// `opaque` was derived, only the ground it was blended against.
+fn translucent_equivalent(opaque: Rgba, ground: RgbColor) -> Rgba {
+    let channels = [
+        (opaque.r, ground.r),
+        (opaque.g, ground.g),
+        (opaque.b, ground.b),
+    ];
+    let needed = |(c, g): (u8, u8)| -> f32 {
+        let (c, g) = (c as f32, g as f32);
+        if c > g {
+            (c - g) / (255.0 - g)
+        } else if c < g {
+            (g - c) / g
+        } else {
+            0.0
+        }
+    };
+    let alpha = channels.iter().copied().map(needed).fold(0.0_f32, f32::max);
+    let a = (alpha * 255.0).ceil().clamp(0.0, 255.0) as u8;
+    if a == 0 {
+        return Rgba {
+            r: ground.r,
+            g: ground.g,
+            b: ground.b,
+            a: 0,
+        };
+    }
+    let unblend = |(c, g): (u8, u8)| -> u8 {
+        let (c, g) = (c as f32, g as f32);
+        (g + (c - g) * 255.0 / a as f32).round().clamp(0.0, 255.0) as u8
+    };
+    Rgba {
+        r: unblend(channels[0]),
+        g: unblend(channels[1]),
+        b: unblend(channels[2]),
+        a,
+    }
+}
+
+/// [`ThemeSettings::backdrop`]: the window's ground becomes transparent and
+/// every wash drawn on the background ground becomes its translucent
+/// equivalent over the solid `background`. Text stays opaque: it is read, not
+/// layered, and its contrast was checked against the solid ground.
+fn over_backdrop(mut colors: ColorTokens) -> ColorTokens {
+    let ground = RgbColor::new(
+        colors.background.r,
+        colors.background.g,
+        colors.background.b,
+    );
+    let t = |c: Rgba| translucent_equivalent(c, ground);
+    colors.window_background = Rgba {
+        a: 0,
+        ..colors.background
+    };
+    let g = &mut colors.on_background;
+    g.border = t(g.border);
+    g.divider = t(g.divider);
+    g.hover = t(g.hover);
+    g.pressed = t(g.pressed);
+    g.selected = t(g.selected);
+    g.accent_soft = t(g.accent_soft);
+    g.accent_strong = t(g.accent_strong);
+    g.border_hover = t(g.border_hover);
+    g.destructive_soft = t(g.destructive_soft);
+    g.destructive_border = t(g.destructive_border);
+    g.success_soft = t(g.success_soft);
+    g.success_border = t(g.success_border);
+    colors
+}
+
 /// Resolves `settings` into concrete token values. Pure arithmetic --
 /// cheap enough to call again on every settings change rather than patching
 /// individual fields.
 pub fn resolve(settings: &ThemeSettings) -> ResolvedTheme {
-    let colors = match &settings.engine {
+    let solid = match &settings.engine {
         crate::settings::ThemeEngine::Material(material_settings) => {
             palette::material::resolve_material_colors(material_settings, ground_tokens)
         }
@@ -462,6 +550,11 @@ pub fn resolve(settings: &ThemeSettings) -> ResolvedTheme {
                 .unwrap_or_else(|| palette::preset_by_id(&settings.variant));
             resolve_colors(preset, accent)
         }
+    };
+    let colors = if settings.backdrop {
+        over_backdrop(solid)
+    } else {
+        solid
     };
 
     let multiplier = animation_speed_multiplier(settings.animation_speed);
@@ -681,6 +774,102 @@ mod tests {
                 }
             }
         }
+    }
+
+    fn backdrop_variants() -> Vec<ThemeSettings> {
+        let mut all: Vec<ThemeSettings> = palette::presets::SCHEMES
+            .iter()
+            .flat_map(|s| s.variants.iter().map(|v| ThemeSettings::preset(v.id, None)))
+            .collect();
+        for is_dark in [false, true] {
+            all.push(ThemeSettings::material(crate::MaterialSettings {
+                is_dark,
+                ..Default::default()
+            }));
+        }
+        all
+    }
+
+    fn over(top: Rgba, ground: Rgba) -> [u8; 3] {
+        let a = top.a as f32 / 255.0;
+        let mix = |f: u8, b: u8| (f as f32 * a + b as f32 * (1.0 - a)).round() as u8;
+        [
+            mix(top.r, ground.r),
+            mix(top.g, ground.g),
+            mix(top.b, ground.b),
+        ]
+    }
+
+    #[test]
+    fn backdrop_washes_blend_back_to_the_solid_tokens_over_the_background() {
+        for solid_settings in backdrop_variants() {
+            let solid = resolve(&solid_settings).colors;
+            let backdrop = resolve(&ThemeSettings {
+                backdrop: true,
+                ..solid_settings.clone()
+            })
+            .colors;
+            let (s, b) = (solid.on_background, backdrop.on_background);
+            for (name, s, b) in [
+                ("border", s.border, b.border),
+                ("divider", s.divider, b.divider),
+                ("hover", s.hover, b.hover),
+                ("pressed", s.pressed, b.pressed),
+                ("selected", s.selected, b.selected),
+                ("accent_soft", s.accent_soft, b.accent_soft),
+                ("accent_strong", s.accent_strong, b.accent_strong),
+                ("border_hover", s.border_hover, b.border_hover),
+                ("destructive_soft", s.destructive_soft, b.destructive_soft),
+                (
+                    "destructive_border",
+                    s.destructive_border,
+                    b.destructive_border,
+                ),
+                ("success_soft", s.success_soft, b.success_soft),
+                ("success_border", s.success_border, b.success_border),
+            ] {
+                let got = over(b, solid.background);
+                for (g, w) in got.into_iter().zip([s.r, s.g, s.b]) {
+                    assert!(
+                        g.abs_diff(w) <= 1,
+                        "{name} in {solid_settings:?}: {b:?} over background = {got:?}, want {s:?}"
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn backdrop_only_changes_the_window_ground_and_its_washes() {
+        for solid_settings in backdrop_variants() {
+            let solid = resolve(&solid_settings).colors;
+            let backdrop = resolve(&ThemeSettings {
+                backdrop: true,
+                ..solid_settings.clone()
+            })
+            .colors;
+            assert_eq!(solid.window_background, solid.background);
+            assert_eq!(backdrop.window_background.a, 0);
+            assert_eq!(backdrop.background, solid.background);
+            assert_eq!(backdrop.background.a, 255);
+            assert_eq!(
+                backdrop.on_background.text_secondary,
+                solid.on_background.text_secondary
+            );
+            assert_eq!(
+                backdrop.on_background.text_disabled,
+                solid.on_background.text_disabled
+            );
+            assert_eq!(backdrop.text_primary, solid.text_primary);
+            assert_eq!(backdrop.on_surface, solid.on_surface);
+            assert_eq!(backdrop.on_raised, solid.on_raised);
+        }
+    }
+
+    #[test]
+    fn translucent_equivalent_of_the_ground_itself_is_fully_transparent() {
+        let ground = RgbColor::new(10, 20, 30);
+        assert_eq!(translucent_equivalent(Rgba::opaque(ground), ground).a, 0);
     }
 
     #[test]
