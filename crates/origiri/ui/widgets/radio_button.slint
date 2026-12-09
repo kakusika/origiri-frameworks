@@ -24,9 +24,9 @@ export component RadioButton {
         }
     }
 
-    // 24px keeps the row a usable pointer target (WCAG 2.5.8). The width is
+    // Keeps the row a usable pointer target. The width is
     // left to the layout so a constrained slot elides the label.
-    height: max(24px, layout.preferred-height);
+    height: max(Tokens.target-min, layout.preferred-height);
     // Never wider than its content (buttons do not stretch to fill a row);
     // narrower slots shrink it and elide.
     max-width: layout.preferred-width;

@@ -1,10 +1,11 @@
 import { Tokens } from "@origiri/tokens.slint";
 import {
     AppButton,
-    CollapsibleSection,
+    Section,
     ColorSwatchRow,
     StatusBar,
 } from "@origiri/widgets.slint";
+import { PageHeader } from "../page_header.slint";
 
 export component SettingsPage inherits Rectangle {
     property <string> status: "Pick an option below to see it applied live.";
@@ -51,55 +52,25 @@ export component SettingsPage inherits Rectangle {
                 padding: Tokens.spacing-large;
                 spacing: Tokens.spacing-large;
 
-            // Page Header Card
-            Rectangle {
-                background: Tokens.surface;
-                border-radius: Tokens.corner-radius + 2px;
-                border-width: Tokens.border-width;
-                border-color: Tokens.border-on-surface;
+            PageHeader {
+                title: "Theme & Appearance Settings";
+                description: "テーマプリセット、アクセントカラー、角丸、枠線幅、UIスケールをリアルタイムに変更できます。";
 
                 VerticalLayout {
-                    padding: Tokens.spacing-large;
-                    spacing: Tokens.spacing-small;
-
-                    HorizontalLayout {
-                        spacing: Tokens.spacing-small;
-
-                        Text {
-                            text: "Theme & Appearance Settings";
-                            font-weight: 700;
-                            font-size: Tokens.font-size-large + 2px;
-                            color: Tokens.text-primary;
-                            vertical-alignment: center;
-                            overflow: elide;
-                            horizontal-stretch: 1;
+                    alignment: center;
+                    AppButton {
+                        text: "デフォルトに戻す";
+                        clicked => {
+                            root.reset-defaults();
+                            root.status = "Reset to defaults";
                         }
-
-                        VerticalLayout {
-                            alignment: center;
-                            AppButton {
-                                text: "デフォルトに戻す";
-                                clicked => {
-                                    root.reset-defaults();
-                                    root.status = "Reset to defaults";
-                                }
-                            }
-                        }
-                    }
-
-                    Text {
-                        text: "テーマプリセット、アクセントカラー、角丸、枠線幅、UIスケールをリアルタイムに変更できます。";
-                        color: Tokens.text-secondary-on-surface;
-                        font-size: Tokens.font-size-normal;
-                        wrap: word-wrap;
                     }
                 }
             }
 
             // Section 1: Theme Scheme
-            CollapsibleSection {
+            Section {
                 title: "1. カラーテーマ (Scheme)";
-                expanded: true;
 
                 HorizontalLayout {
                     spacing: Tokens.spacing-small;
@@ -239,9 +210,8 @@ export component SettingsPage inherits Rectangle {
             }
 
             // Section 2: Variant (Light / Dark)
-            CollapsibleSection {
+            Section {
                 title: "2. バリエーション (Variant)";
-                expanded: true;
 
                 HorizontalLayout {
                     spacing: Tokens.spacing-small;
@@ -285,9 +255,8 @@ export component SettingsPage inherits Rectangle {
             }
 
             // Section 3: Accent Color
-            CollapsibleSection {
+            Section {
                 title: "3. アクセントカラー (Accent Color)";
-                expanded: true;
 
                 HorizontalLayout {
                     spacing: Tokens.spacing-medium;
@@ -337,9 +306,8 @@ export component SettingsPage inherits Rectangle {
             }
 
             // Section 4: Corner Radius
-            CollapsibleSection {
+            Section {
                 title: "4. コーナー半径 (Corner Radius)";
-                expanded: true;
 
                 Text {
                     text: "※ Blenderらしさを出すには「なし (0px)」または「小 (4px)」が最適です。";
@@ -413,9 +381,8 @@ export component SettingsPage inherits Rectangle {
             }
 
             // Section 5: Border Width
-            CollapsibleSection {
+            Section {
                 title: "5. ボーダー幅 (Border Width)";
-                expanded: true;
 
                 Text {
                     text: "※ Blenderらしさを出すには「細 (0.5px)」または「標準 (1px)」が最適です。";
@@ -477,9 +444,8 @@ export component SettingsPage inherits Rectangle {
             }
 
             // Section 6: UI Scale
-            CollapsibleSection {
+            Section {
                 title: "6. UI スケール (余白・サイズ)";
-                expanded: true;
 
                 HorizontalLayout {
                     spacing: Tokens.spacing-small;
@@ -535,9 +501,8 @@ export component SettingsPage inherits Rectangle {
             }
 
             // Section 7: Animation Speed
-            CollapsibleSection {
+            Section {
                 title: "7. アニメーション速度";
-                expanded: true;
 
                 HorizontalLayout {
                     spacing: Tokens.spacing-small;
@@ -593,9 +558,8 @@ export component SettingsPage inherits Rectangle {
             }
 
             // Live Preview Section
-            CollapsibleSection {
+            Section {
                 title: "ライブプレビュー (Current Theme Preview)";
-                expanded: true;
 
                 HorizontalLayout {
                     spacing: Tokens.spacing-medium;

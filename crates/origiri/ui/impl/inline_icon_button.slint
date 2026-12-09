@@ -5,7 +5,7 @@ import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 // Small icon-only action living inside another surface (dismiss a toast or
 // banner, clear a search field). One component so each such action is a
-// real control: a 24px pointer target (WCAG 2.5.8), a Tab stop operated
+// real control: a minimum-size pointer target, a Tab stop operated
 // with Space / Enter behind a visible focus ring, and a `button` for
 // assistive tech. The host passes its own colors and an accessible label.
 export component InlineIconButton {
@@ -28,8 +28,8 @@ export component InlineIconButton {
         }
     }
 
-    width: 24px;
-    height: 24px;
+    width: Tokens.target-min;
+    height: Tokens.target-min;
 
     Rectangle {
         border-radius: root.corner-radius;

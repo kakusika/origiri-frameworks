@@ -27,7 +27,7 @@ export component Chip {
         }
     }
 
-    height: 24px;
+    height: Tokens.target-min;
     // Preferred (not fixed) width, so a constrained slot elides the label.
     preferred-width: max(56px, content.preferred-width + Tokens.spacing-medium * 2);
     // Never wider than its content (buttons do not stretch to fill a row);

@@ -6,6 +6,7 @@ import {
     Badge,
     Divider,
 } from "@origiri/widgets.slint";
+import { PageHeader } from "../page_header.slint";
 
 // Live showcase of origiri-viewport offscreen wgpu rendering inside Slint.
 export component ViewportPage inherits Rectangle {
@@ -25,59 +26,23 @@ export component ViewportPage inherits Rectangle {
         padding: Tokens.spacing-large;
         spacing: Tokens.spacing-medium;
 
-        // Page Header Card
-        Rectangle {
-            height: 72px;
-            background: Tokens.surface;
-            border-radius: Tokens.corner-radius + 2px;
-            border-width: Tokens.border-width;
-            border-color: Tokens.border-on-surface;
+        PageHeader {
+            title: "Viewport Integration (origiri-viewport)";
+            description: "GPU offscreen rendering with wgpu / Vulkan, embedded into Slint UI via ViewportBridge.";
 
-            HorizontalLayout {
-                padding: Tokens.spacing-large;
-                spacing: Tokens.spacing-medium;
-
-                VerticalLayout {
-                    alignment: center;
-                    spacing: Tokens.spacing-small / 2;
-
-                    Text {
-                        text: "Viewport Integration (origiri-viewport)";
-                        font-weight: 700;
-                        font-size: Tokens.font-size-large;
-                        color: Tokens.text-primary;
-                    }
-
-                    Text {
-                        text: "GPU offscreen rendering with wgpu / Vulkan, embedded into Slint UI via ViewportBridge.";
-                        color: Tokens.text-secondary-on-surface;
-                        font-size: Tokens.font-size-small;
-                    }
+            VerticalLayout {
+                alignment: center;
+                Badge {
+                    text: root.renderer-info;
+                    variant: "accent";
                 }
+            }
 
-                Rectangle {
-                    horizontal-stretch: 1;
-                }
-
-                HorizontalLayout {
-                    alignment: center;
-                    spacing: Tokens.spacing-small;
-
-                    VerticalLayout {
-                        alignment: center;
-                        Badge {
-                            text: root.renderer-info;
-                            variant: "accent";
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        Badge {
-                            text: root.viewport-width + " × " + root.viewport-height + " px";
-                            variant: "neutral";
-                        }
-                    }
+            VerticalLayout {
+                alignment: center;
+                Badge {
+                    text: root.viewport-width + " × " + root.viewport-height + " px";
+                    variant: "neutral";
                 }
             }
         }

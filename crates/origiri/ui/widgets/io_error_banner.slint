@@ -75,7 +75,7 @@ export component IoErrorBanner inherits Rectangle {
         }
 
         Rectangle {
-            width: 24px;
+            width: Tokens.target-min;
 
             close-btn := InlineIconButton {
                 y: round((parent.height - self.height) / 2 / 1px) * 1px;

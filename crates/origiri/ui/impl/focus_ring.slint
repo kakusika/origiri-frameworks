@@ -10,7 +10,7 @@ import { InputModality } from "@origiri/impl/key_focus_scope.slint";
 // Place it after the widget's content, bind `shown` to the FocusScope's
 // `has-focus`, and pass the widget's corner radius via `border-radius`.
 // Set `inset: true` only when the widget sits flush inside a clipping
-// parent (e.g. a segment inside ButtonGroup or CollapsibleSection::header).
+// parent (e.g. a segment inside ButtonGroup or Section::header).
 export component FocusRing inherits Rectangle {
     in property <bool> shown;
     in property <bool> inset: false;

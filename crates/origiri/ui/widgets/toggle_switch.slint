@@ -24,8 +24,8 @@ export component ToggleSwitch {
     }
 
 
-    // 24px keeps the whole row a usable pointer target (WCAG 2.5.8).
-    height: max(24px, layout.preferred-height);
+    // Keeps the whole row a usable pointer target.
+    height: max(Tokens.target-min, layout.preferred-height);
     // Never wider than its content (buttons do not stretch to fill a row);
     // narrower slots shrink it and elide.
     max-width: layout.preferred-width;

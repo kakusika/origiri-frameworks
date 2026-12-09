@@ -1,0 +1,42 @@
+import { Tokens } from "@origiri/tokens.slint";
+
+// The heading of a gallery page: its title and a one-line description, with
+// optional trailing status or actions (@children) on the right.
+//
+// Drawn straight on the page background, not framed: the page heading sits a
+// level above the page's `Section`s, and a frame would make it read as one
+// more of them. Wrap a fixed-height trailing child (a Badge, a button) in a
+// `VerticalLayout { alignment: center; }` so it centres on the title block.
+export component PageHeader inherits HorizontalLayout {
+    in property <string> title;
+    in property <string> description;
+
+    spacing: Tokens.spacing-medium;
+
+    VerticalLayout {
+        horizontal-stretch: 1;
+        alignment: center;
+        spacing: Tokens.spacing-small;
+
+        Text {
+            text: root.title;
+            color: Tokens.text-primary;
+            font-size: Tokens.font-size-large;
+            font-weight: 700;
+            overflow: elide;
+        }
+
+        if root.description != "": Text {
+            text: root.description;
+            color: Tokens.text-secondary;
+            font-size: Tokens.font-size-normal;
+            wrap: word-wrap;
+        }
+    }
+
+    HorizontalLayout {
+        horizontal-stretch: 0;
+        spacing: Tokens.spacing-small;
+        @children
+    }
+}

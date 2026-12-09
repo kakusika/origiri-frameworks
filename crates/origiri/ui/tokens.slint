@@ -85,6 +85,12 @@ export global Tokens {
     in-out property <length> corner-radius: 4px;
     in-out property <length> border-width: 1px;
 
+    // -- Interaction --
+    // Minimum pointer target (WCAG 2.5.8). Fixed, not scaled by ui_scale:
+    // an accessibility floor must not shrink when the UI is made denser.
+    // Controls sized at the floor bind to it so that raising it grows them.
+    in-out property <length> target-min: 24px;
+
     // -- Typography (not yet resolved from settings -- no persisted font
     // setting this crate reads today, kept as fixed literals) --
     // Sized for CJK legibility: a Latin-tuned 11/13/15px scale packs too many

@@ -7,7 +7,7 @@ import {
     DropdownButton,
     ColorSwatchRow,
     OptionSlider,
-    CollapsibleSection,
+    Section,
     SidebarCategoryList,
     CheckBox,
     Chip,
@@ -17,7 +17,6 @@ import {
     ProgressBar,
     Badge,
     Divider,
-    Card,
     ButtonGroup,
     ButtonGroupItem,
     ToolTip,
@@ -25,6 +24,7 @@ import {
     TabItem,
     StatusBar,
 } from "@origiri/widgets.slint";
+import { PageHeader } from "../page_header.slint";
 
 // Live showcase of every basic design-system component grouped into collapsible sections.
 export component FoundationPage inherits Rectangle {
@@ -60,39 +60,17 @@ export component FoundationPage inherits Rectangle {
                 padding: Tokens.spacing-large;
                 spacing: Tokens.spacing-large;
 
-            // Page Header Card
-            Rectangle {
-                background: Tokens.surface;
-                border-radius: Tokens.corner-radius + 2px;
-                border-width: Tokens.border-width;
-                border-color: Tokens.border-on-surface;
-
-                VerticalLayout {
-                    padding: Tokens.spacing-large;
-                    spacing: Tokens.spacing-small;
-
-                    Text {
-                        text: "Foundation Components";
-                        font-weight: 700;
-                        font-size: Tokens.font-size-large + 2px;
-                        color: Tokens.text-primary;
-                    }
-
-                    Text {
-                        text: "Design-system tokens, basic buttons, selection controls, text fields, badges, and progress bars.";
-                        color: Tokens.text-secondary-on-surface;
-                        font-size: Tokens.font-size-normal;
-                        wrap: word-wrap;
-                    }
-                }
+            PageHeader {
+                title: "Foundation Components";
+                description: "Design-system tokens, basic buttons, selection controls, text fields, badges, and progress bars.";
             }
 
             // ==========================================
             // Category 1: Buttons, Toggles & Swatches
             // ==========================================
-            CollapsibleSection {
+            Section {
                 title: "Buttons, Toggles & Swatches";
-                expanded: true;
+                collapsible: true;
 
                 VerticalLayout {
                     spacing: Tokens.spacing-large;
@@ -210,9 +188,9 @@ export component FoundationPage inherits Rectangle {
             // ==========================================
             // Category 2: Form Inputs & Selection
             // ==========================================
-            CollapsibleSection {
+            Section {
                 title: "Form Inputs & Selection";
-                expanded: true;
+                collapsible: true;
 
                 VerticalLayout {
                     spacing: Tokens.spacing-large;
@@ -333,9 +311,9 @@ export component FoundationPage inherits Rectangle {
             // ==========================================
             // Category 3: Tabs & Navigation
             // ==========================================
-            CollapsibleSection {
+            Section {
                 title: "Tabs & Navigation";
-                expanded: true;
+                collapsible: true;
 
                 VerticalLayout {
                     spacing: Tokens.spacing-large;
@@ -428,11 +406,11 @@ export component FoundationPage inherits Rectangle {
             }
 
             // ==========================================
-            // Category 4: Feedback, Progress & Cards
+            // Category 4: Feedback & Progress
             // ==========================================
-            CollapsibleSection {
-                title: "Feedback, Progress & Cards";
-                expanded: true;
+            Section {
+                title: "Feedback & Progress";
+                collapsible: true;
 
                 VerticalLayout {
                     spacing: Tokens.spacing-large;
@@ -539,22 +517,6 @@ export component FoundationPage inherits Rectangle {
                                     variant: "neutral";
                                 }
                             }
-                        }
-                    }
-
-                    // Card Container
-                    Card {
-                        raised: true;
-                        Text {
-                            text: "Card Container (Raised Surface)";
-                            font-weight: 600;
-                            color: Tokens.text-primary;
-                        }
-
-                        Text {
-                            text: "Standard surface card with elevated backdrop and border.";
-                            color: Tokens.text-secondary;
-                            font-size: Tokens.font-size-small;
                         }
                     }
                 }

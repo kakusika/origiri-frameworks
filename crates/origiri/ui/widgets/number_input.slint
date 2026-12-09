@@ -84,8 +84,7 @@ export component NumberInput inherits Rectangle {
 
         // Left Step Down Arrow Button (<)
         step-down-rect := Rectangle {
-            // 24px: minimum pointer target (WCAG 2.5.8).
-            width: 24px;
+            width: Tokens.target-min;
             height: 100%;
             background: step-down-touch.has-hover ? Tokens.hover-on-surface : transparent;
             animate background { duration: Tokens.anim-very-short * 1ms; }
@@ -212,7 +211,7 @@ export component NumberInput inherits Rectangle {
 
         // Right Step Up Arrow Button (>)
         step-up-rect := Rectangle {
-            width: 24px;
+            width: Tokens.target-min;
             height: 100%;
             background: step-up-touch.has-hover ? Tokens.hover-on-surface : transparent;
             animate background { duration: Tokens.anim-very-short * 1ms; }

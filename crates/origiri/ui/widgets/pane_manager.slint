@@ -141,8 +141,8 @@ export component PaneManager inherits Rectangle {
                     VerticalLayout {
                         alignment: center;
                         HamburgerButton {
-                            width: 24px;
-                            height: 24px;
+                            width: Tokens.target-min;
+                            height: Tokens.target-min;
                         items: row.kind == "pane" ? [
                             {
                                 kind: "item",

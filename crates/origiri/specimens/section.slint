@@ -1,0 +1,59 @@
+// Specimens for Section (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { Section, SectionBadge } from "@origiri/widgets/section.slint";
+
+export { Tokens }
+
+export component SectionSpecimen inherits Window {
+    in property <string> heading: "Appearance";
+    in property <[SectionBadge]> badges: [];
+    in property <bool> has-switch;
+    in property <bool> collapsible;
+    in property <bool> expanded: true;
+    in property <bool> compact;
+
+    preferred-width: 320px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        Section {
+            title: root.heading;
+            badges: root.badges;
+            has-switch: root.has-switch;
+            collapsible: root.collapsible;
+            expanded: root.expanded;
+            compact: root.compact;
+
+            Text {
+                text: "Section content";
+                color: Tokens.text-primary;
+                vertical-alignment: center;
+            }
+        }
+    }
+}
+
+export component SectionCollapsible inherits SectionSpecimen {
+    collapsible: true;
+}
+
+export component SectionCollapsed inherits SectionSpecimen {
+    collapsible: true;
+    expanded: false;
+}
+
+export component SectionHeaderControls inherits SectionSpecimen {
+    heading: "Audio";
+    badges: [{ text: "Running", variant: "success" }];
+    has-switch: true;
+    collapsible: true;
+}
+
+export component SectionCompact inherits SectionSpecimen {
+    collapsible: true;
+    compact: true;
+}

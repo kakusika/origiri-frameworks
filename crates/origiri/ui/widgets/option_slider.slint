@@ -34,7 +34,7 @@ export component OptionSlider inherits Rectangle {
 
     // Label row + the layout's spacing + track (the spacing was missing, so
     // the track hung 4px below the widget).
-    height: (root.label == "" ? 0px : 18px + Tokens.spacing-small) + 24px;
+    height: (root.label == "" ? 0px : 18px + Tokens.spacing-small) + Tokens.target-min;
 
     fs := KeyFocusScope {
         width: 100%;
@@ -73,7 +73,7 @@ export component OptionSlider inherits Rectangle {
         }
 
         track := Rectangle {
-            height: 24px;
+            height: Tokens.target-min;
 
             property <float> progress: root.maximum > root.minimum ? max(0.0, min(1.0, (root.value - root.minimum) / (root.maximum - root.minimum))) : 0.0;
 

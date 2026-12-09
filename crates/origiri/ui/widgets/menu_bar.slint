@@ -340,7 +340,7 @@ export component MenuBar inherits Rectangle {
 
     property <length> gap: Tokens.spacing-small / 2;
     // The "..." button's width.
-    property <length> more-width: 24px;
+    property <length> more-width: Tokens.target-min;
     property <bool> overflowing: measure.preferred-width > root.width + 1px;
     // Buttons must end left of this to stay in the bar (room for "...").
     property <length> limit: root.width - root.more-width - root.gap;
@@ -684,7 +684,7 @@ export component MenuBar inherits Rectangle {
             for menu in root.menus: MenuButtonFace { // lint-allow: never drawn, only measured
                 menu: menu;
                 // As the buttons: the minimum pointer target.
-                min-height: 24px;
+                min-height: Tokens.target-min;
             }
         }
 
@@ -717,10 +717,9 @@ export component MenuBar inherits Rectangle {
                         root.open-slot(i, false);
                     }
                 }
-                // 24px: minimum pointer target (WCAG 2.5.8).
-                min-height: 24px;
+                min-height: Tokens.target-min;
                 // A pinned menu leaves room for "..." and elides.
-                max-width: (menu.pinned && root.overflowing) ? max(24px, root.limit) : 100000px;
+                max-width: (menu.pinned && root.overflowing) ? max(Tokens.target-min, root.limit) : 100000px;
                 border-radius: Tokens.corner-radius;
                 background: btn.open ? Tokens.selected : ((touch.has-hover || (fs.has-focus && i == root.cursor)) ? Tokens.hover : transparent);
 

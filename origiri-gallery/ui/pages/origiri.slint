@@ -33,11 +33,12 @@ import {
     PickerRow,
     FileGrid,
     FileGridCell,
-    CollapsibleSection,
+    Section,
     TableView,
     TableRow,
     StatusBar,
 } from "@origiri/widgets.slint";
+import { PageHeader } from "../page_header.slint";
 
 // Live, interactive showcase of every `origiri-slint` widget grouped into collapsible sections.
 export component OrigiriPage inherits Rectangle {
@@ -128,39 +129,17 @@ export component OrigiriPage inherits Rectangle {
                 padding: Tokens.spacing-large;
                 spacing: Tokens.spacing-large;
 
-            // Page Header Card
-            Rectangle {
-                background: Tokens.surface;
-                border-radius: Tokens.corner-radius + 2px;
-                border-width: Tokens.border-width;
-                border-color: Tokens.border-on-surface;
-
-                VerticalLayout {
-                    padding: Tokens.spacing-large;
-                    spacing: Tokens.spacing-small;
-
-                    Text {
-                        text: "Origiri Widgets";
-                        font-weight: 700;
-                        font-size: Tokens.font-size-large + 2px;
-                        color: Tokens.text-primary;
-                    }
-
-                    Text {
-                        text: "Interactive showcase of desktop widgets, inputs, dialogues, menus, file tiles, and pickers grouped into collapsible sections.";
-                        color: Tokens.text-secondary-on-surface;
-                        font-size: Tokens.font-size-normal;
-                        wrap: word-wrap;
-                    }
-                }
+            PageHeader {
+                title: "Origiri Widgets";
+                description: "Interactive showcase of desktop widgets, inputs, dialogues, menus, file tiles, and pickers grouped into collapsible sections.";
             }
 
             // ==========================================
             // Category 1: Buttons & Selection Controls
             // ==========================================
-            CollapsibleSection {
+            Section {
                 title: "Buttons & Selection Controls";
-                expanded: true;
+                collapsible: true;
 
                 VerticalLayout {
                     spacing: Tokens.spacing-large;
@@ -321,9 +300,9 @@ export component OrigiriPage inherits Rectangle {
             // ==========================================
             // Category 2: Inputs & Numeric Controls
             // ==========================================
-            CollapsibleSection {
+            Section {
                 title: "Inputs & Numeric Controls";
-                expanded: true;
+                collapsible: true;
 
                 VerticalLayout {
                     spacing: Tokens.spacing-large;
@@ -555,9 +534,9 @@ export component OrigiriPage inherits Rectangle {
             // ==========================================
             // Category 3: Data Views & Lists
             // ==========================================
-            CollapsibleSection {
+            Section {
                 title: "Data Views & Lists";
-                expanded: true;
+                collapsible: true;
 
                 VerticalLayout {
                     spacing: Tokens.spacing-large;
@@ -659,9 +638,9 @@ export component OrigiriPage inherits Rectangle {
             // ==========================================
             // Category 4: Dialogs, Menus & Feedback
             // ==========================================
-            CollapsibleSection {
+            Section {
                 title: "Dialogs, Menus & Feedback";
-                expanded: true;
+                collapsible: true;
 
                 VerticalLayout {
                     spacing: Tokens.spacing-large;
@@ -893,17 +872,17 @@ export component OrigiriPage inherits Rectangle {
             // ==========================================
             // Category 5: Panel Containers
             // ==========================================
-            CollapsibleSection {
-                title: "CollapsibleSection (Origiri Panel Container)";
-                show-toggle: true;
-                toggle-checked: true;
-                expanded: true;
-                toggle-requested(checked) => { root.status = "CollapsibleSection: toggle-requested(" + (checked ? "true" : "false") + ")"; }
+            Section {
+                title: "Section (Titled Group)";
+                badges: [{ text: "Badge", variant: "accent" }];
+                has-switch: true;
+                collapsible: true;
+                switch-toggled(checked) => { root.status = "Section: switch-toggled(" + (checked ? "true" : "false") + ")"; }
 
                 VerticalLayout {
                     spacing: Tokens.spacing-small;
                     Text {
-                        text: "CollapsibleSection is the Blender-style property panel container ported from Origiri QML. It features independent header toggle switches and animated accordion fold physics.";
+                        text: "Section is a framed, titled group. The header sits inside the frame and shares the body's inset, so the title lines up with the content whether or not the section collapses. Optional header badges, an enable switch and an expand chevron sit on the trailing edge.";
                         color: Tokens.text-secondary;
                         font-size: Tokens.font-size-normal;
                         wrap: word-wrap;
@@ -911,9 +890,9 @@ export component OrigiriPage inherits Rectangle {
                 }
             }
 
-            CollapsibleSection {
+            Section {
                 title: "PropertySection & PropertyRow (Inspector Layout)";
-                expanded: true;
+                collapsible: true;
 
                 PropertySection {
                     title: "Node Transform";
@@ -940,9 +919,9 @@ export component OrigiriPage inherits Rectangle {
                 }
             }
 
-            CollapsibleSection {
+            Section {
                 title: "TableView (Virtualized Data Table)";
-                expanded: true;
+                collapsible: true;
 
                 VerticalLayout {
                     spacing: Tokens.spacing-small;

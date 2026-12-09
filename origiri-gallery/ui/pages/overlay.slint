@@ -3,17 +3,17 @@ import { TablerIcons } from "@origiri-icons/icons.slint";
 import {
     AppButton,
     Badge,
-    Card,
     Divider,
     NumberInput,
     PropertyRow,
-    SectionLabel,
+    Section,
     StatusBar,
     ToggleSwitch,
 } from "@origiri/widgets.slint";
 import { RadialMenu, RadialItemData } from "@origiri-overlay/radial_menu.slint";
 import { PieMenu, PieItemData } from "@origiri-overlay/pie_menu.slint";
 import { RadialPalette, PaletteSlotData } from "@origiri-overlay/radial_palette.slint";
+import { PageHeader } from "../page_header.slint";
 
 // Small curated icon palette exposed to gallery Rust code without exporting all TablerIcons.
 export global OverlayDemoIcons {
@@ -141,90 +141,71 @@ export component OverlayPage inherits Rectangle {
                 padding: Tokens.spacing-large;
                 spacing: Tokens.spacing-medium;
 
-                // Header Card with 3-button mode selector
-                Card {
+                PageHeader {
+                    title: "Overlay View (origiri-overlay)";
+                    description: root.mode == 0
+                        ? "Radial menu with configurable radii, sector gap, icon support, and automatic compact icon-only fallback."
+                        : (root.mode == 1
+                            ? "Pie menu with directional hub indicator and non-overlapping radial pill cards."
+                            : "Circular radial palette with automatic multi-ring staggered slots and an interactive @children center stage.");
+
                     VerticalLayout {
-                        spacing: Tokens.spacing-medium;
-
-                        HorizontalLayout {
-                            spacing: Tokens.spacing-medium;
-
-                            VerticalLayout {
-                                horizontal-stretch: 1;
-                                spacing: Tokens.spacing-small;
-
-                                Text {
-                                    text: "Overlay View (origiri-overlay)";
-                                    font-weight: 700;
-                                    font-size: Tokens.font-size-large;
-                                    color: Tokens.text-primary;
-                                    overflow: elide;
-                                }
-
-                                SectionLabel {
-                                    secondary: true;
-                                    text: root.mode == 0
-                                        ? "Radial menu with configurable radii, sector gap, icon support, and automatic compact icon-only fallback."
-                                        : (root.mode == 1
-                                            ? "Pie menu with directional hub indicator and non-overlapping radial pill cards."
-                                            : "Circular radial palette with automatic multi-ring staggered slots and an interactive @children center stage.");
-                                }
-                            }
-
-                            HorizontalLayout {
-                                horizontal-stretch: 0;
-                                spacing: Tokens.spacing-small;
-
-                                VerticalLayout {
-                                    alignment: center;
-                                    Badge {
-                                        text: root.mode == 0
-                                            ? (root.sector-count + " sectors")
-                                            : (root.mode == 1
-                                                ? (root.pie-sector-count + " items")
-                                                : (root.palette-slot-count + " slots"));
-                                        variant: "accent";
-                                    }
-                                }
-
-                                if root.mode == 0: VerticalLayout {
-                                    alignment: center;
-                                    Badge {
-                                        text: (root.icon-only || root.is-compact) ? "Icon-Only" : "Icon + Label";
-                                        variant: (root.icon-only || root.is-compact) ? "success" : "neutral";
-                                    }
-                                }
-
-                                if root.mode == 2: VerticalLayout {
-                                    alignment: center;
-                                    Badge {
-                                        text: root.palette-ring-count == 1 ? "1 ring" : (root.palette-ring-count + " rings");
-                                        variant: "neutral";
-                                    }
-                                }
-                            }
+                        alignment: center;
+                        Badge {
+                            text: root.mode == 0
+                                ? (root.sector-count + " sectors")
+                                : (root.mode == 1
+                                    ? (root.pie-sector-count + " items")
+                                    : (root.palette-slot-count + " slots"));
+                            variant: "accent";
                         }
+                    }
 
-                        HorizontalLayout {
-                            spacing: Tokens.spacing-small;
+                    if root.mode == 0: VerticalLayout {
+                        alignment: center;
+                        Badge {
+                            text: (root.icon-only || root.is-compact) ? "Icon-Only" : "Icon + Label";
+                            variant: (root.icon-only || root.is-compact) ? "success" : "neutral";
+                        }
+                    }
 
-                            AppButton {
-                                text: "Radial Menu";
-                                primary: root.mode == 0;
-                                clicked => { root.set-mode(0); }
-                            }
+                    if root.mode == 2: VerticalLayout {
+                        alignment: center;
+                        Badge {
+                            text: root.palette-ring-count == 1 ? "1 ring" : (root.palette-ring-count + " rings");
+                            variant: "neutral";
+                        }
+                    }
+                }
 
-                            AppButton {
-                                text: "Pie Menu";
-                                primary: root.mode == 1;
-                                clicked => { root.set-mode(1); }
-                            }
+                // Mode selector
+                HorizontalLayout {
+                    spacing: Tokens.spacing-small;
 
-                            AppButton {
-                                text: "Radial Palette";
-                                primary: root.mode == 2;
-                                clicked => { root.set-mode(2); }
-                            }
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "Radial Menu";
+                            primary: root.mode == 0;
+                            clicked => { root.set-mode(0); }
+                        }
+                    }
+
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "Pie Menu";
+                            primary: root.mode == 1;
+                            clicked => { root.set-mode(1); }
+                        }
+                    }
+
+                    VerticalLayout {
+                        alignment: center;
+                        AppButton {
+                            text: "Radial Palette";
+                            primary: root.mode == 2;
+                            clicked => { root.set-mode(2); }
                         }
                     }
                 }
@@ -233,103 +214,108 @@ export component OverlayPage inherits Rectangle {
                 HorizontalLayout {
                     spacing: Tokens.spacing-medium;
 
-                    // Live Preview Card
-                    Card {
+                    VerticalLayout {
                         horizontal-stretch: 1;
+                        // Top-aligned: a section is as tall as its content.
+                        alignment: start;
 
-                        VerticalLayout {
-                            spacing: Tokens.spacing-medium;
-                            alignment: center;
+                        Section {
+                            title: "Preview";
 
-                            HorizontalLayout {
+                            VerticalLayout {
+                                spacing: Tokens.spacing-medium;
                                 alignment: center;
 
-                                if root.mode == 0: RadialMenu {
-                                    items: root.items;
-                                    center-title: root.center-title;
-                                    center-hint: root.center-hint;
-                                    hovered-label: root.hovered-label;
-                                    hovered-subtitle: root.hovered-subtitle;
-                                    has-selection: root.has-selection;
-                                    indicator-arc-path: root.indicator-arc-path;
-                                    center-radius: root.center-radius;
-                                    outer-radius: root.outer-radius;
-                                    canvas-size: root.canvas-size;
-                                    icon-only: root.icon-only;
-                                    compact-label-threshold: root.compact-threshold-val * 1px;
+                                HorizontalLayout {
+                                    alignment: center;
 
-                                    pointer-moved(dx, dy) => { root.pointer-moved(dx, dy); }
-                                    pointer-clicked(dx, dy) => { root.pointer-clicked(dx, dy); }
-                                }
+                                    if root.mode == 0: RadialMenu {
+                                        items: root.items;
+                                        center-title: root.center-title;
+                                        center-hint: root.center-hint;
+                                        hovered-label: root.hovered-label;
+                                        hovered-subtitle: root.hovered-subtitle;
+                                        has-selection: root.has-selection;
+                                        indicator-arc-path: root.indicator-arc-path;
+                                        center-radius: root.center-radius;
+                                        outer-radius: root.outer-radius;
+                                        canvas-size: root.canvas-size;
+                                        icon-only: root.icon-only;
+                                        compact-label-threshold: root.compact-threshold-val * 1px;
 
-                                if root.mode == 1: PieMenu {
-                                    items: root.pie-items;
-                                    has-selection: root.pie-has-selection;
-                                    center-radius: root.pie-center-radius;
-                                    item-width: root.pie-item-width;
-                                    item-height: root.pie-item-height;
-                                    canvas-width: root.pie-canvas-width;
-                                    canvas-height: root.pie-canvas-height;
-                                    indicator-arc-path: root.pie-indicator-arc-path;
+                                        pointer-moved(dx, dy) => { root.pointer-moved(dx, dy); }
+                                        pointer-clicked(dx, dy) => { root.pointer-clicked(dx, dy); }
+                                    }
 
-                                    pointer-moved(dx, dy) => { root.pie-pointer-moved(dx, dy); }
-                                    pointer-clicked(dx, dy) => { root.pie-pointer-clicked(dx, dy); }
-                                }
+                                    if root.mode == 1: PieMenu {
+                                        items: root.pie-items;
+                                        has-selection: root.pie-has-selection;
+                                        center-radius: root.pie-center-radius;
+                                        item-width: root.pie-item-width;
+                                        item-height: root.pie-item-height;
+                                        canvas-width: root.pie-canvas-width;
+                                        canvas-height: root.pie-canvas-height;
+                                        indicator-arc-path: root.pie-indicator-arc-path;
 
-                                if root.mode == 2: RadialPalette {
-                                    slots: root.palette-slots;
-                                    inner-radius: root.palette-inner-radius;
-                                    outer-radius: root.palette-outer-radius;
-                                    slot-radius: root.palette-slot-radius;
-                                    canvas-size: root.palette-canvas-size;
+                                        pointer-moved(dx, dy) => { root.pie-pointer-moved(dx, dy); }
+                                        pointer-clicked(dx, dy) => { root.pie-pointer-clicked(dx, dy); }
+                                    }
 
-                                    slot-clicked(idx) => { root.palette-slot-clicked(idx); }
-                                    slot-hovered(idx) => { root.palette-slot-hovered(idx); }
+                                    if root.mode == 2: RadialPalette {
+                                        slots: root.palette-slots;
+                                        inner-radius: root.palette-inner-radius;
+                                        outer-radius: root.palette-outer-radius;
+                                        slot-radius: root.palette-slot-radius;
+                                        canvas-size: root.palette-canvas-size;
 
-                                    VerticalLayout {
-                                        alignment: center;
-                                        spacing: Tokens.spacing-small;
-                                        padding: 18px;
+                                        slot-clicked(idx) => { root.palette-slot-clicked(idx); }
+                                        slot-hovered(idx) => { root.palette-slot-hovered(idx); }
 
-                                        Text {
-                                            text: root.palette-active-label;
-                                            color: Tokens.accent;
-                                            font-size: Tokens.font-size-normal;
-                                            font-weight: 700;
-                                            horizontal-alignment: center;
-                                            overflow: elide;
-                                        }
-
-                                        HorizontalLayout {
+                                        VerticalLayout {
                                             alignment: center;
                                             spacing: Tokens.spacing-small;
+                                            padding: 18px;
 
                                             Text {
-                                                text: "Enabled";
-                                                color: Tokens.text-secondary;
-                                                font-size: Tokens.font-size-small;
-                                                vertical-alignment: center;
+                                                text: root.palette-active-label;
+                                                color: Tokens.accent;
+                                                font-size: Tokens.font-size-normal;
+                                                font-weight: 700;
+                                                horizontal-alignment: center;
+                                                overflow: elide;
                                             }
 
-                                            ToggleSwitch {
-                                                checked: root.palette-center-enabled;
-                                                toggled(v) => { root.palette-center-toggled(v); }
+                                            HorizontalLayout {
+                                                alignment: center;
+                                                spacing: Tokens.spacing-small;
+
+                                                Text {
+                                                    text: "Enabled";
+                                                    color: Tokens.text-secondary;
+                                                    font-size: Tokens.font-size-small;
+                                                    vertical-alignment: center;
+                                                }
+
+                                                ToggleSwitch {
+                                                    checked: root.palette-center-enabled;
+                                                    toggled(v) => { root.palette-center-toggled(v); }
+                                                }
                                             }
-                                        }
 
-                                        HorizontalLayout {
-                                            alignment: center;
+                                            HorizontalLayout {
+                                                alignment: center;
 
-                                            NumberInput {
-                                                width: 112px;
-                                                value: root.palette-center-value;
-                                                minimum: 1;
-                                                maximum: 100;
-                                                step: 5;
-                                                decimals: 0;
-                                                suffix: "%";
-                                                label: "Opacity";
-                                                value-changed(v) => { root.palette-center-value-changed(v); }
+                                                NumberInput {
+                                                    width: 112px;
+                                                    value: root.palette-center-value;
+                                                    minimum: 1;
+                                                    maximum: 100;
+                                                    step: 5;
+                                                    decimals: 0;
+                                                    suffix: "%";
+                                                    label: "Opacity";
+                                                    value-changed(v) => { root.palette-center-value-changed(v); }
+                                                }
                                             }
                                         }
                                     }
@@ -338,330 +324,333 @@ export component OverlayPage inherits Rectangle {
                         }
                     }
 
-                    // Controls Card — Radial Menu
-                    if root.mode == 0: Card {
+                    if root.mode == 0: VerticalLayout {
                         width: 310px;
                         horizontal-stretch: 0;
+                        // Top-aligned: a section is as tall as its content.
+                        alignment: start;
 
-                        SectionLabel {
-                            text: "Radial Geometry & Display";
-                        }
+                        Section {
+                            title: "Radial Geometry & Display";
 
-                        PropertyRow {
-                            label: "Sectors";
+                            PropertyRow {
+                                label: "Sectors";
 
-                            HorizontalLayout {
-                                spacing: Tokens.spacing-small;
+                                HorizontalLayout {
+                                    spacing: Tokens.spacing-small;
 
-                                AppButton {
-                                    text: "4";
-                                    primary: root.sector-count == 4;
-                                    clicked => { root.set-sector-count(4); }
-                                }
+                                    AppButton {
+                                        text: "4";
+                                        primary: root.sector-count == 4;
+                                        clicked => { root.set-sector-count(4); }
+                                    }
 
-                                AppButton {
-                                    text: "6";
-                                    primary: root.sector-count == 6;
-                                    clicked => { root.set-sector-count(6); }
-                                }
+                                    AppButton {
+                                        text: "6";
+                                        primary: root.sector-count == 6;
+                                        clicked => { root.set-sector-count(6); }
+                                    }
 
-                                AppButton {
-                                    text: "8";
-                                    primary: root.sector-count == 8;
-                                    clicked => { root.set-sector-count(8); }
-                                }
+                                    AppButton {
+                                        text: "8";
+                                        primary: root.sector-count == 8;
+                                        clicked => { root.set-sector-count(8); }
+                                    }
 
-                                AppButton {
-                                    text: "10";
-                                    primary: root.sector-count == 10;
-                                    clicked => { root.set-sector-count(10); }
+                                    AppButton {
+                                        text: "10";
+                                        primary: root.sector-count == 10;
+                                        clicked => { root.set-sector-count(10); }
+                                    }
                                 }
                             }
-                        }
 
-                        PropertyRow {
-                            label: "Show Icons";
+                            PropertyRow {
+                                label: "Show Icons";
 
-                            ToggleSwitch {
-                                checked: root.show-icons;
-                                toggled(v) => { root.set-show-icons(v); }
+                                ToggleSwitch {
+                                    checked: root.show-icons;
+                                    toggled(v) => { root.set-show-icons(v); }
+                                }
                             }
-                        }
 
-                        PropertyRow {
-                            label: "Force Icon-Only";
+                            PropertyRow {
+                                label: "Force Icon-Only";
 
-                            ToggleSwitch {
-                                checked: root.icon-only;
-                                toggled(v) => { root.set-icon-only(v); }
+                                ToggleSwitch {
+                                    checked: root.icon-only;
+                                    toggled(v) => { root.set-icon-only(v); }
+                                }
                             }
-                        }
 
-                        Divider { }
+                            Divider { }
 
-                        PropertyRow {
-                            label: "Center Radius";
-
-                            NumberInput {
-                                width: 130px;
-                                value: root.center-radius-val;
-                                minimum: 16;
-                                maximum: 120;
-                                step: 1;
-                                decimals: 0;
-                                suffix: "px";
+                            PropertyRow {
                                 label: "Center Radius";
-                                value-changed(v) => { root.set-center-radius(v); }
+
+                                NumberInput {
+                                    width: 130px;
+                                    value: root.center-radius-val;
+                                    minimum: 16;
+                                    maximum: 120;
+                                    step: 1;
+                                    decimals: 0;
+                                    suffix: "px";
+                                    label: "Center Radius";
+                                    value-changed(v) => { root.set-center-radius(v); }
+                                }
                             }
-                        }
 
-                        PropertyRow {
-                            label: "Inner Radius";
-
-                            NumberInput {
-                                width: 130px;
-                                value: root.inner-radius-val;
-                                minimum: 20;
-                                maximum: 160;
-                                step: 1;
-                                decimals: 0;
-                                suffix: "px";
+                            PropertyRow {
                                 label: "Inner Radius";
-                                value-changed(v) => { root.set-inner-radius(v); }
+
+                                NumberInput {
+                                    width: 130px;
+                                    value: root.inner-radius-val;
+                                    minimum: 20;
+                                    maximum: 160;
+                                    step: 1;
+                                    decimals: 0;
+                                    suffix: "px";
+                                    label: "Inner Radius";
+                                    value-changed(v) => { root.set-inner-radius(v); }
+                                }
                             }
-                        }
 
-                        PropertyRow {
-                            label: "Outer Radius";
-
-                            NumberInput {
-                                width: 130px;
-                                value: root.outer-radius-val;
-                                minimum: 80;
-                                maximum: 240;
-                                step: 1;
-                                decimals: 0;
-                                suffix: "px";
+                            PropertyRow {
                                 label: "Outer Radius";
-                                value-changed(v) => { root.set-outer-radius(v); }
+
+                                NumberInput {
+                                    width: 130px;
+                                    value: root.outer-radius-val;
+                                    minimum: 80;
+                                    maximum: 240;
+                                    step: 1;
+                                    decimals: 0;
+                                    suffix: "px";
+                                    label: "Outer Radius";
+                                    value-changed(v) => { root.set-outer-radius(v); }
+                                }
                             }
-                        }
 
-                        PropertyRow {
-                            label: "Sector Gap";
-
-                            NumberInput {
-                                width: 130px;
-                                value: root.sector-gap-val;
-                                minimum: 0;
-                                maximum: 24;
-                                step: 1;
-                                decimals: 0;
-                                suffix: "px";
+                            PropertyRow {
                                 label: "Sector Gap";
-                                value-changed(v) => { root.set-sector-gap(v); }
+
+                                NumberInput {
+                                    width: 130px;
+                                    value: root.sector-gap-val;
+                                    minimum: 0;
+                                    maximum: 24;
+                                    step: 1;
+                                    decimals: 0;
+                                    suffix: "px";
+                                    label: "Sector Gap";
+                                    value-changed(v) => { root.set-sector-gap(v); }
+                                }
                             }
-                        }
 
-                        PropertyRow {
-                            label: "Compact Threshold";
-
-                            NumberInput {
-                                width: 130px;
-                                value: root.compact-threshold-val;
-                                minimum: 32;
-                                maximum: 120;
-                                step: 1;
-                                decimals: 0;
-                                suffix: "px";
+                            PropertyRow {
                                 label: "Compact Threshold";
-                                value-changed(v) => { root.set-compact-threshold(v); }
+
+                                NumberInput {
+                                    width: 130px;
+                                    value: root.compact-threshold-val;
+                                    minimum: 32;
+                                    maximum: 120;
+                                    step: 1;
+                                    decimals: 0;
+                                    suffix: "px";
+                                    label: "Compact Threshold";
+                                    value-changed(v) => { root.set-compact-threshold(v); }
+                                }
                             }
                         }
                     }
 
-                    // Controls Card — Pie Menu
-                    if root.mode == 1: Card {
+                    if root.mode == 1: VerticalLayout {
                         width: 310px;
                         horizontal-stretch: 0;
+                        // Top-aligned: a section is as tall as its content.
+                        alignment: start;
 
-                        SectionLabel {
-                            text: "Pie Menu Geometry";
-                        }
+                        Section {
+                            title: "Pie Menu Geometry";
 
-                        PropertyRow {
-                            label: "Sectors";
+                            PropertyRow {
+                                label: "Sectors";
 
-                            HorizontalLayout {
-                                spacing: Tokens.spacing-small;
+                                HorizontalLayout {
+                                    spacing: Tokens.spacing-small;
 
-                                AppButton {
-                                    text: "4";
-                                    primary: root.pie-sector-count == 4;
-                                    clicked => { root.pie-set-sector-count(4); }
-                                }
+                                    AppButton {
+                                        text: "4";
+                                        primary: root.pie-sector-count == 4;
+                                        clicked => { root.pie-set-sector-count(4); }
+                                    }
 
-                                AppButton {
-                                    text: "6";
-                                    primary: root.pie-sector-count == 6;
-                                    clicked => { root.pie-set-sector-count(6); }
-                                }
+                                    AppButton {
+                                        text: "6";
+                                        primary: root.pie-sector-count == 6;
+                                        clicked => { root.pie-set-sector-count(6); }
+                                    }
 
-                                AppButton {
-                                    text: "8";
-                                    primary: root.pie-sector-count == 8;
-                                    clicked => { root.pie-set-sector-count(8); }
+                                    AppButton {
+                                        text: "8";
+                                        primary: root.pie-sector-count == 8;
+                                        clicked => { root.pie-set-sector-count(8); }
+                                    }
                                 }
                             }
-                        }
 
-                        PropertyRow {
-                            label: "Show Icons";
+                            PropertyRow {
+                                label: "Show Icons";
 
-                            ToggleSwitch {
-                                checked: root.pie-show-icons;
-                                toggled(v) => { root.pie-set-show-icons(v); }
+                                ToggleSwitch {
+                                    checked: root.pie-show-icons;
+                                    toggled(v) => { root.pie-set-show-icons(v); }
+                                }
                             }
-                        }
 
-                        Divider { }
+                            Divider { }
 
-                        PropertyRow {
-                            label: "Center Radius";
-
-                            NumberInput {
-                                width: 130px;
-                                value: root.pie-center-radius-val;
-                                minimum: 14;
-                                maximum: 60;
-                                step: 1;
-                                decimals: 0;
-                                suffix: "px";
+                            PropertyRow {
                                 label: "Center Radius";
-                                value-changed(v) => { root.pie-set-center-radius(v); }
+
+                                NumberInput {
+                                    width: 130px;
+                                    value: root.pie-center-radius-val;
+                                    minimum: 14;
+                                    maximum: 60;
+                                    step: 1;
+                                    decimals: 0;
+                                    suffix: "px";
+                                    label: "Center Radius";
+                                    value-changed(v) => { root.pie-set-center-radius(v); }
+                                }
                             }
-                        }
 
-                        PropertyRow {
-                            label: "Orbit Radius";
-
-                            NumberInput {
-                                width: 130px;
-                                value: root.pie-orbit-radius-val;
-                                minimum: 36;
-                                maximum: 160;
-                                step: 2;
-                                decimals: 0;
-                                suffix: "px";
+                            PropertyRow {
                                 label: "Orbit Radius";
-                                value-changed(v) => { root.pie-set-orbit-radius(v); }
+
+                                NumberInput {
+                                    width: 130px;
+                                    value: root.pie-orbit-radius-val;
+                                    minimum: 36;
+                                    maximum: 160;
+                                    step: 2;
+                                    decimals: 0;
+                                    suffix: "px";
+                                    label: "Orbit Radius";
+                                    value-changed(v) => { root.pie-set-orbit-radius(v); }
+                                }
                             }
-                        }
 
-                        PropertyRow {
-                            label: "Item Width";
-
-                            NumberInput {
-                                width: 130px;
-                                value: root.pie-item-width-val;
-                                minimum: 84;
-                                maximum: 180;
-                                step: 2;
-                                decimals: 0;
-                                suffix: "px";
+                            PropertyRow {
                                 label: "Item Width";
-                                value-changed(v) => { root.pie-set-item-width(v); }
+
+                                NumberInput {
+                                    width: 130px;
+                                    value: root.pie-item-width-val;
+                                    minimum: 84;
+                                    maximum: 180;
+                                    step: 2;
+                                    decimals: 0;
+                                    suffix: "px";
+                                    label: "Item Width";
+                                    value-changed(v) => { root.pie-set-item-width(v); }
+                                }
                             }
-                        }
 
-                        PropertyRow {
-                            label: "Item Gap";
-
-                            NumberInput {
-                                width: 130px;
-                                value: root.pie-item-gap-val;
-                                minimum: 0;
-                                maximum: 20;
-                                step: 1;
-                                decimals: 0;
-                                suffix: "px";
+                            PropertyRow {
                                 label: "Item Gap";
-                                value-changed(v) => { root.pie-set-item-gap(v); }
+
+                                NumberInput {
+                                    width: 130px;
+                                    value: root.pie-item-gap-val;
+                                    minimum: 0;
+                                    maximum: 20;
+                                    step: 1;
+                                    decimals: 0;
+                                    suffix: "px";
+                                    label: "Item Gap";
+                                    value-changed(v) => { root.pie-set-item-gap(v); }
+                                }
                             }
                         }
                     }
 
-                    // Controls Card — Radial Palette
-                    if root.mode == 2: Card {
+                    if root.mode == 2: VerticalLayout {
                         width: 310px;
                         horizontal-stretch: 0;
+                        // Top-aligned: a section is as tall as its content.
+                        alignment: start;
 
-                        SectionLabel {
-                            text: "Radial Palette Geometry";
-                        }
+                        Section {
+                            title: "Radial Palette Geometry";
 
-                        PropertyRow {
-                            label: "Slots";
-
-                            NumberInput {
-                                width: 130px;
-                                value: root.palette-slot-count;
-                                minimum: 4;
-                                maximum: 40;
-                                step: 1;
-                                decimals: 0;
+                            PropertyRow {
                                 label: "Slots";
-                                value-changed(v) => { root.palette-set-slot-count(Math.round(v)); }
+
+                                NumberInput {
+                                    width: 130px;
+                                    value: root.palette-slot-count;
+                                    minimum: 4;
+                                    maximum: 40;
+                                    step: 1;
+                                    decimals: 0;
+                                    label: "Slots";
+                                    value-changed(v) => { root.palette-set-slot-count(Math.round(v)); }
+                                }
                             }
-                        }
 
-                        Divider { }
+                            Divider { }
 
-                        PropertyRow {
-                            label: "Inner Radius";
-
-                            NumberInput {
-                                width: 130px;
-                                value: root.palette-inner-radius-val;
-                                minimum: 64;
-                                maximum: 140;
-                                step: 2;
-                                decimals: 0;
-                                suffix: "px";
+                            PropertyRow {
                                 label: "Inner Radius";
-                                value-changed(v) => { root.palette-set-inner-radius(v); }
+
+                                NumberInput {
+                                    width: 130px;
+                                    value: root.palette-inner-radius-val;
+                                    minimum: 64;
+                                    maximum: 140;
+                                    step: 2;
+                                    decimals: 0;
+                                    suffix: "px";
+                                    label: "Inner Radius";
+                                    value-changed(v) => { root.palette-set-inner-radius(v); }
+                                }
                             }
-                        }
 
-                        PropertyRow {
-                            label: "Slot Radius";
-
-                            NumberInput {
-                                width: 130px;
-                                value: root.palette-slot-radius-val;
-                                minimum: 14;
-                                maximum: 28;
-                                step: 1;
-                                decimals: 0;
-                                suffix: "px";
+                            PropertyRow {
                                 label: "Slot Radius";
-                                value-changed(v) => { root.palette-set-slot-radius(v); }
+
+                                NumberInput {
+                                    width: 130px;
+                                    value: root.palette-slot-radius-val;
+                                    minimum: 14;
+                                    maximum: 28;
+                                    step: 1;
+                                    decimals: 0;
+                                    suffix: "px";
+                                    label: "Slot Radius";
+                                    value-changed(v) => { root.palette-set-slot-radius(v); }
+                                }
                             }
-                        }
 
-                        PropertyRow {
-                            label: "Slot Gap";
-
-                            NumberInput {
-                                width: 130px;
-                                value: root.palette-slot-gap-val;
-                                minimum: 2;
-                                maximum: 20;
-                                step: 1;
-                                decimals: 0;
-                                suffix: "px";
+                            PropertyRow {
                                 label: "Slot Gap";
-                                value-changed(v) => { root.palette-set-slot-gap(v); }
+
+                                NumberInput {
+                                    width: 130px;
+                                    value: root.palette-slot-gap-val;
+                                    minimum: 2;
+                                    maximum: 20;
+                                    step: 1;
+                                    decimals: 0;
+                                    suffix: "px";
+                                    label: "Slot Gap";
+                                    value-changed(v) => { root.palette-set-slot-gap(v); }
+                                }
                             }
                         }
                     }

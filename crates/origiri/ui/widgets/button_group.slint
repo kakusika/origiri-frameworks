@@ -17,7 +17,7 @@ export struct ButtonGroupItem {
 // Unlike ToggleGroup (exclusive mode switching with a sliding pill), each
 // segment is an independent action button separated by a 1px divider.
 // When the row is narrower than its content, segments shrink evenly (to
-// the 24px minimum pointer target) and their labels elide.
+// the minimum pointer target) and their labels elide.
 export component ButtonGroup inherits Rectangle {
     in property <[ButtonGroupItem]> items: [];
     in property <bool> enabled: true;
@@ -33,7 +33,7 @@ export component ButtonGroup inherits Rectangle {
 
     height: 32px;
     preferred-width: layout.preferred-width;
-    min-width: root.items.length * 24px + max(0, root.items.length - 1) * 1px + 2px;
+    min-width: root.items.length * Tokens.target-min + max(0, root.items.length - 1) * 1px + 2px;
     max-width: self.preferred-width;
     background: Tokens.surface;
     border-radius: Tokens.corner-radius;
@@ -61,7 +61,7 @@ export component ButtonGroup inherits Rectangle {
                 accessible-label: item.text;
                 accessible-enabled: btn.item-enabled;
                 accessible-action-default => { root.activate(i); }
-                min-width: 24px;
+                min-width: Tokens.target-min;
                 horizontal-stretch: 1;
                 background: !btn.item-enabled ? transparent :
                     item.active ? Tokens.selected-on-surface :
