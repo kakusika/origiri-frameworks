@@ -114,6 +114,13 @@ pub struct ColorTokens {
     pub window_background: Rgba,
     pub surface: Rgba,
     pub surface_raised: Rgba,
+    /// An in-window layer on the window's ground (a card, a section): the
+    /// `surface` color, or with [`ThemeSettings::backdrop`] its translucent
+    /// equivalent over `background`, so the backdrop tints it. Floating
+    /// things (menus, popups, dialogs, toasts) stay on the opaque `surface` /
+    /// `surface_raised`: they sit over content, not over the backdrop. Both
+    /// use `on_surface` for what is drawn on them.
+    pub layer: Rgba,
     pub accent: Rgba,
     /// Text drawn on a solid `accent` / `destructive` fill.
     pub text_on_accent: Rgba,
@@ -176,6 +183,7 @@ impl ColorTokens {
             ("window-background".into(), self.window_background),
             ("surface".into(), self.surface),
             ("surface-raised".into(), self.surface_raised),
+            ("layer".into(), self.layer),
             ("accent".into(), self.accent),
             ("text-on-accent".into(), self.text_on_accent),
             ("text-on-destructive".into(), self.text_on_destructive),
@@ -361,6 +369,7 @@ fn resolve_colors(preset: palette::PalettePreset, accent: RgbColor) -> ColorToke
         window_background: Rgba::opaque(composed.base),
         surface: Rgba::opaque(composed.button),
         surface_raised: Rgba::opaque(composed.light),
+        layer: Rgba::opaque(composed.button),
         accent: Rgba::opaque(composed.highlight),
         text_on_accent: Rgba::opaque(composed.highlighted_text),
         text_on_destructive: Rgba::opaque(palette::contrasting_text_color(DESTRUCTIVE)),
@@ -502,22 +511,10 @@ fn translucent_equivalent(opaque: Rgba, ground: RgbColor) -> Rgba {
     }
 }
 
-/// [`ThemeSettings::backdrop`]: the window's ground becomes transparent and
-/// every wash drawn on the background ground becomes its translucent
-/// equivalent over the solid `background`. Text stays opaque: it is read, not
-/// layered, and its contrast was checked against the solid ground.
-fn over_backdrop(mut colors: ColorTokens) -> ColorTokens {
-    let ground = RgbColor::new(
-        colors.background.r,
-        colors.background.g,
-        colors.background.b,
-    );
+/// Every wash (not the text) of `g` as its translucent equivalent over
+/// `ground`, the solid color it was blended against.
+fn translucent_washes(g: &mut GroundTokens, ground: RgbColor) {
     let t = |c: Rgba| translucent_equivalent(c, ground);
-    colors.window_background = Rgba {
-        a: 0,
-        ..colors.background
-    };
-    let g = &mut colors.on_background;
     g.border = t(g.border);
     g.divider = t(g.divider);
     g.hover = t(g.hover);
@@ -530,6 +527,25 @@ fn over_backdrop(mut colors: ColorTokens) -> ColorTokens {
     g.destructive_border = t(g.destructive_border);
     g.success_soft = t(g.success_soft);
     g.success_border = t(g.success_border);
+}
+
+/// [`ThemeSettings::backdrop`]: the window's ground becomes transparent, the
+/// in-window `layer` becomes translucent, and the washes drawn on the
+/// background and surface grounds become their translucent equivalents over
+/// the solid ground they were blended against -- so they look the same on an
+/// opaque `surface` (floating widgets) and adapt on the translucent `layer`.
+/// Text stays opaque: it is read, not layered, and its contrast was checked
+/// against the solid ground.
+fn over_backdrop(mut colors: ColorTokens) -> ColorTokens {
+    let rgb = |c: Rgba| RgbColor::new(c.r, c.g, c.b);
+    let (background, surface) = (rgb(colors.background), rgb(colors.surface));
+    colors.window_background = Rgba {
+        a: 0,
+        ..colors.background
+    };
+    colors.layer = translucent_equivalent(colors.surface, background);
+    translucent_washes(&mut colors.on_background, background);
+    translucent_washes(&mut colors.on_surface, surface);
     colors
 }
 
@@ -801,7 +817,7 @@ mod tests {
     }
 
     #[test]
-    fn backdrop_washes_blend_back_to_the_solid_tokens_over_the_background() {
+    fn backdrop_washes_blend_back_to_the_solid_tokens_over_their_ground() {
         for solid_settings in backdrop_variants() {
             let solid = resolve(&solid_settings).colors;
             let backdrop = resolve(&ThemeSettings {
@@ -809,7 +825,26 @@ mod tests {
                 ..solid_settings.clone()
             })
             .colors;
-            let (s, b) = (solid.on_background, backdrop.on_background);
+            for (ground, s, b) in [
+                (
+                    solid.background,
+                    solid.on_background,
+                    backdrop.on_background,
+                ),
+                (solid.surface, solid.on_surface, backdrop.on_surface),
+            ] {
+                assert_washes_blend_back(&solid_settings, ground, s, b);
+            }
+        }
+    }
+
+    fn assert_washes_blend_back(
+        solid_settings: &ThemeSettings,
+        ground: Rgba,
+        s: GroundTokens,
+        b: GroundTokens,
+    ) {
+        {
             for (name, s, b) in [
                 ("border", s.border, b.border),
                 ("divider", s.divider, b.divider),
@@ -828,7 +863,7 @@ mod tests {
                 ("success_soft", s.success_soft, b.success_soft),
                 ("success_border", s.success_border, b.success_border),
             ] {
-                let got = over(b, solid.background);
+                let got = over(b, ground);
                 for (g, w) in got.into_iter().zip([s.r, s.g, s.b]) {
                     assert!(
                         g.abs_diff(w) <= 1,
@@ -861,8 +896,25 @@ mod tests {
                 solid.on_background.text_disabled
             );
             assert_eq!(backdrop.text_primary, solid.text_primary);
-            assert_eq!(backdrop.on_surface, solid.on_surface);
+            assert_eq!(
+                backdrop.on_surface.text_secondary,
+                solid.on_surface.text_secondary
+            );
+            assert_eq!(
+                backdrop.on_surface.text_disabled,
+                solid.on_surface.text_disabled
+            );
+            assert_eq!(backdrop.surface, solid.surface);
+            assert_eq!(backdrop.surface_raised, solid.surface_raised);
             assert_eq!(backdrop.on_raised, solid.on_raised);
+            assert_eq!(solid.layer, solid.surface);
+            let layer = over(backdrop.layer, solid.background);
+            for (g, w) in layer
+                .into_iter()
+                .zip([solid.surface.r, solid.surface.g, solid.surface.b])
+            {
+                assert!(g.abs_diff(w) <= 1, "layer in {solid_settings:?}");
+            }
         }
     }
 

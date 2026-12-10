@@ -227,6 +227,7 @@ pub fn resolve_material_colors(
         background,
         window_background: background,
         surface_raised,
+        layer: surface_role,
         accent: primary,
         text_on_accent: on_primary,
         text_on_destructive: on_error,

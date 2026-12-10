@@ -42,7 +42,7 @@ export component FileTile inherits Rectangle {
     accessible-action-default => { root.double-clicked(); }
 
     border-radius: Tokens.corner-radius + 2px;
-    background: root.highlighted ? Tokens.selected-on-surface : (area.has-hover ? Tokens.hover-on-surface : Tokens.surface);
+    background: root.highlighted ? Tokens.selected-on-surface : (area.has-hover ? Tokens.hover-on-surface : Tokens.layer);
     border-width: Tokens.border-width;
     border-color: (root.highlighted || root.drop-hover) ? Tokens.accent : (area.has-hover ? Tokens.accent : Tokens.border-on-surface);
     clip: true;

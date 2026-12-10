@@ -24,10 +24,18 @@ export global Tokens {
     // backdrop (`ThemeSettings::backdrop`, e.g. Windows 11 Mica): then
     // `window-background` is transparent and the background-ground washes are
     // translucent, while `background` stays opaque.
+    //
+    // `layer` is an in-window layer on the window's ground (a card, a
+    // section); floating things (menus, popups, dialogs, toasts, tooltips)
+    // paint `surface` / `surface-raised`, which always stay opaque. Both use
+    // the `-on-surface` set. With a backdrop `layer` turns translucent so the
+    // backdrop tints it, and the `-on-surface` washes turn translucent too
+    // (identical on the opaque `surface`).
     in-out property <color> background: #070908;
     in-out property <color> window-background: #070908;
     in-out property <color> surface: #1c221e;
     in-out property <color> surface-raised: #2a322c;
+    in-out property <color> layer: #1c221e;
     in-out property <color> accent: #d43838;
     in-out property <color> text-on-accent: #f4f5f3;
     in-out property <color> text-on-destructive: #f4f5f3;

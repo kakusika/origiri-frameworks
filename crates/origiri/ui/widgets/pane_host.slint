@@ -273,7 +273,7 @@ export component PaneHost inherits Rectangle {
             // frame's radius less its border); square ones would poke out over the frame's rounded corners.
             border-top-left-radius: max(0px, Tokens.corner-radius - Tokens.border-width);
             border-top-right-radius: max(0px, Tokens.corner-radius - Tokens.border-width);
-            background: root.background-image-path != "" ? Tokens.surface.with-alpha(root.background-pane-opacity) : Tokens.surface;
+            background: root.background-image-path != "" ? Tokens.surface.with-alpha(root.background-pane-opacity) : Tokens.layer;
 
             // Bottom divider
             Separator {
@@ -464,7 +464,7 @@ export component PaneHost inherits Rectangle {
             y: 1px;
             height: parent.height - 2px;
             border-radius: Tokens.corner-radius;
-            background: Tokens.surface;
+            background: Tokens.layer;
 
             // "+" is centered in the whole cell; the small tabs<->drawer
             // control sits over its bottom-right corner rather than

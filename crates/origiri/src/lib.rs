@@ -25,6 +25,7 @@ macro_rules! color_token_table {
             set_window_background => window_background;
             set_surface => surface;
             set_surface_raised => surface_raised;
+            set_layer => layer;
             set_accent => accent;
             set_text_on_accent => text_on_accent;
             set_text_on_destructive => text_on_destructive;
