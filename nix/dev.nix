@@ -16,6 +16,10 @@ let
       "rustfmt"
       "rust-analyzer"
     ])
+    # Type-check macOS-only code (e.g. `origiri-theme`'s `os::watch`) from
+    # Linux: `cargo check --target aarch64-apple-darwin`. Checking needs only
+    # the target's std, not the macOS SDK.
+    fenix.targets.aarch64-apple-darwin.stable.rust-std
   ];
 in
 mkShell rec {
