@@ -14,6 +14,10 @@
 //! 3. Once the native window exists, [`apply`] turns the backdrop on, with the
 //!    tint matching the app's color scheme; [`set_dark`] follows later
 //!    scheme changes, and [`clear`] turns it off again.
+//! 4. The app follows the OS theme (`origiri_theme::os::watch`) and
+//!    re-resolves its tokens and calls [`set_dark`] on each change. This is
+//!    not optional: the backdrop's own tint follows the OS by itself, so
+//!    tokens resolved once drift away from it.
 //!
 //! How it works: blur behind with an empty region (what winit's
 //! `with_transparent(true)` does at creation) makes DWM composite the window's

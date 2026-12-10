@@ -5,7 +5,18 @@ edition.workspace = true
 readme            = "README.md"
 
 [features]
-os = ["dep:dark-light", "dep:winreg", "dep:zbus", "dep:directories"]
+os = [
+  "dep:dark-light",
+  "dep:winreg",
+  "dep:windows-sys",
+  "dep:zbus",
+  "dep:directories",
+  "dep:notify",
+  "dep:objc2-foundation",
+  "dep:objc2-core-foundation",
+  "dep:block2",
+  "dep:objc2",
+]
 
 [dependencies]
 dark-light         = { workspace = true, optional = true }
@@ -13,7 +24,26 @@ mcu-material-color = { workspace = true }
 
 [target.'cfg(target_os = "windows")'.dependencies]
 winreg = { workspace = true, optional = true }
+windows-sys = { workspace = true, optional = true, features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_System_Registry",
+  "Win32_System_Threading",
+] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = { workspace = true, optional = true }
+objc2 = { workspace = true, optional = true }
+objc2-core-foundation = { workspace = true, optional = true, features = ["CFRunLoop"] }
+objc2-foundation = { workspace = true, optional = true, features = [
+  "NSDistributedNotificationCenter",
+  "NSNotification",
+  "NSOperation",
+  "NSString",
+  "block2",
+] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 zbus        = { workspace = true, optional = true }
+notify      = { workspace = true, optional = true }
 directories = { workspace = true, optional = true }
