@@ -1,13 +1,14 @@
 // Specimens for Section (run by origiri-hyohon).
 
 import { Tokens } from "@origiri/tokens.slint";
-import { Section, SectionBadge } from "@origiri/widgets/section.slint";
+import { Section } from "@origiri/widgets/section.slint";
+import { BadgeItem } from "@origiri/widgets/badge.slint";
 
 export { Tokens }
 
 export component SectionSpecimen inherits Window {
     in property <string> heading: "Appearance";
-    in property <[SectionBadge]> badges: [];
+    in property <[BadgeItem]> badges: [];
     in property <bool> has-switch;
     in property <bool> collapsible;
     in property <bool> expanded: true;

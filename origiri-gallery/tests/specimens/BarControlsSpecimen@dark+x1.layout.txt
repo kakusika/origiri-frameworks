@@ -3,8 +3,8 @@ Bar#1 Bar (16, 16) 448x32
 BarStart#1 BarStart (16, 16) 448x32
 HorizontalLayout#1 HorizontalLayout (16, 16) 448x32 layout=HorizontalLayout
 VerticalLayout#2 VerticalLayout (20, 16) 30x32 layout=VerticalLayout
-HamburgerButton#1 HamburgerButton (20, 17) 30x30
-IconButton#1 IconButton (20, 17) 30x30 role=Button label="Open menu"
+MenuButton#1 MenuButton (20, 17) 30x30 role=Button label="Menu"
+IconButton#1 IconButton (20, 17) 30x30
 Icon#1 Icon (27, 24) 16x16 role=Image
 IconButton::touch TouchArea (20, 17) 30x30
 IconButton::fs KeyFocusScope (20, 17) 30x30

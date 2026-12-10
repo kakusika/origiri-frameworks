@@ -1,0 +1,12 @@
+ScrollView#1 ScrollView (0, 0) 50.4x50.4
+ScrollView::flickable Flickable (0, 0) 50.4x50.4
+#1  (0, 0) 50.4x50.4
+VerticalLayout#1 VerticalLayout (0, 0) 50.4x50.4 layout=VerticalLayout
+Card#1 Card (16, 16) 18.400002x16
+#2  (16, 16) 18.400002x16
+Card::content VerticalLayout (16, 16) 18.400002x16 layout=VerticalLayout
+VerticalLayout#2 VerticalLayout (16, 16) 18.400002x16 layout=VerticalLayout
+ReorderList#1 ReorderList (24, 24) 2.4000015x0 role=List
+VerticalLayout#3 VerticalLayout (24, 24) 2.4000015x0 layout=VerticalLayout
+#3  (0, 0) 0x0
+#4  (0, 0) 0x0

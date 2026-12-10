@@ -1,0 +1,59 @@
+// Specimens for ReorderList / ReorderItem / ReorderHandle (run by
+// origiri-hyohon): a list of rows on a card, in the ScrollView a list lives
+// in, and an empty list.
+
+import { ScrollView } from "std-widgets.slint";
+import { Tokens } from "@origiri/tokens.slint";
+import { Card } from "@origiri/widgets/card.slint";
+import { ReorderList, ReorderItem, ReorderHandle } from "@origiri/widgets/reorder_list.slint";
+
+export { Tokens }
+
+export component ReorderListSpecimen inherits Window {
+    in property <[string]> rows: ["Alpha", "Beta", "Gamma"];
+
+    background: Tokens.background;
+
+    ScrollView {
+        VerticalLayout {
+            padding: Tokens.spacing-large;
+            alignment: start;
+
+            Card {
+                VerticalLayout {
+                    padding: Tokens.spacing-medium;
+
+                    ReorderList {
+                        list: 0;
+                        kind: "row";
+                        count: root.rows.length;
+
+                        for row[i] in root.rows: ReorderItem {
+                            list: 0;
+                            index: i;
+                            kind: "row";
+                            accessible-label: row;
+
+                            HorizontalLayout {
+                                height: Tokens.target-min;
+                                spacing: Tokens.spacing-small;
+
+                                ReorderHandle { }
+
+                                Text {
+                                    text: row;
+                                    color: Tokens.text-primary;
+                                    vertical-alignment: center;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+export component ReorderListEmpty inherits ReorderListSpecimen {
+    rows: [];
+}

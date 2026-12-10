@@ -1,0 +1,56 @@
+// Specimens for DisclosureHeader (run by origiri-hyohon), in the Card it
+// usually heads: a fold-only header, and a selectable one, unselected and
+// selected.
+
+import { Tokens } from "@origiri/tokens.slint";
+import { Card } from "@origiri/widgets/card.slint";
+import { DisclosureHeader } from "@origiri/widgets/disclosure_header.slint";
+
+export { Tokens }
+export component DisclosureHeaderSpecimen inherits Window {
+    in property <bool> selectable;
+    in property <bool> selected;
+    in property <bool> expanded: true;
+
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        Card {
+            selected: root.selected;
+
+            DisclosureHeader {
+                height: Tokens.target-min + 2 * Tokens.spacing-medium;
+                leading-inset: Tokens.spacing-large;
+                trailing-inset: Tokens.spacing-large;
+                label: "Display";
+                collapsible: true;
+                selectable: root.selectable;
+                selected: root.selected;
+                expanded: root.expanded;
+
+                Text {
+                    horizontal-stretch: 1;
+                    text: "Display";
+                    color: Tokens.text-primary;
+                    vertical-alignment: center;
+                }
+            }
+        }
+    }
+}
+
+export component DisclosureHeaderCollapsed inherits DisclosureHeaderSpecimen {
+    expanded: false;
+}
+
+export component DisclosureHeaderSelectable inherits DisclosureHeaderSpecimen {
+    selectable: true;
+}
+
+export component DisclosureHeaderSelected inherits DisclosureHeaderSpecimen {
+    selectable: true;
+    selected: true;
+}

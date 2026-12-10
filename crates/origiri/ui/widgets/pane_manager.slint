@@ -1,7 +1,8 @@
 import { Tokens } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
-import { HamburgerButton } from "hamburger_button.slint";
+import { MenuButton } from "menu_button.slint";
+import { TablerIcons } from "@origiri-icons/icons.slint";
 import { MenuItemEntry } from "themed_menu.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
@@ -140,9 +141,11 @@ export component PaneManager inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        HamburgerButton {
+                        MenuButton {
                             width: Tokens.target-min;
                             height: Tokens.target-min;
+                            icon: TablerIcons.dots;
+                            accessible-label: "Actions for " + row.title;
                         items: row.kind == "pane" ? [
                             {
                                 kind: "item",

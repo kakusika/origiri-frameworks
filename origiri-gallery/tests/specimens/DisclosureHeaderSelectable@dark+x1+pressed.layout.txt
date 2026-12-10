@@ -1,0 +1,14 @@
+VerticalLayout#1 VerticalLayout (0, 0) 130x72 layout=VerticalLayout
+Card#1 Card (16, 16) 98x40
+#1  (16, 16) 98x40
+Card::content VerticalLayout (16, 16) 98x40 layout=VerticalLayout
+DisclosureHeader#1 DisclosureHeader (16, 16) 98x40
+Rectangle#1 Rectangle (16, 16) 98x40 role=Button label="Display"
+DisclosureHeader::touch TouchArea (16, 16) 98x40 pressed
+TouchArea#1 TouchArea (78, 16) 24x40
+DisclosureHeader::fs KeyFocusScope (16, 16) 98x40 focused
+#2  (16, 16) 0x0
+HorizontalLayout#1 HorizontalLayout (16, 16) 98x40 layout=HorizontalLayout
+Text#1 Text (32, 16) 42x40 role=Text label="Display"
+Rectangle#2 Rectangle (82, 16) 16x40
+Icon#1 Icon (83, 29) 14x14 role=Image

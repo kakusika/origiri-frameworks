@@ -1,0 +1,35 @@
+// The one drag in progress among `ReorderList`s / `ReorderItem`s, shared so
+// an item can be dropped into another list. Internal to reorder_list.slint.
+export global ReorderDrag {
+    // A `ReorderHandle` press: where (window coordinates), and a serial that
+    // makes every `ReorderItem` check whether it holds that point.
+    in-out property <length> press-x;
+    in-out property <length> press-y;
+    in-out property <int> press-serial;
+    // The item the press is in (the innermost: smallest area wins).
+    in-out property <bool> has-source;
+    in-out property <float> source-area;
+    in-out property <string> kind;
+    in-out property <int> source-list;
+    in-out property <int> source-index;
+    // Dragging (the press moved far enough), and where the pointer is.
+    in-out property <bool> active;
+    in-out property <length> pointer-x;
+    in-out property <length> pointer-y;
+    // Where the item would land: before `target-index` in `target-list`
+    // (`target-index` == the list's count: at its end; -1: nowhere).
+    in-out property <int> target-list;
+    in-out property <int> target-index: -1;
+    // Which item or list set the target ("<list>/<index>" or "<list>/list"),
+    // so only that one clears it again.
+    in-out property <string> claimant;
+    // Bumped on release: the source item resolves the drop.
+    in-out property <int> drop-serial;
+
+    public function clear() {
+        self.active = false;
+        self.has-source = false;
+        self.target-index = -1;
+        self.claimant = "";
+    }
+}

@@ -1,0 +1,140 @@
+// Fixture for tests/reorder.rs: three reorder lists of fixed geometry (rows
+// "A", "B", "C" in list 0; "D" in list 1; list 2 empty), and a selectable,
+// collapsible card header. What the widgets report goes to `log`, exposed as
+// the accessible label "log:<log>".
+
+import { Tokens } from "@origiri/tokens.slint";
+import {
+    Card,
+    DisclosureHeader,
+    ReorderHandle,
+    ReorderItem,
+    ReorderList,
+} from "@origiri/widgets.slint";
+
+export { Tokens }
+component Row inherits ReorderItem {
+    in property <string> name;
+    callback log(string);
+
+    accessible-label: root.name;
+    moved(to-list, to-index) => { root.log(" " + root.name + "->" + to-list + "/" + to-index); }
+
+    DisclosureHeader {
+        height: 40px;
+        leading-inset: 8px;
+        trailing-inset: 8px;
+        selectable: true;
+        label: root.name;
+        select => { root.log(" sel-" + root.name); }
+
+        ReorderHandle { }
+
+        Text {
+            horizontal-stretch: 1;
+            text: root.name;
+            color: Tokens.text-primary;
+            vertical-alignment: center;
+        }
+    }
+}
+
+export component Reorder inherits Window {
+    in-out property <string> log;
+    in-out property <bool> selected;
+    in-out property <bool> expanded: true;
+
+    width: 300px;
+    height: 340px;
+    background: Tokens.background;
+
+    // y 0..120
+    ReorderList {
+        x: 0px;
+        y: 0px;
+        width: 300px;
+        list: 0;
+        kind: "row";
+        count: 3;
+        spacing: 0px;
+
+        for name[i] in ["A", "B", "C"]: Row {
+            list: 0;
+            index: i;
+            kind: "row";
+            name: name;
+            log(text) => { root.log += text; }
+        }
+    }
+
+    // y 140..180
+    ReorderList {
+        x: 0px;
+        y: 140px;
+        width: 300px;
+        list: 1;
+        kind: "row";
+        count: 1;
+        spacing: 0px;
+
+        Row {
+            list: 1;
+            index: 0;
+            kind: "row";
+            name: "D";
+            log(text) => { root.log += text; }
+        }
+    }
+
+    // y 200..240, empty
+    ReorderList {
+        x: 0px;
+        y: 200px;
+        width: 300px;
+        height: 40px;
+        list: 2;
+        kind: "row";
+        count: 0;
+    }
+
+    // y 250..290; the chevron column spans x 268..284.
+    Card {
+        x: 0px;
+        y: 250px;
+        width: 300px;
+        height: 40px;
+        selected: root.selected;
+
+        DisclosureHeader {
+            height: 40px;
+            leading-inset: 16px;
+            trailing-inset: 16px;
+            label: "Card";
+            collapsible: true;
+            selectable: true;
+            selected: root.selected;
+            expanded <=> root.expanded;
+            select => {
+                root.selected = true;
+                root.log += " select";
+            }
+            toggled(expanded) => { root.log += expanded ? " open" : " closed"; }
+
+            Text {
+                horizontal-stretch: 1;
+                text: "Card";
+                color: Tokens.text-primary;
+                vertical-alignment: center;
+            }
+        }
+    }
+
+    Text {
+        x: 0px;
+        y: 300px;
+        height: 20px;
+        text: "log:" + root.log;
+        accessible-role: text;
+        accessible-label: "log:" + root.log;
+    }
+}

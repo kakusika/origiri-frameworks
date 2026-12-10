@@ -1,11 +1,11 @@
 VerticalLayout#1 VerticalLayout (0, 0) 320x105.6 layout=VerticalLayout
 Section#1 Section (16, 16) 288x73 role=Groupbox label="Appearance"
-Rectangle#1 Rectangle (16, 16) 288x73
+Section::card Card (16, 16) 288x73
 #1  (16, 16) 288x73
-VerticalLayout#2 VerticalLayout (16, 16) 288x73 layout=VerticalLayout
-Section::header Rectangle (16, 16) 288x40
-Section::header-row HorizontalLayout (16, 16) 288x40 layout=HorizontalLayout
+Card::content VerticalLayout (16, 16) 288x73 layout=VerticalLayout
+Section::header DisclosureHeader (16, 16) 288x40
+HorizontalLayout#1 HorizontalLayout (16, 16) 288x40 layout=HorizontalLayout
 Text#1 Text (32, 16) 256x40 role=Text label="Appearance"
 #2  (16, 16) 0x0
-Section::body VerticalLayout (16, 56) 288x33 layout=VerticalLayout
+VerticalLayout#2 VerticalLayout (16, 56) 288x33 layout=VerticalLayout
 Text#2 Text (32, 56) 256x17 role=Text label="Section content"

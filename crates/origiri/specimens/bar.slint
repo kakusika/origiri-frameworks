@@ -3,7 +3,8 @@
 import { Tokens } from "@origiri/tokens.slint";
 import { TablerIcons } from "@origiri-icons/icons.slint";
 import { Bar, BarStart, BarCenter, BarEnd } from "@origiri/widgets/bar.slint";
-import { HamburgerButton } from "@origiri/widgets/hamburger_button.slint";
+import { MenuButton } from "@origiri/widgets/menu_button.slint";
+import { TablerIcons } from "@origiri-icons/icons.slint";
 import { DragHandle } from "@origiri/widgets/drag_handle.slint";
 import { IconStack } from "@origiri/widgets/icon_stack.slint";
 
@@ -61,7 +62,7 @@ export component BarControlsSpecimen inherits Window {
             BarStart {
                 VerticalLayout {
                     alignment: center;
-                    HamburgerButton { items: []; }
+                    MenuButton { icon: TablerIcons.menu-2; accessible-label: "Menu"; items: []; }
                 }
 
                 VerticalLayout {

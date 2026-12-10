@@ -1,0 +1,45 @@
+import { IconButton } from "icon_button.slint";
+import { ThemedMenu, MenuItemEntry } from "themed_menu.slint";
+
+// An icon button that opens a ThemedMenu directly below it: the app menu
+// (a "≡" icon), or an item's "⋯" menu of rare and destructive actions (see
+// `Card`'s header convention). It has no icon of its own -- the icon says
+// which kind of menu it is -- and no name of its own: name it with
+// `accessible-label`.
+//
+// It does not show a pressed state while the menu is open: Slint's
+// PopupWindow has no "closed" notification to reset such a state.
+export component MenuButton inherits Rectangle {
+    in property <image> icon;
+    in property <length> icon-size: 16px;
+    in property <[MenuItemEntry]> items: [];
+    // Same signals as ThemedMenu.
+    callback triggered(int);
+    callback submenu-triggered(int, int);
+
+    // The menu button itself is the accessible node; the IconButton inside
+    // only draws and takes the pointer.
+    accessible-role: button;
+    accessible-expandable: true;
+    accessible-action-default => { menu.show(); }
+
+    width: 30px;
+    height: 30px;
+
+    IconButton {
+        accessible-role: none;
+        width: parent.width;
+        height: parent.height;
+        icon: root.icon;
+        icon-size: root.icon-size;
+        clicked => { menu.show(); }
+    }
+
+    menu := ThemedMenu {
+        x: 0px;
+        y: parent.height;
+        items: root.items;
+        triggered(i) => { root.triggered(i); }
+        submenu-triggered(i, j) => { root.submenu-triggered(i, j); }
+    }
+}

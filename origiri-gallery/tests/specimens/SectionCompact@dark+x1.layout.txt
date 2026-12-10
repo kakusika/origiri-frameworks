@@ -1,18 +1,19 @@
 VerticalLayout#1 VerticalLayout (0, 0) 320x89 layout=VerticalLayout
 Section#1 Section (16, 16) 288x57 role=Groupbox label="Appearance"
-Rectangle#1 Rectangle (16, 16) 288x57
+Section::card Card (16, 16) 288x57
 #1  (16, 16) 288x57
-VerticalLayout#2 VerticalLayout (16, 16) 288x57 layout=VerticalLayout
-Section::header Rectangle (16, 16) 288x32
-Rectangle#2 Rectangle (16, 16) 288x32 role=Button label="Appearance"
-Section::header-touch TouchArea (16, 16) 288x32
-Section::header-fs KeyFocusScope (16, 16) 288x32
+Card::content VerticalLayout (16, 16) 288x57 layout=VerticalLayout
+Section::header DisclosureHeader (16, 16) 288x32
+Rectangle#1 Rectangle (16, 16) 288x32 role=Button label="Appearance"
+DisclosureHeader::touch TouchArea (16, 16) 288x32
+TouchArea#1 TouchArea (276, 16) 24x32
+DisclosureHeader::fs KeyFocusScope (16, 16) 288x32
 #2  (16, 16) 0x0
-Section::header-row HorizontalLayout (16, 16) 288x32 layout=HorizontalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 288x32 layout=HorizontalLayout
 Text#1 Text (24, 16) 248x32 role=Text label="Appearance"
-Rectangle#3 Rectangle (280, 16) 16x32
+Rectangle#2 Rectangle (280, 16) 16x32
 Icon#1 Icon (281, 25) 14x14 role=Image
 #3  (16, 16) 0x0
-Section::body VerticalLayout (16, 48) 288x25 layout=VerticalLayout
+VerticalLayout#2 VerticalLayout (16, 48) 288x25 layout=VerticalLayout
 Text#2 Text (24, 48) 272x17 role=Text label="Section content"
-focus order: Section::header-fs
+focus order: DisclosureHeader::fs

@@ -1,0 +1,40 @@
+// Specimens for MenuButton (run by origiri-hyohon): an app menu and an
+// item's overflow menu.
+
+import { Tokens } from "@origiri/tokens.slint";
+import { TablerIcons } from "@origiri-icons/icons.slint";
+import { MenuButton } from "@origiri/widgets/menu_button.slint";
+
+export { Tokens }
+
+export component MenuButtonSpecimen inherits Window {
+    in property <image> menu-icon: TablerIcons.menu-2;
+    in property <string> label: "Menu";
+
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+
+            MenuButton {
+                icon: root.menu-icon;
+                accessible-label: root.label;
+                items: [
+                    { kind: "item", label: "New file", enabled: true },
+                    { kind: "item", label: "Open...", enabled: true },
+                    { kind: "separator" },
+                    { kind: "item", label: "Quit", enabled: true },
+                ];
+            }
+        }
+    }
+}
+
+export component MenuButtonOverflow inherits MenuButtonSpecimen {
+    menu-icon: TablerIcons.dots;
+    label: "More actions";
+}

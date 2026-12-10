@@ -1,23 +1,18 @@
 import { Tokens } from "@origiri/tokens.slint";
-import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
-import { FocusRing } from "@origiri/impl/focus_ring.slint";
-import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
-import { Badge } from "badge.slint";
+import { Badge, BadgeItem } from "badge.slint";
 import { ToggleSwitch } from "toggle_switch.slint";
+import { Card } from "card.slint";
+import { DisclosureHeader } from "disclosure_header.slint";
 
-// One badge in a Section header (same `variant` names as `Badge`).
-export struct SectionBadge {
-    text: string,
-    variant: string,
-}
-
-// A titled group: a framed box whose header (title, then optional badges,
-// an enable switch and an expand chevron, in that order on the right) sits
-// inside the frame, above a body of arbitrary children.
+// A titled group for settings pages: a `Card` with a header (title, then
+// optional badges and an enable switch, then the expand chevron: `Card`'s
+// header convention) above a body of arbitrary children. When collapsible,
+// pressing the header folds it (`DisclosureHeader`). A group whose header
+// needs other parts or behavior is composed from `Card` and
+// `DisclosureHeader` directly.
 //
 // The header title and the body share one inset, so the title always lines
-// up with the content under it whether or not the section collapses; the
-// chevron therefore sits on the trailing edge, not in front of the title.
+// up with the content under it whether or not the section collapses.
 //
 // Slint gives a component a single @children slot (the body), so the header's
 // trailing content is a fixed vocabulary of properties rather than a slot.
@@ -31,7 +26,7 @@ export struct SectionBadge {
 // group-box convention, where the header is the frame's own click target.
 export component Section inherits Rectangle {
     in property <string> title;
-    in property <[SectionBadge]> badges: [];
+    in property <[BadgeItem]> badges: [];
 
     // Header-right switch that enables/disables whatever the section groups.
     // Whether an off switch disables the body is left to the caller.
@@ -46,162 +41,76 @@ export component Section inherits Rectangle {
     // Tighter inset and rhythm for narrow inspector panels.
     in property <bool> compact: false;
 
+    // The header title and the body share this inset. The header is one
+    // control row (minimum-size targets) plus vertical padding; fixed, so
+    // headers with and without controls match.
     property <length> inset: root.compact ? Tokens.spacing-medium : Tokens.spacing-large;
-    // One control row (the header's controls are minimum-size targets) plus
-    // vertical padding; fixed, so headers with and without controls match.
     property <length> header-height: Tokens.target-min + 2 * (root.compact ? Tokens.spacing-small : Tokens.spacing-medium);
-    property <bool> open: !root.collapsible || root.expanded;
 
-    function toggle-expanded() {
-        root.expanded = !root.expanded;
-    }
+    property <bool> open: !root.collapsible || root.expanded;
 
     accessible-role: groupbox;
     accessible-label: root.title;
 
-    // The frame below is positioned explicitly, so its content's width
-    // constraints are passed up by hand.
-    min-width: max(header-row.min-width, body.min-width);
-    preferred-width: max(header-row.preferred-width, body.preferred-width);
-    height: header.height + (root.open ? body.preferred-height : 0px);
+    min-width: card.min-width;
+    preferred-width: card.preferred-width;
+    height: card.height;
 
-    animate height {
-        duration: Tokens.anim-short * 1ms;
-        easing: cubic-bezier(0.2, 0.9, 0.3, 1.0);
-    }
-
-    Rectangle {
+    card := Card {
         x: 0px;
         y: 0px;
         width: parent.width;
-        height: parent.height;
-        background: Tokens.layer;
-        border-radius: Tokens.corner-radius;
-        border-width: Tokens.border-width;
-        border-color: Tokens.border-on-surface;
-        clip: true;
+        expanded: root.open;
+        collapsed-height: header.height;
+
+        header := DisclosureHeader {
+            height: root.header-height;
+            leading-inset: root.inset;
+            trailing-inset: root.inset;
+            collapsible: root.collapsible;
+            expanded <=> root.expanded;
+            label: root.title;
+
+            Text {
+                horizontal-stretch: 1;
+                text: root.title;
+                color: Tokens.text-primary;
+                font-size: Tokens.font-size-normal;
+                font-weight: 600;
+                vertical-alignment: center;
+                overflow: elide;
+            }
+
+            for badge in root.badges: VerticalLayout {
+                alignment: center;
+
+                Badge {
+                    text: badge.text;
+                    variant: badge.variant;
+                }
+            }
+
+            if root.has-switch: VerticalLayout {
+                alignment: center;
+
+                ToggleSwitch {
+                    accessible-label: "Enable " + root.title;
+                    checked: root.switch-checked;
+                    toggled(checked) => {
+                        root.switch-checked = checked;
+                        root.switch-toggled(checked);
+                    }
+                }
+            }
+        }
 
         VerticalLayout {
-            header := Rectangle {
-                height: root.header-height;
-
-                // Only a collapsible header is a control: its click target,
-                // focus, hover and focus ring exist only then. It sits beneath
-                // the header row, so the switch (which has its own TouchArea)
-                // takes its clicks while the title, badges and chevron fall
-                // through to this one.
-                if root.collapsible: Rectangle {
-                    accessible-role: button;
-                    accessible-label: root.title;
-                    accessible-expandable: true;
-                    accessible-expanded: root.expanded;
-                    accessible-action-default => { root.toggle-expanded(); }
-                    accessible-action-expand => { root.expanded = true; }
-                    background: header-touch.has-hover ? Tokens.hover-on-surface : transparent;
-                    animate background { duration: Tokens.anim-very-short * 1ms; }
-
-                    header-touch := TouchArea {
-                        mouse-cursor: pointer;
-                        pointer-event(event) => {
-                            if (event.kind == PointerEventKind.down) {
-                                header-fs.focus-by-pointer();
-                            }
-                        }
-                        clicked => { root.toggle-expanded(); }
-                    }
-
-                    header-fs := KeyFocusScope {
-                        key-pressed(event) => {
-                            if (event.text == Key.Space || event.text == Key.Return) {
-                                root.toggle-expanded();
-                                return accept;
-                            }
-                            if (event.text == Key.RightArrow && !root.expanded) {
-                                root.expanded = true;
-                                return accept;
-                            }
-                            if (event.text == Key.LeftArrow && root.expanded) {
-                                root.expanded = false;
-                                return accept;
-                            }
-                            reject
-                        }
-                    }
-
-                    // Inset: the frame clips, and the header sits flush in it.
-                    FocusRing {
-                        width: parent.width;
-                        height: parent.height;
-                        inset: true;
-                        shown: header-fs.has-focus;
-                        border-radius: Tokens.corner-radius;
-                    }
-                }
-
-                header-row := HorizontalLayout {
-                    padding-left: root.inset;
-                    padding-right: root.inset;
-                    spacing: Tokens.spacing-medium;
-
-                    Text {
-                        height: 100%;
-                        horizontal-stretch: 1;
-                        text: root.title;
-                        color: Tokens.text-primary;
-                        font-size: Tokens.font-size-normal;
-                        font-weight: 600;
-                        vertical-alignment: center;
-                        overflow: elide;
-                    }
-
-                    for badge in root.badges: VerticalLayout {
-                        alignment: center;
-
-                        Badge {
-                            text: badge.text;
-                            variant: badge.variant;
-                        }
-                    }
-
-                    if root.has-switch: VerticalLayout {
-                        alignment: center;
-
-                        ToggleSwitch {
-                            accessible-label: "Enable " + root.title;
-                            checked: root.switch-checked;
-                            toggled(checked) => {
-                                root.switch-checked = checked;
-                                root.switch-toggled(checked);
-                            }
-                        }
-                    }
-
-                    if root.collapsible: Rectangle {
-                        width: 16px;
-                        height: 100%;
-
-                        Icon {
-                            x: round(((parent.width - self.width) / 2) / 1px) * 1px;
-                            y: round(((parent.height - self.height) / 2) / 1px) * 1px;
-                            width: 14px;
-                            height: 14px;
-                            // Swapped, not rotated: a rotated colorized Image
-                            // does not render rotated in the software renderer.
-                            source: root.expanded ? TablerIcons.chevron-up : TablerIcons.chevron-down;
-                            color: Tokens.text-secondary-on-surface;
-                        }
-                    }
-                }
-            }
-
-            body := VerticalLayout {
-                visible: root.open;
-                padding-left: root.inset;
-                padding-right: root.inset;
-                padding-bottom: root.inset;
-                spacing: root.compact ? Tokens.spacing-small : Tokens.spacing-medium;
-                @children
-            }
+            visible: root.open;
+            padding-left: root.inset;
+            padding-right: root.inset;
+            padding-bottom: root.inset;
+            spacing: root.compact ? Tokens.spacing-small : Tokens.spacing-medium;
+            @children
         }
     }
 }

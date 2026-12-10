@@ -3,6 +3,12 @@ import { Tokens } from "@origiri/tokens.slint";
 // No base type: outside a layout it takes its preferred size, inside one it
 // can shrink (eliding its text) -- a Rectangle base would stretch to the
 // parent when positioned freely, which is what a fixed `width` worked around.
+// One badge in a list of them (a header's badges): what a `Badge` shows.
+export struct BadgeItem {
+    text: string,
+    variant: string,
+}
+
 export component Badge {
     in property <string> text;
     in property <string> variant: "accent";

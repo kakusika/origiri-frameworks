@@ -10,7 +10,7 @@ import {
     BarEnd,
     DragHandle,
     IconStack,
-    HamburgerButton,
+    MenuButton,
     SideTitleBar,
     SideMenuEntry,
     CollapsiblePanel,
@@ -214,7 +214,9 @@ export component RegionsPage inherits Rectangle {
                 BarStart {
                     VerticalLayout {
                         alignment: center;
-                        HamburgerButton {
+                        MenuButton {
+                            icon: TablerIcons.menu-2;
+                            accessible-label: "Menu";
                             items: [
                                 {
                                     kind: "item",

@@ -133,6 +133,8 @@ const POINTER_ONLY: &[&str] = &[
     // panes from the pane list.
     "PaneHost::header-click",
     "TableView::grip",
+    // A reorderable item's grip; the keyboard reorders with Alt+Up/Down.
+    "ReorderHandle",
     // Slint's own std-widgets ScrollBar (the list scrolls with keys).
     "ScrollBar",
 ];
@@ -285,7 +287,7 @@ fn centering() -> observe::Centered {
         // Bars: mixed-height controls share one centre line.
         .within(
             "Bar",
-            ["HamburgerButton", "DragHandle", "IconStack", "Text"],
+            ["MenuButton", "DragHandle", "IconStack", "Text"],
         )
         .within_inset(
             "ToolBar",
