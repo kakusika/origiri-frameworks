@@ -1,0 +1,72 @@
+import { PointerPad } from "@origiri/behavior/pointer_pad.slint";
+import { FocusRing } from "@origiri/paint/focus_ring.slint";
+import { ColorKnob } from "@origiri/paint/color_knob.slint";
+import { HueRingFace } from "@origiri/paint/hue_ring_face.slint";
+
+// A hue, picked around a ring: red at the top, clockwise through yellow,
+// green, cyan, blue and magenta. The ring is as large as fits its box,
+// centered; another part can sit inside it (`ColorWheel` puts a
+// saturation-value square there). Pointing anywhere picks the hue in that
+// direction; the arrow keys turn it (Right / Up clockwise).
+export component HueRing inherits Rectangle {
+    in-out property <angle> hue: 0deg;
+    in property <length> thickness: 16px;
+    // The user changed `hue`.
+    callback edited();
+
+    property <angle> key-step: 5deg;
+    property <length> size: min(self.width, self.height);
+
+    preferred-width: 200px;
+    preferred-height: 200px;
+
+    accessible-role: slider;
+    accessible-label: "Hue";
+    accessible-value: Math.round(root.hue / 1deg) + "°";
+    accessible-value-minimum: 0;
+    accessible-value-maximum: 360;
+    accessible-value-step: root.key-step / 1deg;
+    accessible-action-increment => { root.turn(1); }
+    accessible-action-decrement => { root.turn(-1); }
+
+    function set-hue(hue: angle) {
+        root.hue = mod(hue / 1deg + 360, 360) * 1deg;
+        root.edited();
+    }
+
+    function turn(steps: int) {
+        root.set-hue(root.hue + steps * root.key-step);
+    }
+
+    face := HueRingFace {
+        x: round((parent.width - root.size) / 2 / 1px) * 1px;
+        y: round((parent.height - root.size) / 2 / 1px) * 1px;
+        width: root.size;
+        height: root.size;
+        thickness: root.thickness;
+    }
+
+    pad := PointerPad {
+        pointed(x, y) => {
+            root.set-hue(atan2((x - parent.width / 2) / 1px, (parent.height / 2 - y) / 1px));
+        }
+        nudged(dx, dy) => { root.turn(dx - dy); }
+    }
+
+    // On the middle of the ring, in the hue's direction.
+    // On whole pixels, so its rings stay sharp.
+    ColorKnob {
+        background: hsv(root.hue, 1, 1);
+        x: round((parent.width / 2 + (root.size - root.thickness) / 2 * sin(root.hue) - self.width / 2) / 1px) * 1px;
+        y: round((parent.height / 2 - (root.size - root.thickness) / 2 * cos(root.hue) - self.height / 2) / 1px) * 1px;
+    }
+
+    FocusRing {
+        shown: pad.focus-visible;
+        x: face.x;
+        y: face.y;
+        width: face.width;
+        height: face.height;
+        border-radius: self.height / 2;
+    }
+}

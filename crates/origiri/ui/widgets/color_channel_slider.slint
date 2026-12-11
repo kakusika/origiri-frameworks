@@ -1,0 +1,68 @@
+import { Tokens } from "@origiri/tokens.slint";
+import { PointerPad } from "@origiri/behavior/pointer_pad.slint";
+import { ColorKnob } from "@origiri/paint/color_knob.slint";
+import { FocusRing } from "@origiri/paint/focus_ring.slint";
+import { ColorChannel, ColorChannelTrack } from "@origiri/paint/color_channel_track.slint";
+
+// One HSV `channel` of a color, picked along a track that shows it (the
+// hues; or the saturations or values of the color the other channels
+// give). Only the channel's own property is changed. The arrow keys move it
+// a fiftieth of its range (Right / Up forward).
+export component ColorChannelSlider inherits Rectangle {
+    in property <ColorChannel> channel: ColorChannel.hue;
+    in-out property <angle> hue: 0deg;
+    in-out property <float> saturation: 1;
+    in-out property <float> value: 1;
+    // The user changed the channel.
+    callback edited();
+
+    property <float> key-step: 0.02;
+    // Where along the track the channel is, 0 to 1.
+    property <float> progress: root.channel == ColorChannel.hue ? root.hue / 360deg
+        : root.channel == ColorChannel.saturation ? root.saturation : root.value;
+
+    height: Tokens.target-min;
+    preferred-width: 200px;
+
+    accessible-role: slider;
+    accessible-label: root.channel == ColorChannel.hue ? "Hue" : root.channel == ColorChannel.saturation ? "Saturation" : "Value";
+    accessible-value: root.channel == ColorChannel.hue ? Math.round(root.hue / 1deg) + "°" : Math.round(root.progress * 100) + "%";
+    accessible-action-increment => { root.move-to(root.progress + root.key-step); }
+    accessible-action-decrement => { root.move-to(root.progress - root.key-step); }
+
+    function move-to(progress: float) {
+        if (root.channel == ColorChannel.hue) {
+            root.hue = max(0, min(1, progress)) * 360deg;
+        } else if (root.channel == ColorChannel.saturation) {
+            root.saturation = max(0, min(1, progress));
+        } else {
+            root.value = max(0, min(1, progress));
+        }
+        root.edited();
+    }
+
+    ColorChannelTrack {
+        y: round((parent.height - self.height) / 2 / 1px) * 1px;
+        height: 12px;
+        channel: root.channel;
+        hue: root.hue;
+        saturation: root.saturation;
+        value: root.value;
+    }
+
+    pad := PointerPad {
+        pointed(x, y) => { root.move-to((x - knob.width / 2) / (parent.width - knob.width)); }
+        nudged(dx, dy) => { root.move-to(root.progress + (dx - dy) * root.key-step); }
+    }
+
+    knob := ColorKnob {
+        background: root.channel == ColorChannel.hue ? hsv(root.hue, 1, 1) : hsv(root.hue, root.saturation, root.value);
+        x: round(root.progress * (parent.width - self.width) / 1px) * 1px;
+        y: round((parent.height - self.height) / 2 / 1px) * 1px;
+    }
+
+    FocusRing {
+        shown: pad.focus-visible;
+        border-radius: self.height / 2;
+    }
+}

@@ -1,0 +1,62 @@
+// Specimens for the color picker templates (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { ColorWheel, ColorTriangle, ColorSquare, ColorSliders } from "@origiri/templates/color_picker.slint";
+
+export { Tokens }
+
+export component ColorWheelSpecimen inherits Window {
+    preferred-width: 232px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        ColorWheel {
+            color: #3b82f6;
+        }
+    }
+}
+
+export component ColorTriangleSpecimen inherits Window {
+    preferred-width: 232px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        ColorTriangle {
+            color: #3b82f6;
+        }
+    }
+}
+
+export component ColorSquareSpecimen inherits Window {
+    preferred-width: 232px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        ColorSquare {
+            color: #3b82f6;
+        }
+    }
+}
+
+export component ColorSlidersSpecimen inherits Window {
+    preferred-width: 232px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        ColorSliders {
+            color: #3b82f6;
+        }
+    }
+}

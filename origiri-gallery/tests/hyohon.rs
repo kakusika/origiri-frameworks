@@ -301,6 +301,16 @@ fn behavior_keys() -> Vec<Only<Keys>> {
             ["SectionCollapsible"],
             Keys::new("keys-fold", [Tab, LeftArrow]),
         ),
+        // The color parts move their pick with the arrows.
+        Only::specimens(
+            [
+                "HueRingSpecimen",
+                "SaturationValueSquareSpecimen",
+                "SaturationValueTriangleSpecimen",
+                "ColorChannelSliderSpecimen",
+            ],
+            Keys::new("keys-right", [Tab, RightArrow]),
+        ),
         // Down moves a whole laid-out row (seven swatches here).
         Only::specimens(
             ["ColorSwatchRowSpecimen"],

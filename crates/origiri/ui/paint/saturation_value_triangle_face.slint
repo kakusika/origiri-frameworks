@@ -1,0 +1,34 @@
+// Every saturation and value of one `hue` in a triangle: white at the top
+// left corner, black at the bottom left, the pure hue at the right; a point
+// mixes the three corners by its barycentric weights (the weight of the
+// hue is saturation * value, of white value * (1 - saturation)). Its square
+// is the triangle's box: an equilateral triangle as tall as the box (or
+// as wide as fits), its left edge vertical.
+//
+// No pair of gradient layers draws that mix (layering scales the lower
+// layer instead of adding to it), but along any straight line the mix is
+// linear: it is drawn as one-pixel rows, each a single gradient.
+export component SaturationValueTriangleFace inherits Rectangle {
+    in property <angle> hue;
+
+    // The side, the width it spans and the corner it starts at.
+    out property <length> side: min(self.height, self.width * 2 / sqrt(3));
+    out property <length> span: root.side * sqrt(3) / 2;
+    out property <length> left: (self.width - root.span) / 2;
+    out property <length> top: (self.height - root.side) / 2;
+
+    property <int> rows: ceil(root.side / 1px);
+
+    for i in root.rows: Rectangle {
+        // Down the left edge, at the row's middle.
+        property <float> t: (i + 0.5) / root.rows;
+
+        x: root.left;
+        y: root.top + i * 1px;
+        width: root.span * (1 - abs(2 * self.t - 1));
+        height: 1px;
+        // Left: the grey on the white-black edge. Right: on the white-hue
+        // edge above the middle, on the hue-black edge below it.
+        background: @linear-gradient(90deg, hsv(0deg, 0, 1 - self.t) 0%, (self.t < 0.5 ? hsv(root.hue, 2 * self.t, 1) : hsv(root.hue, 1, 2 - 2 * self.t)) 100%);
+    }
+}

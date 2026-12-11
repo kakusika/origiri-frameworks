@@ -13,6 +13,15 @@ import {
     Notifications,
     ToastHost,
     ColorPickerPopup,
+    ColorChannel,
+    ColorChannelSlider,
+    HueRing,
+    SaturationValueSquare,
+    SaturationValueTriangle,
+    ColorWheel,
+    ColorTriangle,
+    ColorSquare,
+    ColorSliders,
     Breadcrumb,
     BreadcrumbSegment,
     CollapsibleTextField,
@@ -534,6 +543,106 @@ export component OrigiriPage inherits Rectangle {
                                     border-width: Tokens.border-width;
                                     border-color: Tokens.on(Ground.background).border;
                                 }
+                            }
+                        }
+                    }
+
+                    // Color parts: each on its own state.
+                    VerticalLayout {
+                        spacing: Tokens.spacing-small;
+                        Text {
+                            text: "Color parts (HueRing, SaturationValueSquare, SaturationValueTriangle, ColorChannelSlider)";
+                            font-weight: 600;
+                            font-size: Tokens.font-size-small;
+                            color: Tokens.on(Ground.background).text-secondary;
+                        }
+
+                        // The parts fill the row's height.
+                        HorizontalLayout {
+                            height: 160px;
+                            spacing: Tokens.spacing-large;
+                            alignment: start;
+
+                            HueRing {
+                                width: 160px;
+                                hue: 210deg;
+                                edited => { root.status = "HueRing: " + Math.round(self.hue / 1deg) + "°"; }
+                            }
+
+                            SaturationValueSquare {
+                                width: 160px;
+                                hue: 210deg;
+                                saturation: 0.7;
+                                value: 0.8;
+                                edited => { root.status = "SaturationValueSquare: edited"; }
+                            }
+
+                            SaturationValueTriangle {
+                                width: 139px;
+                                hue: 210deg;
+                                saturation: 0.7;
+                                value: 0.8;
+                                edited => { root.status = "SaturationValueTriangle: edited"; }
+                            }
+                        }
+
+                        VerticalLayout {
+                            width: 240px;
+                            spacing: Tokens.spacing-small;
+
+                            for channel in [ColorChannel.hue, ColorChannel.saturation, ColorChannel.value]: ColorChannelSlider {
+                                channel: channel;
+                                hue: 210deg;
+                                saturation: 0.7;
+                                value: 0.8;
+                            }
+                        }
+                    }
+
+                    // Color pickers: all on the demo color, with the popup.
+                    VerticalLayout {
+                        spacing: Tokens.spacing-small;
+                        Text {
+                            text: "Color pickers (ColorWheel, ColorTriangle, ColorSquare, ColorSliders)";
+                            font-weight: 600;
+                            font-size: Tokens.font-size-small;
+                            color: Tokens.on(Ground.background).text-secondary;
+                        }
+
+                        // The pickers fill the rows' height.
+                        HorizontalLayout {
+                            height: 180px;
+                            spacing: Tokens.spacing-large;
+                            alignment: start;
+
+                            ColorWheel {
+                                width: 180px;
+                                height: 100%;
+                                color <=> root.demo-color;
+                            }
+
+                            ColorTriangle {
+                                width: 180px;
+                                height: 100%;
+                                color <=> root.demo-color;
+                            }
+                        }
+
+                        HorizontalLayout {
+                            height: 220px;
+                            spacing: Tokens.spacing-large;
+                            alignment: start;
+
+                            ColorSquare {
+                                width: 180px;
+                                height: 100%;
+                                color <=> root.demo-color;
+                            }
+
+                            ColorSliders {
+                                width: 180px;
+                                height: 100%;
+                                color <=> root.demo-color;
                             }
                         }
                     }

@@ -1,0 +1,34 @@
+// Specimens for ColorChannelSlider (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { ColorChannel } from "@origiri/paint/color_channel_track.slint";
+import { ColorChannelSlider } from "@origiri/widgets/color_channel_slider.slint";
+
+export { Tokens }
+
+export component ColorChannelSliderSpecimen inherits Window {
+    in property <ColorChannel> channel: ColorChannel.hue;
+
+    preferred-width: 232px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        ColorChannelSlider {
+            channel: root.channel;
+            hue: 210deg;
+            saturation: 0.7;
+            value: 0.8;
+        }
+    }
+}
+
+export component ColorChannelSliderSaturation inherits ColorChannelSliderSpecimen {
+    channel: ColorChannel.saturation;
+}
+
+export component ColorChannelSliderValue inherits ColorChannelSliderSpecimen {
+    channel: ColorChannel.value;
+}

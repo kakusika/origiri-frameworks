@@ -1,0 +1,55 @@
+import { Tokens } from "@origiri/tokens.slint";
+import { PointerPad } from "@origiri/behavior/pointer_pad.slint";
+import { FocusRing } from "@origiri/paint/focus_ring.slint";
+import { ColorKnob } from "@origiri/paint/color_knob.slint";
+import { SaturationValueSquareFace } from "@origiri/paint/saturation_value_square_face.slint";
+
+// A saturation and value of one `hue`, picked in a square: saturation left
+// to right, value bottom to top. The arrow keys move the pick a fiftieth
+// across (saturation) or up and down (value).
+export component SaturationValueSquare inherits Rectangle {
+    in property <angle> hue: 0deg;
+    in-out property <float> saturation: 1;
+    in-out property <float> value: 1;
+    // The user changed `saturation` or `value`.
+    callback edited();
+
+    property <float> key-step: 0.02;
+
+    preferred-width: 160px;
+    preferred-height: 160px;
+
+    accessible-role: slider;
+    accessible-label: "Saturation and value";
+    accessible-value: "Saturation " + Math.round(root.saturation * 100) + "%, value " + Math.round(root.value * 100) + "%";
+
+    function pick(saturation: float, value: float) {
+        root.saturation = max(0, min(1, saturation));
+        root.value = max(0, min(1, value));
+        root.edited();
+    }
+
+    SaturationValueSquareFace {
+        width: 100%;
+        height: 100%;
+        hue: root.hue;
+        border-radius: Tokens.corner-radius;
+    }
+
+    pad := PointerPad {
+        pointed(x, y) => { root.pick(x / parent.width, 1 - y / parent.height); }
+        nudged(dx, dy) => { root.pick(root.saturation + dx * root.key-step, root.value - dy * root.key-step); }
+    }
+
+    // On whole pixels, so its rings stay sharp.
+    ColorKnob {
+        background: hsv(root.hue, root.saturation, root.value);
+        x: round((root.saturation * parent.width - self.width / 2) / 1px) * 1px;
+        y: round(((1 - root.value) * parent.height - self.height / 2) / 1px) * 1px;
+    }
+
+    FocusRing {
+        shown: pad.focus-visible;
+        border-radius: Tokens.corner-radius;
+    }
+}

@@ -1,0 +1,47 @@
+// The hues around a circle: red at the top, then yellow, green, cyan, blue
+// and magenta clockwise, at full saturation and value -- a ring
+// `thickness` wide, as large as fits its box, centered. The ring between
+// the pure hues is interpolated in RGB, which is exactly how HSV hue runs
+// between them. (A circle stroked as a path: a gradient border is drawn in
+// its first color only by the software renderer.)
+export component HueRingFace inherits Path {
+    in property <length> thickness: 16px;
+
+    // The circle the ring runs along, in viewbox units: as large as the box.
+    // Slint fits a stroked path's outline inside the box, so the stroke's
+    // middle lands half a `thickness` inside its edge.
+    property <float> center-x: self.width / 2 / 1px;
+    property <float> center-y: self.height / 2 / 1px;
+    property <float> radius: min(self.width, self.height) / 2 / 1px;
+
+    viewbox-x: 0;
+    viewbox-y: 0;
+    viewbox-width: self.width / 1px;
+    viewbox-height: self.height / 1px;
+    fill: transparent;
+    stroke-width: root.thickness;
+    stroke: @conic-gradient(#ff0000 0deg, #ffff00 60deg, #00ff00 120deg, #00ffff 180deg, #0000ff 240deg, #ff00ff 300deg, #ff0000 360deg);
+
+    MoveTo {
+        x: root.center-x;
+        y: root.center-y - root.radius;
+    }
+
+    ArcTo {
+        x: root.center-x;
+        y: root.center-y + root.radius;
+        radius-x: root.radius;
+        radius-y: root.radius;
+        sweep: true;
+    }
+
+    ArcTo {
+        x: root.center-x;
+        y: root.center-y - root.radius;
+        radius-x: root.radius;
+        radius-y: root.radius;
+        sweep: true;
+    }
+
+    Close { }
+}

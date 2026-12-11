@@ -3,43 +3,25 @@ import { Raised } from "@origiri/paint/raised.slint";
 import { ActionButton } from "@origiri/widgets/action_button.slint";
 import { TextField } from "@origiri/widgets/text_field.slint";
 import { ColorSwatchRow } from "@origiri/widgets/color_swatch_row.slint";
-import { Slider } from "@origiri/widgets/slider.slint";
-import { Separator } from "@origiri/widgets/separator.slint";
+import { ColorWheel } from "@origiri/templates/color_picker.slint";
 
-// Full color picker popup: preset swatch palette, HSV sliders, hex field,
-// and a live preview -- ported from origiri/qml/widgets/popups/
-// ColorPickerPopup.qml. The preset palette is a `ColorSwatchRow` and the
-// H/S/V sliders are `Slider`s.
-//
-// HSV state is tracked as its own `h`/`s`/`v` properties (mirroring the
-// QML original's own `_hue`/`_saturation`/`_value`) rather than derived
-// continuously from `selected-color` -- RGB<->HSV isn't a lossless round
-// trip at the boundaries (e.g. black has no defined hue), so continuous
-// derivation would fight a user actively dragging the hue slider through
-// a zero-saturation color. Only resynced on an *external* change to
-// `selected-color` (`changed selected-color`), same trigger points the
-// QML original's own `onSelectedColorChanged`/`Component.onCompleted`
-// used.
-//
-// The HSV<->RGB conversion is Slint's own (`hsv()` and `color.to-hsv()`);
-// `h` is kept in 0..1 like `s` and `v`, so the three sliders share a range.
+// Full color picker popup: a color wheel first, then a live preview, the
+// preset swatch palette and a hex field -- ported from origiri/qml/widgets/popups/
+// ColorPickerPopup.qml. The preset palette is a `ColorSwatchRow`; the
+// wheel is a `ColorWheel`, which keeps the hue, saturation and value of
+// `selected-color` across greys.
 //
 // The hex field does not parse what is typed (Slint has no string-to-color
 // conversion): `hex-edited` hands the raw string to the consumer, which
 // parses it and sets `selected-color` -- the consumer owns parsing and
-// mutation, as everywhere else in this workspace.
-// A consumer should only refresh `hex-text` in response to a *non*-hex-
-// field change (a slider drag, a swatch pick) to avoid fighting the
-// user's own in-progress typing.
+// mutation, as everywhere else in this workspace. A consumer should only
+// refresh `hex-text` in response to a *non*-hex-field change (a wheel drag,
+// a swatch pick) to avoid fighting the user's own in-progress typing.
 export component ColorPickerPopup inherits PopupWindow {
     in-out property <color> selected-color: #3b82f6;
     in property <string> hex-text: "#3b82f6";
     callback color-accepted(color);
     callback hex-edited(string);
-
-    property <float> h: 0.6;
-    property <float> s: 0.8;
-    property <float> v: 0.9;
 
     property <[color]> preset-colors: [
         #ef4444,
@@ -59,22 +41,6 @@ export component ColorPickerPopup inherits PopupWindow {
         #ffffff
     ];
 
-    // An H/S/V slider sets `h`/`s`/`v` and then derives `selected-color`
-    // from them; without this guard that assignment re-triggers the
-    // `changed` handler below, which derives `h`/`s`/`v` back from the
-    // 8-bit color -- not exactly the values just set, so the slider would
-    // jump by the rounding error on every drag tick.
-    property <bool> syncing-from-hsv: false;
-
-    changed selected-color => {
-        if (!root.syncing-from-hsv) {
-            let c = root.selected-color.to-hsv();
-            root.h = c.hue / 360;
-            root.s = c.saturation;
-            root.v = c.value;
-        }
-    }
-
     // The popup is exactly the card (like ModalDialog): a fixed-width card in
     // a content-sized popup was centered on it and hung off its left edge.
     width: 220px;
@@ -93,12 +59,17 @@ export component ColorPickerPopup inherits PopupWindow {
                 font-size: Tokens.font-size-normal;
             }
 
+            ColorWheel {
+                height: self.width;
+                color <=> root.selected-color;
+            }
+
             Rectangle {
                 height: 32px;
                 border-radius: Tokens.corner-radius;
                 background: root.selected-color;
                 border-width: Tokens.border-width;
-                border-color: Tokens.on(Ground.background).border;
+                border-color: Tokens.on(Ground.raised).border;
             }
 
             // Five to a row, centered: the fifteen presets fill three rows.
@@ -111,55 +82,6 @@ export component ColorPickerPopup inherits PopupWindow {
                     columns: 5;
                     selected-color: root.selected-color;
                     picked(i) => { root.selected-color = root.preset-colors[i]; }
-                }
-            }
-
-            Separator {
-                ground: Ground.raised;
-            }
-
-            Slider {
-
-                ground: Ground.raised;
-                label: "H";
-                minimum: 0;
-                maximum: 1;
-                value: root.h;
-                value-changed(nv) => {
-                    root.h = nv;
-                    root.syncing-from-hsv = true;
-                    root.selected-color = hsv(root.h * 360, root.s, root.v);
-                    root.syncing-from-hsv = false;
-                }
-            }
-
-            Slider {
-
-                ground: Ground.raised;
-                label: "S";
-                minimum: 0;
-                maximum: 1;
-                value: root.s;
-                value-changed(nv) => {
-                    root.s = nv;
-                    root.syncing-from-hsv = true;
-                    root.selected-color = hsv(root.h * 360, root.s, root.v);
-                    root.syncing-from-hsv = false;
-                }
-            }
-
-            Slider {
-
-                ground: Ground.raised;
-                label: "V";
-                minimum: 0;
-                maximum: 1;
-                value: root.v;
-                value-changed(nv) => {
-                    root.v = nv;
-                    root.syncing-from-hsv = true;
-                    root.selected-color = hsv(root.h * 360, root.s, root.v);
-                    root.syncing-from-hsv = false;
                 }
             }
 

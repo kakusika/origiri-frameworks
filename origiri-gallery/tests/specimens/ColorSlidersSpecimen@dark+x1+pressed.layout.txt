@@ -1,0 +1,24 @@
+VerticalLayout#1 VerticalLayout (0, 0) 232x112 layout=VerticalLayout
+ColorSliders#1 ColorSliders (16, 16) 200x80
+VerticalLayout#2 VerticalLayout (16, 16) 200x80 layout=VerticalLayout
+ColorChannelSlider#1 ColorChannelSlider (16, 16) 200x24 role=Slider label="Hue"
+ColorChannelTrack#1 ColorChannelTrack (16, 22) 200x12
+ColorChannelSlider::pad PointerPad (16, 16) 200x24 focused
+PointerPad::touch TouchArea (16, 16) 200x24 pressed
+ColorChannelSlider::knob ColorKnob (108, 20) 16x16
+Rectangle#1 Rectangle (107, 19) 18x18
+#1  (16, 16) 0x0
+ColorChannelSlider#2 ColorChannelSlider (16, 44) 200x24 role=Slider label="Saturation"
+ColorChannelTrack#2 ColorChannelTrack (16, 50) 200x12
+ColorChannelSlider::pad PointerPad (16, 44) 200x24
+PointerPad::touch TouchArea (16, 44) 200x24
+ColorChannelSlider::knob ColorKnob (156, 48) 16x16
+Rectangle#2 Rectangle (155, 47) 18x18
+#2  (16, 44) 0x0
+ColorChannelSlider#3 ColorChannelSlider (16, 72) 200x24 role=Slider label="Value"
+ColorChannelTrack#3 ColorChannelTrack (16, 78) 200x12
+ColorChannelSlider::pad PointerPad (16, 72) 200x24
+PointerPad::touch TouchArea (16, 72) 200x24
+ColorChannelSlider::knob ColorKnob (194, 76) 16x16
+Rectangle#3 Rectangle (193, 75) 18x18
+#3  (16, 72) 0x0

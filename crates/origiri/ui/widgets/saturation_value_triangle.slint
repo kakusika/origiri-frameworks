@@ -1,0 +1,64 @@
+import { PointerPad } from "@origiri/behavior/pointer_pad.slint";
+import { ColorKnob } from "@origiri/paint/color_knob.slint";
+import { FocusRing } from "@origiri/paint/focus_ring.slint";
+import { SaturationValueTriangleFace } from "@origiri/paint/saturation_value_triangle_face.slint";
+
+// A saturation and value of one `hue`, picked in a triangle: white at the
+// top left corner, black at the bottom left, the pure hue at the right
+// (`ColorTriangle` sets it in a hue ring). The triangle is as large as
+// fits its box, centered. Pointing outside it picks the nearest color along
+// the way in; the arrow keys move saturation (across) and value (up and
+// down) by a fiftieth.
+export component SaturationValueTriangle inherits Rectangle {
+    in property <angle> hue: 0deg;
+    in-out property <float> saturation: 1;
+    in-out property <float> value: 1;
+    // The user changed `saturation` or `value`.
+    callback edited();
+
+    property <float> key-step: 0.02;
+
+    preferred-width: 150px;
+    preferred-height: 174px;
+
+    accessible-role: slider;
+    accessible-label: "Saturation and value";
+    accessible-value: "Saturation " + Math.round(root.saturation * 100) + "%, value " + Math.round(root.value * 100) + "%";
+
+    function pick(saturation: float, value: float) {
+        root.saturation = max(0, min(1, saturation));
+        root.value = max(0, min(1, value));
+        root.edited();
+    }
+
+    // The weights of the corners: the hue's grows to the right, black's
+    // down; white takes the rest.
+    function point(x: length, y: length) {
+        let hue-weight = max(0, min(1, (x - face.left) / face.span));
+        let black-weight = max(0, min(1 - hue-weight, (y - face.top) / face.side - hue-weight / 2));
+        let value = 1 - black-weight;
+        root.pick(value > 0 ? hue-weight / value : 0, value);
+    }
+
+    face := SaturationValueTriangleFace {
+        width: 100%;
+        height: 100%;
+        hue: root.hue;
+    }
+
+    pad := PointerPad {
+        pointed(x, y) => { root.point(x, y); }
+        nudged(dx, dy) => { root.pick(root.saturation + dx * root.key-step, root.value - dy * root.key-step); }
+    }
+
+    // On whole pixels, so its rings stay sharp.
+    ColorKnob {
+        background: hsv(root.hue, root.saturation, root.value);
+        x: round((face.left + root.saturation * root.value * face.span - self.width / 2) / 1px) * 1px;
+        y: round((face.top + ((1 - root.value) + root.saturation * root.value / 2) * face.side - self.height / 2) / 1px) * 1px;
+    }
+
+    FocusRing {
+        shown: pad.focus-visible;
+    }
+}

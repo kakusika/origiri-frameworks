@@ -1,0 +1,16 @@
+// Every saturation and value of one `hue`: saturation runs left to right,
+// value bottom to top. Drawn exactly as two layers: white to the pure hue
+// across, under transparent to black down (black adds nothing, so the
+// lower layer is scaled by the value).
+export component SaturationValueSquareFace inherits Rectangle {
+    in property <angle> hue;
+
+    background: @linear-gradient(90deg, white 0%, hsv(root.hue, 1, 1) 100%);
+
+    Rectangle {
+        width: 100%;
+        height: 100%;
+        border-radius: root.border-radius;
+        background: @linear-gradient(180deg, transparent 0%, black 100%);
+    }
+}

@@ -32,6 +32,12 @@
 #   a TableView are Washes.
 # 2026-12-12 properties and bindings fall: Icon tints with Image's own
 #   `colorize` instead of a `color` alias of it.
-AppWindow: items=3523 properties=5356 bindings=17559 two_way_bindings=12 change_callbacks=95 animations=282
+# 2026-12-12 items, properties, bindings and animations fall:
+#   ColorPickerPopup picks with a ColorWheel instead of three Sliders.
+# 2026-12-12 items +134 and the rest rise (reviewed): the widgets page
+#   shows the color parts (HueRing, SaturationValueSquare,
+#   SaturationValueTriangle, three ColorChannelSliders) and the four color
+#   pickers -- new showcase content, not a heavier existing part.
+AppWindow: items=3637 properties=5566 bindings=18148 two_way_bindings=15 change_callbacks=99 animations=276
 MenuBarClearanceHarness: items=363 properties=760 bindings=1890 two_way_bindings=0 change_callbacks=43 animations=2
-SliderFocusHarness: items=28 properties=49 bindings=152 two_way_bindings=0 change_callbacks=1 animations=3
+SliderFocusHarness: items=28 properties=48 bindings=151 two_way_bindings=0 change_callbacks=1 animations=3

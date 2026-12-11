@@ -1,0 +1,10 @@
+VerticalLayout#1 VerticalLayout (0, 0) 232x56 layout=VerticalLayout
+ColorChannelSlider#1 ColorChannelSlider (16, 16) 200x24 role=Slider label="Hue"
+ColorChannelTrack#1 ColorChannelTrack (16, 22) 200x12
+ColorChannelSlider::pad PointerPad (16, 16) 200x24 focused
+PointerPad::touch TouchArea (16, 16) 200x24
+ColorChannelSlider::knob ColorKnob (123, 20) 16x16
+Rectangle#1 Rectangle (122, 19) 18x18
+#1  (16, 16) 0x0
+FocusRing#1 FocusRing (16, 16) 200x24
+Rectangle#2 Rectangle (14, 14) 204x28

@@ -1,0 +1,23 @@
+import { Tokens } from "@origiri/tokens.slint";
+
+// The mark on a color part where the picked color sits: a disc of that
+// color (its `background`, set by the part) in a white ring with a dark hairline outside it, so it reads over
+// any color under it. Placed by the part that draws it (centered on the
+// picked point).
+export component ColorKnob inherits Rectangle {
+    width: 16px;
+    height: 16px;
+    border-radius: self.height / 2;
+    border-width: 2px; // lint-allow: a fixed ring that reads over any color, whatever the theme's border width
+    border-color: white;
+
+    Rectangle {
+        x: -1px;
+        y: -1px;
+        width: root.width + 2px;
+        height: root.height + 2px;
+        border-radius: self.height / 2;
+        border-width: 1px; // lint-allow: the hairline that keeps the white ring visible over light colors
+        border-color: black.with-alpha(0.5);
+    }
+}

@@ -1,0 +1,10 @@
+VerticalLayout#1 VerticalLayout (0, 0) 232x232 layout=VerticalLayout
+HueRing#1 HueRing (16, 16) 200x200 role=Slider label="Hue"
+HueRing::face HueRingFace (16, 16) 200x200
+HueRing::pad PointerPad (16, 16) 200x200 focused
+PointerPad::touch TouchArea (16, 16) 200x200
+ColorKnob#1 ColorKnob (55, 183) 16x16
+Rectangle#1 Rectangle (54, 182) 18x18
+#1  (16, 16) 0x0
+FocusRing#1 FocusRing (16, 16) 200x200
+Rectangle#2 Rectangle (14, 14) 204x204

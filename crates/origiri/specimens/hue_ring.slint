@@ -1,0 +1,21 @@
+// Specimens for HueRing (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { HueRing } from "@origiri/widgets/hue_ring.slint";
+
+export { Tokens }
+
+export component HueRingSpecimen inherits Window {
+    preferred-width: 232px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        HueRing {
+            hue: 210deg;
+
+        }
+    }
+}

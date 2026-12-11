@@ -1,0 +1,11 @@
+VerticalLayout#1 VerticalLayout (0, 0) 232x192 layout=VerticalLayout
+SaturationValueSquare#1 SaturationValueSquare (16, 16) 200x160 role=Slider label="Saturation and value"
+SaturationValueSquareFace#1 SaturationValueSquareFace (16, 16) 200x160
+Rectangle#1 Rectangle (16, 16) 200x160
+SaturationValueSquare::pad PointerPad (16, 16) 200x160 focused
+PointerPad::touch TouchArea (16, 16) 200x160
+ColorKnob#1 ColorKnob (152, 40) 16x16
+Rectangle#2 Rectangle (151, 39) 18x18
+#1  (16, 16) 0x0
+FocusRing#1 FocusRing (16, 16) 200x160
+Rectangle#3 Rectangle (14, 14) 204x164

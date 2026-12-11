@@ -1,0 +1,18 @@
+VerticalLayout#1 VerticalLayout (0, 0) 232x260 layout=VerticalLayout
+ColorSquare#1 ColorSquare (16, 16) 200x228
+SaturationValueSquare#1 SaturationValueSquare (16, 16) 200x200 role=Slider label="Saturation and value"
+SaturationValueSquareFace#1 SaturationValueSquareFace (16, 16) 200x200
+Rectangle#1 Rectangle (16, 16) 200x200
+SaturationValueSquare::pad PointerPad (16, 16) 200x200
+PointerPad::touch TouchArea (16, 16) 200x200
+ColorKnob#1 ColorKnob (160, 15) 16x16
+Rectangle#2 Rectangle (159, 14) 18x18
+#1  (16, 16) 0x0
+ColorSquare::slider ColorChannelSlider (16, 220) 200x24 role=Slider label="Hue"
+ColorChannelTrack#1 ColorChannelTrack (16, 226) 200x12
+ColorChannelSlider::pad PointerPad (16, 220) 200x24
+PointerPad::touch TouchArea (16, 220) 200x24
+ColorChannelSlider::knob ColorKnob (127, 224) 16x16
+Rectangle#3 Rectangle (126, 223) 18x18
+#2  (16, 220) 0x0
+focus order: SaturationValueSquare::pad -> ColorChannelSlider::pad

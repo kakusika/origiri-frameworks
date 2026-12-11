@@ -1,0 +1,22 @@
+// Specimens for SaturationValueSquare (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { SaturationValueSquare } from "@origiri/widgets/saturation_value_square.slint";
+
+export { Tokens }
+
+export component SaturationValueSquareSpecimen inherits Window {
+    preferred-width: 232px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        SaturationValueSquare {
+            hue: 210deg;
+            saturation: 0.7;
+            value: 0.8;
+        }
+    }
+}

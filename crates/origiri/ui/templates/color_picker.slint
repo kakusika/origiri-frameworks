@@ -1,0 +1,172 @@
+import { Tokens } from "@origiri/tokens.slint";
+import { ColorChannel } from "@origiri/paint/color_channel_track.slint";
+import { HueRing } from "@origiri/widgets/hue_ring.slint";
+import { SaturationValueSquare } from "@origiri/widgets/saturation_value_square.slint";
+import { SaturationValueTriangle } from "@origiri/widgets/saturation_value_triangle.slint";
+import { ColorChannelSlider } from "@origiri/widgets/color_channel_slider.slint";
+
+// Color pickers composed from the color parts (`HueRing`,
+// `SaturationValueSquare`, `SaturationValueTriangle`,
+// `ColorChannelSlider`). Each one edits `color` and keeps the color's hue,
+// saturation and value of its own: a grey has no hue and a black no
+// saturation, so deriving them from `color` alone would lose the hue while
+// the user drags through a grey.
+//
+// `color` set from outside resets them; the picker's own writes do not
+// (they are told apart by value: Slint runs change handlers after the
+// change, so a flag raised around the write would already be down).
+
+// The state the pickers share: the color, its hue, saturation and value,
+// and the write of a picked color.
+component ColorPickerState {
+    in-out property <color> color: #3b82f6;
+    in-out property <angle> hue: 0deg;
+    in-out property <float> saturation: 1;
+    in-out property <float> value: 1;
+    // The user picked `color`.
+    callback edited(color);
+
+    init => { root.take-color(); }
+    changed color => {
+        if (root.color != hsv(root.hue, root.saturation, root.value)) {
+            root.take-color();
+        }
+    }
+
+    function take-color() {
+        let hsv = root.color.to-hsv();
+        root.hue = hsv.hue * 1deg;
+        root.saturation = hsv.saturation;
+        root.value = hsv.value;
+    }
+
+    public function write() {
+        root.color = hsv(root.hue, root.saturation, root.value);
+        root.edited(root.color);
+    }
+
+    @children
+}
+
+// A hue ring around a saturation-value square, as large as fits its box.
+export component ColorWheel inherits ColorPickerState {
+    property <length> size: min(self.width, self.height);
+    property <length> thickness: 16px;
+    // The square inscribed in the ring's inner circle, clear of the ring.
+    property <length> square: floor((root.size - 2 * root.thickness - 2 * Tokens.spacing-medium) / sqrt(2) / 1px) * 1px;
+
+    preferred-width: 200px;
+    preferred-height: 200px;
+
+    HueRing {
+        thickness: root.thickness;
+        hue <=> root.hue;
+        edited => { root.write(); }
+    }
+
+    SaturationValueSquare {
+        x: round((parent.width - self.width) / 2 / 1px) * 1px;
+        y: round((parent.height - self.height) / 2 / 1px) * 1px;
+        width: root.square;
+        height: root.square;
+        hue: root.hue;
+        saturation <=> root.saturation;
+        value <=> root.value;
+        edited => { root.write(); }
+    }
+}
+
+// A hue ring around a saturation-value triangle, as large as fits its box.
+export component ColorTriangle inherits ColorPickerState {
+    property <length> size: min(self.width, self.height);
+    property <length> thickness: 16px;
+    // The radius of the circle the triangle is inscribed in, clear of the
+    // ring.
+    property <length> radius: root.size / 2 - root.thickness - Tokens.spacing-medium;
+
+    preferred-width: 200px;
+    preferred-height: 200px;
+
+    HueRing {
+        thickness: root.thickness;
+        hue <=> root.hue;
+        edited => { root.write(); }
+    }
+
+    // Its box: from half a radius left of the center to a radius right of
+    // it, as tall as the triangle's vertical side.
+    SaturationValueTriangle {
+        x: round((parent.width / 2 - root.radius / 2) / 1px) * 1px;
+        y: round((parent.height / 2 - root.radius * sqrt(3) / 2) / 1px) * 1px;
+        width: root.radius * 1.5;
+        height: root.radius * sqrt(3);
+        hue: root.hue;
+        saturation <=> root.saturation;
+        value <=> root.value;
+        edited => { root.write(); }
+    }
+}
+
+// A saturation-value square above a hue slider, the square as large as
+// fits above it (centered), the slider as wide as the picker.
+export component ColorSquare inherits ColorPickerState {
+    property <length> side: max(0px, min(self.width, self.height - Tokens.spacing-small - slider.height));
+
+    preferred-width: 200px;
+    preferred-height: 200px + Tokens.spacing-small + slider.height;
+
+    SaturationValueSquare {
+        x: round((parent.width - root.side) / 2 / 1px) * 1px;
+        y: 0px;
+        width: root.side;
+        height: root.side;
+        hue: root.hue;
+        saturation <=> root.saturation;
+        value <=> root.value;
+        edited => { root.write(); }
+    }
+
+    slider := ColorChannelSlider {
+        x: 0px;
+        y: parent.height - self.height;
+        width: parent.width;
+        channel: ColorChannel.hue;
+        hue <=> root.hue;
+        saturation: root.saturation;
+        value: root.value;
+        edited => { root.write(); }
+    }
+}
+
+// A slider for each of hue, saturation and value.
+export component ColorSliders inherits ColorPickerState {
+    preferred-width: 200px;
+
+    VerticalLayout {
+        spacing: Tokens.spacing-small;
+
+        ColorChannelSlider {
+            channel: ColorChannel.hue;
+            hue <=> root.hue;
+            saturation: root.saturation;
+            value: root.value;
+            edited => { root.write(); }
+        }
+
+        ColorChannelSlider {
+            channel: ColorChannel.saturation;
+            hue: root.hue;
+            saturation <=> root.saturation;
+            value: root.value;
+            edited => { root.write(); }
+        }
+
+        ColorChannelSlider {
+            channel: ColorChannel.value;
+            hue: root.hue;
+            saturation: root.saturation;
+            value <=> root.value;
+            edited => { root.write(); }
+        }
+    }
+}
