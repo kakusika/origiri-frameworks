@@ -1,24 +1,24 @@
 VerticalLayout#1 VerticalLayout (0, 0) 360x320 layout=VerticalLayout
 TabBar#1 TabBar (16, 16) 328x36 role=TabList
 NavigableFrame::nav Navigable (16, 16) 328x36
-TabBar::indicator Rectangle (19, 19) 107.333336x30
-HorizontalLayout#1 HorizontalLayout (16, 16) 328x36 layout=HorizontalLayout
-Wash#1 Wash (19, 19) 107.333336x30 role=Tab label="Files"
-#1  (19, 19) 107.333336x30
-HorizontalLayout#2 HorizontalLayout (19, 19) 107.333336x30 layout=HorizontalLayout
-Text#1 Text (56.666668, 19) 32x30 role=Text label="Files"
-TabBar::tab-touch TouchArea (19, 19) 107.333336x30
-Wash#2 Wash (126.333336, 19) 107.333336x30 role=Tab label="Search"
-#2  (126.333336, 19) 107.333336x30
-HorizontalLayout#3 HorizontalLayout (126.333336, 19) 107.333336x30 layout=HorizontalLayout
-Text#2 Text (146, 19) 48x30 role=Text label="Search"
-VerticalLayout#2 VerticalLayout (198, 19) 16x30 layout=VerticalLayout
-Rectangle#1 Rectangle (198, 26) 16x16
-TabBar::badge-text Text (198, 26) 16x16 role=Text label="3"
-TabBar::tab-touch TouchArea (126.333336, 19) 107.333336x30
-Wash#3 Wash (233.66667, 19) 107.333336x30 role=Tab label="Outline"
-#3  (233.66667, 19) 107.333336x30
-HorizontalLayout#4 HorizontalLayout (233.66667, 19) 107.333336x30 layout=HorizontalLayout
-Text#3 Text (261.33334, 19) 52x30 role=Text label="Outline"
-TabBar::tab-touch TouchArea (233.66667, 19) 107.333336x30
+TabBar::indicator Rectangle (19, 19) 88.66667x30
+TabBar::row HorizontalLayout (16, 16) 328x36 layout=HorizontalLayout
+Wash#1 Wash (19, 19) 88.66667x30 role=Tab label="Files"
+#1  (19, 19) 88.66667x30
+HorizontalLayout#1 HorizontalLayout (19, 19) 88.66667x30 layout=HorizontalLayout
+Text#1 Text (47.333336, 19) 32x30 role=Text label="Files"
+TabBar::tab-touch TouchArea (19, 19) 88.66667x30
+Wash#2 Wash (107.66667, 19) 124.66667x30 role=Tab label="Search"
+#2  (107.66667, 19) 124.66667x30
+HorizontalLayout#2 HorizontalLayout (107.66667, 19) 124.66667x30 layout=HorizontalLayout
+Text#2 Text (136, 19) 48x30 role=Text label="Search"
+VerticalLayout#2 VerticalLayout (188, 19) 16x30 layout=VerticalLayout
+Rectangle#1 Rectangle (188, 26) 16x16
+TabBar::badge-text Text (188, 26) 16x16 role=Text label="3"
+TabBar::tab-touch TouchArea (107.66667, 19) 124.66667x30
+Wash#3 Wash (232.33334, 19) 108.66667x30 role=Tab label="Outline"
+#3  (232.33334, 19) 108.66667x30
+HorizontalLayout#3 HorizontalLayout (232.33334, 19) 108.66667x30 layout=HorizontalLayout
+Text#3 Text (260.6667, 19) 52x30 role=Text label="Outline"
+TabBar::tab-touch TouchArea (232.33334, 19) 108.66667x30
 #4  (16, 16) 0x0

@@ -41,6 +41,9 @@
 # 2026-12-12 items +20 (MenuBarClearanceHarness +12, reviewed): a menu row
 #   draws the check of a checked entry (one Image in the layout's padding),
 #   which replaces the bold label.
-AppWindow: items=3657 properties=5586 bindings=18209 two_way_bindings=15 change_callbacks=99 animations=276
+# 2026-12-12 change_callbacks +4 and properties, bindings rise (reviewed):
+#   a TabBar's tabs are as wide as their titles, so the current tab reports
+#   its place (one handler per TabBar) for the indicator to slide to.
+AppWindow: items=3657 properties=5602 bindings=18217 two_way_bindings=15 change_callbacks=103 animations=276
 MenuBarClearanceHarness: items=375 properties=772 bindings=1938 two_way_bindings=0 change_callbacks=43 animations=2
 SliderFocusHarness: items=28 properties=48 bindings=151 two_way_bindings=0 change_callbacks=1 animations=3

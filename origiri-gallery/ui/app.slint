@@ -311,7 +311,8 @@ export component AppWindow inherits Window {
                         alignment: center;
 
                         TabBar {
-                            width: 776px;
+                            // As wide as its tabs: the header's free space stays free.
+                            max-width: self.preferred-width;
                             tabs: root.nav-tabs;
                             current-index <=> root.current-tab;
                             pill-style: true;
@@ -327,7 +328,7 @@ export component AppWindow inherits Window {
                     content-height: 36px;
 
                     narrow-tabs := TabBar {
-                        width: 776px;
+                        width: self.preferred-width;
                         tabs: root.nav-tabs;
                         current-index <=> root.current-tab;
                         pill-style: true;
