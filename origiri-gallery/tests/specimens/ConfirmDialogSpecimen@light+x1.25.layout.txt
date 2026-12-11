@@ -1,11 +1,11 @@
 VerticalLayout#1 VerticalLayout (0, 0) 320x252 layout=VerticalLayout
 ModalDialog::keys FocusScope (16, 16) 260x156 role=Groupbox label="Confirm"
-Rectangle#1 Rectangle (16, 16) 260x156
+Raised#1 Raised (16, 16) 260x156
 VerticalLayout#2 VerticalLayout (16, 16) 260x156 layout=VerticalLayout
 Text#1 Text (32, 32) 228x24 role=Text label="Confirm"
 VerticalLayout#3 VerticalLayout (32, 72) 228x84 layout=VerticalLayout
 Text#2 Text (32, 72) 228x21 role=Text label="Delete 3 files permanently?"
-Rectangle#2 Rectangle (32, 109) 228x1
+Rectangle#1 Rectangle (32, 109) 228x1
 HorizontalLayout#1 HorizontalLayout (32, 126) 228x30 layout=HorizontalLayout
 VerticalLayout#4 VerticalLayout (120, 126) 72x30 layout=VerticalLayout
 AppButton#1 AppButton (120, 126) 72x30 role=Button label="Cancel"
@@ -22,6 +22,6 @@ Pressable::fs KeyFocusScope (196, 126) 64x30 focused
 AppButton::label Text (196, 126) 64x30 role=Text label="OK"
 #2  (196, 126) 0x0
 FocusRing#1 FocusRing (196, 126) 64x30
-Rectangle#3 Rectangle (194, 124) 68x34
-Rectangle#4 Rectangle (16, 16) 288x220
+Rectangle#2 Rectangle (194, 124) 68x34
+Rectangle#3 Rectangle (16, 16) 288x220
 ConfirmDialogSpecimen::dialog ConfirmDialog (16, 16) 260x156

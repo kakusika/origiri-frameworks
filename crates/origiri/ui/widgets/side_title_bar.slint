@@ -1,4 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Raised } from "@origiri/ground/raised.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon } from "@origiri-icons/icons.slint";
 import { ThemedMenu, MenuItemEntry } from "themed_menu.slint";
@@ -103,16 +104,12 @@ export component SideTitleBar inherits Rectangle {
     }
 
     // Names of all entries, shown together while the bar is hovered.
-    for entry[i] in root.menus: Rectangle {
+    for entry[i] in root.menus: Raised {
         visible: bar-touch.has-hover;
         x: root.width + Tokens.spacing-small;
         y: round((root.pad + i * root.step + (root.button-size - self.height) / 2) / 1px) * 1px;
         width: label.preferred-width + Tokens.spacing-large * 2;
         height: label.preferred-height + Tokens.spacing-small * 2;
-        background: Tokens.surface-raised;
-        border-width: Tokens.border-width;
-        border-color: Tokens.on(Ground.raised).border;
-        border-radius: Tokens.corner-radius;
 
         label := Text {
             text: entry.text;

@@ -1,4 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Raised } from "@origiri/ground/raised.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { Separator } from "separator.slint";
 
@@ -123,7 +124,7 @@ export component ThemedMenu inherits PopupWindow {
         clicked => { root.close(); }
     }
 
-    col0 := Rectangle {
+    col0 := Raised {
         // Explicit x/y: a PopupWindow has no size of its own, and a child
         // without them is centered in it, which would center the menu on the
         // popup's (x, y) instead of hanging it from there.
@@ -131,10 +132,6 @@ export component ThemedMenu inherits PopupWindow {
         y: 0px;
         width: root.col0-width;
         height: root.col0-height;
-        background: Tokens.surface-raised;
-        border-width: Tokens.border-width;
-        border-color: Tokens.on(Ground.raised).border;
-        border-radius: Tokens.corner-radius;
         accessible-role: list;
 
         flick := Flickable {
@@ -316,16 +313,12 @@ export component ThemedMenu inherits PopupWindow {
         }
     }
 
-    sub-panel := Rectangle {
+    sub-panel := Raised {
         visible: root.open-submenu-index >= 0;
         x: root.col0-width + 4px;
         y: root.open-submenu-y;
         width: root.col1-width;
         height: sub-layout.preferred-height;
-        background: Tokens.surface-raised;
-        border-width: Tokens.border-width;
-        border-color: Tokens.on(Ground.raised).border;
-        border-radius: Tokens.corner-radius;
 
         sub-layout := VerticalLayout {
             padding: Tokens.spacing-small;

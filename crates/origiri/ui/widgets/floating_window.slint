@@ -1,11 +1,12 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Raised } from "@origiri/ground/raised.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { ResizeEdges } from "resize_edges.slint";
 import { InlineIconButton } from "inline_icon_button.slint";
 
 // Slint port of origiri/qml/floating/FloatingWindow.qml.
 // Draggable, 8-way resizable, minimizable floating virtual window widget.
-export component FloatingWindow inherits Rectangle {
+export component FloatingWindow inherits Raised {
     in-out property <length> window-x: 40px;
     in-out property <length> window-y: 40px;
     in-out property <length> window-width: 340px;
@@ -65,9 +66,7 @@ export component FloatingWindow inherits Rectangle {
     width: root.is-maximized ? root.host-width : max(root.min-w, root.window-width);
     height: root.is-maximized ? root.host-height : (root.is-minimized ? 36px : max(root.min-h, root.window-height));
 
-    background: Tokens.surface-raised;
     border-radius: root.is-maximized ? 0px : Tokens.corner-radius + 2px;
-    border-width: Tokens.border-width;
     border-color: root.active ? Tokens.accent : Tokens.on(Ground.raised).border;
     clip: true;
 

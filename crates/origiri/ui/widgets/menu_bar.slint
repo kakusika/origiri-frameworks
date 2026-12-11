@@ -1,4 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Raised } from "@origiri/ground/raised.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { MenuState } from "@origiri/impl/menu_state.slint";
@@ -42,7 +43,7 @@ export struct MenuBarMenu {
 // One column of a menu popover: the entries nested under `parent` (0 = the top level, else 1 + the
 // index of the parent entry). Scrolls when taller than `column-max-height`. Not recursive: the popover
 // stacks up to four of these side by side.
-component MenuColumn inherits Rectangle {
+component MenuColumn inherits Raised {
     in property <[MenuEntry]> items;
     in property <int> parent: 0;
     // The entry of this column whose submenu is open (drawn as pressed), or -1.
@@ -58,10 +59,6 @@ component MenuColumn inherits Rectangle {
     callback chosen(int);
 
     height: min(entries.preferred-height, root.column-max-height);
-    background: Tokens.surface-raised;
-    border-width: Tokens.border-width;
-    border-color: Tokens.on(Ground.raised).border;
-    border-radius: Tokens.corner-radius;
     accessible-role: list;
 
     flick := Flickable {
@@ -159,7 +156,7 @@ component MenuColumn inherits Rectangle {
 
 // The overflow ("...") menu's first column: the bar's menus that did not fit, from `first` on. Each
 // opens its entries in the next column.
-component OverflowColumn inherits Rectangle {
+component OverflowColumn inherits Raised {
     in property <[MenuBarMenu]> menus;
     in property <int> first;
     // The menu whose column is open (drawn as pressed), or -1.
@@ -171,10 +168,6 @@ component OverflowColumn inherits Rectangle {
     callback hovered(int);
 
     height: entries.preferred-height;
-    background: Tokens.surface-raised;
-    border-width: Tokens.border-width;
-    border-color: Tokens.on(Ground.raised).border;
-    border-radius: Tokens.corner-radius;
     accessible-role: list;
 
     entries := VerticalLayout {

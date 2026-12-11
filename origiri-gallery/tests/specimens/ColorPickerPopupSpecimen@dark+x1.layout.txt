@@ -1,44 +1,44 @@
 VerticalLayout#1 VerticalLayout (0, 0) 320x392 layout=VerticalLayout
-Rectangle#1 Rectangle (0, 0) 220x388
+Raised#1 Raised (0, 0) 220x388
 #1  (0, 0) 220x388
 VerticalLayout#2 VerticalLayout (0, 0) 220x388 layout=VerticalLayout
 Text#1 Text (8, 8) 204x21 role=Text label="Color Picker"
-Rectangle#2 Rectangle (8, 33) 204x32
+Rectangle#1 Rectangle (8, 33) 204x32
 ColorSwatchRow#1 ColorSwatchRow (8, 69) 204x90 role=RadioGroup
 ColorSwatchRow::swatch-flow FlexboxLayout (8, 69) 204x90 layout=FlexboxLayout
-Rectangle#3 Rectangle (8, 69) 26x26 role=RadioButton label="Color 1"
+Rectangle#2 Rectangle (8, 69) 26x26 role=RadioButton label="Color 1"
 ColorSwatchRow::swatch-touch TouchArea (8, 69) 26x26
-Rectangle#4 Rectangle (40, 69) 26x26 role=RadioButton label="Color 2"
+Rectangle#3 Rectangle (40, 69) 26x26 role=RadioButton label="Color 2"
 ColorSwatchRow::swatch-touch TouchArea (40, 69) 26x26
-Rectangle#5 Rectangle (72, 69) 26x26 role=RadioButton label="Color 3"
+Rectangle#4 Rectangle (72, 69) 26x26 role=RadioButton label="Color 3"
 ColorSwatchRow::swatch-touch TouchArea (72, 69) 26x26
-Rectangle#6 Rectangle (104, 69) 26x26 role=RadioButton label="Color 4"
+Rectangle#5 Rectangle (104, 69) 26x26 role=RadioButton label="Color 4"
 ColorSwatchRow::swatch-touch TouchArea (104, 69) 26x26
-Rectangle#7 Rectangle (136, 69) 26x26 role=RadioButton label="Color 5"
+Rectangle#6 Rectangle (136, 69) 26x26 role=RadioButton label="Color 5"
 ColorSwatchRow::swatch-touch TouchArea (136, 69) 26x26
-Rectangle#8 Rectangle (168, 69) 26x26 role=RadioButton label="Color 6"
+Rectangle#7 Rectangle (168, 69) 26x26 role=RadioButton label="Color 6"
 ColorSwatchRow::swatch-touch TouchArea (168, 69) 26x26
-Rectangle#9 Rectangle (8, 101) 26x26 role=RadioButton label="Color 7"
+Rectangle#8 Rectangle (8, 101) 26x26 role=RadioButton label="Color 7"
 ColorSwatchRow::swatch-touch TouchArea (8, 101) 26x26
-Rectangle#10 Rectangle (40, 101) 26x26 role=RadioButton label="Color 8"
+Rectangle#9 Rectangle (40, 101) 26x26 role=RadioButton label="Color 8"
 ColorSwatchRow::swatch-touch TouchArea (40, 101) 26x26
-Rectangle#11 Rectangle (72, 101) 26x26 role=RadioButton label="Color 9"
+Rectangle#10 Rectangle (72, 101) 26x26 role=RadioButton label="Color 9"
 ColorSwatchRow::swatch-touch TouchArea (72, 101) 26x26
-Rectangle#12 Rectangle (104, 101) 26x26 role=RadioButton label="Color 10"
+Rectangle#11 Rectangle (104, 101) 26x26 role=RadioButton label="Color 10"
 ColorSwatchRow::swatch-touch TouchArea (104, 101) 26x26
-Rectangle#13 Rectangle (136, 101) 26x26 role=RadioButton label="Color 11"
+Rectangle#12 Rectangle (136, 101) 26x26 role=RadioButton label="Color 11"
 ColorSwatchRow::swatch-touch TouchArea (136, 101) 26x26
-Rectangle#14 Rectangle (168, 101) 26x26 role=RadioButton label="Color 12"
+Rectangle#13 Rectangle (168, 101) 26x26 role=RadioButton label="Color 12"
 ColorSwatchRow::swatch-touch TouchArea (168, 101) 26x26
-Rectangle#15 Rectangle (8, 133) 26x26 role=RadioButton label="Color 13"
+Rectangle#14 Rectangle (8, 133) 26x26 role=RadioButton label="Color 13"
 ColorSwatchRow::swatch-touch TouchArea (8, 133) 26x26
-Rectangle#16 Rectangle (40, 133) 26x26 role=RadioButton label="Color 14"
+Rectangle#15 Rectangle (40, 133) 26x26 role=RadioButton label="Color 14"
 ColorSwatchRow::swatch-touch TouchArea (40, 133) 26x26
-Rectangle#17 Rectangle (72, 133) 26x26 role=RadioButton label="Color 15"
+Rectangle#16 Rectangle (72, 133) 26x26 role=RadioButton label="Color 15"
 ColorSwatchRow::swatch-touch TouchArea (72, 133) 26x26
 ColorSwatchRow::fs KeyFocusScope (8, 69) 204x90
 #2  (8, 69) 0x0
-Rectangle#18 Rectangle (8, 163) 204x1
+Rectangle#17 Rectangle (8, 163) 204x1
 OptionSlider#1 OptionSlider (8, 168) 204x46 role=Slider label="H"
 OptionSlider::fs KeyFocusScope (8, 168) 204x46
 VerticalLayout#3 VerticalLayout (8, 168) 204x46 layout=VerticalLayout
@@ -46,8 +46,8 @@ HorizontalLayout#1 HorizontalLayout (8, 168) 204x18 layout=HorizontalLayout
 Text#2 Text (8, 168) 185x18 role=Text label="H"
 Text#3 Text (193, 168) 19x18 role=Text label="0.6"
 OptionSlider::track Rectangle (8, 190) 204x24
-Rectangle#19 Rectangle (8, 199) 204x6
-Rectangle#20 Rectangle (8, 199) 121x6
+Rectangle#18 Rectangle (8, 199) 204x6
+Rectangle#19 Rectangle (8, 199) 121x6
 OptionSlider::handle Rectangle (121, 194) 16x16
 OptionSlider::slider-touch TouchArea (8, 190) 204x24
 #3  (8, 168) 0x0
@@ -58,8 +58,8 @@ HorizontalLayout#2 HorizontalLayout (8, 218) 204x18 layout=HorizontalLayout
 Text#4 Text (8, 218) 185x18 role=Text label="S"
 Text#5 Text (193, 218) 19x18 role=Text label="0.8"
 OptionSlider::track Rectangle (8, 240) 204x24
-Rectangle#21 Rectangle (8, 249) 204x6
-Rectangle#22 Rectangle (8, 249) 158x6
+Rectangle#20 Rectangle (8, 249) 204x6
+Rectangle#21 Rectangle (8, 249) 158x6
 OptionSlider::handle Rectangle (158, 244) 16x16
 OptionSlider::slider-touch TouchArea (8, 240) 204x24
 #4  (8, 218) 0x0
@@ -70,15 +70,15 @@ HorizontalLayout#3 HorizontalLayout (8, 268) 204x18 layout=HorizontalLayout
 Text#6 Text (8, 268) 185x18 role=Text label="V"
 Text#7 Text (193, 268) 19x18 role=Text label="0.9"
 OptionSlider::track Rectangle (8, 290) 204x24
-Rectangle#23 Rectangle (8, 299) 204x6
-Rectangle#24 Rectangle (8, 299) 177x6
+Rectangle#22 Rectangle (8, 299) 204x6
+Rectangle#23 Rectangle (8, 299) 177x6
 OptionSlider::handle Rectangle (177, 294) 16x16
 OptionSlider::slider-touch TouchArea (8, 290) 204x24
 #5  (8, 268) 0x0
 HorizontalLayout#4 HorizontalLayout (8, 318) 204x28 layout=HorizontalLayout
 Text#8 Text (93.5, 318) 25x28 role=Text label="Hex"
 VerticalLayout#6 VerticalLayout (126.5, 318) 0x28 layout=VerticalLayout
-Rectangle#25 Rectangle (126.5, 318) 0x28
+Rectangle#24 Rectangle (126.5, 318) 0x28
 ColorPickerPopup::hex-input TextInput (130.5, 318) -8x28 role=TextInput
 HorizontalLayout#5 HorizontalLayout (8, 350) 204x30 layout=HorizontalLayout
 VerticalLayout#7 VerticalLayout (72, 350) 72x30 layout=VerticalLayout
@@ -95,6 +95,6 @@ Pressable::touch TouchArea (148, 350) 64x30
 Pressable::fs KeyFocusScope (148, 350) 64x30
 AppButton::label Text (148, 350) 64x30 role=Text label="OK"
 #7  (148, 350) 0x0
-Rectangle#26 Rectangle (16, 16) 288x360
+Rectangle#25 Rectangle (16, 16) 288x360
 ColorPickerPopupSpecimen::popup ColorPickerPopup (0, 0) 220x388
 focus order: ColorSwatchRow::fs -> OptionSlider::fs

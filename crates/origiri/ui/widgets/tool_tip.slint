@@ -1,4 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Raised } from "@origiri/ground/raised.slint";
 
 // No base type: freely positioned it takes its preferred size (one line, up
 // to `max-width`); given less room, the text wraps and the tooltip grows
@@ -13,11 +14,7 @@ export component ToolTip {
     opacity: root.showing ? 1.0 : 0.0;
     animate opacity { duration: 120ms; }
 
-    frame := Rectangle {
-        background: Tokens.surface-raised;
-        border-radius: Tokens.corner-radius;
-        border-width: Tokens.border-width;
-        border-color: Tokens.on(Ground.raised).border;
+    frame := Raised {
     }
 
     VerticalLayout {

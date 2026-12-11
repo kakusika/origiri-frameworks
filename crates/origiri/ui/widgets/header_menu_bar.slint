@@ -1,4 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Raised } from "@origiri/ground/raised.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
@@ -212,15 +213,11 @@ export component HeaderMenuBar inherits Rectangle {
         height: titles.preferred-height;
         close-policy: PopupClosePolicy.close-on-click-outside;
 
-        Rectangle {
+        Raised {
             x: 0px;
             y: 0px;
             width: parent.width;
             height: parent.height;
-            background: Tokens.surface-raised;
-            border-width: Tokens.border-width;
-            border-color: Tokens.on(Ground.raised).border;
-            border-radius: Tokens.corner-radius;
             accessible-role: list;
 
             titles := VerticalLayout {

@@ -1,4 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Raised } from "@origiri/ground/raised.slint";
 import { Icon } from "@origiri-icons/icons.slint";
 import { Pressable } from "@origiri/behavior/pressable.slint";
 
@@ -102,11 +103,8 @@ export component CollapsibleTextField inherits Rectangle {
         height: 36px;
         close-policy: PopupClosePolicy.close-on-click-outside;
 
-        Rectangle {
-            background: Tokens.surface-raised;
-            border-width: Tokens.border-width;
+        Raised {
             border-color: popup-input.has-focus ? Tokens.accent : Tokens.on(Ground.raised).border;
-            border-radius: Tokens.corner-radius;
 
             Rectangle {
                 x: Tokens.spacing-medium;
