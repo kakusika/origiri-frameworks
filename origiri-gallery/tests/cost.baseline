@@ -15,6 +15,11 @@
 # 2026-12-12 properties -432, bindings -506: Pressable, Separator and
 #   VerticalSeparator size themselves relatively (100%), so Slint inlines
 #   them instead of building a sub-component per instance.
-AppWindow: items=3550 properties=5677 bindings=18137 two_way_bindings=12 change_callbacks=95 animations=353
-MenuBarClearanceHarness: items=366 properties=781 bindings=1951 two_way_bindings=0 change_callbacks=43 animations=5
+# 2026-12-12 buttons on ButtonFace / Wash, Button merged into ActionButton,
+#   InlineIconButton into IconButton: AppWindow falls everywhere.
+#   MenuBarClearanceHarness properties +18 (accepted by the author): its 3
+#   IconButtons lost the background animation that made Slint inline them,
+#   so each is now a sub-component holding its own position and size.
+AppWindow: items=3494 properties=5558 bindings=17652 two_way_bindings=12 change_callbacks=95 animations=326
+MenuBarClearanceHarness: items=360 properties=799 bindings=1942 two_way_bindings=0 change_callbacks=43 animations=2
 SliderFocusHarness: items=28 properties=53 bindings=158 two_way_bindings=0 change_callbacks=1 animations=3

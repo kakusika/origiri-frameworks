@@ -1,6 +1,7 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import {
-    Button,
+    ActionButton,
+    ButtonEmphasis,
     Badge,
     Separator,
     Section,
@@ -74,27 +75,27 @@ export component KeyboardPage inherits Rectangle {
 
                         VerticalLayout {
                             alignment: center;
-                            Button {
+                            ActionButton {
                                 text: "Corne (6-col, 42 keys)";
-                                primary: root.active-preset == "corne_6col";
+                                emphasis: root.active-preset == "corne_6col" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                                 clicked => { root.select-preset("corne_6col"); }
                             }
                         }
 
                         VerticalLayout {
                             alignment: center;
-                            Button {
+                            ActionButton {
                                 text: "US (ANSI)";
-                                primary: root.active-preset == "us_ansi";
+                                emphasis: root.active-preset == "us_ansi" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                                 clicked => { root.select-preset("us_ansi"); }
                             }
                         }
 
                         VerticalLayout {
                             alignment: center;
-                            Button {
+                            ActionButton {
                                 text: "JIS (Japanese)";
-                                primary: root.active-preset == "jis";
+                                emphasis: root.active-preset == "jis" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                                 clicked => { root.select-preset("jis"); }
                             }
                         }

@@ -1,0 +1,56 @@
+import { Tokens, Ground } from "@origiri/tokens.slint";
+
+// How much a button stands out: an ordinary one, the primary action of its
+// group, or one that destroys something.
+export enum ButtonEmphasis { normal, primary, destructive }
+
+// The face of a button: a bordered surface that shows the button's state.
+// It is a surface of its own (its fill is `surface`), so the tints on it
+// are the surface's. The accent border marks only a selected (toggled on)
+// face; hover only brightens the border.
+//
+// Its content (label, icon) is the children; `foreground()` is the color
+// that reads on the face in its current state.
+export component ButtonFace inherits Rectangle {
+    in property <ButtonEmphasis> emphasis: ButtonEmphasis.normal;
+    // Toggled on (a chip, a toggle button).
+    in property <bool> selected: false;
+    in property <bool> hovered: false;
+    in property <bool> pressed: false;
+    in property <bool> enabled: true;
+
+    // The color that reads on the face in its current state (a function, not
+    // a property: it costs nothing until a label asks for it).
+    public pure function foreground() -> color {
+        !root.enabled ? Tokens.on(Ground.surface).text-disabled
+            : root.emphasis == ButtonEmphasis.primary ? Tokens.text-on-accent
+            : root.emphasis == ButtonEmphasis.destructive ? Tokens.text-on-destructive
+            : root.selected ? Tokens.accent
+            : Tokens.text-primary
+    }
+
+    border-radius: Tokens.corner-radius;
+    border-width: Tokens.border-width;
+    border-color: !root.enabled ? Tokens.on(Ground.surface).border
+        : root.emphasis == ButtonEmphasis.primary ? (root.hovered ? Tokens.accent-hover : Tokens.accent)
+        : root.emphasis == ButtonEmphasis.destructive ? (root.hovered ? Tokens.destructive-hover : Tokens.destructive)
+        : root.selected ? Tokens.accent
+        : root.hovered ? Tokens.on(Ground.surface).border-hover
+        : Tokens.on(Ground.surface).border;
+    background: !root.enabled ? Tokens.surface
+        : root.emphasis == ButtonEmphasis.primary ? (root.pressed ? Tokens.accent-pressed : root.hovered ? Tokens.accent-hover : Tokens.accent)
+        : root.emphasis == ButtonEmphasis.destructive ? (root.pressed ? Tokens.destructive-pressed : root.hovered ? Tokens.destructive-hover : Tokens.destructive)
+        : root.pressed ? Tokens.on(Ground.surface).pressed
+        : root.selected ? Tokens.on(Ground.surface).selected
+        : root.hovered ? Tokens.on(Ground.surface).hover
+        : Tokens.surface;
+
+    animate background {
+        duration: Tokens.anim-very-short * 1ms;
+        easing: ease-out;
+    }
+    animate border-color {
+        duration: Tokens.anim-very-short * 1ms;
+        easing: ease-out;
+    }
+}

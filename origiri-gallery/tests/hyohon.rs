@@ -328,7 +328,7 @@ fn centering() -> observe::Centered {
                 "FloatingWindow::close-btn",
             ],
         )
-        .within("InlineIconButton", ["InlineIconButton::glyph"])
+        .within("IconButton", ["IconButton::glyph"])
         // Banners stay centered when the message wraps (long-text edge case).
         .within("IoErrorBanner", ["IoErrorBanner::label"])
         .within_inset(
@@ -417,11 +417,7 @@ fn specimens() {
         .observe(containment())
         .observe(symmetric_padding())
         // Overlays and states that must not move what is around them.
-        .observe(
-            observe::LayoutNeutral::default()
-                .arg("ActionButton", "badge-text")
-                .arg("DetailToggleButton", "checked"),
-        )
+        .observe(observe::LayoutNeutral::default().arg("DetailToggleButton", "checked"))
         .observe(observe::Coverage::new(widgets))
         .golden(
             "origiri-gallery/tests/specimens",

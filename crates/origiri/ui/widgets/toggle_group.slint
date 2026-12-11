@@ -32,7 +32,7 @@ export component ToggleGroup inherits NavigableFrame {
     // may feed back into that width (see the positioned HorizontalLayout).
     property <length> item-w: root.items.length > 0 ? floor(min(90px, max(0px, (root.width - root.pad * 2) / root.items.length)) / 1px) * 1px : 0px;
     background: Tokens.surface-raised;
-    border-radius: Tokens.corner-radius + 2px;
+    border-radius: Tokens.corner-radius-large;
     border-width: Tokens.border-width;
     border-color: Tokens.on(Ground.raised).border;
 

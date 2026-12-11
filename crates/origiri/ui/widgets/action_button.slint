@@ -1,23 +1,20 @@
-import { Tokens, Ground } from "@origiri/tokens.slint";
-import { Icon } from "@origiri-icons/icons.slint";
-import { CornerBadge } from "@origiri/widgets/badge.slint";
-import { PressableFrame } from "@origiri/assembly/pressable_frame.slint";
+import { Tokens } from "@origiri/tokens.slint";
+import { PressableFace } from "@origiri/assembly/pressable_face.slint";
+import { ButtonEmphasis } from "@origiri/paint/button_face.slint";
 
-// Slint port of origiri/qml/widgets/buttons/ActionButton.qml.
-// Extended action button with icon, title label, keyboard shortcut hint, and badge support.
+// A labelled button that runs something when clicked (a dialog's OK, a
+// toolbar's New). `emphasis` marks the primary or a destructive action. A
+// button that stays on or off is a `ToggleButton`; one that shows only an
+// icon is an `IconButton`.
+//
 // No base type: outside a layout the button takes its preferred size, inside
-// one it can shrink (eliding its labels) -- a Rectangle base would instead
+// one it can shrink (eliding its label) -- a Rectangle base would instead
 // stretch to the parent when positioned freely.
 export component ActionButton {
-    in property <image> icon;
-    in property <bool> has-icon: root.icon.width > 0;
-    in property <string> text: "";
-    in property <string> shortcut-text: "";
-    in property <string> badge-text: "";
+    in property <string> text;
     in property <bool> enabled: true;
-    in property <bool> active: false;
-    in property <bool> primary: false;
-    in property <bool> destructive: false;
+    // How much it stands out (`primary`, `destructive`; `normal` by default).
+    in property <ButtonEmphasis> emphasis <=> frame.emphasis;
     callback clicked <=> frame.clicked;
 
     accessible-role: button;
@@ -26,76 +23,31 @@ export component ActionButton {
     accessible-action-default => { frame.activate(); }
     forward-focus: frame;
 
-    height: 32px;
-    // Never wider than its content (buttons do not stretch to fill a row);
-    // narrower slots shrink it and elide.
-    max-width: layout.preferred-width;
+    height: Tokens.control-height;
+    // At least twice as wide as it is tall. Never wider than that or its
+    // label (buttons do not stretch to fill a row); narrower slots shrink it
+    // and elide.
+    // Whole pixels, so the buttons after it stay crisp.
+    preferred-width: max(Tokens.control-height * 2, ceil((label.preferred-width + Tokens.spacing-medium * 2) / 1px) * 1px);
+    max-width: self.preferred-width;
+    // In a crowded row, flexible neighbours (a title, a spacer) give way first.
+    horizontal-stretch: 0;
 
-    frame := PressableFrame {
+    frame := PressableFace {
         accessible-role: none;
         enabled: root.enabled;
 
-        border-radius: Tokens.corner-radius;
-        border-width: Tokens.border-width;
-        border-color: !root.enabled ? Tokens.on(Ground.surface).border :
-            root.destructive ? (frame.has-hover ? Tokens.destructive-hover : Tokens.destructive) :
-            root.primary ? (frame.has-hover ? Tokens.accent-hover : Tokens.accent) :
-            root.active ? Tokens.accent :
-            (frame.has-hover ? Tokens.accent : Tokens.on(Ground.surface).border);
-
-        background: !root.enabled ? Tokens.surface :
-            root.destructive ? (frame.has-hover ? Tokens.destructive-hover : Tokens.destructive) :
-            root.primary ? (frame.has-hover ? Tokens.accent-hover : Tokens.accent) :
-            root.active ? Tokens.on(Ground.surface).selected :
-            (frame.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface);
-
-        animate background {
-            duration: Tokens.anim-very-short * 1ms;
-            easing: ease-out;
+        label := Text {
+            x: Tokens.spacing-medium;
+            width: parent.width - Tokens.spacing-medium * 2;
+            height: 100%;
+            text: root.text;
+            color: frame.foreground();
+            font-size: Tokens.font-size-normal;
+            font-weight: root.emphasis == ButtonEmphasis.normal ? 400 : 600;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            overflow: elide;
         }
-        animate border-color {
-            duration: Tokens.anim-very-short * 1ms;
-            easing: ease-out;
-        }
-
-        layout := HorizontalLayout {
-            padding-left: Tokens.spacing-medium;
-            padding-right: Tokens.spacing-medium;
-            spacing: Tokens.spacing-small;
-            alignment: center;
-
-            if root.has-icon: VerticalLayout {
-                alignment: center;
-                Icon {
-                    source: root.icon;
-                    color: !root.enabled ? Tokens.on(Ground.surface).text-disabled : (root.destructive ? Tokens.text-on-destructive : root.primary ? Tokens.text-on-accent : (root.active ? Tokens.accent : Tokens.text-primary));
-                    width: 16px;
-                    height: 16px;
-                    vertical-alignment: center;
-                }
-            }
-
-            if root.text != "": Text {
-                text: root.text;
-                color: !root.enabled ? Tokens.on(Ground.surface).text-disabled : (root.destructive ? Tokens.text-on-destructive : root.primary ? Tokens.text-on-accent : (root.active ? Tokens.accent : Tokens.text-primary));
-                font-size: Tokens.font-size-normal;
-                font-weight: (root.primary || root.active) ? 600 : 400;
-                vertical-alignment: center;
-                overflow: elide;
-            }
-
-            if root.shortcut-text != "": Text {
-                text: root.shortcut-text;
-                color: !root.enabled ? Tokens.on(Ground.surface).text-disabled : (root.primary || root.destructive ? Tokens.text-on-accent : Tokens.on(Ground.surface).text-secondary);
-                font-size: Tokens.font-size-small;
-                vertical-alignment: center;
-                overflow: elide;
-            }
-        }
-    }
-
-    if root.badge-text != "": CornerBadge {
-        text: root.badge-text;
-        anchor-width: root.width;
     }
 }

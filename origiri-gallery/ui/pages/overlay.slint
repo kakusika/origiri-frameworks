@@ -1,7 +1,8 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { TablerIcons } from "@origiri-icons/icons.slint";
 import {
-    Button,
+    ActionButton,
+    ButtonEmphasis,
     Badge,
     Separator,
     NumberInput,
@@ -192,27 +193,27 @@ export component OverlayPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "Radial Menu";
-                            primary: root.mode == 0;
+                            emphasis: root.mode == 0 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => { root.set-mode(0); }
                         }
                     }
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "Pie Menu";
-                            primary: root.mode == 1;
+                            emphasis: root.mode == 1 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => { root.set-mode(1); }
                         }
                     }
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "Radial Palette";
-                            primary: root.mode == 2;
+                            emphasis: root.mode == 2 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => { root.set-mode(2); }
                         }
                     }
@@ -374,36 +375,36 @@ export component OverlayPage inherits Rectangle {
 
                                     VerticalLayout {
                                         alignment: center;
-                                        Button {
+                                        ActionButton {
                                             text: "4";
-                                            primary: root.sector-count == 4;
+                                            emphasis: root.sector-count == 4 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                                             clicked => { root.set-sector-count(4); }
                                         }
                                     }
 
                                     VerticalLayout {
                                         alignment: center;
-                                        Button {
+                                        ActionButton {
                                             text: "6";
-                                            primary: root.sector-count == 6;
+                                            emphasis: root.sector-count == 6 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                                             clicked => { root.set-sector-count(6); }
                                         }
                                     }
 
                                     VerticalLayout {
                                         alignment: center;
-                                        Button {
+                                        ActionButton {
                                             text: "8";
-                                            primary: root.sector-count == 8;
+                                            emphasis: root.sector-count == 8 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                                             clicked => { root.set-sector-count(8); }
                                         }
                                     }
 
                                     VerticalLayout {
                                         alignment: center;
-                                        Button {
+                                        ActionButton {
                                             text: "10";
-                                            primary: root.sector-count == 10;
+                                            emphasis: root.sector-count == 10 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                                             clicked => { root.set-sector-count(10); }
                                         }
                                     }
@@ -529,27 +530,27 @@ export component OverlayPage inherits Rectangle {
 
                                     VerticalLayout {
                                         alignment: center;
-                                        Button {
+                                        ActionButton {
                                             text: "4";
-                                            primary: root.pie-sector-count == 4;
+                                            emphasis: root.pie-sector-count == 4 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                                             clicked => { root.pie-set-sector-count(4); }
                                         }
                                     }
 
                                     VerticalLayout {
                                         alignment: center;
-                                        Button {
+                                        ActionButton {
                                             text: "6";
-                                            primary: root.pie-sector-count == 6;
+                                            emphasis: root.pie-sector-count == 6 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                                             clicked => { root.pie-set-sector-count(6); }
                                         }
                                     }
 
                                     VerticalLayout {
                                         alignment: center;
-                                        Button {
+                                        ActionButton {
                                             text: "8";
-                                            primary: root.pie-sector-count == 8;
+                                            emphasis: root.pie-sector-count == 8 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                                             clicked => { root.pie-set-sector-count(8); }
                                         }
                                     }

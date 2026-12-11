@@ -1,5 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { PressableFrame } from "@origiri/assembly/pressable_frame.slint";
+import { PressableFace } from "@origiri/assembly/pressable_face.slint";
 import { Icon } from "@origiri-icons/icons.slint";
 
 // Slint port of origiri/qml/widgets/buttons/ToggleButton.qml.
@@ -10,7 +10,7 @@ export component ToggleButton {
     in property <string> text: "";
     in property <image> icon;
     in property <bool> has-icon: root.icon.width > 0;
-    in-out property <bool> checked: false;
+    in-out property <bool> checked <=> frame.selected;
     in property <bool> enabled: true;
     callback toggled(bool);
 
@@ -27,33 +27,16 @@ export component ToggleButton {
         root.toggled(root.checked);
     }
 
-    height: 32px;
+    height: Tokens.control-height;
     preferred-width: layout.preferred-width + Tokens.spacing-medium * 2;
     // Never wider than its content (buttons do not stretch to fill a row);
     // narrower slots shrink it and elide.
     max-width: layout.preferred-width + Tokens.spacing-medium * 2;
 
-    frame := PressableFrame {
+    frame := PressableFace {
         accessible-role: none;
         enabled: root.enabled;
         clicked => { root.toggle(); }
-
-        border-radius: Tokens.corner-radius;
-        border-width: Tokens.border-width;
-        border-color: !root.enabled ? Tokens.on(Ground.surface).border :
-            root.checked ? Tokens.accent :
-            (frame.has-hover ? Tokens.on(Ground.surface).border-hover : Tokens.on(Ground.surface).border);
-        background: !root.enabled ? Tokens.surface :
-            root.checked ? Tokens.on(Ground.surface).selected :
-            (frame.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface);
-        animate background {
-            duration: Tokens.anim-very-short * 1ms;
-            easing: ease-out;
-        }
-        animate border-color {
-            duration: Tokens.anim-very-short * 1ms;
-            easing: ease-out;
-        }
 
         layout := HorizontalLayout {
             padding-left: Tokens.spacing-medium;
@@ -65,7 +48,7 @@ export component ToggleButton {
                 alignment: center;
                 Icon {
                     source: root.icon;
-                    color: !root.enabled ? Tokens.on(Ground.surface).text-disabled : (root.checked ? Tokens.accent : Tokens.text-primary);
+                    color: frame.foreground();
                     width: 16px;
                     height: 16px;
                     vertical-alignment: center;
@@ -74,7 +57,7 @@ export component ToggleButton {
 
             if root.text != "": Text {
                 text: root.text;
-                color: !root.enabled ? Tokens.on(Ground.surface).text-disabled : (root.checked ? Tokens.accent : Tokens.text-primary);
+                color: frame.foreground();
                 font-size: Tokens.font-size-normal;
                 font-weight: root.checked ? 600 : 400;
                 vertical-alignment: center;

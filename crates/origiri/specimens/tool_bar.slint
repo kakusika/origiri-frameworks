@@ -39,7 +39,7 @@ export component ToolBarMixedSpecimen inherits Window {
         ToolBar {
             VerticalLayout {
                 alignment: center;
-                ActionButton { text: "New Window"; primary: true; }
+                ActionButton { text: "New Window"; emphasis: primary; }
             }
 
             VerticalLayout {
@@ -73,7 +73,7 @@ export component ToolBarFit inherits Window {
         ToolBar {
             ActionButton {
                 text: "New Window";
-                primary: true;
+                emphasis: primary;
             }
 
             ToolBarSeparator { }
@@ -88,7 +88,7 @@ export component ToolBarFit inherits Window {
 
             ActionButton {
                 text: "Error Status";
-                destructive: true;
+                emphasis: destructive;
             }
 
             Text {

@@ -5,17 +5,14 @@
 
 import { Tokens } from "@origiri/tokens.slint";
 import { ActionButton } from "@origiri/widgets/action_button.slint";
+import { ButtonEmphasis } from "@origiri/paint/button_face.slint";
 
 export { Tokens }
 
 export component ActionButtonSpecimen inherits Window {
     in property <string> text: "Save";
-    in property <string> shortcut-text;
-    in property <string> badge-text;
     in property <bool> enabled: true;
-    in property <bool> active;
-    in property <bool> primary;
-    in property <bool> destructive;
+    in property <ButtonEmphasis> emphasis;
 
     background: Tokens.background;
 
@@ -28,31 +25,22 @@ export component ActionButtonSpecimen inherits Window {
 
             ActionButton {
                 text: root.text;
-                shortcut-text: root.shortcut-text;
-                badge-text: root.badge-text;
                 enabled: root.enabled;
-                active: root.active;
-                primary: root.primary;
-                destructive: root.destructive;
+                emphasis: root.emphasis;
             }
         }
     }
 }
 
 export component ActionButtonPrimary inherits ActionButtonSpecimen {
-    primary: true;
+    emphasis: primary;
 }
 
 export component ActionButtonDestructive inherits ActionButtonSpecimen {
     text: "Delete";
-    destructive: true;
+    emphasis: destructive;
 }
 
 export component ActionButtonDisabled inherits ActionButtonSpecimen {
     enabled: false;
-}
-
-export component ActionButtonShortcutAndBadge inherits ActionButtonSpecimen {
-    shortcut-text: "Ctrl+S";
-    badge-text: "3";
 }

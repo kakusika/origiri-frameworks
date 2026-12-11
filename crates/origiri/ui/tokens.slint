@@ -140,6 +140,9 @@ export global Tokens {
 
     // -- Shape --
     in-out property <length> corner-radius: 4px;
+    // The corners of a larger face (a rich toggle, a tile, a window, a
+    // segmented track): a step rounder than a control's.
+    out property <length> corner-radius-large: self.corner-radius + 2px;
     in-out property <length> border-width: 1px;
 
     // -- Interaction --

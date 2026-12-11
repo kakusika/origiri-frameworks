@@ -13,48 +13,48 @@ Text#1 Text (42, 20) 186x28 role=Text label="Split (horizontal)"
 VerticalLayout#3 VerticalLayout (232, 20) 24x28 layout=VerticalLayout
 MenuButton#1 MenuButton (232, 22) 24x24 role=Button label="Actions for Split"
 IconButton#1 IconButton (232, 22) 24x24
-PressableFrame::press Pressable (232, 22) 24x24
+PressableWash::press Pressable (232, 22) 24x24
 Pressable::touch TouchArea (232, 22) 24x24
-Icon#2 Icon (236, 26) 16x16 role=Image
+IconButton::glyph Icon (236, 26) 16x16 role=Image
 #2  (232, 22) 0x0
 Wash#2 Wash (20, 49) 240x28 role=ListItem label="Notes"
 PaneManager::touch TouchArea (20, 49) 240x28
 HorizontalLayout#2 HorizontalLayout (20, 49) 240x28 layout=HorizontalLayout
 VerticalLayout#4 VerticalLayout (40, 49) 14x28 layout=VerticalLayout
-Icon#3 Icon (40, 56) 14x14 role=Image
+Icon#2 Icon (40, 56) 14x14 role=Image
 Text#2 Text (58, 49) 170x28 role=Text label="Notes"
 VerticalLayout#5 VerticalLayout (232, 49) 24x28 layout=VerticalLayout
 MenuButton#2 MenuButton (232, 51) 24x24 role=Button label="Actions for Notes"
 IconButton#2 IconButton (232, 51) 24x24
-PressableFrame::press Pressable (232, 51) 24x24
+PressableWash::press Pressable (232, 51) 24x24
 Pressable::touch TouchArea (232, 51) 24x24
-Icon#4 Icon (236, 55) 16x16 role=Image
+IconButton::glyph Icon (236, 55) 16x16 role=Image
 #3  (232, 51) 0x0
 Wash#3 Wash (20, 78) 240x28 role=ListItem label="Tabs"
 PaneManager::touch TouchArea (20, 78) 240x28
 HorizontalLayout#3 HorizontalLayout (20, 78) 240x28 layout=HorizontalLayout
 VerticalLayout#6 VerticalLayout (40, 78) 14x28 layout=VerticalLayout
-Icon#5 Icon (40, 85) 14x14 role=Image
+Icon#3 Icon (40, 85) 14x14 role=Image
 Text#3 Text (58, 78) 170x28 role=Text label="Tabs (1)"
 VerticalLayout#7 VerticalLayout (232, 78) 24x28 layout=VerticalLayout
 MenuButton#3 MenuButton (232, 80) 24x24 role=Button label="Actions for Tabs"
 IconButton#3 IconButton (232, 80) 24x24
-PressableFrame::press Pressable (232, 80) 24x24
+PressableWash::press Pressable (232, 80) 24x24
 Pressable::touch TouchArea (232, 80) 24x24
-Icon#6 Icon (236, 84) 16x16 role=Image
+IconButton::glyph Icon (236, 84) 16x16 role=Image
 #4  (232, 80) 0x0
 Wash#4 Wash (20, 107) 240x28 role=ListItem label="Board"
 PaneManager::touch TouchArea (20, 107) 240x28
 HorizontalLayout#4 HorizontalLayout (20, 107) 240x28 layout=HorizontalLayout
 VerticalLayout#8 VerticalLayout (56, 107) 14x28 layout=VerticalLayout
-Icon#7 Icon (56, 114) 14x14 role=Image
+Icon#4 Icon (56, 114) 14x14 role=Image
 Text#4 Text (74, 107) 154x28 role=Text label="Board"
 VerticalLayout#9 VerticalLayout (232, 107) 24x28 layout=VerticalLayout
 MenuButton#4 MenuButton (232, 109) 24x24 role=Button label="Actions for Board"
 IconButton#4 IconButton (232, 109) 24x24
-PressableFrame::press Pressable (232, 109) 24x24
+PressableWash::press Pressable (232, 109) 24x24
 Pressable::touch TouchArea (232, 109) 24x24
-Icon#8 Icon (236, 113) 16x16 role=Image
+IconButton::glyph Icon (236, 113) 16x16 role=Image
 #5  (232, 109) 0x0
 #6  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 248x200

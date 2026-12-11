@@ -4,13 +4,13 @@ BottomPanel#1 BottomPanel (16, 149) 340x67
 #1  (16, 149) 0x0
 #2  (16, 149) 0x0
 Rectangle#2 Rectangle (171, 149) 30x30
-IconButton#1 IconButton (171, 149) 30x30 role=Button label="Collapse panel"
-PressableFrame::press Pressable (171, 149) 30x30 focused
-Pressable::touch TouchArea (171, 149) 30x30
-Icon#1 Icon (178, 156) 16x16 role=Image
-#3  (171, 149) 0x0
-FocusRing#1 FocusRing (171, 149) 30x30
-Rectangle#3 Rectangle (169, 147) 34x34
+IconButton#1 IconButton (170, 148) 32x32 role=Button label="Collapse panel"
+PressableWash::press Pressable (170, 148) 32x32 focused
+Pressable::touch TouchArea (170, 148) 32x32
+IconButton::glyph Icon (178, 156) 16x16 role=Image
+#3  (170, 148) 0x0
+FocusRing#1 FocusRing (170, 148) 32x32
+Rectangle#3 Rectangle (168, 146) 36x36
 #4  (16, 149) 0x0
 Rectangle#4 Rectangle (16, 183) 340x33
 BottomPanel::body VerticalLayout (16, 183) 340x33 layout=VerticalLayout

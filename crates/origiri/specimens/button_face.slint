@@ -1,0 +1,191 @@
+// Specimens for ButtonFace (run by origiri-hyohon): every state of a face,
+// side by side, and the same faces as buttons (PressableFace), enabled and
+// disabled.
+
+import { Tokens } from "@origiri/tokens.slint";
+import { ButtonFace, ButtonEmphasis } from "@origiri/paint/button_face.slint";
+import { PressableFace } from "@origiri/assembly/pressable_face.slint";
+
+export { Tokens }
+
+export component ButtonFaceSpecimen inherits Window {
+    in property <bool> enabled: true;
+
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        spacing: Tokens.spacing-medium;
+        alignment: start;
+
+        // The states of a face, as painted.
+        HorizontalLayout {
+            spacing: Tokens.spacing-small;
+            alignment: start;
+
+            ButtonFace {
+                width: 72px;
+                height: Tokens.control-height;
+
+                Text {
+                    text: "Normal";
+                    color: parent.foreground();
+                    font-size: Tokens.font-size-small;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+            ButtonFace {
+                width: 72px;
+                height: Tokens.control-height;
+                hovered: true;
+
+                Text {
+                    text: "Hover";
+                    color: parent.foreground();
+                    font-size: Tokens.font-size-small;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+            ButtonFace {
+                width: 72px;
+                height: Tokens.control-height;
+                pressed: true;
+
+                Text {
+                    text: "Pressed";
+                    color: parent.foreground();
+                    font-size: Tokens.font-size-small;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+            ButtonFace {
+                width: 72px;
+                height: Tokens.control-height;
+                selected: true;
+
+                Text {
+                    text: "Selected";
+                    color: parent.foreground();
+                    font-size: Tokens.font-size-small;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+            ButtonFace {
+                width: 72px;
+                height: Tokens.control-height;
+                enabled: false;
+
+                Text {
+                    text: "Disabled";
+                    color: parent.foreground();
+                    font-size: Tokens.font-size-small;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+        }
+
+        HorizontalLayout {
+            spacing: Tokens.spacing-small;
+            alignment: start;
+
+            ButtonFace {
+                width: 72px;
+                height: Tokens.control-height;
+                emphasis: ButtonEmphasis.primary;
+
+                Text {
+                    text: "Primary";
+                    color: parent.foreground();
+                    font-size: Tokens.font-size-small;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+            ButtonFace {
+                width: 72px;
+                height: Tokens.control-height;
+                emphasis: ButtonEmphasis.primary;
+                hovered: true;
+
+                Text {
+                    text: "Hover";
+                    color: parent.foreground();
+                    font-size: Tokens.font-size-small;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+            ButtonFace {
+                width: 72px;
+                height: Tokens.control-height;
+                emphasis: ButtonEmphasis.primary;
+                pressed: true;
+
+                Text {
+                    text: "Pressed";
+                    color: parent.foreground();
+                    font-size: Tokens.font-size-small;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+            ButtonFace {
+                width: 72px;
+                height: Tokens.control-height;
+                emphasis: ButtonEmphasis.destructive;
+
+                Text {
+                    text: "Delete";
+                    color: parent.foreground();
+                    font-size: Tokens.font-size-small;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+            ButtonFace {
+                width: 72px;
+                height: Tokens.control-height;
+                emphasis: ButtonEmphasis.destructive;
+                hovered: true;
+
+                Text {
+                    text: "Hover";
+                    color: parent.foreground();
+                    font-size: Tokens.font-size-small;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+        }
+
+        // As buttons: the interaction probes drive these.
+        HorizontalLayout {
+            spacing: Tokens.spacing-small;
+            alignment: start;
+
+            PressableFace {
+                enabled: root.enabled;
+                width: 96px;
+                height: Tokens.control-height;
+                accessible-label: "Press";
+
+                Text {
+                    text: "Press";
+                    color: parent.foreground();
+                    font-size: Tokens.font-size-normal;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+        }
+    }
+}
+
+export component ButtonFaceDisabled inherits ButtonFaceSpecimen {
+    enabled: false;
+}

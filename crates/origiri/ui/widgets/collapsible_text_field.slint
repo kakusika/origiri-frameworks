@@ -1,7 +1,7 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Raised } from "@origiri/paint/raised.slint";
 import { Icon } from "@origiri-icons/icons.slint";
-import { PressableFrame } from "@origiri/assembly/pressable_frame.slint";
+import { PressableWash } from "@origiri/assembly/pressable_wash.slint";
 
 // Collapsible icon + text field (e.g. a search box or address entry) --
 // ported from origiri/qml/views/CollapsibleTextField.qml. Collapses to
@@ -20,13 +20,12 @@ export component CollapsibleTextField inherits Rectangle {
     property <bool> collapsed: root.width <= root.comfortable-width;
 
     height: root.square-size;
-    background: (root.collapsed && collapsed-button.has-hover) ? Tokens.on(Ground.background).hover : Tokens.background;
+    background: Tokens.background;
     border-width: Tokens.border-width;
     border-color: (!root.collapsed && input.has-focus) ? Tokens.accent : Tokens.on(Ground.background).border;
     border-radius: Tokens.corner-radius;
 
     animate border-color { duration: 100ms; }
-    animate background { duration: 100ms; }
 
     HorizontalLayout {
         visible: !root.collapsed;
@@ -77,7 +76,8 @@ export component CollapsibleTextField inherits Rectangle {
     }
 
     // Collapsed to an icon, the field is a button that opens it in a popup.
-    collapsed-button := PressableFrame {
+    collapsed-button := PressableWash {
+        ground: Ground.background;
         visible: root.collapsed;
         enabled: root.collapsed;
         width: parent.width;
@@ -88,7 +88,7 @@ export component CollapsibleTextField inherits Rectangle {
 
         Icon {
             source: root.icon;
-            color: collapsed-button.has-hover ? Tokens.accent : Tokens.text-primary;
+            color: collapsed-button.highlighted ? Tokens.accent : Tokens.text-primary;
             x: round(((parent.width - self.width) / 2) / 1px) * 1px;
             y: round(((parent.height - self.height) / 2) / 1px) * 1px;
             width: 16px;

@@ -1,7 +1,6 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { TablerIcons } from "@origiri-icons/icons.slint";
 import {
-    Button,
     MenuBar,
     MenuBarMenu,
     Bar,
@@ -141,7 +140,7 @@ export component RegionsPage inherits Rectangle {
                 alignment: center;
                 ActionButton {
                     text: "New Window";
-                    primary: true;
+                    emphasis: primary;
                     clicked => {
                         fw1.is-open = true;
                         fw1.window-x = 50px;
@@ -182,7 +181,7 @@ export component RegionsPage inherits Rectangle {
                 alignment: center;
                 ActionButton {
                     text: "Error Status";
-                    destructive: true;
+                    emphasis: destructive;
                     clicked => {
                         root.status = "Connection timeout!";
                         root.status-type = "error";
@@ -290,7 +289,7 @@ export component RegionsPage inherits Rectangle {
                         alignment: center;
                         ActionButton {
                             text: "End";
-                            primary: true;
+                            emphasis: primary;
                         }
                     }
                 }
@@ -443,7 +442,7 @@ export component RegionsPage inherits Rectangle {
                             spacing: Tokens.spacing-small;
                             VerticalLayout {
                                 alignment: center;
-                                Button {
+                                ActionButton {
                                     text: "Action 1";
                                     clicked => { root.status = "Inspector: Action 1 executed"; }
                                 }
@@ -451,9 +450,9 @@ export component RegionsPage inherits Rectangle {
 
                             VerticalLayout {
                                 alignment: center;
-                                Button {
+                                ActionButton {
                                     text: "Action 2";
-                                    primary: true;
+                                    emphasis: primary;
                                     clicked => { root.status = "Inspector: Action 2 executed"; }
                                 }
                             }

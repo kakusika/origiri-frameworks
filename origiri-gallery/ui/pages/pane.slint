@@ -1,6 +1,6 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import {
-    Button,
+    ActionButton,
     PaneGrounds,
     PaneHost,
     PaneCell,
@@ -68,7 +68,7 @@ export component PanePage inherits Rectangle {
 
                 VerticalLayout {
                     alignment: center;
-                    Button {
+                    ActionButton {
                         text: "Reset Layout";
                         clicked => {
                             root.relayout(pane-area.width, pane-area.height);

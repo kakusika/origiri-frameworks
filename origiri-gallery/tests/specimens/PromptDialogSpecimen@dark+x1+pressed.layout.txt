@@ -1,29 +1,29 @@
 VerticalLayout#1 VerticalLayout (0, 0) 320x272 layout=VerticalLayout
-ModalDialog::keys FocusScope (0, 0) 320x204 role=Groupbox label="New folder"
-Raised#1 Raised (0, 0) 320x204
-VerticalLayout#2 VerticalLayout (0, 0) 320x204 layout=VerticalLayout
+ModalDialog::keys FocusScope (0, 0) 320x206 role=Groupbox label="New folder"
+Raised#1 Raised (0, 0) 320x206
+VerticalLayout#2 VerticalLayout (0, 0) 320x206 layout=VerticalLayout
 Text#1 Text (16, 16) 288x24 role=Text label="New folder"
-VerticalLayout#3 VerticalLayout (16, 56) 288x132 layout=VerticalLayout
+VerticalLayout#3 VerticalLayout (16, 56) 288x134 layout=VerticalLayout
 Text#2 Text (16, 56) 288x21 role=Text label="Name the new folder"
 Rectangle#1 Rectangle (16, 93) 288x32
 PromptDialog::field-touch TouchArea (16, 93) 288x32
 HorizontalLayout#1 HorizontalLayout (16, 93) 288x32 layout=HorizontalLayout
 PromptDialog::text-field TextInput (24, 93) 272x32 role=TextInput label="Folder name" focused
 Rectangle#2 Rectangle (16, 141) 288x1
-HorizontalLayout#2 HorizontalLayout (16, 158) 288x30 layout=HorizontalLayout
-VerticalLayout#4 VerticalLayout (164, 158) 72x30 layout=VerticalLayout
-Button#1 Button (164, 158) 72x30 role=Button label="Cancel"
-Button::frame PressableFrame (164, 158) 72x30
-PressableFrame::press Pressable (164, 158) 72x30
-Pressable::touch TouchArea (164, 158) 72x30
-Button::label Text (164, 158) 72x30 role=Text label="Cancel"
-#1  (164, 158) 0x0
-VerticalLayout#5 VerticalLayout (240, 158) 64x30 layout=VerticalLayout
-Button#2 Button (240, 158) 64x30 role=Button label="OK"
-Button::frame PressableFrame (240, 158) 64x30
-PressableFrame::press Pressable (240, 158) 64x30
-Pressable::touch TouchArea (240, 158) 64x30
-Button::label Text (240, 158) 64x30 role=Text label="OK"
+HorizontalLayout#2 HorizontalLayout (16, 158) 288x32 layout=HorizontalLayout
+VerticalLayout#4 VerticalLayout (172, 158) 64x32 layout=VerticalLayout
+ActionButton#1 ActionButton (172, 158) 64x32 role=Button label="Cancel"
+ActionButton::frame PressableFace (172, 158) 64x32
+PressableFace::press Pressable (172, 158) 64x32
+Pressable::touch TouchArea (172, 158) 64x32
+ActionButton::label Text (180, 158) 48x32 role=Text label="Cancel"
+#1  (172, 158) 0x0
+VerticalLayout#5 VerticalLayout (240, 158) 64x32 layout=VerticalLayout
+ActionButton#2 ActionButton (240, 158) 64x32 role=Button label="OK"
+ActionButton::frame PressableFace (240, 158) 64x32
+PressableFace::press Pressable (240, 158) 64x32
+Pressable::touch TouchArea (240, 158) 64x32
+ActionButton::label Text (248, 158) 48x32 role=Text label="OK"
 #2  (240, 158) 0x0
 Rectangle#3 Rectangle (16, 16) 288x240
-PromptDialogSpecimen::dialog PromptDialog (0, 0) 320x204
+PromptDialogSpecimen::dialog PromptDialog (0, 0) 320x206

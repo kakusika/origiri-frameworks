@@ -1,6 +1,7 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import {
-    Button,
+    ActionButton,
+    ButtonEmphasis,
     Section,
     ColorSwatchRow,
     StatusBar,
@@ -60,7 +61,7 @@ export component SettingsPage inherits Rectangle {
 
                 VerticalLayout {
                     alignment: center;
-                    Button {
+                    ActionButton {
                         text: "デフォルトに戻す";
                         clicked => {
                             root.reset-defaults();
@@ -79,9 +80,9 @@ export component SettingsPage inherits Rectangle {
 
                     if root.system-scheme-available: VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "システム (System)";
-                            primary: root.current-scheme == "system";
+                            emphasis: root.current-scheme == "system" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-scheme("system");
                                 root.status = "Scheme: System";
@@ -91,9 +92,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "Origiri";
-                            primary: root.current-scheme == "origiri";
+                            emphasis: root.current-scheme == "origiri" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-scheme("origiri");
                                 root.status = "Scheme: Origiri";
@@ -103,9 +104,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "Fluent";
-                            primary: root.current-scheme == "fluent";
+                            emphasis: root.current-scheme == "fluent" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-scheme("fluent");
                                 root.status = "Scheme: Fluent";
@@ -115,9 +116,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "Blender";
-                            primary: root.current-scheme == "blender";
+                            emphasis: root.current-scheme == "blender" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-scheme("blender");
                                 root.status = "Scheme: Blender";
@@ -127,9 +128,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "TokyoNight";
-                            primary: root.current-scheme == "tokyonight";
+                            emphasis: root.current-scheme == "tokyonight" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-scheme("tokyonight");
                                 root.status = "Scheme: TokyoNight";
@@ -139,9 +140,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "Catppuccin";
-                            primary: root.current-scheme == "catppuccin";
+                            emphasis: root.current-scheme == "catppuccin" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-scheme("catppuccin");
                                 root.status = "Scheme: Catppuccin";
@@ -151,9 +152,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "Flexoki";
-                            primary: root.current-scheme == "flexoki";
+                            emphasis: root.current-scheme == "flexoki" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-scheme("flexoki");
                                 root.status = "Scheme: Flexoki";
@@ -220,9 +221,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: root.current-scheme == "origiri" ? "海苔むすび (ダーク)" : "ダーク (Dark)";
-                            primary: root.current-variant == "dark";
+                            emphasis: root.current-variant == "dark" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-variant("dark");
                                 root.status = "Variant: Dark";
@@ -232,9 +233,9 @@ export component SettingsPage inherits Rectangle {
 
                     if root.current-scheme == "origiri": VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "海苔むすび (白米カード)";
-                            primary: root.current-variant == "origiri-rice-card";
+                            emphasis: root.current-variant == "origiri-rice-card" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-variant("origiri-rice-card");
                                 root.status = "Variant: 海苔むすび (白米カード)";
@@ -244,9 +245,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: root.current-scheme == "origiri" ? "塩むすび (ライト)" : "ライト (Light)";
-                            primary: root.current-variant == "light";
+                            emphasis: root.current-variant == "light" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-variant("light");
                                 root.status = "Variant: Light";
@@ -266,9 +267,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "システム (System)";
-                            primary: root.current-accent-is-system;
+                            emphasis: root.current-accent-is-system ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-accent-system();
                                 root.status = "Accent: System";
@@ -278,9 +279,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "テーマ標準";
-                            primary: !root.current-accent-is-system && root.current-accent == "";
+                            emphasis: !root.current-accent-is-system && root.current-accent == "" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-accent("");
                                 root.status = "Accent: theme default";
@@ -317,9 +318,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "なし (0px)";
-                            primary: root.current-corner-radius == "none";
+                            emphasis: root.current-corner-radius == "none" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-corner-radius("none");
                                 root.status = "Corner Radius: none (0px)";
@@ -329,9 +330,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "小 (4px)";
-                            primary: root.current-corner-radius == "small";
+                            emphasis: root.current-corner-radius == "small" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-corner-radius("small");
                                 root.status = "Corner Radius: small (4px)";
@@ -341,9 +342,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "中 (8px)";
-                            primary: root.current-corner-radius == "medium";
+                            emphasis: root.current-corner-radius == "medium" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-corner-radius("medium");
                                 root.status = "Corner Radius: medium (8px)";
@@ -353,9 +354,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "大 (12px)";
-                            primary: root.current-corner-radius == "large";
+                            emphasis: root.current-corner-radius == "large" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-corner-radius("large");
                                 root.status = "Corner Radius: large (12px)";
@@ -365,9 +366,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "円 (Full)";
-                            primary: root.current-corner-radius == "full";
+                            emphasis: root.current-corner-radius == "full" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-corner-radius("full");
                                 root.status = "Corner Radius: full";
@@ -392,9 +393,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "なし (0px)";
-                            primary: root.current-border-width == "none";
+                            emphasis: root.current-border-width == "none" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-border-width("none");
                                 root.status = "Border Width: none (0px)";
@@ -404,9 +405,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "細 (0.5px)";
-                            primary: root.current-border-width == "thin";
+                            emphasis: root.current-border-width == "thin" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-border-width("thin");
                                 root.status = "Border Width: thin (0.5px)";
@@ -416,9 +417,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "標準 (1px)";
-                            primary: root.current-border-width == "default";
+                            emphasis: root.current-border-width == "default" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-border-width("default");
                                 root.status = "Border Width: default (1px)";
@@ -428,9 +429,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "太 (2px)";
-                            primary: root.current-border-width == "thick";
+                            emphasis: root.current-border-width == "thick" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-border-width("thick");
                                 root.status = "Border Width: thick (2px)";
@@ -449,9 +450,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "0.8x";
-                            primary: root.current-ui-scale == 0.8;
+                            emphasis: root.current-ui-scale == 0.8 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-ui-scale(0.8);
                                 root.status = "UI Scale: 0.8x (Compact)";
@@ -461,9 +462,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "1.0x";
-                            primary: root.current-ui-scale == 1.0;
+                            emphasis: root.current-ui-scale == 1.0 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-ui-scale(1.0);
                                 root.status = "UI Scale: 1.0x (Standard)";
@@ -473,9 +474,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "1.2x";
-                            primary: root.current-ui-scale == 1.2;
+                            emphasis: root.current-ui-scale == 1.2 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-ui-scale(1.2);
                                 root.status = "UI Scale: 1.2x (Spacious)";
@@ -485,9 +486,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "1.5x";
-                            primary: root.current-ui-scale == 1.5;
+                            emphasis: root.current-ui-scale == 1.5 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-ui-scale(1.5);
                                 root.status = "UI Scale: 1.5x (Large)";
@@ -506,9 +507,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "なし (0ms)";
-                            primary: root.current-anim-speed == "none";
+                            emphasis: root.current-anim-speed == "none" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-anim-speed("none");
                                 root.status = "Animation Speed: none (0ms)";
@@ -518,9 +519,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "速い (Fast)";
-                            primary: root.current-anim-speed == "fast";
+                            emphasis: root.current-anim-speed == "fast" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-anim-speed("fast");
                                 root.status = "Animation Speed: fast";
@@ -530,9 +531,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "標準 (Normal)";
-                            primary: root.current-anim-speed == "normal";
+                            emphasis: root.current-anim-speed == "normal" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-anim-speed("normal");
                                 root.status = "Animation Speed: normal";
@@ -542,9 +543,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "遅い (Slow)";
-                            primary: root.current-anim-speed == "slow";
+                            emphasis: root.current-anim-speed == "slow" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
                             clicked => {
                                 root.set-anim-speed("slow");
                                 root.status = "Animation Speed: slow";
@@ -564,16 +565,16 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "Primary Button";
-                            primary: true;
+                            emphasis: primary;
                             clicked => { root.status = "Preview: Primary Button clicked"; }
                         }
                     }
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "Secondary Button";
                             clicked => { root.status = "Preview: Secondary Button clicked"; }
                         }
@@ -581,9 +582,9 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        Button {
+                        ActionButton {
                             text: "Destructive Button";
-                            destructive: true;
+                            emphasis: destructive;
                             clicked => { root.status = "Preview: Destructive Button clicked"; }
                         }
                     }

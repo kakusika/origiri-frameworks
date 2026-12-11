@@ -3,11 +3,11 @@ Rectangle#1 Rectangle (16, 16) 328x160
 CollapsiblePanel#1 CollapsiblePanel (314, 16) 30x30
 #1  (314, 16) 0x0
 Rectangle#2 Rectangle (314, 16) 30x30
-IconButton#1 IconButton (314, 16) 30x30 role=Button label="Expand panel"
-PressableFrame::press Pressable (314, 16) 30x30 focused
-Pressable::touch TouchArea (314, 16) 30x30
-Icon#1 Icon (321, 23) 16x16 role=Image
-#2  (314, 16) 0x0
-FocusRing#1 FocusRing (314, 16) 30x30
-Rectangle#3 Rectangle (312, 14) 34x34
+IconButton#1 IconButton (313, 15) 32x32 role=Button label="Expand panel"
+PressableWash::press Pressable (313, 15) 32x32 focused
+Pressable::touch TouchArea (313, 15) 32x32
+IconButton::glyph Icon (321, 23) 16x16 role=Image
+#2  (313, 15) 0x0
+FocusRing#1 FocusRing (313, 15) 32x32
+Rectangle#3 Rectangle (311, 13) 36x36
 #3  (314, 16) 0x0

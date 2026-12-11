@@ -1,5 +1,6 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { Button } from "@origiri/widgets/button.slint";
+import { ActionButton } from "@origiri/widgets/action_button.slint";
+import { ButtonEmphasis } from "@origiri/paint/button_face.slint";
 import { ModalDialog } from "modal_dialog.slint";
 
 // A generic confirmation/message dialog popup: standard title, message,
@@ -52,7 +53,7 @@ export component ConfirmDialog inherits ModalDialog {
 
         if root.show-cancel: VerticalLayout {
             alignment: center;
-            Button {
+            ActionButton {
                 text: root.cancel-text;
                 property <int> focus-requests: root.cancel-focus-requests;
                 changed focus-requests => { self.focus(); }
@@ -62,10 +63,9 @@ export component ConfirmDialog inherits ModalDialog {
 
         VerticalLayout {
             alignment: center;
-            Button {
+            ActionButton {
                 text: root.confirm-text;
-                primary: !root.is-destructive;
-                destructive: root.is-destructive;
+                emphasis: root.is-destructive ? ButtonEmphasis.destructive : ButtonEmphasis.primary;
                 // Elements inside a popup are created on each `show()`.
                 init => {
                     if (root.is-destructive && root.show-cancel) {

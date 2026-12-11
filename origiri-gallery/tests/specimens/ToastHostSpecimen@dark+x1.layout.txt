@@ -7,9 +7,9 @@ ToastNotification::banner Raised (114, 56) 132x40
 ToastNotification::layout HorizontalLayout (114, 56) 132x40 layout=HorizontalLayout
 ToastNotification::label Text (130, 57) 76x38 role=Text label="Saved"
 VerticalLayout#2 VerticalLayout (214, 57) 24x38 layout=VerticalLayout
-ToastNotification::close-btn InlineIconButton (214, 64) 24x24 role=Button label="Dismiss notification"
-PressableFrame::press Pressable (214, 64) 24x24
+ToastNotification::close-btn IconButton (214, 64) 24x24 role=Button label="Dismiss notification"
+PressableWash::press Pressable (214, 64) 24x24
 Pressable::touch TouchArea (214, 64) 24x24
-InlineIconButton::glyph Icon (220, 70) 12x12 role=Image
+IconButton::glyph Icon (220, 70) 12x12 role=Image
 #2  (214, 64) 0x0
-focus order: PressableFrame::press
+focus order: PressableWash::press

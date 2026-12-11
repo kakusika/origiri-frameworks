@@ -5,7 +5,7 @@ import { Bar, BarStart, BarEnd } from "bar.slint";
 import { MenuBar, MenuBarMenu, MenuEntry } from "menu_bar.slint";
 import { MenuState } from "menu_state.slint";
 import { Separator } from "separator.slint";
-import { InlineIconButton } from "inline_icon_button.slint";
+import { IconButton } from "icon_button.slint";
 
 export struct PaneCell {
     x: length,
@@ -375,7 +375,9 @@ export component PaneHost inherits Rectangle {
 
                 BarEnd {
                     // 5. Header End Controls: Maximize, Detach, Close
-                    maximize-btn := InlineIconButton {
+                    maximize-btn := IconButton {
+                        size: Tokens.target-min;
+                        ground: Ground.surface;
                         icon: root.maximized-leaf-id == (cell.child-id >= 0 ? cell.child-id : cell.id) ? TablerIcons.minimize : TablerIcons.maximize;
                         icon-size: 14px;
                         accessible-label: root.maximized-leaf-id == (cell.child-id >= 0 ? cell.child-id : cell.id) ? "Restore pane" : "Maximize pane";
@@ -384,7 +386,9 @@ export component PaneHost inherits Rectangle {
                         }
                     }
 
-                    detach-btn := InlineIconButton {
+                    detach-btn := IconButton {
+                        size: Tokens.target-min;
+                        ground: Ground.surface;
                         icon: TablerIcons.external-link;
                         icon-size: 14px;
                         accessible-label: "Detach pane";
@@ -393,7 +397,9 @@ export component PaneHost inherits Rectangle {
                         }
                     }
 
-                    close-leaf-btn := InlineIconButton {
+                    close-leaf-btn := IconButton {
+                        size: Tokens.target-min;
+                        ground: Ground.surface;
                         icon: TablerIcons.x;
                         icon-size: 14px;
                         icon-hover-color: Tokens.destructive;

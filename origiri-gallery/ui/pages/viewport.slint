@@ -1,6 +1,6 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import {
-    Button,
+    ActionButton,
     ToggleSwitch,
     OptionSlider,
     Badge,
@@ -55,7 +55,7 @@ export component ViewportPage inherits Rectangle {
             Rectangle {
                 horizontal-stretch: 3;
                 background: #0d0f14;
-                border-radius: Tokens.corner-radius + 2px;
+                border-radius: Tokens.corner-radius-large;
                 border-width: Tokens.border-width;
                 border-color: Tokens.on(Ground.surface).border;
                 clip: true;
@@ -117,7 +117,7 @@ export component ViewportPage inherits Rectangle {
                 horizontal-stretch: 1;
                 min-width: 260px;
                 background: Tokens.surface;
-                border-radius: Tokens.corner-radius + 2px;
+                border-radius: Tokens.corner-radius-large;
                 border-width: Tokens.border-width;
                 border-color: Tokens.on(Ground.surface).border;
 

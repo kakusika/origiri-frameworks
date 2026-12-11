@@ -2,7 +2,7 @@ import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Wash } from "@origiri/paint/wash.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { NavigableFrame } from "@origiri/assembly/navigable_frame.slint";
-import { PressableFrame } from "@origiri/assembly/pressable_frame.slint";
+import { PressableFace } from "@origiri/assembly/pressable_face.slint";
 
 // Blender-UIList-style container: a list area + a side action column
 // (+/-/up/down) -- ported from origiri/qml/views/EditableListView.qml.
@@ -21,27 +21,17 @@ export struct EditableListEntry {
 }
 
 // A square bordered icon button beside the list.
-component ListButton inherits PressableFrame {
+component ListButton inherits PressableFace {
     in property <image> icon;
-    // Removes something: hovered, it turns the destructive color.
+    // Removes something: hovered, its icon turns the destructive color.
     in property <bool> destructive: false;
 
-    width: 28px;
-    height: 28px;
-    border-radius: Tokens.corner-radius;
-    border-width: Tokens.border-width;
-    border-color: Tokens.on(Ground.surface).border;
-    background: !root.enabled ? Tokens.background
-        : root.has-hover ? (root.destructive ? Tokens.on(Ground.surface).destructive-soft : Tokens.on(Ground.surface).hover)
-        : Tokens.surface;
-
-    animate background { duration: 80ms; }
+    width: Tokens.control-height;
+    height: Tokens.control-height;
 
     Icon {
         source: root.icon;
-        color: !root.enabled ? Tokens.on(Ground.surface).text-disabled
-            : root.destructive && root.has-hover ? Tokens.destructive
-            : Tokens.text-primary;
+        color: root.enabled && root.destructive && root.hovered ? Tokens.destructive : root.foreground();
         width: 14px;
         height: 14px;
         x: round(((parent.width - self.width) / 2) / 1px) * 1px;

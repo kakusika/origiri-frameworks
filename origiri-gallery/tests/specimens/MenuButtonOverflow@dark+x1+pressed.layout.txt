@@ -2,7 +2,7 @@ VerticalLayout#1 VerticalLayout (0, 0) 62x62 layout=VerticalLayout
 HorizontalLayout#1 HorizontalLayout (16, 16) 30x30 layout=HorizontalLayout
 MenuButton#1 MenuButton (16, 16) 30x30 role=Button label="More actions"
 IconButton#1 IconButton (16, 16) 30x30
-PressableFrame::press Pressable (16, 16) 30x30 focused
+PressableWash::press Pressable (16, 16) 30x30 focused
 Pressable::touch TouchArea (16, 16) 30x30 pressed
-Icon#1 Icon (23, 23) 16x16 role=Image
+IconButton::glyph Icon (23, 23) 16x16 role=Image
 #1  (16, 16) 0x0

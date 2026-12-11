@@ -1,14 +1,15 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
-import { PressableFrame } from "@origiri/assembly/pressable_frame.slint";
+import { PressableFace } from "@origiri/assembly/pressable_face.slint";
+import { ButtonEmphasis } from "@origiri/paint/button_face.slint";
 
 // Slint port of origiri/qml/widgets/buttons/RoundButton.qml.
-export component RoundButton inherits PressableFrame {
+export component RoundButton inherits PressableFace {
     in property <image> icon;
     in property <bool> has-icon: root.icon.width > 0;
     in property <string> text: "";
-    in property <bool> active: false;
-    in property <bool> primary: false;
+    // Toggled on.
+    in property <bool> active <=> root.selected;
     in property <length> size: 36px;
 
     accessible-label: root.text;
@@ -16,28 +17,10 @@ export component RoundButton inherits PressableFrame {
     width: root.size;
     height: root.size;
     border-radius: self.height / 2;
-    border-width: Tokens.border-width;
-    border-color: !root.enabled ? Tokens.on(Ground.surface).border :
-        root.primary ? (root.has-hover ? Tokens.accent-hover : Tokens.accent) :
-        root.active ? Tokens.accent :
-        (root.has-hover ? Tokens.accent : Tokens.on(Ground.surface).border);
-    background: !root.enabled ? Tokens.surface :
-        root.primary ? (root.has-hover ? Tokens.accent-hover : Tokens.accent) :
-        root.active ? Tokens.on(Ground.surface).selected :
-        (root.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface);
-
-    animate background {
-        duration: Tokens.anim-very-short * 1ms;
-        easing: ease-out;
-    }
-    animate border-color {
-        duration: Tokens.anim-very-short * 1ms;
-        easing: ease-out;
-    }
 
     if root.has-icon: Icon {
         source: root.icon;
-        color: !root.enabled ? Tokens.on(Ground.surface).text-disabled : (root.primary ? Tokens.text-on-accent : (root.active ? Tokens.accent : Tokens.text-primary));
+        color: root.foreground();
         width: root.size * 0.45;
         height: root.size * 0.45;
         x: round(((parent.width - self.width) / 2) / 1px) * 1px;
@@ -48,9 +31,9 @@ export component RoundButton inherits PressableFrame {
         width: 100%;
         height: 100%;
         text: root.text;
-        color: !root.enabled ? Tokens.on(Ground.surface).text-disabled : (root.primary ? Tokens.text-on-accent : (root.active ? Tokens.accent : Tokens.text-primary));
+        color: root.foreground();
         font-size: Tokens.font-size-normal;
-        font-weight: (root.primary || root.active) ? 600 : 400;
+        font-weight: root.emphasis == ButtonEmphasis.primary || root.active ? 600 : 400;
         horizontal-alignment: center;
         vertical-alignment: center;
     }

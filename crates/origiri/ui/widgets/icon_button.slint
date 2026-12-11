@@ -1,38 +1,35 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
-import { PressableFrame } from "@origiri/assembly/pressable_frame.slint";
+import { PressableWash } from "@origiri/assembly/pressable_wash.slint";
 
-// Slint port of origiri/qml/widgets/buttons/IconButton.qml.
-// Compact icon-only button commonly used in toolbars, headers, and floating panes.
-export component IconButton inherits PressableFrame {
+// A button that shows only an icon -- a toolbar's tool, a title bar's
+// close, a field's clear -- borderless on its `ground` (the window's own by
+// default). `size` is its square: a control's height, or `Tokens.target-min`
+// for a small one inside a header, a field or a notice. Consumers name it
+// with `accessible-label`.
+export component IconButton inherits PressableWash {
     in property <image> icon;
-    in property <bool> active: false;
+    in property <length> size: Tokens.control-height;
     in property <length> icon-size: 16px;
-    in property <color> icon-color: root.active ? Tokens.accent : (root.has-hover ? Tokens.text-primary : Tokens.on(Ground.background).text-secondary);
+    // The icon at rest and under the pointer (a destructive action passes
+    // its own).
+    in property <brush> icon-color: Tokens.on(root.ground).text-secondary;
+    in property <brush> icon-hover-color: Tokens.text-primary;
 
-    // Icon-only: consumers name it with `accessible-label`.
-    accessible-checkable: root.active;
-    accessible-checked: root.active;
+    // `selected`: toggled on.
+    accessible-checkable: root.selected;
+    accessible-checked: root.selected;
 
-    width: 30px;
-    height: 30px;
-    border-radius: Tokens.corner-radius;
-    background: !root.enabled ? transparent : (root.active ? Tokens.on(Ground.background).selected : (root.has-hover ? Tokens.on(Ground.background).hover : transparent));
-    border-width: root.active ? Tokens.border-width : 0px;
-    border-color: root.active ? Tokens.accent : transparent;
+    ground: Ground.background;
+    width: root.size;
+    height: root.size;
 
-    animate background {
-        duration: Tokens.anim-very-short * 1ms;
-        easing: ease-out;
-    }
-    animate border-color {
-        duration: Tokens.anim-very-short * 1ms;
-        easing: ease-out;
-    }
-
-    Icon {
+    glyph := Icon {
         source: root.icon;
-        color: !root.enabled ? Tokens.on(Ground.background).text-disabled : root.icon-color;
+        color: !root.enabled ? Tokens.on(root.ground).text-disabled
+            : root.selected ? Tokens.accent
+            : root.highlighted ? root.icon-hover-color
+            : root.icon-color;
         width: root.icon-size;
         height: root.icon-size;
         x: round(((parent.width - self.width) / 2) / 1px) * 1px;

@@ -3,13 +3,14 @@
 import { Tokens } from "@origiri/tokens.slint";
 import { TablerIcons } from "@origiri-icons/icons.slint";
 import { RoundButton } from "@origiri/widgets/round_button.slint";
+import { ButtonEmphasis } from "@origiri/paint/button_face.slint";
 
 export { Tokens }
 
 export component RoundButtonSpecimen inherits Window {
     in property <string> text: "";
     in property <bool> active;
-    in property <bool> primary;
+    in property <ButtonEmphasis> emphasis;
     in property <bool> enabled: true;
 
     background: Tokens.background;
@@ -26,7 +27,7 @@ export component RoundButtonSpecimen inherits Window {
                 accessible-label: root.text != "" ? root.text : "Add";
                 text: root.text;
                 active: root.active;
-                primary: root.primary;
+                emphasis: root.emphasis;
                 enabled: root.enabled;
             }
         }
@@ -34,7 +35,7 @@ export component RoundButtonSpecimen inherits Window {
 }
 
 export component RoundButtonPrimary inherits RoundButtonSpecimen {
-    primary: true;
+    emphasis: primary;
 }
 
 export component RoundButtonText inherits RoundButtonSpecimen {

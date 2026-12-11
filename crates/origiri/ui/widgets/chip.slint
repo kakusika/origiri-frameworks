@@ -1,5 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { PressableFrame } from "@origiri/assembly/pressable_frame.slint";
+import { PressableFace } from "@origiri/assembly/pressable_face.slint";
 
 // Compact selectable capsule with label, optional icon, active highlight, hover, and click callback.
 // Used for filters, categories, mode switches, and inline tags.
@@ -9,7 +9,7 @@ import { PressableFrame } from "@origiri/assembly/pressable_frame.slint";
 export component Chip {
     in property <string> text;
     in property <image> icon;
-    in property <bool> active: false;
+    in property <bool> active <=> frame.selected;
     in property <bool> enabled: true;
     callback clicked <=> frame.clicked;
 
@@ -29,27 +29,9 @@ export component Chip {
     max-width: max(56px, content.preferred-width + Tokens.spacing-medium * 2);
     min-width: 56px;
 
-    frame := PressableFrame {
+    frame := PressableFace {
         accessible-role: none;
         enabled: root.enabled;
-
-        border-radius: Tokens.corner-radius;
-        border-width: Tokens.border-width;
-        border-color: !root.enabled
-            ? Tokens.on(Ground.surface).border
-            : root.active
-                ? Tokens.accent
-                : (frame.has-hover ? Tokens.on(Ground.surface).border-hover : Tokens.on(Ground.surface).border);
-        background: !root.enabled
-            ? Tokens.surface
-            : root.active
-                ? Tokens.on(Ground.surface).selected
-                : (frame.pressed
-                    ? Tokens.on(Ground.surface).pressed
-                    : (frame.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface));
-
-        animate background { duration: Tokens.anim-very-short * 1ms; }
-        animate border-color { duration: Tokens.anim-very-short * 1ms; }
 
         content := HorizontalLayout {
             padding-left: Tokens.spacing-medium;
@@ -72,7 +54,7 @@ export component Chip {
                 text: root.text;
                 color: !root.enabled
                     ? Tokens.on(Ground.surface).text-disabled
-                    : (root.active ? Tokens.accent : (frame.has-hover ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary));
+                    : (root.active ? Tokens.accent : (frame.hovered ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary));
                 font-size: Tokens.font-size-small;
                 font-weight: root.active ? 600 : 400;
                 horizontal-alignment: center;

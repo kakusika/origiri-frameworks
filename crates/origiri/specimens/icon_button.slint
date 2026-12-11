@@ -7,7 +7,7 @@ import { IconButton } from "@origiri/widgets/icon_button.slint";
 export { Tokens }
 
 export component IconButtonSpecimen inherits Window {
-    in property <bool> active;
+    in property <bool> selected;
     in property <bool> enabled: true;
 
     background: Tokens.background;
@@ -22,15 +22,15 @@ export component IconButtonSpecimen inherits Window {
             IconButton {
                 icon: TablerIcons.search;
                 accessible-label: "Search";
-                active: root.active;
+                selected: root.selected;
                 enabled: root.enabled;
             }
         }
     }
 }
 
-export component IconButtonActive inherits IconButtonSpecimen {
-    active: true;
+export component IconButtonSelected inherits IconButtonSpecimen {
+    selected: true;
 }
 
 export component IconButtonDisabled inherits IconButtonSpecimen {

@@ -2,20 +2,20 @@ VerticalLayout#1 VerticalLayout (0, 0) 320x72 layout=VerticalLayout
 ToolBar#1 ToolBar (16, 16) 288x40
 #1  (16, 16) 288x40
 HorizontalLayout#1 HorizontalLayout (16, 16) 288x40 layout=HorizontalLayout
-IconButton#1 IconButton (24, 20) 30x30 role=Button label="New file"
-PressableFrame::press Pressable (24, 20) 30x30 focused
-Pressable::touch TouchArea (24, 20) 30x30 pressed
-Icon#1 Icon (31, 27) 16x16 role=Image
+IconButton#1 IconButton (24, 20) 32x32 role=Button label="New file"
+PressableWash::press Pressable (24, 20) 32x32 focused
+Pressable::touch TouchArea (24, 20) 32x32 pressed
+IconButton::glyph Icon (32, 28) 16x16 role=Image
 #2  (24, 20) 0x0
-IconButton#2 IconButton (58, 20) 30x30 role=Button label="Open folder"
-PressableFrame::press Pressable (58, 20) 30x30
-Pressable::touch TouchArea (58, 20) 30x30
-Icon#2 Icon (65, 27) 16x16 role=Image
-#3  (58, 20) 0x0
-ToolBarSeparator#1 ToolBarSeparator (92, 20) 1x32
-VerticalSeparator#1 VerticalSeparator (92, 27) 1x18
-IconButton#3 IconButton (97, 20) 30x30 role=Button label="Search"
-PressableFrame::press Pressable (97, 20) 30x30
-Pressable::touch TouchArea (97, 20) 30x30
-Icon#3 Icon (104, 27) 16x16 role=Image
-#4  (97, 20) 0x0
+IconButton#2 IconButton (60, 20) 32x32 role=Button label="Open folder"
+PressableWash::press Pressable (60, 20) 32x32
+Pressable::touch TouchArea (60, 20) 32x32
+IconButton::glyph Icon (68, 28) 16x16 role=Image
+#3  (60, 20) 0x0
+ToolBarSeparator#1 ToolBarSeparator (96, 20) 1x32
+VerticalSeparator#1 VerticalSeparator (96, 27) 1x18
+IconButton#3 IconButton (101, 20) 32x32 role=Button label="Search"
+PressableWash::press Pressable (101, 20) 32x32
+Pressable::touch TouchArea (101, 20) 32x32
+IconButton::glyph Icon (109, 28) 16x16 role=Image
+#4  (101, 20) 0x0

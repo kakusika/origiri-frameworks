@@ -5,8 +5,8 @@ VerticalLayout#2 VerticalLayout (16, 16) 368x160 layout=VerticalLayout
 Rectangle#1 Rectangle (16, 16) 368x30
 #2  (16, 16) 368x30
 HorizontalLayout#1 HorizontalLayout (16, 16) 368x30 layout=HorizontalLayout
-TableView::head PressableFrame (16, 16) 160x30 role=Button label="Sort by Name"
-PressableFrame::press Pressable (16, 16) 160x30 focused
+TableView::head PressableWash (16, 16) 160x30 role=Button label="Sort by Name"
+PressableWash::press Pressable (16, 16) 160x30 focused
 Pressable::touch TouchArea (16, 16) 160x30
 Rectangle#2 Rectangle (16, 45) 160x1
 HorizontalLayout#2 HorizontalLayout (16, 16) 160x30 layout=HorizontalLayout
@@ -19,8 +19,8 @@ TableView::grip TouchArea (164, 16) 12x30
 #3  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 160x30
 Rectangle#5 Rectangle (16, 16) 160x30
-TableView::head PressableFrame (176, 16) 80x30 role=Button label="Sort by Size"
-PressableFrame::press Pressable (176, 16) 80x30
+TableView::head PressableWash (176, 16) 80x30 role=Button label="Sort by Size"
+PressableWash::press Pressable (176, 16) 80x30
 Pressable::touch TouchArea (176, 16) 80x30
 Rectangle#6 Rectangle (176, 45) 80x1
 HorizontalLayout#3 HorizontalLayout (176, 16) 80x30 layout=HorizontalLayout
@@ -29,8 +29,8 @@ Rectangle#7 Rectangle (244, 16) 12x30
 Rectangle#8 Rectangle (253, 16) 3x30
 TableView::grip TouchArea (244, 16) 12x30
 #4  (176, 16) 0x0
-TableView::head PressableFrame (256, 16) 120x30 role=Button label="Sort by Modified"
-PressableFrame::press Pressable (256, 16) 120x30
+TableView::head PressableWash (256, 16) 120x30 role=Button label="Sort by Modified"
+PressableWash::press Pressable (256, 16) 120x30
 Pressable::touch TouchArea (256, 16) 120x30
 Rectangle#9 Rectangle (256, 45) 120x1
 HorizontalLayout#4 HorizontalLayout (256, 16) 120x30 layout=HorizontalLayout

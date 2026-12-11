@@ -1,15 +1,15 @@
 VerticalLayout#1 VerticalLayout (0, 0) 360x192 layout=VerticalLayout
 Rectangle#1 Rectangle (16, 16) 328x160
-CollapsiblePanel#1 CollapsiblePanel (16, 16) 220x67
+CollapsiblePanel#1 CollapsiblePanel (16, 16) 220x69
 #1  (16, 16) 0x0
 #2  (16, 16) 0x0
-Rectangle#2 Rectangle (16, 16) 220x67
-CollapsiblePanel::body VerticalLayout (16, 16) 220x67 layout=VerticalLayout
-HorizontalLayout#1 HorizontalLayout (24, 24) 204x30 layout=HorizontalLayout
-VerticalLayout#2 VerticalLayout (24, 24) 30x30 layout=VerticalLayout
-IconButton#1 IconButton (24, 24) 30x30 role=Button label="Collapse panel"
-PressableFrame::press Pressable (24, 24) 30x30
-Pressable::touch TouchArea (24, 24) 30x30
-Icon#1 Icon (31, 31) 16x16 role=Image
+Rectangle#2 Rectangle (16, 16) 220x69
+CollapsiblePanel::body VerticalLayout (16, 16) 220x69 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (24, 24) 204x32 layout=HorizontalLayout
+VerticalLayout#2 VerticalLayout (24, 24) 32x32 layout=VerticalLayout
+IconButton#1 IconButton (24, 24) 32x32 role=Button label="Collapse panel"
+PressableWash::press Pressable (24, 24) 32x32
+Pressable::touch TouchArea (24, 24) 32x32
+IconButton::glyph Icon (32, 32) 16x16 role=Image
 #3  (24, 24) 0x0
-Text#1 Text (24, 58) 204x17 role=Text label="Panel content"
+Text#1 Text (24, 60) 204x17 role=Text label="Panel content"

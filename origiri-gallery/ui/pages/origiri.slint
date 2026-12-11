@@ -1,7 +1,6 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { TablerIcons } from "@origiri-icons/icons.slint";
 import {
-    Button,
     ThemedMenu,
     MenuItemEntry,
     ModalDialog,
@@ -20,6 +19,7 @@ import {
     EditableListView,
     EditableListEntry,
     ActionButton,
+    CornerBadge,
     IconButton,
     RoundButton,
     ToggleButton,
@@ -163,18 +163,27 @@ export component OrigiriPage inherits Rectangle {
                                 alignment: center;
                                 ActionButton {
                                     text: "Save File";
-                                    shortcut-text: "Ctrl+S";
-                                    primary: true;
+                                    emphasis: primary;
                                     clicked => { root.status = "ActionButton: Save File clicked"; }
                                 }
                             }
 
                             VerticalLayout {
                                 alignment: center;
-                                ActionButton {
-                                    text: "Notifications";
-                                    badge-text: "3";
-                                    clicked => { root.status = "ActionButton: Notifications clicked"; }
+                                // A badge is pinned to a button's corner, not part of it.
+                                Rectangle {
+                                    width: notifications-btn.preferred-width;
+                                    height: notifications-btn.preferred-height;
+
+                                    notifications-btn := ActionButton {
+                                        text: "Notifications";
+                                        clicked => { root.status = "ActionButton: Notifications clicked"; }
+                                    }
+
+                                    CornerBadge {
+                                        text: "3";
+                                        anchor-width: parent.width;
+                                    }
                                 }
                             }
 
@@ -182,7 +191,7 @@ export component OrigiriPage inherits Rectangle {
                                 alignment: center;
                                 ActionButton {
                                     text: "Delete Pane";
-                                    destructive: true;
+                                    emphasis: destructive;
                                     clicked => { root.status = "ActionButton: Delete Pane clicked"; }
                                 }
                             }
@@ -207,7 +216,7 @@ export component OrigiriPage inherits Rectangle {
                                 alignment: center;
                                 RoundButton {
                                     icon: TablerIcons.plus;
-                                    primary: true;
+                                    emphasis: primary;
                                     clicked => { root.status = "RoundButton: Add (+) clicked"; }
                                 }
                             }
@@ -502,7 +511,7 @@ export component OrigiriPage inherits Rectangle {
 
                             VerticalLayout {
                                 alignment: center;
-                                open-color-btn := Button {
+                                open-color-btn := ActionButton {
                                     text: "Open color picker";
                                     clicked => { picker2.show(); }
                                 }
@@ -616,7 +625,7 @@ export component OrigiriPage inherits Rectangle {
                             spacing: Tokens.spacing-medium;
                             VerticalLayout {
                                 alignment: center;
-                                open-picker-btn := Button {
+                                open-picker-btn := ActionButton {
                                     text: "Open ViewTypePicker";
                                     clicked => { picker.show(); }
                                 }
@@ -662,7 +671,7 @@ export component OrigiriPage inherits Rectangle {
 
                             VerticalLayout {
                                 alignment: center;
-                                open-menu-btn := Button {
+                                open-menu-btn := ActionButton {
                                     text: "Open ThemedMenu";
                                     clicked => { menu.show(); }
                                 }
@@ -727,7 +736,7 @@ export component OrigiriPage inherits Rectangle {
 
                             VerticalLayout {
                                 alignment: center;
-                                open-modal-btn := Button {
+                                open-modal-btn := ActionButton {
                                     text: "Open ModalDialog";
                                     clicked => { modal.show(); }
                                 }
@@ -745,7 +754,7 @@ export component OrigiriPage inherits Rectangle {
 
                             VerticalLayout {
                                 alignment: center;
-                                open-confirm-btn := Button {
+                                open-confirm-btn := ActionButton {
                                     text: "Open ConfirmDialog";
                                     clicked => { confirm.show(); }
                                 }
@@ -763,7 +772,7 @@ export component OrigiriPage inherits Rectangle {
 
                             VerticalLayout {
                                 alignment: center;
-                                open-prompt-btn := Button {
+                                open-prompt-btn := ActionButton {
                                     text: "Open PromptDialog";
                                     clicked => { prompt.show(); }
                                 }
@@ -792,7 +801,7 @@ export component OrigiriPage inherits Rectangle {
                             color: Tokens.on(Ground.background).text-secondary;
                         }
 
-                        Button {
+                        ActionButton {
                             text: banner.message == "" ? "Trigger error" : "Clear error";
                             clicked => {
                                 banner.message = banner.message == "" ? "Failed to save board.json: permission denied" : "";
@@ -820,7 +829,7 @@ export component OrigiriPage inherits Rectangle {
                             spacing: Tokens.spacing-medium;
                             VerticalLayout {
                                 alignment: center;
-                                Button {
+                                ActionButton {
                                     text: "Info";
                                     clicked => { Notifications.info("Something happened"); }
                                 }
@@ -828,7 +837,7 @@ export component OrigiriPage inherits Rectangle {
 
                             VerticalLayout {
                                 alignment: center;
-                                Button {
+                                ActionButton {
                                     text: "Success";
                                     clicked => { Notifications.success("Saved successfully"); }
                                 }
@@ -836,7 +845,7 @@ export component OrigiriPage inherits Rectangle {
 
                             VerticalLayout {
                                 alignment: center;
-                                Button {
+                                ActionButton {
                                     text: "Warning";
                                     clicked => { Notifications.warning("Disk almost full"); }
                                 }
@@ -844,7 +853,7 @@ export component OrigiriPage inherits Rectangle {
 
                             VerticalLayout {
                                 alignment: center;
-                                Button {
+                                ActionButton {
                                     text: "Failure";
                                     clicked => { Notifications.failure("Something went wrong"); }
                                 }
@@ -852,7 +861,7 @@ export component OrigiriPage inherits Rectangle {
 
                             VerticalLayout {
                                 alignment: center;
-                                Button {
+                                ActionButton {
                                     text: "Report error";
                                     clicked => { Notifications.report-error("Could not read the vault"); }
                                 }

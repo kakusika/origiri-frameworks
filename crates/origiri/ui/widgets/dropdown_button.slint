@@ -2,12 +2,13 @@ import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Wash } from "@origiri/paint/wash.slint";
 import { Raised } from "@origiri/paint/raised.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
-import { PressableFrame } from "@origiri/assembly/pressable_frame.slint";
+import { PressableFace } from "@origiri/assembly/pressable_face.slint";
 
-export component DropdownButton inherits PressableFrame {
+export component DropdownButton inherits PressableFace {
     in property <string> text;
     in property <[string]> options: [];
-    callback selected(int);
+    // An option was chosen.
+    callback picked(int);
 
     accessible-role: combobox;
     accessible-label: root.text;
@@ -21,15 +22,8 @@ export component DropdownButton inherits PressableFrame {
         reject
     }
 
-    height: 30px;
+    height: Tokens.control-height;
     width: 200px;
-    border-radius: Tokens.corner-radius;
-    border-width: Tokens.border-width;
-    border-color: root.has-hover ? Tokens.accent : Tokens.on(Ground.surface).border;
-    background: root.pressed ? Tokens.on(Ground.surface).pressed : root.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface;
-
-    animate background { duration: 100ms; }
-    animate border-color { duration: 100ms; }
 
     HorizontalLayout {
         padding-left: Tokens.spacing-medium;
@@ -39,7 +33,7 @@ export component DropdownButton inherits PressableFrame {
         Text {
             height: 100%;
             text: root.text;
-            color: Tokens.text-primary;
+            color: root.foreground();
             font-size: Tokens.font-size-normal;
             vertical-alignment: center;
             horizontal-stretch: 1;
@@ -76,7 +70,6 @@ export component DropdownButton inherits PressableFrame {
                     highlighted: itemArea.has-hover;
                     height: 28px;
 
-
                     Text {
                         text: opt;
                         color: Tokens.text-primary;
@@ -90,7 +83,7 @@ export component DropdownButton inherits PressableFrame {
 
                     itemArea := TouchArea {
                         mouse-cursor: pointer;
-                        clicked => { root.selected(i); }
+                        clicked => { root.picked(i); }
                     }
                 }
             }

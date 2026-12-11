@@ -3,7 +3,7 @@ import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { Navigable } from "@origiri/behavior/navigable.slint";
 import { FocusRing } from "@origiri/paint/focus_ring.slint";
-import { PressableFrame } from "@origiri/assembly/pressable_frame.slint";
+import { PressableWash } from "@origiri/assembly/pressable_wash.slint";
 
 export struct TableRow {
     cells: [string],
@@ -37,6 +37,7 @@ export component TableView inherits Rectangle {
         // pointer down immediately without Flickable delaying/stealing drags.
         Rectangle {
             height: root.header-height;
+            background: Tokens.surface-raised;
             clip: true;
 
             HorizontalLayout {
@@ -47,12 +48,13 @@ export component TableView inherits Rectangle {
                 // Pressing a header sorts by it; the resize grip at its
                 // edge takes its own presses. Headers sit flush in the
                 // clipping header row.
-                for name[i] in root.columns: head := PressableFrame {
+                for name[i] in root.columns: head := PressableWash {
                     accessible-label: "Sort by " + name;
+                    ground: Ground.raised;
+                    border-radius: 0px;
                     focus-ring-inset: true;
                     clicked => { root.sort-requested(i); }
                     width: root.widths[i];
-                    background: head.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface-raised;
 
                     // Bottom divider line
                     Rectangle {

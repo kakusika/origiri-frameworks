@@ -4,22 +4,20 @@ ToolBar#1 ToolBar (16, 16) 448x40
 HorizontalLayout#1 HorizontalLayout (16, 16) 448x40 layout=HorizontalLayout
 VerticalLayout#2 VerticalLayout (24, 20) 112x32 layout=VerticalLayout
 ActionButton#1 ActionButton (24, 20) 112x32 role=Button label="New Window"
-ActionButton::frame PressableFrame (24, 20) 112x32
-PressableFrame::press Pressable (24, 20) 112x32
+ActionButton::frame PressableFace (24, 20) 112x32
+PressableFace::press Pressable (24, 20) 112x32
 Pressable::touch TouchArea (24, 20) 112x32
-ActionButton::layout HorizontalLayout (24, 20) 112x32 layout=HorizontalLayout
-Text#1 Text (32, 20) 96x32 role=Text label="New Window"
+ActionButton::label Text (32, 20) 96x32 role=Text label="New Window"
 #2  (24, 20) 0x0
 VerticalLayout#3 VerticalLayout (140, 20) 1x32 layout=VerticalLayout
 ToolBarSeparator#1 ToolBarSeparator (140, 27) 1x18
 VerticalSeparator#1 VerticalSeparator (140, 27) 1x18
 VerticalLayout#4 VerticalLayout (145, 20) 117x32 layout=VerticalLayout
 ActionButton#2 ActionButton (145, 20) 117x32 role=Button label="Normal Status"
-ActionButton::frame PressableFrame (145, 20) 117x32
-PressableFrame::press Pressable (145, 20) 117x32
+ActionButton::frame PressableFace (145, 20) 117x32
+PressableFace::press Pressable (145, 20) 117x32
 Pressable::touch TouchArea (145, 20) 117x32
-ActionButton::layout HorizontalLayout (145, 20) 117x32 layout=HorizontalLayout
-Text#2 Text (153, 20) 101x32 role=Text label="Normal Status"
+ActionButton::label Text (153, 20) 101x32 role=Text label="Normal Status"
 #3  (145, 20) 0x0
-Text#3 Text (266, 20) 38x32 role=Text label="Status"
-focus order: PressableFrame::press
+Text#1 Text (266, 20) 38x32 role=Text label="Status"
+focus order: PressableFace::press

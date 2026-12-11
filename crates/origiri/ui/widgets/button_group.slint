@@ -1,6 +1,6 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
-import { PressableFrame } from "@origiri/assembly/pressable_frame.slint";
+import { PressableWash } from "@origiri/assembly/pressable_wash.slint";
 
 export struct ButtonGroupItem {
     id: string,
@@ -24,7 +24,7 @@ export component ButtonGroup inherits Rectangle {
 
     accessible-role: list;
 
-    height: 32px;
+    height: Tokens.control-height;
     preferred-width: layout.preferred-width;
     min-width: root.items.length * Tokens.target-min + max(0, root.items.length - 1) * 1px + 2px;
     max-width: self.preferred-width;
@@ -48,22 +48,16 @@ export component ButtonGroup inherits Rectangle {
             }
 
             // Segments sit flush in the group's clipping frame.
-            btn := PressableFrame {
+            btn := PressableWash {
                 enabled: root.enabled && !item.disabled;
+                selected: item.active;
+                border-radius: 0px;
                 focus-ring-inset: true;
                 accessible-label: item.text;
                 clicked => { root.clicked(i, item.id); }
 
                 min-width: Tokens.target-min;
                 horizontal-stretch: 1;
-                background: !btn.enabled ? transparent :
-                    item.active ? Tokens.on(Ground.surface).selected :
-                    (btn.has-hover ? Tokens.on(Ground.surface).hover : transparent);
-
-                animate background {
-                    duration: Tokens.anim-very-short * 1ms;
-                    easing: ease-out;
-                }
 
                 HorizontalLayout {
                     padding-left: Tokens.spacing-medium;

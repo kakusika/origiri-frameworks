@@ -1,0 +1,60 @@
+// Specimens for PressableWash (run by origiri-hyohon): borderless buttons
+// on a ground, plain and selected, enabled and disabled.
+
+import { Tokens, Ground } from "@origiri/tokens.slint";
+import { PressableWash } from "@origiri/assembly/pressable_wash.slint";
+
+export { Tokens }
+
+export component PressableWashSpecimen inherits Window {
+    in property <bool> enabled: true;
+
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        HorizontalLayout {
+            spacing: Tokens.spacing-small;
+            alignment: start;
+
+            PressableWash {
+                enabled: root.enabled;
+                ground: Ground.background;
+                width: 96px;
+                height: Tokens.control-height;
+                accessible-label: "Press";
+
+                Text {
+                    text: "Press";
+                    color: root.enabled ? Tokens.text-primary : Tokens.on(Ground.background).text-disabled;
+                    font-size: Tokens.font-size-normal;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+
+            PressableWash {
+                enabled: root.enabled;
+                ground: Ground.background;
+                selected: true;
+                width: 96px;
+                height: Tokens.control-height;
+                accessible-label: "Selected";
+
+                Text {
+                    text: "Selected";
+                    color: root.enabled ? Tokens.accent : Tokens.on(Ground.background).text-disabled;
+                    font-size: Tokens.font-size-normal;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+        }
+    }
+}
+
+export component PressableWashDisabled inherits PressableWashSpecimen {
+    enabled: false;
+}

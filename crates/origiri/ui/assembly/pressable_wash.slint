@@ -1,0 +1,50 @@
+import { Pressable } from "@origiri/behavior/pressable.slint";
+import { Wash } from "@origiri/paint/wash.slint";
+import { FocusRing } from "@origiri/paint/focus_ring.slint";
+
+// A borderless button: a region of its `ground` the user presses to do one
+// thing (`Pressable`), tinted by a `Wash` that follows the pointer (hover,
+// press) and shows `selected`. Tab focus draws the ring around it.
+//
+// Its content (label, icon) is the children. Controls among the children
+// take their own presses; everything else falls through to it. Keys other
+// than Space / Return go to `key-pressed`. For assistive technology it is
+// a button with a default action (a part that is something else overrides
+// `accessible-role`).
+export component PressableWash inherits Wash {
+    in property <bool> enabled: true;
+    // The focus ring is drawn inside instead of around it, for a button that
+    // sits flush in a clipping parent.
+    in property <bool> focus-ring-inset: false;
+    out property <bool> has-focus <=> press.has-focus;
+
+    callback clicked <=> press.clicked;
+    // Keys other than Space / Return while focused; unhandled keys reject.
+    callback key-pressed <=> press.key-pressed;
+
+    highlighted <=> press.has-hover;
+    pressed <=> press.pressed;
+
+    accessible-role: button;
+    accessible-enabled: root.enabled;
+    accessible-action-default => { press.activate(); }
+    forward-focus: press;
+
+    // Fires `clicked` unless disabled.
+    public function activate() {
+        press.activate();
+    }
+
+    // Under the children, so their own controls take their presses.
+    press := Pressable {
+        enabled: root.enabled;
+    }
+
+    @children
+
+    FocusRing {
+        shown: press.focus-visible;
+        inset: root.focus-ring-inset;
+        border-radius: root.border-radius;
+    }
+}

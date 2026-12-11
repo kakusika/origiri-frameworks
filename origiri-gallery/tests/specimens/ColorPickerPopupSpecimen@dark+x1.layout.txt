@@ -1,7 +1,7 @@
 VerticalLayout#1 VerticalLayout (0, 0) 320x392 layout=VerticalLayout
-Raised#1 Raised (0, 0) 220x388
-#1  (0, 0) 220x388
-VerticalLayout#2 VerticalLayout (0, 0) 220x388 layout=VerticalLayout
+Raised#1 Raised (0, 0) 220x390
+#1  (0, 0) 220x390
+VerticalLayout#2 VerticalLayout (0, 0) 220x390 layout=VerticalLayout
 Text#1 Text (8, 8) 204x21 role=Text label="Color Picker"
 Rectangle#1 Rectangle (8, 33) 204x32
 HorizontalLayout#1 HorizontalLayout (8, 69) 204x90 layout=HorizontalLayout
@@ -81,21 +81,21 @@ Text#8 Text (93.5, 318) 25x28 role=Text label="Hex"
 VerticalLayout#6 VerticalLayout (126.5, 318) 0x28 layout=VerticalLayout
 Rectangle#24 Rectangle (126.5, 318) 0x28
 ColorPickerPopup::hex-input TextInput (130.5, 318) -8x28 role=TextInput
-HorizontalLayout#6 HorizontalLayout (8, 350) 204x30 layout=HorizontalLayout
-VerticalLayout#7 VerticalLayout (72, 350) 72x30 layout=VerticalLayout
-Button#1 Button (72, 350) 72x30 role=Button label="Cancel"
-Button::frame PressableFrame (72, 350) 72x30
-PressableFrame::press Pressable (72, 350) 72x30
-Pressable::touch TouchArea (72, 350) 72x30
-Button::label Text (72, 350) 72x30 role=Text label="Cancel"
-#6  (72, 350) 0x0
-VerticalLayout#8 VerticalLayout (148, 350) 64x30 layout=VerticalLayout
-Button#2 Button (148, 350) 64x30 role=Button label="OK"
-Button::frame PressableFrame (148, 350) 64x30
-PressableFrame::press Pressable (148, 350) 64x30
-Pressable::touch TouchArea (148, 350) 64x30
-Button::label Text (148, 350) 64x30 role=Text label="OK"
+HorizontalLayout#6 HorizontalLayout (8, 350) 204x32 layout=HorizontalLayout
+VerticalLayout#7 VerticalLayout (80, 350) 64x32 layout=VerticalLayout
+ActionButton#1 ActionButton (80, 350) 64x32 role=Button label="Cancel"
+ActionButton::frame PressableFace (80, 350) 64x32
+PressableFace::press Pressable (80, 350) 64x32
+Pressable::touch TouchArea (80, 350) 64x32
+ActionButton::label Text (88, 350) 48x32 role=Text label="Cancel"
+#6  (80, 350) 0x0
+VerticalLayout#8 VerticalLayout (148, 350) 64x32 layout=VerticalLayout
+ActionButton#2 ActionButton (148, 350) 64x32 role=Button label="OK"
+ActionButton::frame PressableFace (148, 350) 64x32
+PressableFace::press Pressable (148, 350) 64x32
+Pressable::touch TouchArea (148, 350) 64x32
+ActionButton::label Text (156, 350) 48x32 role=Text label="OK"
 #7  (148, 350) 0x0
 Rectangle#25 Rectangle (16, 16) 288x360
-ColorPickerPopupSpecimen::popup ColorPickerPopup (0, 0) 220x388
+ColorPickerPopupSpecimen::popup ColorPickerPopup (0, 0) 220x390
 focus order: ColorSwatchRow::nav -> OptionSlider::fs

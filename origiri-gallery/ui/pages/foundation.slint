@@ -2,7 +2,7 @@ import { Tokens, Ground } from "@origiri/tokens.slint";
 import { TablerIcons } from "@origiri-icons/icons.slint";
 import {
     SectionLabel,
-    Button,
+    ActionButton,
     ToggleSwitch,
     DropdownButton,
     ColorSwatchRow,
@@ -90,7 +90,7 @@ export component FoundationPage inherits Rectangle {
                             alignment: start;
                             VerticalLayout {
                                 alignment: center;
-                                Button {
+                                ActionButton {
                                     text: "Default";
                                     clicked => { root.status = "Button: Default clicked"; }
                                 }
@@ -98,25 +98,25 @@ export component FoundationPage inherits Rectangle {
 
                             VerticalLayout {
                                 alignment: center;
-                                Button {
+                                ActionButton {
                                     text: "Primary";
-                                    primary: true;
+                                    emphasis: primary;
                                     clicked => { root.status = "Button: Primary clicked"; }
                                 }
                             }
 
                             VerticalLayout {
                                 alignment: center;
-                                Button {
+                                ActionButton {
                                     text: "Destructive";
-                                    destructive: true;
+                                    emphasis: destructive;
                                     clicked => { root.status = "Button: Destructive clicked"; }
                                 }
                             }
 
                             VerticalLayout {
                                 alignment: center;
-                                Button {
+                                ActionButton {
                                     text: "Disabled";
                                     enabled: false;
                                 }
@@ -208,7 +208,7 @@ export component FoundationPage inherits Rectangle {
                         DropdownButton {
                             text: "Choose a theme";
                             options: ["Light", "Dark", "System"];
-                            selected(i) => { root.status = "DropdownButton: selected(" + i + ")"; }
+                            picked(i) => { root.status = "DropdownButton: picked(" + i + ")"; }
                         }
                     }
 

@@ -1,11 +1,11 @@
-VerticalLayout#1 VerticalLayout (0, 0) 232x62 layout=VerticalLayout
-HorizontalLayout#1 HorizontalLayout (16, 16) 200x30 layout=HorizontalLayout
-DropdownButton#1 DropdownButton (16, 16) 200x30 role=Combobox label="Choose a theme"
-PressableFrame::press Pressable (16, 16) 200x30
-Pressable::touch TouchArea (16, 16) 200x30
-HorizontalLayout#2 HorizontalLayout (16, 16) 200x30 layout=HorizontalLayout
-Text#1 Text (24, 16) 166x30 role=Text label="Choose a theme"
-Rectangle#1 Rectangle (194, 16) 14x30
-Icon#1 Icon (194, 24) 14x14 role=Image
+VerticalLayout#1 VerticalLayout (0, 0) 232x64 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 200x32 layout=HorizontalLayout
+DropdownButton#1 DropdownButton (16, 16) 200x32 role=Combobox label="Choose a theme"
+PressableFace::press Pressable (16, 16) 200x32
+Pressable::touch TouchArea (16, 16) 200x32
+HorizontalLayout#2 HorizontalLayout (16, 16) 200x32 layout=HorizontalLayout
+Text#1 Text (24, 16) 166x32 role=Text label="Choose a theme"
+Rectangle#1 Rectangle (194, 16) 14x32
+Icon#1 Icon (194, 25) 14x14 role=Image
 #1  (16, 16) 0x0
-focus order: PressableFrame::press
+focus order: PressableFace::press

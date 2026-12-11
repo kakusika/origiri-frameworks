@@ -2,7 +2,7 @@ import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Raised } from "@origiri/paint/raised.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { ResizeEdges } from "resize_edges.slint";
-import { InlineIconButton } from "inline_icon_button.slint";
+import { IconButton } from "icon_button.slint";
 
 // Slint port of origiri/qml/floating/FloatingWindow.qml.
 // Draggable, 8-way resizable, minimizable floating virtual window widget.
@@ -66,7 +66,7 @@ export component FloatingWindow inherits Raised {
     width: root.is-maximized ? root.host-width : max(root.min-w, root.window-width);
     height: root.is-maximized ? root.host-height : (root.is-minimized ? 36px : max(root.min-h, root.window-height));
 
-    border-radius: root.is-maximized ? 0px : Tokens.corner-radius + 2px;
+    border-radius: root.is-maximized ? 0px : Tokens.corner-radius-large;
     border-color: root.active ? Tokens.accent : Tokens.on(Ground.raised).border;
     clip: true;
 
@@ -125,9 +125,11 @@ export component FloatingWindow inherits Raised {
 
                     VerticalLayout {
                         alignment: center;
-                        min-btn := InlineIconButton {
+                        min-btn := IconButton {
+                            size: Tokens.target-min;
+                            icon-size: 12px;
+                            ground: Ground.surface;
                             icon: root.is-minimized ? TablerIcons.square : TablerIcons.minus;
-                            hover-background: Tokens.on(Ground.surface).hover;
                             accessible-label: root.is-minimized ? "Restore" : "Minimize";
                             clicked => {
                                 root.is-minimized = !root.is-minimized;
@@ -137,9 +139,11 @@ export component FloatingWindow inherits Raised {
 
                     VerticalLayout {
                         alignment: center;
-                        max-btn := InlineIconButton {
+                        max-btn := IconButton {
+                            size: Tokens.target-min;
+                            icon-size: 12px;
+                            ground: Ground.surface;
                             icon: root.is-maximized ? TablerIcons.minimize : TablerIcons.maximize;
-                            hover-background: Tokens.on(Ground.surface).hover;
                             accessible-label: root.is-maximized ? "Restore size" : "Maximize";
                             clicked => {
                                 if (!root.is-maximized) {
@@ -162,10 +166,14 @@ export component FloatingWindow inherits Raised {
 
                     VerticalLayout {
                         alignment: center;
-                        close-btn := InlineIconButton {
+                        close-btn := IconButton {
+                            size: Tokens.target-min;
+                            icon-size: 12px;
+                            ground: Ground.surface;
                             icon: TablerIcons.x;
                             icon-hover-color: Tokens.text-on-destructive;
-                            hover-background: Tokens.destructive;
+                            // A window's close: the destructive fill, as on the desktop.
+                            background: self.highlighted || self.pressed ? Tokens.destructive : transparent;
                             accessible-label: "Close window";
                             clicked => {
                                 root.is-open = false;

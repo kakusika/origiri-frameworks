@@ -3,11 +3,11 @@ Rectangle#1 Rectangle (16, 16) 368x200
 BottomPanel#1 BottomPanel (16, 186) 30x30
 #1  (16, 186) 0x0
 Rectangle#2 Rectangle (16, 186) 30x30
-IconButton#1 IconButton (16, 186) 30x30 role=Button label="Expand panel"
-PressableFrame::press Pressable (16, 186) 30x30
-Pressable::touch TouchArea (16, 186) 30x30
-Icon#1 Icon (23, 193) 16x16 role=Image
-#2  (16, 186) 0x0
+IconButton#1 IconButton (15, 185) 32x32 role=Button label="Expand panel"
+PressableWash::press Pressable (15, 185) 32x32
+Pressable::touch TouchArea (15, 185) 32x32
+IconButton::glyph Icon (23, 193) 16x16 role=Image
+#2  (15, 185) 0x0
 #3  (16, 186) 0x0
 #4  (16, 186) 0x0
-focus order: PressableFrame::press
+focus order: PressableWash::press
