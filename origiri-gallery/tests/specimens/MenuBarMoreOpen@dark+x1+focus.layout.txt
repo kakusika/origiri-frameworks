@@ -42,13 +42,13 @@ OverflowColumn::row Wash (138, 46) 152x26 role=ListItem label="Window"
 HorizontalLayout#2 HorizontalLayout (138, 46) 152x26 layout=HorizontalLayout
 Text#4 Text (146, 46) 120x26 role=Text label="Window"
 Rectangle#2 Rectangle (272, 46) 10x26
-Icon#2 Icon (272, 54) 10x10 role=Image
+Icon#2 Icon (271, 53) 12x12 role=Image
 OverflowColumn::touch TouchArea (138, 46) 152x26
 #13  (138, 72) 0x0
 OverflowColumn::row Wash (138, 72) 152x26 role=ListItem label="Help"
 HorizontalLayout#3 HorizontalLayout (138, 72) 152x26 layout=HorizontalLayout
 Text#5 Text (146, 72) 120x26 role=Text label="Help"
 Rectangle#3 Rectangle (272, 72) 10x26
-Icon#3 Icon (272, 80) 10x10 role=Image
+Icon#3 Icon (271, 79) 12x12 role=Image
 OverflowColumn::touch TouchArea (138, 72) 152x26
 #14  (134, 42) 0x0

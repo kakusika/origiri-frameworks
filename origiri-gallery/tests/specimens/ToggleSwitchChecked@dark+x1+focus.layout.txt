@@ -6,7 +6,7 @@ Pressable::touch TouchArea (16, 16) 235x24
 ToggleSwitch::layout HorizontalLayout (16, 16) 235x24 layout=HorizontalLayout
 Text#1 Text (16, 16) 189x24 role=Text label="Enable high contrast mode"
 VerticalLayout#2 VerticalLayout (213, 16) 38x24 layout=VerticalLayout
-ToggleSwitch::track Rectangle (213, 17) 38x22
+ToggleSwitch::track Track (213, 17) 38x22
 ToggleSwitch::knob Rectangle (232, 20) 16x16
 #1  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 235x24

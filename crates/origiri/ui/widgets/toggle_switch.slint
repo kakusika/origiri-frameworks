@@ -1,11 +1,14 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Pressable } from "@origiri/behavior/pressable.slint";
 import { FocusRing } from "@origiri/paint/focus_ring.slint";
+import { Track } from "@origiri/paint/track.slint";
 
 // No base type: outside a layout it takes its preferred size, inside one it
 // can shrink, eliding its label (a Rectangle base stretched to the parent,
 // which a fixed `width` worked around).
 export component ToggleSwitch {
+    // What it sits on.
+    in property <Ground> ground: Ground.surface;
     in property <string> text;
     in-out property <bool> checked: false;
     callback toggled(bool);
@@ -46,17 +49,17 @@ export component ToggleSwitch {
 
             VerticalLayout {
                 alignment: center;
-                track := Rectangle {
+                // On, the whole groove fills with the accent.
+                track := Track {
                     property <length> pad: Tokens.spacing-small / 2 + Tokens.border-width;
+                    ground: root.ground;
                     width: 32px + self.pad * 2;
                     height: 16px + self.pad * 2;
-                    border-radius: self.height / 2;
-                    background: root.checked ? (control.has-hover ? Tokens.accent-hover : Tokens.accent) : (control.has-hover ? Tokens.on(Ground.raised).hover : Tokens.surface-raised);
-                    border-width: Tokens.border-width;
-                    border-color: root.checked ? Tokens.accent : (control.has-hover ? Tokens.on(Ground.raised).border-hover : Tokens.on(Ground.raised).border);
+                    background: root.checked ? (control.has-hover ? Tokens.accent-hover : Tokens.accent)
+                        : control.has-hover ? Tokens.on(root.ground).border-hover
+                        : Tokens.on(root.ground).divider;
 
                     animate background { duration: Tokens.anim-short * 1ms; }
-                    animate border-color { duration: Tokens.anim-short * 1ms; }
 
                     knob := Rectangle {
                         width: control.pressed ? 20px : 16px;

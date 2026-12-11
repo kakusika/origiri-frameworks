@@ -167,6 +167,7 @@ export component ColorPickerPopup inherits PopupWindow {
                 alignment: center;
 
                 ColorSwatchRow { // lint-allow: the only child: the row is exactly its height
+                    ground: Ground.raised;
                     swatches: root.preset-colors;
                     columns: 5;
                     selected-color: root.selected-color;
@@ -180,6 +181,8 @@ export component ColorPickerPopup inherits PopupWindow {
             }
 
             Slider {
+
+                ground: Ground.raised;
                 label: "H";
                 minimum: 0;
                 maximum: 1;
@@ -193,6 +196,8 @@ export component ColorPickerPopup inherits PopupWindow {
             }
 
             Slider {
+
+                ground: Ground.raised;
                 label: "S";
                 minimum: 0;
                 maximum: 1;
@@ -206,6 +211,8 @@ export component ColorPickerPopup inherits PopupWindow {
             }
 
             Slider {
+
+                ground: Ground.raised;
                 label: "V";
                 minimum: 0;
                 maximum: 1;

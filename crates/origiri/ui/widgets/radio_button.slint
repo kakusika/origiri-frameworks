@@ -41,8 +41,8 @@ export component RadioButton {
                     height: 18px;
                     border-radius: self.height / 2;
                     border-width: Tokens.border-width;
-                    border-color: !root.enabled ? Tokens.on(Ground.raised).border : root.checked ? Tokens.accent : (control.has-hover ? Tokens.accent : Tokens.on(Ground.raised).border);
-                    background: root.enabled && control.has-hover ? Tokens.on(Ground.raised).hover : Tokens.surface-raised;
+                    border-color: !root.enabled ? Tokens.on(Ground.surface).border : root.checked ? Tokens.accent : (control.has-hover ? Tokens.on(Ground.surface).border-hover : Tokens.on(Ground.surface).border);
+                    background: root.enabled && control.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface;
 
                     animate border-color {
                         duration: Tokens.anim-very-short * 1ms;

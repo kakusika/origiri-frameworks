@@ -48,8 +48,8 @@ export component CheckBox {
                     height: 18px;
                     border-radius: Tokens.corner-radius;
                 border-width: Tokens.border-width;
-                border-color: !root.enabled ? Tokens.on(Ground.raised).border : root.checked ? Tokens.accent : (control.has-hover ? Tokens.accent : Tokens.on(Ground.raised).border);
-                background: !root.enabled ? (root.checked ? Tokens.on(Ground.raised).border : Tokens.surface-raised) : root.checked ? (control.pressed ? Tokens.accent-pressed : control.has-hover ? Tokens.accent-hover : Tokens.accent) : (control.has-hover ? Tokens.on(Ground.raised).hover : Tokens.surface-raised);
+                border-color: !root.enabled ? Tokens.on(Ground.surface).border : root.checked ? Tokens.accent : (control.has-hover ? Tokens.on(Ground.surface).border-hover : Tokens.on(Ground.surface).border);
+                background: !root.enabled ? (root.checked ? Tokens.on(Ground.surface).border : Tokens.surface) : root.checked ? (control.pressed ? Tokens.accent-pressed : control.has-hover ? Tokens.accent-hover : Tokens.accent) : (control.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface);
 
                 animate background {
                     duration: Tokens.anim-very-short * 1ms;

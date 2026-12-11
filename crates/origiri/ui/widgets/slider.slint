@@ -1,10 +1,13 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/behavior/key_focus_scope.slint";
 import { FocusRing } from "@origiri/paint/focus_ring.slint";
+import { Track } from "@origiri/paint/track.slint";
 
 // A value in a range, picked by eye: a knob on a track, its label above. A
 // precise value, scrubbed or typed in place, is a `ValueSlider`.
 export component Slider inherits Rectangle {
+    // What it sits on.
+    in property <Ground> ground: Ground.surface;
     in property <string> label;
     in property <float> minimum: 0;
     in property <float> maximum: 1;
@@ -69,7 +72,7 @@ export component Slider inherits Rectangle {
 
             Text {
                 text: Math.round(root.value * 100) / 100;
-                color: Tokens.on(Ground.background).text-secondary;
+                color: Tokens.on(root.ground).text-secondary;
                 font-size: Tokens.font-size-small;
             }
         }
@@ -79,15 +82,10 @@ export component Slider inherits Rectangle {
 
             property <float> progress: root.maximum > root.minimum ? max(0.0, min(1.0, (root.value - root.minimum) / (root.maximum - root.minimum))) : 0.0;
 
-            // Background track
-            Rectangle {
+            Track {
+                ground: root.ground;
                 y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                 height: 6px;
-                width: parent.width;
-                border-radius: 3px;
-                background: Tokens.surface-raised;
-                border-width: Tokens.border-width;
-                border-color: Tokens.on(Ground.raised).border;
             }
 
             // Filled active track from left edge to handle center
@@ -107,7 +105,7 @@ export component Slider inherits Rectangle {
                 border-radius: self.height / 2;
                 background: slider-touch.pressed ? Tokens.accent-hover : white;
                 border-width: Tokens.border-width;
-                border-color: slider-touch.pressed ? Tokens.accent : Tokens.on(Ground.background).border;
+                border-color: slider-touch.pressed ? Tokens.accent : Tokens.on(root.ground).border;
                 y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                 // On whole pixels, so its border stays sharp.
                 x: round((parent.width - self.width) * track.progress / 1px) * 1px;

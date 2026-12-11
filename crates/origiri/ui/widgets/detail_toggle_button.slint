@@ -86,13 +86,13 @@ export component DetailToggleButton inherits ButtonFace {
             }
 
             Rectangle {
-                width: 16px;
+                width: 18px;
 
                 check-circle := Rectangle {
                     y: round((parent.height - self.height) / 2 / 1px) * 1px;
-                    width: 16px;
-                    height: 16px;
-                    border-radius: 8px;
+                    width: 18px;
+                    height: 18px;
+                    border-radius: self.height / 2;
                     border-width: Tokens.border-width;
                     border-color: root.checked ? Tokens.accent : Tokens.on(Ground.surface).border;
                     background: root.checked ? Tokens.accent : transparent;

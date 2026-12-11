@@ -1,20 +1,17 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Track } from "@origiri/paint/track.slint";
 
-export component ProgressBar inherits Rectangle {
+// How far something has got: an accent fill along a `Track` (or a sweeping
+// segment while `indeterminate`). `ground` is what it sits on.
+export component ProgressBar inherits Track {
     in property <float> progress: 0.0;
     in property <bool> indeterminate: false;
 
-    height: 6px + Tokens.border-width * 2;
-    border-radius: self.height / 2;
-    background: Tokens.surface-raised;
-    border-width: Tokens.border-width;
-    border-color: Tokens.on(Ground.raised).border;
+    height: 6px;
 
     Rectangle {
-        x: Tokens.border-width;
-        y: Tokens.border-width;
-        width: max(0px, parent.width - Tokens.border-width * 2);
-        height: max(0px, parent.height - Tokens.border-width * 2);
+        width: 100%;
+        height: 100%;
         border-radius: self.height / 2;
         clip: true;
 

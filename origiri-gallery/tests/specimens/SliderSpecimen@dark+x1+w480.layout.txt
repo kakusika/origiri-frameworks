@@ -6,8 +6,8 @@ HorizontalLayout#1 HorizontalLayout (16, 16) 448x18 layout=HorizontalLayout
 Text#1 Text (16, 16) 429x18 role=Text label="Opacity"
 Text#2 Text (445, 16) 19x18 role=Text label="0.4"
 Slider::track Rectangle (16, 38) 448x24
-Rectangle#1 Rectangle (16, 47) 448x6
-Rectangle#2 Rectangle (16, 47) 181x6
+Track#1 Track (16, 47) 448x6
+Rectangle#1 Rectangle (16, 47) 181x6
 Slider::handle Rectangle (189, 42) 16x16
 Slider::slider-touch TouchArea (16, 38) 448x24
 #1  (16, 16) 0x0

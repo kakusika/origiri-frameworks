@@ -12,6 +12,9 @@ export struct TabItem {
 }
 
 export component TabBar inherits NavigableFrame {
+    // What it sits on (as a pill, it is a surface of its own).
+    in property <Ground> ground: Ground.surface;
+    property <Ground> item-ground: root.pill-style ? Ground.surface : root.ground;
     in property <[TabItem]> tabs: [];
     in-out property <int> current-index: 0;
     in property <bool> pill-style: true;
@@ -33,10 +36,11 @@ export component TabBar inherits NavigableFrame {
     // Tabs share the bar's width equally; this is only the natural size.
     preferred-width: root.tabs.length * 96px + root.pad * 2;
     min-width: 0px;
-    background: root.pill-style ? Tokens.surface-raised : transparent;
+    // As a pill: a surface of its own, like a ToggleGroup.
+    background: root.pill-style ? Tokens.surface : transparent;
     border-radius: root.pill-style ? Tokens.corner-radius-large : 0px;
     border-width: root.pill-style ? Tokens.border-width : 0px;
-    border-color: Tokens.on(Ground.raised).border;
+    border-color: Tokens.on(Ground.surface).border;
 
     // `item-width` reads the bar's own width; nothing inside the bar's layout
     // may feed back into that width (see the positioned HorizontalLayout).
@@ -70,7 +74,7 @@ export component TabBar inherits NavigableFrame {
         spacing: 0px;
 
         for tab[i] in root.tabs: Wash {
-            ground: Ground.raised;
+            ground: root.item-ground;
             highlighted: i != root.current-index && tab-touch.has-hover;
             // Many tabs share little width: keep each tab's content inside it.
             clip: true;
@@ -97,7 +101,7 @@ export component TabBar inherits NavigableFrame {
                     Icon {
                         y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                         source: tab.icon;
-                        color: i == root.current-index ? (root.pill-style ? Tokens.text-on-accent : Tokens.accent) : Tokens.on(Ground.raised).text-secondary;
+                        color: i == root.current-index ? (root.pill-style ? Tokens.text-on-accent : Tokens.accent) : Tokens.on(root.item-ground).text-secondary;
                         width: 16px;
                         height: 16px;
                     }
@@ -107,7 +111,7 @@ export component TabBar inherits NavigableFrame {
                     height: 100%;
                     text: tab.title;
                     overflow: elide;
-                    color: i == root.current-index ? (root.pill-style ? Tokens.text-on-accent : Tokens.accent) : (tab-touch.has-hover ? Tokens.text-primary : Tokens.on(Ground.raised).text-secondary);
+                    color: i == root.current-index ? (root.pill-style ? Tokens.text-on-accent : Tokens.accent) : (tab-touch.has-hover ? Tokens.text-primary : Tokens.on(root.item-ground).text-secondary);
                     font-size: Tokens.font-size-normal;
                     font-weight: i == root.current-index ? 600 : 400;
                     vertical-alignment: center;
@@ -118,7 +122,7 @@ export component TabBar inherits NavigableFrame {
                 if tab.badge != "": VerticalLayout {
                     alignment: center;
                     Rectangle {
-                        background: i == root.current-index ? (root.pill-style ? Tokens.accent-pressed : Tokens.accent) : Tokens.surface-raised;
+                        background: i == root.current-index ? (root.pill-style ? Tokens.accent-pressed : Tokens.accent) : Tokens.on(root.item-ground).divider;
                         border-radius: 6px;
                         height: 16px;
                         width: max(16px, badge-text.preferred-width + 6px);
@@ -127,7 +131,7 @@ export component TabBar inherits NavigableFrame {
                             width: 100%;
                             height: 100%;
                             text: tab.badge;
-                            color: i == root.current-index ? Tokens.text-on-accent : Tokens.on(Ground.raised).text-secondary;
+                            color: i == root.current-index ? Tokens.text-on-accent : Tokens.on(root.item-ground).text-secondary;
                             font-size: 10px;
                             font-weight: 700;
                             horizontal-alignment: center;

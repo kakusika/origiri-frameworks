@@ -17,11 +17,12 @@ ColorSwatchRow::swatch-touch TouchArea (176, 16) 26x26
 Rectangle#7 Rectangle (208, 16) 26x26 role=RadioButton label="Color 7"
 ColorSwatchRow::swatch-touch TouchArea (208, 16) 26x26
 Rectangle#8 Rectangle (16, 48) 26x26 role=RadioButton label="Color 8"
+Rectangle#9 Rectangle (13, 45) 32x32
 ColorSwatchRow::swatch-touch TouchArea (16, 48) 26x26
-Rectangle#9 Rectangle (48, 48) 26x26 role=RadioButton label="Color 9"
+Rectangle#10 Rectangle (48, 48) 26x26 role=RadioButton label="Color 9"
 ColorSwatchRow::swatch-touch TouchArea (48, 48) 26x26
-Rectangle#10 Rectangle (80, 48) 26x26 role=RadioButton label="Color 10"
+Rectangle#11 Rectangle (80, 48) 26x26 role=RadioButton label="Color 10"
 ColorSwatchRow::swatch-touch TouchArea (80, 48) 26x26
 #1  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 248x58
-Rectangle#11 Rectangle (14, 14) 252x62
+Rectangle#12 Rectangle (14, 14) 252x62

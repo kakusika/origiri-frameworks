@@ -19,6 +19,8 @@ import { FocusRing } from "@origiri/paint/focus_ring.slint";
 // tall.) `columns` caps the width at that many swatches; the keyboard's
 // rows are always the ones laid out.
 export component ColorSwatchRow {
+    // What it sits on.
+    in property <Ground> ground: Ground.background;
     in property <[color]> swatches: [];
     in property <color> selected-color: transparent;
     // At most this many swatches per row; 0: as many as the width holds.
@@ -74,15 +76,26 @@ export component ColorSwatchRow {
                 border-radius: self.height / 2;
                 background: c;
                 border-width: Tokens.border-width;
-                border-color: self.is-chosen ? Tokens.text-primary : (swatch-touch.has-hover ? Tokens.on(Ground.background).text-secondary : Tokens.on(Ground.background).border);
+                border-color: swatch-touch.has-hover ? Tokens.on(root.ground).text-secondary : Tokens.on(root.ground).border;
 
-                animate border-color { duration: 100ms; }
+                animate border-color { duration: Tokens.anim-very-short * 1ms; }
 
                 accessible-role: radio-button;
                 accessible-label: "Color " + (i + 1);
                 accessible-checkable: true;
                 accessible-checked: self.is-chosen;
                 accessible-action-default => { root.pick(i); }
+
+                // The chosen one is ringed, a gap away, like a focus ring.
+                if self.is-chosen: Rectangle {
+                    x: -3px;
+                    y: -3px;
+                    width: parent.width + 6px;
+                    height: parent.height + 6px;
+                    border-radius: self.height / 2;
+                    border-width: 2px; // lint-allow: the same fixed 2px as the focus ring
+                    border-color: Tokens.text-primary;
+                }
 
                 swatch-touch := TouchArea {
                     mouse-cursor: pointer;

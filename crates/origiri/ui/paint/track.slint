@@ -1,0 +1,15 @@
+import { Tokens, Ground } from "@origiri/tokens.slint";
+
+// The groove a value runs along -- a slider's track, a progress bar, a
+// switch while off: a pill recessed into the `ground` it sits on, in that
+// ground's divider color (quiet, but always readable against it). The part
+// that draws it puts the value's accent fill on top.
+export component Track inherits Rectangle {
+    in property <Ground> ground: Ground.surface;
+
+    // Along what it sits in, unless sized otherwise. (The relative width
+    // also makes Slint inline it.)
+    width: 100%;
+    border-radius: self.height / 2;
+    background: Tokens.on(root.ground).divider;
+}

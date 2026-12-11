@@ -12,7 +12,7 @@ Rectangle#1 Rectangle (22, 16) 13x24
 Icon#1 Icon (22, 22) 13x13 role=Image
 Text#1 Text (39, 16) 51x24 role=Text label="Explorer"
 Rectangle#2 Rectangle (94, 16) 10x24
-Icon#2 Icon (94, 23) 10x10 role=Image
+Icon#2 Icon (93, 22) 12x12 role=Image
 MenuBar::touch TouchArea (16, 16) 94x24
 #4  (112, 16) 0x0
 MenuBar::more Wash (112, 16) 24x24 role=Button label="More menus"
@@ -34,7 +34,7 @@ Rectangle#4 Rectangle (158, 16) 13x24
 Icon#4 Icon (158, 22) 13x13 role=Image
 Text#2 Text (175, 16) 3x24 role=Text label="Explorer"
 Rectangle#5 Rectangle (182, 16) 10x24
-Icon#5 Icon (182, 23) 10x10 role=Image
+Icon#5 Icon (181, 22) 12x12 role=Image
 MenuBar::touch TouchArea (152, 16) 46x24
 #9  (200, 16) 0x0
 MenuBar::more Wash (200, 16) 24x24 role=Button label="More menus"

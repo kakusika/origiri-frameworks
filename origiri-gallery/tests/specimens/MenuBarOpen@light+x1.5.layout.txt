@@ -37,7 +37,7 @@ Wash#2 Wash (20, 72) 152x26 role=ListItem label="Open Recent"
 HorizontalLayout#2 HorizontalLayout (20, 72) 152x26 layout=HorizontalLayout
 Text#4 Text (28, 72) 120x26 role=Text label="Open Recent"
 Rectangle#1 Rectangle (154, 72) 10x26
-Icon#1 Icon (154, 80) 10x10 role=Image
+Icon#1 Icon (153, 79) 12x12 role=Image
 MenuColumn::entry-touch TouchArea (20, 72) 152x26
 #11  (20, 98) 0x0
 #12  (20, 98) 0x0

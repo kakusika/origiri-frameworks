@@ -23,6 +23,9 @@
 # 2026-12-12 items +16, bindings +80: PromptDialog, ColorPickerPopup's hex
 #   and ViewTypePicker's filter use TextField / SearchField instead of their
 #   own bare inputs (placeholder and clear-button templates come with them).
-AppWindow: items=3510 properties=5511 bindings=17732 two_way_bindings=12 change_callbacks=95 animations=290
+# 2026-12-12 items +3, properties +2; SliderFocusHarness properties +1: the
+#   swatch selection ring, and Slider / ToggleSwitch / TabBar /
+#   ColorSwatchRow take the `ground` they sit on (a real input).
+AppWindow: items=3513 properties=5513 bindings=17715 two_way_bindings=12 change_callbacks=95 animations=282
 MenuBarClearanceHarness: items=360 properties=799 bindings=1942 two_way_bindings=0 change_callbacks=43 animations=2
-SliderFocusHarness: items=28 properties=48 bindings=153 two_way_bindings=0 change_callbacks=1 animations=3
+SliderFocusHarness: items=28 properties=49 bindings=152 two_way_bindings=0 change_callbacks=1 animations=3

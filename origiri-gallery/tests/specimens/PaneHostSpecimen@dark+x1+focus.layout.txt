@@ -31,7 +31,7 @@ Rectangle#11 Rectangle (54, 20) 13x24
 Icon#2 Icon (54, 26) 13x13 role=Image
 Text#1 Text (71, 20) 38x24 role=Text label="Board"
 Rectangle#12 Rectangle (113, 20) 10x24
-Icon#3 Icon (113, 27) 10x10 role=Image
+Icon#3 Icon (112, 26) 12x12 role=Image
 MenuBar::touch TouchArea (48, 20) 81x24
 #4  (131, 20) 0x0
 MenuBar::btn Wash (131, 20) 64x24 role=Button label="ファイル"

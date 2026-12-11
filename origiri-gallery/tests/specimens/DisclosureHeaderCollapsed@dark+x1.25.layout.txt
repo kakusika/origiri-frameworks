@@ -11,4 +11,4 @@ DisclosureHeader::chevron-touch TouchArea (78.399994, 16) 24x40
 HorizontalLayout#1 HorizontalLayout (16, 16) 98.399994x40 layout=HorizontalLayout
 Text#1 Text (32, 16) 42.399994x40 role=Text label="Display"
 Rectangle#1 Rectangle (82.399994, 16) 16x40
-Icon#1 Icon (83.399994, 29) 14x14 role=Image
+Icon#1 Icon (84.399994, 30) 12x12 role=Image

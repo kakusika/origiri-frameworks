@@ -12,7 +12,7 @@ DisclosureHeader::chevron-touch TouchArea (276, 16) 24x32
 HorizontalLayout#1 HorizontalLayout (16, 16) 288x32 layout=HorizontalLayout
 Text#1 Text (24, 16) 248x32 role=Text label="Appearance"
 Rectangle#1 Rectangle (280, 16) 16x32
-Icon#1 Icon (281, 25) 14x14 role=Image
+Icon#1 Icon (282, 26) 12x12 role=Image
 #3  (16, 16) 0x0
 VerticalLayout#2 VerticalLayout (16, 48) 288x25 layout=VerticalLayout
 Text#2 Text (24, 48) 272x17 role=Text label="Section content"

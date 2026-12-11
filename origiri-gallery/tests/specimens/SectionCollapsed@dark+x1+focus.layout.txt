@@ -14,5 +14,5 @@ Rectangle#1 Rectangle (16, 16) 288x40
 HorizontalLayout#1 HorizontalLayout (16, 16) 288x40 layout=HorizontalLayout
 Text#1 Text (32, 16) 232x40 role=Text label="Appearance"
 Rectangle#2 Rectangle (272, 16) 16x40
-Icon#1 Icon (273, 29) 14x14 role=Image
+Icon#1 Icon (274, 30) 12x12 role=Image
 #3  (16, 16) 0x0

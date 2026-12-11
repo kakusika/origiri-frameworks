@@ -155,6 +155,10 @@ export global Tokens {
     // the target floor and with the spacing density.
     out property <length> control-height: self.target-min + self.spacing-small * 2;
 
+    // A small glyph that marks a direction or a state: a chevron, a sort
+    // arrow.
+    in-out property <length> mark-size: 12px;
+
     // -- Typography (not yet resolved from settings -- no persisted font
     // setting this crate reads today, kept as fixed literals) --
     // Sized for CJK legibility: a Latin-tuned 11/13/15px scale packs too many

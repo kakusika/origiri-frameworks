@@ -31,10 +31,11 @@ export component ToggleGroup inherits NavigableFrame {
     // `item-w` reads the group's own width; nothing inside the group's layout
     // may feed back into that width (see the positioned HorizontalLayout).
     property <length> item-w: root.items.length > 0 ? floor(min(90px, max(0px, (root.width - root.pad * 2) / root.items.length)) / 1px) * 1px : 0px;
-    background: Tokens.surface-raised;
+    // A surface of its own, like a ButtonGroup.
+    background: Tokens.surface;
     border-radius: Tokens.corner-radius-large;
     border-width: Tokens.border-width;
-    border-color: Tokens.on(Ground.raised).border;
+    border-color: Tokens.on(Ground.surface).border;
 
     // Single continuous sliding indicator
     if root.selected-index >= 0 && root.selected-index < root.items.length: pill := Rectangle {
@@ -69,7 +70,7 @@ export component ToggleGroup inherits NavigableFrame {
         spacing: 0px;
 
         for item[i] in root.items: item-btn := Wash {
-            ground: Ground.raised;
+            ground: Ground.surface;
             highlighted: i != root.selected-index && item-touch.has-hover;
             width: root.item-w;
             accessible-role: tab;
@@ -84,7 +85,7 @@ export component ToggleGroup inherits NavigableFrame {
                 width: 100%;
                 height: 100%;
                 text: item.label;
-                color: i == root.selected-index ? Tokens.text-on-accent : (item-touch.has-hover ? Tokens.text-primary : Tokens.on(Ground.raised).text-secondary);
+                color: i == root.selected-index ? Tokens.text-on-accent : (item-touch.has-hover ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary);
                 font-size: Tokens.font-size-normal;
                 font-weight: i == root.selected-index ? 600 : 400;
                 horizontal-alignment: center;
@@ -104,7 +105,7 @@ export component ToggleGroup inherits NavigableFrame {
                     Icon {
                         y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                         source: item.icon;
-                        color: i == root.selected-index ? Tokens.text-on-accent : Tokens.on(Ground.raised).text-secondary;
+                        color: i == root.selected-index ? Tokens.text-on-accent : Tokens.on(Ground.surface).text-secondary;
                         width: 14px;
                         height: 14px;
                     }
@@ -113,7 +114,7 @@ export component ToggleGroup inherits NavigableFrame {
                 Text {
                     height: 100%;
                     text: item.label;
-                    color: i == root.selected-index ? Tokens.text-on-accent : (item-touch.has-hover ? Tokens.text-primary : Tokens.on(Ground.raised).text-secondary);
+                    color: i == root.selected-index ? Tokens.text-on-accent : (item-touch.has-hover ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary);
                     font-size: Tokens.font-size-normal;
                     font-weight: i == root.selected-index ? 600 : 400;
                     vertical-alignment: center;

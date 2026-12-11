@@ -21,11 +21,11 @@ ToggleSwitch::control Pressable (226, 24) 38x24
 Pressable::touch TouchArea (226, 24) 38x24
 ToggleSwitch::layout HorizontalLayout (226, 24) 38x24 layout=HorizontalLayout
 VerticalLayout#4 VerticalLayout (226, 24) 38x24 layout=VerticalLayout
-ToggleSwitch::track Rectangle (226, 25) 38x22
+ToggleSwitch::track Track (226, 25) 38x22
 ToggleSwitch::knob Rectangle (245, 28) 16x16
 #3  (226, 24) 0x0
 Rectangle#1 Rectangle (272, 16) 16x40
-Icon#1 Icon (273, 29) 14x14 role=Image
+Icon#1 Icon (274, 30) 12x12 role=Image
 #4  (16, 16) 0x0
 VerticalLayout#5 VerticalLayout (16, 56) 288x33 layout=VerticalLayout
 Text#2 Text (32, 56) 256x17 role=Text label="Section content"
