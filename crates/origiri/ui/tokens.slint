@@ -147,6 +147,10 @@ export global Tokens {
     // an accessibility floor must not shrink when the UI is made denser.
     // Controls sized at the floor bind to it so that raising it grows them.
     in-out property <length> target-min: 24px;
+    // The height of a single-line control (a button, a field, a slider):
+    // the minimum target with a small gap above and below, so it grows with
+    // the target floor and with the spacing density.
+    out property <length> control-height: self.target-min + self.spacing-small * 2;
 
     // -- Typography (not yet resolved from settings -- no persisted font
     // setting this crate reads today, kept as fixed literals) --
