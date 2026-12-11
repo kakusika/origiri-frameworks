@@ -1,9 +1,8 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
-import { FocusRing } from "@origiri/impl/focus_ring.slint";
+import { Pressable } from "@origiri/behavior/pressable.slint";
 
-export component DropdownButton inherits Rectangle {
+export component DropdownButton inherits Pressable {
     in property <string> text;
     in property <[string]> options: [];
     callback selected(int);
@@ -11,21 +10,21 @@ export component DropdownButton inherits Rectangle {
     accessible-role: combobox;
     accessible-label: root.text;
     accessible-expandable: true;
-    accessible-action-default => { root.open(); }
-
-    function open() {
-        if (true) {
+    clicked => { popup.show(); }
+    key-pressed(event) => {
+        if (event.text == Key.DownArrow) {
             popup.show();
+            return accept;
         }
+        reject
     }
-
 
     height: 30px;
     width: 200px;
     border-radius: Tokens.corner-radius;
     border-width: Tokens.border-width;
-    border-color: area.has-hover ? Tokens.accent : Tokens.on(Ground.surface).border;
-    background: area.pressed ? Tokens.on(Ground.surface).pressed : area.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface;
+    border-color: root.has-hover ? Tokens.accent : Tokens.on(Ground.surface).border;
+    background: root.pressed ? Tokens.on(Ground.surface).pressed : root.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface;
 
     animate background { duration: 100ms; }
     animate border-color { duration: 100ms; }
@@ -57,16 +56,6 @@ export component DropdownButton inherits Rectangle {
                 height: 14px;
             }
         }
-    }
-
-    area := TouchArea {
-        pointer-event(event) => {
-            if (event.kind == PointerEventKind.down && true) {
-                fs.focus-by-pointer();
-            }
-        }
-        mouse-cursor: pointer;
-        clicked => { root.open(); }
     }
 
     popup := PopupWindow {
@@ -109,21 +98,5 @@ export component DropdownButton inherits Rectangle {
                 }
             }
         }
-    }
-
-    fs := KeyFocusScope {
-        enabled: true;
-        key-pressed(event) => {
-            if (event.text == Key.Space || event.text == Key.Return || event.text == Key.DownArrow) {
-                root.open();
-                return accept;
-            }
-            reject
-        }
-    }
-
-    FocusRing {
-        shown: fs.has-focus;
-        border-radius: root.border-radius;
     }
 }

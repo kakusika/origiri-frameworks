@@ -12,9 +12,9 @@ Text#1 Text (42, 20) 186x28 role=Text label="Split (horizontal)"
 VerticalLayout#3 VerticalLayout (232, 20) 24x28 layout=VerticalLayout
 MenuButton#1 MenuButton (232, 22) 24x24 role=Button label="Actions for Split"
 IconButton#1 IconButton (232, 22) 24x24
+Pressable::touch TouchArea (232, 22) 24x24
+Pressable::fs KeyFocusScope (232, 22) 24x24 focused
 Icon#2 Icon (236, 26) 16x16 role=Image
-IconButton::touch TouchArea (232, 22) 24x24
-IconButton::fs KeyFocusScope (232, 22) 24x24 focused
 #2  (232, 22) 0x0
 FocusRing#1 FocusRing (232, 22) 24x24
 Rectangle#2 Rectangle (230, 20) 28x28
@@ -27,9 +27,9 @@ Text#2 Text (58, 49) 170x28 role=Text label="Notes"
 VerticalLayout#5 VerticalLayout (232, 49) 24x28 layout=VerticalLayout
 MenuButton#2 MenuButton (232, 51) 24x24 role=Button label="Actions for Notes"
 IconButton#2 IconButton (232, 51) 24x24
+Pressable::touch TouchArea (232, 51) 24x24
+Pressable::fs KeyFocusScope (232, 51) 24x24
 Icon#4 Icon (236, 55) 16x16 role=Image
-IconButton::touch TouchArea (232, 51) 24x24
-IconButton::fs KeyFocusScope (232, 51) 24x24
 #3  (232, 51) 0x0
 Rectangle#4 Rectangle (20, 78) 240x28 role=ListItem label="Tabs"
 PaneManager::touch TouchArea (20, 78) 240x28
@@ -40,9 +40,9 @@ Text#3 Text (58, 78) 170x28 role=Text label="Tabs (1)"
 VerticalLayout#7 VerticalLayout (232, 78) 24x28 layout=VerticalLayout
 MenuButton#3 MenuButton (232, 80) 24x24 role=Button label="Actions for Tabs"
 IconButton#3 IconButton (232, 80) 24x24
+Pressable::touch TouchArea (232, 80) 24x24
+Pressable::fs KeyFocusScope (232, 80) 24x24
 Icon#6 Icon (236, 84) 16x16 role=Image
-IconButton::touch TouchArea (232, 80) 24x24
-IconButton::fs KeyFocusScope (232, 80) 24x24
 #4  (232, 80) 0x0
 Rectangle#5 Rectangle (20, 107) 240x28 role=ListItem label="Board"
 PaneManager::touch TouchArea (20, 107) 240x28
@@ -53,9 +53,9 @@ Text#4 Text (74, 107) 154x28 role=Text label="Board"
 VerticalLayout#9 VerticalLayout (232, 107) 24x28 layout=VerticalLayout
 MenuButton#4 MenuButton (232, 109) 24x24 role=Button label="Actions for Board"
 IconButton#4 IconButton (232, 109) 24x24
+Pressable::touch TouchArea (232, 109) 24x24
+Pressable::fs KeyFocusScope (232, 109) 24x24
 Icon#8 Icon (236, 113) 16x16 role=Image
-IconButton::touch TouchArea (232, 109) 24x24
-IconButton::fs KeyFocusScope (232, 109) 24x24
 #5  (232, 109) 0x0
 PaneManager::fs KeyFocusScope (16, 16) 248x200
 #6  (16, 16) 0x0

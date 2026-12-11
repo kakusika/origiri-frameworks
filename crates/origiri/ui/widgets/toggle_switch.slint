@@ -1,6 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
-import { FocusRing } from "@origiri/impl/focus_ring.slint";
+import { Pressable } from "@origiri/behavior/pressable.slint";
 
 // No base type: outside a layout it takes its preferred size, inside one it
 // can shrink, eliding its label (a Rectangle base stretched to the parent,
@@ -14,15 +13,13 @@ export component ToggleSwitch {
     accessible-label: root.text;
     accessible-checkable: true;
     accessible-checked: root.checked;
-    accessible-action-default => { root.toggle(); }
+    accessible-action-default => { control.activate(); }
+    forward-focus: control;
 
     function toggle() {
-        if (true) {
-            root.checked = !root.checked;
-            root.toggled(root.checked);
-        }
+        root.checked = !root.checked;
+        root.toggled(root.checked);
     }
-
 
     // Keeps the whole row a usable pointer target.
     height: max(Tokens.target-min, layout.preferred-height);
@@ -30,75 +27,57 @@ export component ToggleSwitch {
     // narrower slots shrink it and elide.
     max-width: layout.preferred-width;
 
-    layout := HorizontalLayout {
-        spacing: Tokens.spacing-medium;
+    // The whole row is the control; it draws nothing itself (its radius
+    // shapes the focus ring).
+    control := Pressable {
+        accessible-role: none;
+        border-radius: Tokens.corner-radius;
+        clicked => { root.toggle(); }
 
-        if root.text != "": Text {
-            height: 100%;
-            text: root.text;
-            color: Tokens.text-primary;
-            font-size: Tokens.font-size-normal;
-            vertical-alignment: center;
-            overflow: elide;
-        }
+        layout := HorizontalLayout {
+            spacing: Tokens.spacing-medium;
 
-        VerticalLayout {
-            alignment: center;
-            track := Rectangle {
-                property <length> pad: Tokens.spacing-small / 2 + Tokens.border-width;
-                width: 32px + self.pad * 2;
-                height: 16px + self.pad * 2;
-                border-radius: self.height / 2;
-                background: root.checked ? (switch-touch.has-hover ? Tokens.accent-hover : Tokens.accent) : (switch-touch.has-hover ? Tokens.on(Ground.raised).hover : Tokens.surface-raised);
-                border-width: Tokens.border-width;
-                border-color: root.checked ? Tokens.accent : (switch-touch.has-hover ? Tokens.on(Ground.raised).border-hover : Tokens.on(Ground.raised).border);
+            if root.text != "": Text {
+                height: 100%;
+                text: root.text;
+                color: Tokens.text-primary;
+                font-size: Tokens.font-size-normal;
+                vertical-alignment: center;
+                overflow: elide;
+            }
 
-                animate background { duration: Tokens.anim-short * 1ms; }
-                animate border-color { duration: Tokens.anim-short * 1ms; }
-
-                knob := Rectangle {
-                    width: switch-touch.pressed ? 20px : 16px;
-                    height: 16px;
-                    y: round(((parent.height - self.height) / 2) / 1px) * 1px;
-                    x: root.checked ? parent.width - self.width - track.pad : track.pad;
+            VerticalLayout {
+                alignment: center;
+                track := Rectangle {
+                    property <length> pad: Tokens.spacing-small / 2 + Tokens.border-width;
+                    width: 32px + self.pad * 2;
+                    height: 16px + self.pad * 2;
                     border-radius: self.height / 2;
-                    background: white;
-                    animate x {
-                        duration: Tokens.anim-short * 1ms;
-                        easing: cubic-bezier(0.2, 0.9, 0.3, 1.0);
-                    }
-                    animate width {
-                        duration: Tokens.anim-very-short * 1ms;
-                        easing: ease-out;
+                    background: root.checked ? (control.has-hover ? Tokens.accent-hover : Tokens.accent) : (control.has-hover ? Tokens.on(Ground.raised).hover : Tokens.surface-raised);
+                    border-width: Tokens.border-width;
+                    border-color: root.checked ? Tokens.accent : (control.has-hover ? Tokens.on(Ground.raised).border-hover : Tokens.on(Ground.raised).border);
+
+                    animate background { duration: Tokens.anim-short * 1ms; }
+                    animate border-color { duration: Tokens.anim-short * 1ms; }
+
+                    knob := Rectangle {
+                        width: control.pressed ? 20px : 16px;
+                        height: 16px;
+                        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
+                        x: root.checked ? parent.width - self.width - track.pad : track.pad;
+                        border-radius: self.height / 2;
+                        background: white;
+                        animate x {
+                            duration: Tokens.anim-short * 1ms;
+                            easing: cubic-bezier(0.2, 0.9, 0.3, 1.0);
+                        }
+                        animate width {
+                            duration: Tokens.anim-very-short * 1ms;
+                            easing: ease-out;
+                        }
                     }
                 }
             }
         }
-    }
-
-    switch-touch := TouchArea {
-        pointer-event(event) => {
-            if (event.kind == PointerEventKind.down && true) {
-                fs.focus-by-pointer();
-            }
-        }
-        mouse-cursor: pointer;
-        clicked => { root.toggle(); }
-    }
-
-    fs := KeyFocusScope {
-        enabled: true;
-        key-pressed(event) => {
-            if (event.text == Key.Space || event.text == Key.Return) {
-                root.toggle();
-                return accept;
-            }
-            reject
-        }
-    }
-
-    FocusRing {
-        shown: fs.has-focus;
-        border-radius: Tokens.corner-radius;
     }
 }

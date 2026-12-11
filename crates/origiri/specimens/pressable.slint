@@ -1,0 +1,48 @@
+// Specimens for Pressable (run by origiri-hyohon): a bare pressable styled
+// only from its own state, the way a part builds its frame on it, enabled
+// and disabled.
+
+import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Pressable } from "@origiri/behavior/pressable.slint";
+
+export { Tokens }
+export component PressableSpecimen inherits Window {
+    in property <bool> enabled: true;
+
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+
+            Pressable {
+                enabled: root.enabled;
+                width: 96px;
+                height: Tokens.target-min;
+                accessible-label: "Press";
+                border-radius: Tokens.corner-radius;
+                border-width: Tokens.border-width;
+                border-color: Tokens.on(Ground.background).border;
+                background: !self.enabled ? transparent
+                    : self.pressed ? Tokens.on(Ground.background).pressed
+                    : self.has-hover ? Tokens.on(Ground.background).hover
+                    : transparent;
+
+                Text {
+                    text: "Press";
+                    color: parent.enabled ? Tokens.text-primary : Tokens.on(Ground.background).text-disabled;
+                    font-size: Tokens.font-size-normal;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+        }
+    }
+}
+
+export component PressableDisabled inherits PressableSpecimen {
+    enabled: false;
+}

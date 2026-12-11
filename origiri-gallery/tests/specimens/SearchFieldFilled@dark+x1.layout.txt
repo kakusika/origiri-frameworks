@@ -7,9 +7,8 @@ SearchField::search-icon Icon (25, 25) 14x14 role=Image
 SearchField::input TextInput (44, 16) 188x32 role=TextInput label="Search..."
 VerticalLayout#2 VerticalLayout (236, 16) 24x32 layout=VerticalLayout
 SearchField::clear-btn InlineIconButton (236, 20) 24x24 role=Button label="Clear search"
-Rectangle#2 Rectangle (236, 20) 24x24
+Pressable::touch TouchArea (236, 20) 24x24
+Pressable::fs KeyFocusScope (236, 20) 24x24
 InlineIconButton::glyph Icon (242, 26) 12x12 role=Image
-InlineIconButton::fs KeyFocusScope (236, 20) 24x24
-InlineIconButton::touch TouchArea (236, 20) 24x24
 #1  (236, 20) 0x0
-focus order: SearchField::input -> InlineIconButton::fs
+focus order: SearchField::input -> Pressable::fs

@@ -1,5 +1,8 @@
 VerticalLayout#1 VerticalLayout (0, 0) 280x89 layout=VerticalLayout
 DetailToggleButton#1 DetailToggleButton (16, 16) 248x57 role=Checkbox label="Enable feature"
+DetailToggleButton::frame Pressable (16, 16) 248x57
+Pressable::touch TouchArea (16, 16) 248x57
+Pressable::fs KeyFocusScope (16, 16) 248x57 focused
 DetailToggleButton::layout HorizontalLayout (16, 16) 248x57 layout=HorizontalLayout
 DetailToggleButton::text-col VerticalLayout (24, 24) 208x41 layout=VerticalLayout
 Text#1 Text (24, 24) 208x21 role=Text label="Enable feature"
@@ -7,8 +10,6 @@ Text#2 Text (24, 47) 208x18 role=Text label="Additional description"
 Rectangle#1 Rectangle (240, 24) 16x41
 DetailToggleButton::check-circle Rectangle (240, 37) 16x16
 Icon#1 Icon (243, 40) 10x10 role=Image
-DetailToggleButton::fs KeyFocusScope (16, 16) 248x57 focused
-DetailToggleButton::touch TouchArea (16, 16) 248x57
 #1  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 248x57
 Rectangle#2 Rectangle (14, 14) 252x61

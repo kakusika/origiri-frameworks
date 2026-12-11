@@ -10,9 +10,8 @@ IoErrorBanner::badge-text Icon (35, 43) 12x12 role=Image
 IoErrorBanner::label Text (58, 20) 246x57 role=Text label="Could not save settings.toml: permission denied"
 Rectangle#3 Rectangle (312, 20) 24x57
 IoErrorBanner::close-btn InlineIconButton (312, 37) 24x24 role=Button label="Dismiss error"
-Rectangle#4 Rectangle (312, 37) 24x24
+Pressable::touch TouchArea (312, 37) 24x24
+Pressable::fs KeyFocusScope (312, 37) 24x24
 InlineIconButton::glyph Icon (318, 43) 12x12 role=Image
-InlineIconButton::fs KeyFocusScope (312, 37) 24x24
-InlineIconButton::touch TouchArea (312, 37) 24x24
 #3  (312, 37) 0x0
-focus order: InlineIconButton::fs
+focus order: Pressable::fs

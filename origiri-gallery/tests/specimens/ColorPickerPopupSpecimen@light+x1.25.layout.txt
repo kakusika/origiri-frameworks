@@ -83,17 +83,17 @@ ColorPickerPopup::hex-input TextInput (146.5, 322) -8x28 role=TextInput
 HorizontalLayout#5 HorizontalLayout (24, 354) 204x30 layout=HorizontalLayout
 VerticalLayout#7 VerticalLayout (88, 354) 72x30 layout=VerticalLayout
 AppButton#1 AppButton (88, 354) 72x30 role=Button label="Cancel"
-AppButton::frame Rectangle (88, 354) 72x30
+AppButton::frame Pressable (88, 354) 72x30
+Pressable::touch TouchArea (88, 354) 72x30
+Pressable::fs KeyFocusScope (88, 354) 72x30
 AppButton::label Text (88, 354) 72x30 role=Text label="Cancel"
-AppButton::area TouchArea (88, 354) 72x30
-AppButton::fs KeyFocusScope (88, 354) 72x30
 #6  (88, 354) 0x0
 VerticalLayout#8 VerticalLayout (164, 354) 64x30 layout=VerticalLayout
 AppButton#2 AppButton (164, 354) 64x30 role=Button label="OK"
-AppButton::frame Rectangle (164, 354) 64x30
+AppButton::frame Pressable (164, 354) 64x30
+Pressable::touch TouchArea (164, 354) 64x30
+Pressable::fs KeyFocusScope (164, 354) 64x30
 AppButton::label Text (164, 354) 64x30 role=Text label="OK"
-AppButton::area TouchArea (164, 354) 64x30
-AppButton::fs KeyFocusScope (164, 354) 64x30
 #7  (164, 354) 0x0
 Rectangle#26 Rectangle (16, 16) 288x360
 ColorPickerPopupSpecimen::popup ColorPickerPopup (16, 4) 220x388

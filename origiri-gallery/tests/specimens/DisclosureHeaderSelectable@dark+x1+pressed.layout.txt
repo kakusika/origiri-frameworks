@@ -3,10 +3,11 @@ Card#1 Card (16, 16) 98x40
 #1  (16, 16) 98x40
 Card::content VerticalLayout (16, 16) 98x40 layout=VerticalLayout
 DisclosureHeader#1 DisclosureHeader (16, 16) 98x40
-Rectangle#1 Rectangle (16, 16) 98x40 role=Button label="Display"
-DisclosureHeader::touch TouchArea (16, 16) 98x40 pressed
-TouchArea#1 TouchArea (78, 16) 24x40
-DisclosureHeader::fs KeyFocusScope (16, 16) 98x40 focused
+DisclosureHeader::control Pressable (16, 16) 98x40 role=Button label="Display"
+Pressable::touch TouchArea (16, 16) 98x40 pressed
+Pressable::fs KeyFocusScope (16, 16) 98x40 focused
+Rectangle#1 Rectangle (16, 16) 98x40
+DisclosureHeader::chevron-touch TouchArea (78, 16) 24x40
 #2  (16, 16) 0x0
 HorizontalLayout#1 HorizontalLayout (16, 16) 98x40 layout=HorizontalLayout
 Text#1 Text (32, 16) 42x40 role=Text label="Display"

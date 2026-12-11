@@ -5,9 +5,9 @@ HorizontalLayout#1 HorizontalLayout (16, 16) 448x32 layout=HorizontalLayout
 VerticalLayout#2 VerticalLayout (20, 16) 30x32 layout=VerticalLayout
 MenuButton#1 MenuButton (20, 17) 30x30 role=Button label="Menu"
 IconButton#1 IconButton (20, 17) 30x30
+Pressable::touch TouchArea (20, 17) 30x30
+Pressable::fs KeyFocusScope (20, 17) 30x30 focused
 Icon#1 Icon (27, 24) 16x16 role=Image
-IconButton::touch TouchArea (20, 17) 30x30
-IconButton::fs KeyFocusScope (20, 17) 30x30 focused
 #1  (20, 17) 0x0
 FocusRing#1 FocusRing (20, 17) 30x30
 Rectangle#1 Rectangle (18, 15) 34x34

@@ -1,6 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
-import { FocusRing } from "@origiri/impl/focus_ring.slint";
+import { Pressable } from "@origiri/behavior/pressable.slint";
 
 // No base type: outside a layout it takes its preferred size, inside one it
 // can shrink (eliding its text) -- a Rectangle base would stretch to the
@@ -12,19 +11,11 @@ export component AppButton {
     in property <bool> enabled: true;
     callback clicked();
 
-    // `focus()` on the button focuses its key scope.
-    forward-focus: fs;
     accessible-role: button;
     accessible-label: root.text;
     accessible-enabled: root.enabled;
-    accessible-action-default => { root.activate(); }
-
-    function activate() {
-        if (root.enabled) {
-            root.clicked();
-        }
-    }
-
+    accessible-action-default => { frame.activate(); }
+    forward-focus: frame;
 
     height: 30px;
     preferred-width: max(64px, label.preferred-width + Tokens.spacing-large * 1.5);
@@ -32,11 +23,15 @@ export component AppButton {
     // narrower slots shrink it and elide.
     max-width: max(64px, label.preferred-width + Tokens.spacing-large * 1.5);
 
-    frame := Rectangle {
+    frame := Pressable {
+        accessible-role: none;
+        enabled: root.enabled;
+        clicked => { root.clicked(); }
+
         border-radius: Tokens.corner-radius;
         border-width: Tokens.border-width;
-        border-color: !root.enabled ? Tokens.on(Ground.surface).border : root.destructive ? (area.has-hover ? Tokens.destructive-hover : Tokens.destructive) : root.primary ? (area.has-hover ? Tokens.accent-hover : Tokens.accent) : area.has-hover ? Tokens.accent : Tokens.on(Ground.surface).border;
-        background: !root.enabled ? Tokens.surface : root.destructive ? (area.pressed ? Tokens.destructive-pressed : area.has-hover ? Tokens.destructive-hover : Tokens.destructive) : root.primary ? (area.pressed ? Tokens.accent-pressed : area.has-hover ? Tokens.accent-hover : Tokens.accent) : area.pressed ? Tokens.on(Ground.surface).pressed : area.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface;
+        border-color: !root.enabled ? Tokens.on(Ground.surface).border : root.destructive ? (self.has-hover ? Tokens.destructive-hover : Tokens.destructive) : root.primary ? (self.has-hover ? Tokens.accent-hover : Tokens.accent) : self.has-hover ? Tokens.accent : Tokens.on(Ground.surface).border;
+        background: !root.enabled ? Tokens.surface : root.destructive ? (self.pressed ? Tokens.destructive-pressed : self.has-hover ? Tokens.destructive-hover : Tokens.destructive) : root.primary ? (self.pressed ? Tokens.accent-pressed : self.has-hover ? Tokens.accent-hover : Tokens.accent) : self.pressed ? Tokens.on(Ground.surface).pressed : self.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface;
         animate background {
             duration: Tokens.anim-very-short * 1ms;
             easing: ease-out;
@@ -45,44 +40,17 @@ export component AppButton {
             duration: Tokens.anim-very-short * 1ms;
             easing: ease-out;
         }
-    }
 
-    label := Text {
-        width: 100%;
-        height: 100%;
-        text: root.text;
-        color: !root.enabled ? Tokens.on(Ground.surface).text-disabled : root.destructive ? Tokens.text-on-destructive : root.primary ? Tokens.text-on-accent : Tokens.text-primary;
-        font-size: Tokens.font-size-normal;
-        font-weight: (root.primary || root.destructive) ? 600 : 400;
-        horizontal-alignment: center;
-        vertical-alignment: center;
-        overflow: elide;
-    }
-
-    area := TouchArea {
-        pointer-event(event) => {
-            if (event.kind == PointerEventKind.down && root.enabled) {
-                fs.focus-by-pointer();
-            }
+        label := Text {
+            width: 100%;
+            height: 100%;
+            text: root.text;
+            color: !root.enabled ? Tokens.on(Ground.surface).text-disabled : root.destructive ? Tokens.text-on-destructive : root.primary ? Tokens.text-on-accent : Tokens.text-primary;
+            font-size: Tokens.font-size-normal;
+            font-weight: (root.primary || root.destructive) ? 600 : 400;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            overflow: elide;
         }
-        enabled: root.enabled;
-        mouse-cursor: root.enabled ? pointer : default;
-        clicked => { root.activate(); }
-    }
-
-    fs := KeyFocusScope {
-        enabled: root.enabled;
-        key-pressed(event) => {
-            if (event.text == Key.Space || event.text == Key.Return) {
-                root.activate();
-                return accept;
-            }
-            reject
-        }
-    }
-
-    FocusRing {
-        shown: fs.has-focus;
-        border-radius: frame.border-radius;
     }
 }

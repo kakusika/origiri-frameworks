@@ -4,9 +4,9 @@ BottomPanel#1 BottomPanel (16, 186) 30x30
 #1  (16, 186) 0x0
 Rectangle#2 Rectangle (16, 186) 30x30
 IconButton#1 IconButton (16, 186) 30x30 role=Button label="Expand panel"
+Pressable::touch TouchArea (16, 186) 30x30
+Pressable::fs KeyFocusScope (16, 186) 30x30 focused
 Icon#1 Icon (23, 193) 16x16 role=Image
-IconButton::touch TouchArea (16, 186) 30x30
-IconButton::fs KeyFocusScope (16, 186) 30x30 focused
 #2  (16, 186) 0x0
 FocusRing#1 FocusRing (16, 186) 30x30
 Rectangle#3 Rectangle (14, 184) 34x34

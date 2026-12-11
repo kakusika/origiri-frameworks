@@ -1,7 +1,6 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
+import { Pressable } from "@origiri/behavior/pressable.slint";
 import { Icon } from "@origiri-icons/icons.slint";
-import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
 // Slint port of origiri/qml/widgets/buttons/ToggleButton.qml.
 // No base type: outside a layout it takes its preferred size, inside one it
@@ -20,15 +19,13 @@ export component ToggleButton {
     accessible-checkable: true;
     accessible-checked: root.checked;
     accessible-enabled: root.enabled;
-    accessible-action-default => { root.toggle(); }
+    accessible-action-default => { frame.activate(); }
+    forward-focus: frame;
 
     function toggle() {
-        if (root.enabled) {
-            root.checked = !root.checked;
-            root.toggled(root.checked);
-        }
+        root.checked = !root.checked;
+        root.toggled(root.checked);
     }
-
 
     height: 32px;
     preferred-width: layout.preferred-width + Tokens.spacing-medium * 2;
@@ -36,15 +33,19 @@ export component ToggleButton {
     // narrower slots shrink it and elide.
     max-width: layout.preferred-width + Tokens.spacing-medium * 2;
 
-    frame := Rectangle {
+    frame := Pressable {
+        accessible-role: none;
+        enabled: root.enabled;
+        clicked => { root.toggle(); }
+
         border-radius: Tokens.corner-radius;
         border-width: Tokens.border-width;
         border-color: !root.enabled ? Tokens.on(Ground.surface).border :
             root.checked ? Tokens.accent :
-            (touch.has-hover ? Tokens.on(Ground.surface).border-hover : Tokens.on(Ground.surface).border);
+            (frame.has-hover ? Tokens.on(Ground.surface).border-hover : Tokens.on(Ground.surface).border);
         background: !root.enabled ? Tokens.surface :
             root.checked ? Tokens.on(Ground.surface).selected :
-            (touch.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface);
+            (frame.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface);
         animate background {
             duration: Tokens.anim-very-short * 1ms;
             easing: ease-out;
@@ -53,59 +54,32 @@ export component ToggleButton {
             duration: Tokens.anim-very-short * 1ms;
             easing: ease-out;
         }
-    }
 
-    layout := HorizontalLayout {
-        padding-left: Tokens.spacing-medium;
-        padding-right: Tokens.spacing-medium;
-        spacing: Tokens.spacing-small;
-        alignment: center;
-
-        if root.has-icon: VerticalLayout {
+        layout := HorizontalLayout {
+            padding-left: Tokens.spacing-medium;
+            padding-right: Tokens.spacing-medium;
+            spacing: Tokens.spacing-small;
             alignment: center;
-            Icon {
-                source: root.icon;
+
+            if root.has-icon: VerticalLayout {
+                alignment: center;
+                Icon {
+                    source: root.icon;
+                    color: !root.enabled ? Tokens.on(Ground.surface).text-disabled : (root.checked ? Tokens.accent : Tokens.text-primary);
+                    width: 16px;
+                    height: 16px;
+                    vertical-alignment: center;
+                }
+            }
+
+            if root.text != "": Text {
+                text: root.text;
                 color: !root.enabled ? Tokens.on(Ground.surface).text-disabled : (root.checked ? Tokens.accent : Tokens.text-primary);
-                width: 16px;
-                height: 16px;
+                font-size: Tokens.font-size-normal;
+                font-weight: root.checked ? 600 : 400;
                 vertical-alignment: center;
+                overflow: elide;
             }
         }
-
-        if root.text != "": Text {
-            text: root.text;
-            color: !root.enabled ? Tokens.on(Ground.surface).text-disabled : (root.checked ? Tokens.accent : Tokens.text-primary);
-            font-size: Tokens.font-size-normal;
-            font-weight: root.checked ? 600 : 400;
-            vertical-alignment: center;
-            overflow: elide;
-        }
-    }
-
-    touch := TouchArea {
-        pointer-event(event) => {
-            if (event.kind == PointerEventKind.down && root.enabled) {
-                fs.focus-by-pointer();
-            }
-        }
-        enabled: root.enabled;
-        mouse-cursor: root.enabled ? pointer : default;
-        clicked => { root.toggle(); }
-    }
-
-    fs := KeyFocusScope {
-        enabled: root.enabled;
-        key-pressed(event) => {
-            if (event.text == Key.Space || event.text == Key.Return) {
-                root.toggle();
-                return accept;
-            }
-            reject
-        }
-    }
-
-    FocusRing {
-        shown: fs.has-focus;
-        border-radius: frame.border-radius;
     }
 }

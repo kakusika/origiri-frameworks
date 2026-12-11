@@ -1,8 +1,8 @@
 VerticalLayout#1 VerticalLayout (0, 0) 96x62 layout=VerticalLayout
 HorizontalLayout#1 HorizontalLayout (16, 16) 64x30 layout=HorizontalLayout
 AppButton#1 AppButton (16, 16) 64x30 role=Button label="Apply"
-AppButton::frame Rectangle (16, 16) 64x30
+AppButton::frame Pressable (16, 16) 64x30
+Pressable::touch TouchArea (16, 16) 64x30 pressed
+Pressable::fs KeyFocusScope (16, 16) 64x30 focused
 AppButton::label Text (16, 16) 64x30 role=Text label="Apply"
-AppButton::area TouchArea (16, 16) 64x30 pressed
-AppButton::fs KeyFocusScope (16, 16) 64x30 focused
 #1  (16, 16) 0x0

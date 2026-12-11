@@ -8,12 +8,13 @@ Text#3 Text (16, 74) 188x21 role=Text label="Visible"
 Text#4 Text (16, 97) 188x18 role=Text label="Show the node in the viewport"
 HorizontalLayout#1 HorizontalLayout (306, 74) 38x41 layout=HorizontalLayout
 ToggleSwitch#1 ToggleSwitch (306, 74) 38x24 role=Switch label="Visible"
+ToggleSwitch::control Pressable (306, 74) 38x24
+Pressable::touch TouchArea (306, 74) 38x24
+Pressable::fs KeyFocusScope (306, 74) 38x24 focused
 ToggleSwitch::layout HorizontalLayout (306, 74) 38x24 layout=HorizontalLayout
 VerticalLayout#3 VerticalLayout (306, 74) 38x24 layout=VerticalLayout
 ToggleSwitch::track Rectangle (306, 75) 38x22
 ToggleSwitch::knob Rectangle (325, 78) 16x16
-ToggleSwitch::switch-touch TouchArea (306, 74) 38x24
-ToggleSwitch::fs KeyFocusScope (306, 74) 38x24 focused
 #1  (306, 74) 0x0
 FocusRing#1 FocusRing (306, 74) 38x24
 Rectangle#1 Rectangle (304, 72) 42x28

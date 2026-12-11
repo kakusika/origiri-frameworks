@@ -1,6 +1,6 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
-import { InlineIconButton } from "@origiri/impl/inline_icon_button.slint";
+import { InlineIconButton } from "inline_icon_button.slint";
 
 // SearchField: unified search and filter input with search icon, clear button,
 // placeholder text, and focus styling.
@@ -86,7 +86,7 @@ export component SearchField inherits Rectangle {
             alignment: center;
             clear-btn := InlineIconButton {
                 icon: TablerIcons.x;
-                corner-radius: self.height / 2;
+                border-radius: self.height / 2;
                 hover-background: Tokens.on(Ground.surface).hover;
                 accessible-label: "Clear search";
                 clicked => { root.clear(); }

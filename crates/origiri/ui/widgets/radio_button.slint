@@ -1,6 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
-import { FocusRing } from "@origiri/impl/focus_ring.slint";
+import { Pressable } from "@origiri/behavior/pressable.slint";
 
 // No base type: outside a layout the widget takes its preferred size, inside
 // one it can shrink (eliding its label) -- a Rectangle base would instead
@@ -16,13 +15,8 @@ export component RadioButton {
     accessible-checkable: true;
     accessible-checked: root.checked;
     accessible-enabled: root.enabled;
-    accessible-action-default => { root.activate(); }
-
-    function activate() {
-        if (root.enabled) {
-            root.clicked();
-        }
-    }
+    accessible-action-default => { control.activate(); }
+    forward-focus: control;
 
     // Keeps the row a usable pointer target. The width is
     // left to the layout so a constrained slot elides the label.
@@ -31,79 +25,59 @@ export component RadioButton {
     // narrower slots shrink it and elide.
     max-width: layout.preferred-width;
 
-    layout := HorizontalLayout {
-        spacing: Tokens.spacing-medium;
-        alignment: start;
-
-        VerticalLayout {
-            alignment: center;
-            circle := Rectangle {
-                width: 18px;
-                height: 18px;
-                border-radius: self.height / 2;
-                border-width: Tokens.border-width;
-                border-color: !root.enabled ? Tokens.on(Ground.raised).border : root.checked ? Tokens.accent : (touch.has-hover ? Tokens.accent : Tokens.on(Ground.raised).border);
-                background: root.enabled && touch.has-hover ? Tokens.on(Ground.raised).hover : Tokens.surface-raised;
-
-                animate border-color {
-                    duration: Tokens.anim-very-short * 1ms;
-                    easing: ease-out;
-                }
-
-                if root.checked: Rectangle {
-                    width: touch.pressed ? 6px : 8px;
-                    height: touch.pressed ? 6px : 8px;
-                    x: round(((parent.width - self.width) / 2) / 1px) * 1px;
-                    y: round(((parent.height - self.height) / 2) / 1px) * 1px;
-                    border-radius: self.height / 2;
-                    background: root.enabled ? Tokens.accent : Tokens.on(Ground.background).text-disabled;
-                    animate width {
-                        duration: Tokens.anim-very-short * 1ms;
-                        easing: cubic-bezier(0.2, 0.9, 0.3, 1.2);
-                    }
-                    animate height {
-                        duration: Tokens.anim-very-short * 1ms;
-                        easing: cubic-bezier(0.2, 0.9, 0.3, 1.2);
-                    }
-                }
-            }
-        }
-
-        if root.text != "": Text {
-            text: root.text;
-            color: Tokens.text-primary;
-            font-size: Tokens.font-size-normal;
-            vertical-alignment: center;
-            overflow: elide;
-        }
-    }
-
-    fs := KeyFocusScope {
-        width: 100%;
-        height: 100%;
+    // The whole row is the control; it draws nothing itself (its radius
+    // shapes the focus ring).
+    control := Pressable {
+        accessible-role: none;
         enabled: root.enabled;
-        key-pressed(event) => {
-            if (event.text == Key.Space || event.text == Key.Return) {
-                root.activate();
-                return accept;
-            }
-            reject
-        }
-    }
-
-    touch := TouchArea {
-        enabled: root.enabled;
-        mouse-cursor: root.enabled ? pointer : default;
-        pointer-event(event) => {
-            if (event.kind == PointerEventKind.down && root.enabled) {
-                fs.focus-by-pointer();
-            }
-        }
-        clicked => { root.activate(); }
-    }
-
-    FocusRing {
-        shown: fs.has-focus;
         border-radius: Tokens.corner-radius;
+        clicked => { root.clicked(); }
+
+        layout := HorizontalLayout {
+            spacing: Tokens.spacing-medium;
+            alignment: start;
+
+            VerticalLayout {
+                alignment: center;
+                circle := Rectangle {
+                    width: 18px;
+                    height: 18px;
+                    border-radius: self.height / 2;
+                    border-width: Tokens.border-width;
+                    border-color: !root.enabled ? Tokens.on(Ground.raised).border : root.checked ? Tokens.accent : (control.has-hover ? Tokens.accent : Tokens.on(Ground.raised).border);
+                    background: root.enabled && control.has-hover ? Tokens.on(Ground.raised).hover : Tokens.surface-raised;
+
+                    animate border-color {
+                        duration: Tokens.anim-very-short * 1ms;
+                        easing: ease-out;
+                    }
+
+                    if root.checked: Rectangle {
+                        width: control.pressed ? 6px : 8px;
+                        height: control.pressed ? 6px : 8px;
+                        x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
+                        border-radius: self.height / 2;
+                        background: root.enabled ? Tokens.accent : Tokens.on(Ground.background).text-disabled;
+                        animate width {
+                            duration: Tokens.anim-very-short * 1ms;
+                            easing: cubic-bezier(0.2, 0.9, 0.3, 1.2);
+                        }
+                        animate height {
+                            duration: Tokens.anim-very-short * 1ms;
+                            easing: cubic-bezier(0.2, 0.9, 0.3, 1.2);
+                        }
+                    }
+                }
+            }
+
+            if root.text != "": Text {
+                text: root.text;
+                color: Tokens.text-primary;
+                font-size: Tokens.font-size-normal;
+                vertical-alignment: center;
+                overflow: elide;
+            }
+        }
     }
 }

@@ -4,10 +4,11 @@ Section::card Card (16, 16) 288x73
 #1  (16, 16) 288x73
 Card::content VerticalLayout (16, 16) 288x73 layout=VerticalLayout
 Section::header DisclosureHeader (16, 16) 288x40
-Rectangle#1 Rectangle (16, 16) 288x40 role=Button label="Audio"
-DisclosureHeader::touch TouchArea (16, 16) 288x40
-TouchArea#1 TouchArea (268, 16) 24x40
-DisclosureHeader::fs KeyFocusScope (16, 16) 288x40 focused
+DisclosureHeader::control Pressable (16, 16) 288x40 role=Button label="Audio"
+Pressable::touch TouchArea (16, 16) 288x40
+Pressable::fs KeyFocusScope (16, 16) 288x40 focused
+Rectangle#1 Rectangle (16, 16) 288x40
+DisclosureHeader::chevron-touch TouchArea (268, 16) 24x40
 #2  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 288x40
 Rectangle#2 Rectangle (16, 16) 288x40
@@ -19,12 +20,13 @@ Badge::frame Rectangle (152, 26) 66x20
 Badge::label Text (152, 26) 66x20 role=Text label="Running"
 VerticalLayout#3 VerticalLayout (226, 16) 38x40 layout=VerticalLayout
 ToggleSwitch#1 ToggleSwitch (226, 24) 38x24 role=Switch label="Enable Audio"
+ToggleSwitch::control Pressable (226, 24) 38x24
+Pressable::touch TouchArea (226, 24) 38x24
+Pressable::fs KeyFocusScope (226, 24) 38x24
 ToggleSwitch::layout HorizontalLayout (226, 24) 38x24 layout=HorizontalLayout
 VerticalLayout#4 VerticalLayout (226, 24) 38x24 layout=VerticalLayout
 ToggleSwitch::track Rectangle (226, 25) 38x22
 ToggleSwitch::knob Rectangle (245, 28) 16x16
-ToggleSwitch::switch-touch TouchArea (226, 24) 38x24
-ToggleSwitch::fs KeyFocusScope (226, 24) 38x24
 #3  (226, 24) 0x0
 Rectangle#3 Rectangle (272, 16) 16x40
 Icon#1 Icon (273, 29) 14x14 role=Image

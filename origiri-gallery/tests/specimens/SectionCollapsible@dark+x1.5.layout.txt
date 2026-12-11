@@ -4,10 +4,11 @@ Section::card Card (16, 16) 288x73
 #1  (16, 16) 288x73
 Card::content VerticalLayout (16, 16) 288x73 layout=VerticalLayout
 Section::header DisclosureHeader (16, 16) 288x40
-Rectangle#1 Rectangle (16, 16) 288x40 role=Button label="Appearance"
-DisclosureHeader::touch TouchArea (16, 16) 288x40
-TouchArea#1 TouchArea (268, 16) 24x40
-DisclosureHeader::fs KeyFocusScope (16, 16) 288x40
+DisclosureHeader::control Pressable (16, 16) 288x40 role=Button label="Appearance"
+Pressable::touch TouchArea (16, 16) 288x40
+Pressable::fs KeyFocusScope (16, 16) 288x40
+Rectangle#1 Rectangle (16, 16) 288x40
+DisclosureHeader::chevron-touch TouchArea (268, 16) 24x40
 #2  (16, 16) 0x0
 HorizontalLayout#1 HorizontalLayout (16, 16) 288x40 layout=HorizontalLayout
 Text#1 Text (32, 16) 232x40 role=Text label="Appearance"

@@ -1,6 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
-import { FocusRing } from "@origiri/impl/focus_ring.slint";
+import { Pressable } from "@origiri/behavior/pressable.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 
 // What pressing a header does. The header's content (title, badges, buttons:
@@ -52,67 +51,46 @@ export component DisclosureHeader inherits Rectangle {
 
     // The control: under the content, so buttons among the children take
     // their own clicks while everything else falls through to it.
-    if root.interactive: Rectangle {
-        accessible-role: button;
+    if root.interactive: control := Pressable {
+        // A header usually sits flush in a clipping frame: the ring is drawn
+        // inside, rounded like the frame's corners.
+        focus-ring-inset: true;
+        border-radius: Tokens.corner-radius;
         accessible-label: root.label;
         accessible-expandable: root.collapsible;
         accessible-expanded: root.expanded;
-        accessible-action-default => { root.press(); }
         accessible-action-expand => { root.set-expanded(true); }
-
-        background: touch.has-hover ? Tokens.on(Ground.surface).hover : transparent;
-
-        animate background { duration: Tokens.anim-very-short * 1ms; }
-
-        touch := TouchArea {
-            mouse-cursor: MouseCursor.pointer;
-            pointer-event(event) => {
-                if (event.kind == PointerEventKind.down) {
-                    fs.focus-by-pointer();
-                }
+        clicked => { root.press(); }
+        key-pressed(event) => {
+            if (event.text == Key.RightArrow && root.collapsible && !root.expanded) {
+                root.set-expanded(true);
+                return accept;
             }
-            clicked => { root.press(); }
+            if (event.text == Key.LeftArrow && root.collapsible && root.expanded) {
+                root.set-expanded(false);
+                return accept;
+            }
+            reject
+        }
+
+        // The hover fill is a band; the enclosing frame shapes its corners.
+        Rectangle {
+            background: control.has-hover ? Tokens.on(Ground.surface).hover : transparent;
+            animate background { duration: Tokens.anim-very-short * 1ms; }
         }
 
         // Centered on the chevron column at the trailing edge of the row
         // below, as wide as a minimum target.
-        if root.collapsible: TouchArea {
+        if root.collapsible: chevron-touch := TouchArea {
             x: parent.width - root.trailing-inset - round(((root.chevron-width + Tokens.target-min) / 2) / 1px) * 1px;
             width: Tokens.target-min;
             mouse-cursor: MouseCursor.pointer;
             pointer-event(event) => {
                 if (event.kind == PointerEventKind.down) {
-                    fs.focus-by-pointer();
+                    control.focus-by-pointer();
                 }
             }
             clicked => { root.set-expanded(!root.expanded); }
-        }
-
-        fs := KeyFocusScope {
-            key-pressed(event) => {
-                if (event.text == Key.Space || event.text == Key.Return) {
-                    root.press();
-                    return accept;
-                }
-                if (event.text == Key.RightArrow && root.collapsible && !root.expanded) {
-                    root.set-expanded(true);
-                    return accept;
-                }
-                if (event.text == Key.LeftArrow && root.collapsible && root.expanded) {
-                    root.set-expanded(false);
-                    return accept;
-                }
-                reject
-            }
-        }
-
-        // Inset: a header usually sits flush in a clipping frame.
-        FocusRing {
-            width: parent.width;
-            height: parent.height;
-            inset: true;
-            shown: fs.has-focus;
-            border-radius: Tokens.corner-radius;
         }
     }
 
