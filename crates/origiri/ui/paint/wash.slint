@@ -1,0 +1,20 @@
+import { Tokens, Ground } from "@origiri/tokens.slint";
+
+// The tint that shows the state of a borderless region on a ground -- a
+// row, a menu entry, a tab, a crumb: `selected` (it is the chosen one) wins
+// over `highlighted` (under the pointer, or the keyboard cursor); otherwise
+// it is clear. Drawn in the washes of the `ground` it sits on.
+//
+// Put it in place of the region's Rectangle: its children are the region's.
+export component Wash inherits Rectangle {
+    in property <Ground> ground: Ground.surface;
+    in property <bool> selected: false;
+    in property <bool> highlighted: false;
+
+    background: root.selected ? Tokens.on(root.ground).selected
+        : root.highlighted ? Tokens.on(root.ground).hover
+        : transparent;
+    border-radius: Tokens.corner-radius;
+
+    animate background { duration: Tokens.anim-very-short * 1ms; }
+}

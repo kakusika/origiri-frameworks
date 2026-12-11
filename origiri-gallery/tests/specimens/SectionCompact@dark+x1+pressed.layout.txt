@@ -7,12 +7,12 @@ Section::header DisclosureHeader (16, 16) 288x32
 DisclosureHeader::control Pressable (16, 16) 288x32 role=Button label="Appearance"
 Pressable::touch TouchArea (16, 16) 288x32 pressed
 Pressable::fs KeyFocusScope (16, 16) 288x32 focused
-Rectangle#1 Rectangle (16, 16) 288x32
+Wash#1 Wash (16, 16) 288x32
 DisclosureHeader::chevron-touch TouchArea (276, 16) 24x32
 #2  (16, 16) 0x0
 HorizontalLayout#1 HorizontalLayout (16, 16) 288x32 layout=HorizontalLayout
 Text#1 Text (24, 16) 248x32 role=Text label="Appearance"
-Rectangle#2 Rectangle (280, 16) 16x32
+Rectangle#1 Rectangle (280, 16) 16x32
 Icon#1 Icon (281, 25) 14x14 role=Image
 #3  (16, 16) 0x0
 VerticalLayout#2 VerticalLayout (16, 48) 288x25 layout=VerticalLayout

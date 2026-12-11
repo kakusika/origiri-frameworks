@@ -4,7 +4,7 @@ Navigable::fs KeyFocusScope (16, 16) 248x200 focused
 Flickable#1 Flickable (16, 16) 248x200
 #1  (16, 16) 248x123
 PaneManager::list VerticalLayout (16, 16) 248x123 layout=VerticalLayout
-Rectangle#1 Rectangle (20, 20) 240x28 role=ListItem label="Split"
+Wash#1 Wash (20, 20) 240x28 role=ListItem label="Split"
 PaneManager::touch TouchArea (20, 20) 240x28
 HorizontalLayout#1 HorizontalLayout (20, 20) 240x28 layout=HorizontalLayout
 VerticalLayout#2 VerticalLayout (24, 20) 14x28 layout=VerticalLayout
@@ -17,7 +17,7 @@ Pressable::touch TouchArea (232, 22) 24x24
 Pressable::fs KeyFocusScope (232, 22) 24x24
 Icon#2 Icon (236, 26) 16x16 role=Image
 #2  (232, 22) 0x0
-Rectangle#2 Rectangle (20, 49) 240x28 role=ListItem label="Notes"
+Wash#2 Wash (20, 49) 240x28 role=ListItem label="Notes"
 PaneManager::touch TouchArea (20, 49) 240x28
 HorizontalLayout#2 HorizontalLayout (20, 49) 240x28 layout=HorizontalLayout
 VerticalLayout#4 VerticalLayout (40, 49) 14x28 layout=VerticalLayout
@@ -30,7 +30,7 @@ Pressable::touch TouchArea (232, 51) 24x24
 Pressable::fs KeyFocusScope (232, 51) 24x24
 Icon#4 Icon (236, 55) 16x16 role=Image
 #3  (232, 51) 0x0
-Rectangle#3 Rectangle (20, 78) 240x28 role=ListItem label="Tabs"
+Wash#3 Wash (20, 78) 240x28 role=ListItem label="Tabs"
 PaneManager::touch TouchArea (20, 78) 240x28
 HorizontalLayout#3 HorizontalLayout (20, 78) 240x28 layout=HorizontalLayout
 VerticalLayout#6 VerticalLayout (40, 78) 14x28 layout=VerticalLayout
@@ -43,7 +43,7 @@ Pressable::touch TouchArea (232, 80) 24x24
 Pressable::fs KeyFocusScope (232, 80) 24x24
 Icon#6 Icon (236, 84) 16x16 role=Image
 #4  (232, 80) 0x0
-Rectangle#4 Rectangle (20, 107) 240x28 role=ListItem label="Board"
+Wash#4 Wash (20, 107) 240x28 role=ListItem label="Board"
 PaneManager::touch TouchArea (20, 107) 240x28
 HorizontalLayout#4 HorizontalLayout (20, 107) 240x28 layout=HorizontalLayout
 VerticalLayout#8 VerticalLayout (56, 107) 14x28 layout=VerticalLayout
@@ -58,4 +58,4 @@ Icon#8 Icon (236, 113) 16x16 role=Image
 #5  (232, 109) 0x0
 #6  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 248x200
-Rectangle#5 Rectangle (14, 14) 252x204
+Rectangle#1 Rectangle (14, 14) 252x204

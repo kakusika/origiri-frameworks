@@ -6,7 +6,7 @@ MenuBar::strip Rectangle (16, 16) 120x24
 #2  (16, 16) 0x0
 MenuBar::row HorizontalLayout (16, 16) 176x24 layout=HorizontalLayout
 #3  (16, 16) 0x0
-MenuBar::btn Rectangle (16, 16) 94x24 role=Button label="Explorer"
+MenuBar::btn Wash (16, 16) 94x24 role=Button label="Explorer"
 MenuButtonFace#1 MenuButtonFace (16, 16) 94x24
 Rectangle#1 Rectangle (22, 16) 13x24
 Icon#1 Icon (22, 22) 13x13 role=Image
@@ -15,7 +15,7 @@ Rectangle#2 Rectangle (94, 16) 10x24
 Icon#2 Icon (94, 23) 10x10 role=Image
 MenuBar::touch TouchArea (16, 16) 94x24 pressed
 #4  (112, 16) 0x0
-MenuBar::more Rectangle (112, 16) 24x24 role=Button label="More menus"
+MenuBar::more Wash (112, 16) 24x24 role=Button label="More menus"
 Icon#3 Icon (118, 22) 13x13 role=Image
 MenuBar::more-touch TouchArea (112, 16) 24x24
 MenuBar::fs KeyFocusScope (16, 16) 120x24 focused
@@ -26,7 +26,7 @@ MenuBar::strip Rectangle (152, 16) 72x24
 #7  (152, 16) 0x0
 MenuBar::row HorizontalLayout (152, 16) 128x24 layout=HorizontalLayout
 #8  (152, 16) 0x0
-MenuBar::btn Rectangle (152, 16) 46x24 role=Button label="Explorer"
+MenuBar::btn Wash (152, 16) 46x24 role=Button label="Explorer"
 MenuButtonFace#2 MenuButtonFace (152, 16) 46x24
 Rectangle#3 Rectangle (158, 16) 13x24
 Icon#4 Icon (158, 22) 13x13 role=Image
@@ -35,7 +35,7 @@ Rectangle#4 Rectangle (182, 16) 10x24
 Icon#5 Icon (182, 23) 10x10 role=Image
 MenuBar::touch TouchArea (152, 16) 46x24
 #9  (200, 16) 0x0
-MenuBar::more Rectangle (200, 16) 24x24 role=Button label="More menus"
+MenuBar::more Wash (200, 16) 24x24 role=Button label="More menus"
 Icon#6 Icon (206, 22) 13x13 role=Image
 MenuBar::more-touch TouchArea (200, 16) 24x24
 MenuBar::fs KeyFocusScope (152, 16) 72x24

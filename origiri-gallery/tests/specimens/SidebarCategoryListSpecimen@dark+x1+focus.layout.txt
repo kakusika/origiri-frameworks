@@ -3,18 +3,18 @@ SidebarCategoryList#1 SidebarCategoryList (16, 16) 168x144 role=List
 Navigable::fs KeyFocusScope (16, 16) 168x144 focused
 SidebarCategoryList::pill Rectangle (21, 21) 158x32
 SidebarCategoryList::list-layout VerticalLayout (16, 16) 168x144 layout=VerticalLayout
-Rectangle#1 Rectangle (21, 21) 158x32 role=ListItem label="General"
+Wash#1 Wash (21, 21) 158x32 role=ListItem label="General"
 Text#1 Text (29, 21) 142x32 role=Text label="General"
 SidebarCategoryList::itemArea TouchArea (21, 21) 158x32
-Rectangle#2 Rectangle (21, 55) 158x32 role=ListItem label="Appearance"
+Wash#2 Wash (21, 55) 158x32 role=ListItem label="Appearance"
 Text#2 Text (29, 55) 142x32 role=Text label="Appearance"
 SidebarCategoryList::itemArea TouchArea (21, 55) 158x32
-Rectangle#3 Rectangle (21, 89) 158x32 role=ListItem label="Keyboard"
+Wash#3 Wash (21, 89) 158x32 role=ListItem label="Keyboard"
 Text#3 Text (29, 89) 142x32 role=Text label="Keyboard"
 SidebarCategoryList::itemArea TouchArea (21, 89) 158x32
-Rectangle#4 Rectangle (21, 123) 158x32 role=ListItem label="Plugins"
+Wash#4 Wash (21, 123) 158x32 role=ListItem label="Plugins"
 Text#4 Text (29, 123) 142x32 role=Text label="Plugins"
 SidebarCategoryList::itemArea TouchArea (21, 123) 158x32
 #1  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 168x144
-Rectangle#5 Rectangle (14, 14) 172x148
+Rectangle#1 Rectangle (14, 14) 172x148

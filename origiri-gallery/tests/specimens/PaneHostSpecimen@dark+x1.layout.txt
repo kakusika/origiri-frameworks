@@ -25,7 +25,7 @@ MenuBar::strip Rectangle (48, 20) 227x24
 #2  (48, 20) 0x0
 MenuBar::row HorizontalLayout (48, 20) 227x24 layout=HorizontalLayout
 #3  (48, 20) 0x0
-MenuBar::btn Rectangle (48, 20) 81x24 role=Button label="Board"
+MenuBar::btn Wash (48, 20) 81x24 role=Button label="Board"
 MenuButtonFace#1 MenuButtonFace (48, 20) 81x24
 Rectangle#11 Rectangle (54, 20) 13x24
 Icon#2 Icon (54, 26) 13x13 role=Image
@@ -34,17 +34,17 @@ Rectangle#12 Rectangle (113, 20) 10x24
 Icon#3 Icon (113, 27) 10x10 role=Image
 MenuBar::touch TouchArea (48, 20) 81x24
 #4  (131, 20) 0x0
-MenuBar::btn Rectangle (131, 20) 64x24 role=Button label="ファイル"
+MenuBar::btn Wash (131, 20) 64x24 role=Button label="ファイル"
 MenuButtonFace#2 MenuButtonFace (131, 20) 64x24
 Text#2 Text (137, 20) 52x24 role=Text label="ファイル"
 MenuBar::touch TouchArea (131, 20) 64x24
 #5  (197, 20) 0x0
-MenuBar::btn Rectangle (197, 20) 38x24 role=Button label="追加"
+MenuBar::btn Wash (197, 20) 38x24 role=Button label="追加"
 MenuButtonFace#3 MenuButtonFace (197, 20) 38x24
 Text#3 Text (203, 20) 26x24 role=Text label="追加"
 MenuBar::touch TouchArea (197, 20) 38x24
 #6  (237, 20) 0x0
-MenuBar::btn Rectangle (237, 20) 38x24 role=Button label="表示"
+MenuBar::btn Wash (237, 20) 38x24 role=Button label="表示"
 MenuButtonFace#4 MenuButtonFace (237, 20) 38x24
 Text#4 Text (243, 20) 26x24 role=Text label="表示"
 MenuBar::touch TouchArea (237, 20) 38x24

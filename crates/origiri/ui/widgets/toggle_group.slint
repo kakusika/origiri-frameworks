@@ -1,4 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Wash } from "@origiri/paint/wash.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { Navigable } from "@origiri/behavior/navigable.slint";
 
@@ -67,7 +68,9 @@ export component ToggleGroup inherits Navigable {
         padding: root.pad;
         spacing: 0px;
 
-        for item[i] in root.items: item-btn := Rectangle {
+        for item[i] in root.items: item-btn := Wash {
+            ground: Ground.raised;
+            highlighted: i != root.selected-index && item-touch.has-hover;
             width: root.item-w;
             accessible-role: tab;
             accessible-label: item.label;
@@ -76,9 +79,6 @@ export component ToggleGroup inherits Navigable {
             accessible-item-index: i;
             accessible-item-count: root.items.length;
             accessible-action-default => { root.select(i); }
-            border-radius: Tokens.corner-radius;
-            background: (i != root.selected-index && item-touch.has-hover) ? Tokens.on(Ground.raised).hover : transparent;
-            animate background { duration: Tokens.anim-very-short * 1ms; }
 
             if !item.has-icon: Text {
                 width: 100%;

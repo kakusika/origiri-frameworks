@@ -1,4 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Wash } from "@origiri/paint/wash.slint";
 import { Raised } from "@origiri/paint/raised.slint";
 import { KeyFocusScope } from "@origiri/behavior/key_focus_scope.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
@@ -96,15 +97,15 @@ component MenuColumn inherits Raised {
                     y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                 }
 
-                if !entry.separator: Rectangle {
+                if !entry.separator: Wash {
+                    ground: Ground.raised;
+                    highlighted: (entry-touch.has-hover || root.open-child == j || row.cursor-here) && entry.enabled;
                     accessible-role: list-item;
                     accessible-label: entry.label;
                     accessible-enabled: entry.enabled;
                     accessible-item-selected: row.cursor-here;
                     accessible-expandable: entry.has-submenu;
                     accessible-expanded: root.open-child == j;
-                    background: ((entry-touch.has-hover || root.open-child == j || row.cursor-here) && entry.enabled) ? Tokens.on(Ground.raised).hover : transparent;
-                    border-radius: 3px;
 
                     // A layout directly in the entry, so the entry reports its
                     // text width and the popover can size to the widest one.
@@ -174,7 +175,9 @@ component OverflowColumn inherits Raised {
         padding: Tokens.spacing-small;
         alignment: start;
 
-        for menu[i] in root.menus: row := Rectangle {
+        for menu[i] in root.menus: row := Wash {
+            ground: Ground.raised;
+            highlighted: touch.has-hover || root.open-child == i || root.cursor == i;
             property <bool> hidden-menu: i >= root.first;
             visible: row.hidden-menu;
             height: row.hidden-menu ? 26px : 0px;
@@ -183,8 +186,6 @@ component OverflowColumn inherits Raised {
             accessible-item-selected: root.cursor == i;
             accessible-expandable: true;
             accessible-expanded: root.open-child == i;
-            background: (touch.has-hover || root.open-child == i || root.cursor == i) ? Tokens.on(Ground.raised).hover : transparent;
-            border-radius: 3px;
 
             HorizontalLayout {
                 padding-left: Tokens.spacing-medium;
@@ -690,7 +691,10 @@ export component MenuBar inherits Rectangle {
             // Buttons keep their natural width instead of stretching to fill.
             alignment: start;
 
-            for menu[i] in root.menus: btn := Rectangle {
+            for menu[i] in root.menus: btn := Wash {
+                ground: Ground.background;
+                selected: btn.open;
+                highlighted: touch.has-hover || (fs.has-focus && i == root.cursor);
                 property <bool> fits: menu.pinned || !root.overflowing || self.x + self.width <= root.limit;
                 // The first button that does not fit: "..." takes its place.
                 property <length> cut-x: (root.overflowing && !self.fits && self.x - root.gap <= root.limit) ? self.x : -1px;
@@ -713,8 +717,6 @@ export component MenuBar inherits Rectangle {
                 min-height: Tokens.target-min;
                 // A pinned menu leaves room for "..." and elides.
                 max-width: (menu.pinned && root.overflowing) ? max(Tokens.target-min, root.limit) : 100000px;
-                border-radius: Tokens.corner-radius;
-                background: btn.open ? Tokens.on(Ground.background).selected : ((touch.has-hover || (fs.has-focus && i == root.cursor)) ? Tokens.on(Ground.background).hover : transparent);
 
                 // Geometry the bar needs from its laid-out buttons.
                 init => {
@@ -769,7 +771,10 @@ export component MenuBar inherits Rectangle {
         }
 
         // "...": the menus that did not fit.
-        if root.overflowing: more := Rectangle {
+        if root.overflowing: more := Wash {
+            ground: Ground.background;
+            selected: root.overflow-open;
+            highlighted: more-touch.has-hover || (fs.has-focus && root.cursor == root.overflow-index);
             x: root.more-x;
             y: 0px;
             width: root.more-width;
@@ -785,8 +790,6 @@ export component MenuBar inherits Rectangle {
                     root.open-slot(root.overflow-index, false);
                 }
             }
-            border-radius: Tokens.corner-radius;
-            background: root.overflow-open ? Tokens.on(Ground.background).selected : ((more-touch.has-hover || (fs.has-focus && root.cursor == root.overflow-index)) ? Tokens.on(Ground.background).hover : transparent);
 
             Icon {
                 source: TablerIcons.dots;

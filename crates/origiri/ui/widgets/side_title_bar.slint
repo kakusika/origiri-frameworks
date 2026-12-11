@@ -1,4 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Wash } from "@origiri/paint/wash.slint";
 import { Raised } from "@origiri/paint/raised.slint";
 import { Icon } from "@origiri-icons/icons.slint";
 import { ThemedMenu, MenuItemEntry } from "themed_menu.slint";
@@ -81,7 +82,9 @@ export component SideTitleBar inherits Navigable {
         x: parent.width - self.width;
     }
 
-    for entry[i] in root.menus: Rectangle {
+    for entry[i] in root.menus: Wash {
+        ground: Ground.surface;
+        highlighted: root.hover-index == i || (root.keyboard-shown && root.cursor == i);
         accessible-role: button;
         accessible-label: entry.text;
         accessible-action-default => { root.open-menu(i); }
@@ -89,8 +92,6 @@ export component SideTitleBar inherits Navigable {
         y: root.pad + i * root.step;
         width: root.button-size;
         height: root.button-size;
-        border-radius: Tokens.corner-radius;
-        background: (root.hover-index == i || (root.keyboard-shown && root.cursor == i)) ? Tokens.on(Ground.surface).hover : transparent;
 
         Icon {
             source: entry.icon;

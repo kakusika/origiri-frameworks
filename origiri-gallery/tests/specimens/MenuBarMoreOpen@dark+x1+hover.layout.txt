@@ -7,22 +7,22 @@ MenuBar::strip Rectangle (16, 16) 168x24
 #2  (16, 16) 0x0
 MenuBar::row HorizontalLayout (16, 16) 223x24 layout=HorizontalLayout
 #3  (16, 16) 0x0
-MenuBar::btn Rectangle (16, 16) 34x24 role=Button label="File"
+MenuBar::btn Wash (16, 16) 34x24 role=Button label="File"
 MenuButtonFace#1 MenuButtonFace (16, 16) 34x24
 Text#1 Text (22, 16) 22x24 role=Text label="File"
 MenuBar::touch TouchArea (16, 16) 34x24
 #4  (52, 16) 0x0
-MenuBar::btn Rectangle (52, 16) 37x24 role=Button label="Edit"
+MenuBar::btn Wash (52, 16) 37x24 role=Button label="Edit"
 MenuButtonFace#2 MenuButtonFace (52, 16) 37x24
 Text#2 Text (58, 16) 25x24 role=Text label="Edit"
 MenuBar::touch TouchArea (52, 16) 37x24
 #5  (91, 16) 0x0
-MenuBar::btn Rectangle (91, 16) 41x24 role=Button label="View"
+MenuBar::btn Wash (91, 16) 41x24 role=Button label="View"
 MenuButtonFace#3 MenuButtonFace (91, 16) 41x24
 Text#3 Text (97, 16) 29x24 role=Text label="View"
 MenuBar::touch TouchArea (91, 16) 41x24
 #6  (134, 16) 0x0
-MenuBar::more Rectangle (134, 16) 24x24 role=Button label="More menus"
+MenuBar::more Wash (134, 16) 24x24 role=Button label="More menus"
 Icon#1 Icon (140, 22) 13x13 role=Image
 MenuBar::more-touch TouchArea (134, 16) 24x24
 MenuBar::fs KeyFocusScope (16, 16) 168x24
@@ -37,7 +37,7 @@ MenuColumn::flick Flickable (16, 42) 160x34
 MenuColumn::entries VerticalLayout (16, 42) 160x34 layout=VerticalLayout
 #11  (20, 46) 0x0
 MenuColumn::row Rectangle (20, 46) 152x26
-Rectangle#1 Rectangle (20, 46) 152x26 role=ListItem label="New"
+Wash#1 Wash (20, 46) 152x26 role=ListItem label="New"
 HorizontalLayout#2 HorizontalLayout (20, 46) 152x26 layout=HorizontalLayout
 Text#4 Text (28, 46) 136x26 role=Text label="New"
 MenuColumn::entry-touch TouchArea (20, 46) 152x26

@@ -1,4 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Wash } from "@origiri/paint/wash.slint";
 import { Raised } from "@origiri/paint/raised.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { Pressable } from "@origiri/behavior/pressable.slint";
@@ -70,12 +71,11 @@ export component DropdownButton inherits Pressable {
                 padding: Tokens.spacing-small;
                 spacing: Tokens.spacing-small / 2;
 
-                for opt[i] in root.options: Rectangle {
+                for opt[i] in root.options: Wash {
+                    ground: Ground.raised;
+                    highlighted: itemArea.has-hover;
                     height: 28px;
-                    background: itemArea.has-hover ? Tokens.on(Ground.raised).hover : transparent;
-                    border-radius: Tokens.corner-radius;
 
-                    animate background { duration: 80ms; }
 
                     Text {
                         text: opt;

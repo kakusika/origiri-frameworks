@@ -1,4 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Wash } from "@origiri/paint/wash.slint";
 import { Raised } from "@origiri/paint/raised.slint";
 
 // Slint port of origiri/qml/pane/picker/ViewTypePickerButton.qml +
@@ -118,16 +119,15 @@ export component ViewTypePicker inherits PopupWindow {
                             overflow: elide;
                         }
 
-                        if !row.is-header: Rectangle {
+                        if !row.is-header: Wash {
+                            ground: Ground.raised;
+                            highlighted: item-area.has-hover || i == root.cursor;
                             accessible-role: list-item;
                             accessible-label: row.label;
                             accessible-item-selectable: true;
                             accessible-item-selected: i == root.cursor;
                             accessible-action-default => { root.picked(row.view-type, row.label); }
-                            background: (item-area.has-hover || i == root.cursor) ? Tokens.on(Ground.raised).hover : transparent;
-                            border-radius: Tokens.corner-radius;
 
-                            animate background { duration: 80ms; }
 
                             Text {
                                 text: row.label;

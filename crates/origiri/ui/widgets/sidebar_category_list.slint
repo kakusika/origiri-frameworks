@@ -1,4 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Wash } from "@origiri/paint/wash.slint";
 import { Navigable } from "@origiri/behavior/navigable.slint";
 
 export component SidebarCategoryList inherits Navigable {
@@ -48,7 +49,9 @@ export component SidebarCategoryList inherits Navigable {
         spacing: Tokens.spacing-small / 2;
         alignment: start;
 
-        for cat[i] in root.categories: Rectangle {
+        for cat[i] in root.categories: Wash {
+            ground: Ground.surface;
+            highlighted: i != root.current-index && itemArea.has-hover;
             accessible-role: list-item;
             accessible-label: cat;
             accessible-item-selectable: true;
@@ -57,9 +60,6 @@ export component SidebarCategoryList inherits Navigable {
             accessible-item-count: root.categories.length;
             accessible-action-default => { root.select(i); }
             height: 32px;
-            background: (i != root.current-index && itemArea.has-hover) ? Tokens.on(Ground.surface).hover : transparent;
-            border-radius: Tokens.corner-radius;
-            animate background { duration: Tokens.anim-very-short * 1ms; }
 
             Text {
                 text: cat;

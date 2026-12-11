@@ -3,20 +3,20 @@ TabBar#1 TabBar (16, 16) 328x36 role=TabList
 Navigable::fs KeyFocusScope (16, 16) 328x36
 TabBar::indicator Rectangle (19, 19) 107.333336x30
 HorizontalLayout#1 HorizontalLayout (16, 16) 328x36 layout=HorizontalLayout
-Rectangle#1 Rectangle (19, 19) 107.333336x30 role=Tab label="Files"
+Wash#1 Wash (19, 19) 107.333336x30 role=Tab label="Files"
 #1  (19, 19) 107.333336x30
 HorizontalLayout#2 HorizontalLayout (19, 19) 107.333336x30 layout=HorizontalLayout
 Text#1 Text (55.666668, 19) 34x30 role=Text label="Files"
 TabBar::tab-touch TouchArea (19, 19) 107.333336x30
-Rectangle#2 Rectangle (126.333336, 19) 107.333336x30 role=Tab label="Search"
+Wash#2 Wash (126.333336, 19) 107.333336x30 role=Tab label="Search"
 #2  (126.333336, 19) 107.333336x30
 HorizontalLayout#3 HorizontalLayout (126.333336, 19) 107.333336x30 layout=HorizontalLayout
 Text#2 Text (146, 19) 48x30 role=Text label="Search"
 VerticalLayout#2 VerticalLayout (198, 19) 16x30 layout=VerticalLayout
-Rectangle#3 Rectangle (198, 26) 16x16
+Rectangle#1 Rectangle (198, 26) 16x16
 TabBar::badge-text Text (198, 26) 16x16 role=Text label="3"
 TabBar::tab-touch TouchArea (126.333336, 19) 107.333336x30
-Rectangle#4 Rectangle (233.66667, 19) 107.333336x30 role=Tab label="Outline"
+Wash#3 Wash (233.66667, 19) 107.333336x30 role=Tab label="Outline"
 #3  (233.66667, 19) 107.333336x30
 HorizontalLayout#4 HorizontalLayout (233.66667, 19) 107.333336x30 layout=HorizontalLayout
 Text#3 Text (261.33334, 19) 52x30 role=Text label="Outline"

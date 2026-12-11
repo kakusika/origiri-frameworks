@@ -6,10 +6,10 @@ DisclosureHeader#1 DisclosureHeader (16, 16) 98.399994x40
 DisclosureHeader::control Pressable (16, 16) 98.399994x40 role=Button label="Display"
 Pressable::touch TouchArea (16, 16) 98.399994x40
 Pressable::fs KeyFocusScope (16, 16) 98.399994x40
-Rectangle#1 Rectangle (16, 16) 98.399994x40
+Wash#1 Wash (16, 16) 98.399994x40
 DisclosureHeader::chevron-touch TouchArea (78.399994, 16) 24x40
 #2  (16, 16) 0x0
 HorizontalLayout#1 HorizontalLayout (16, 16) 98.399994x40 layout=HorizontalLayout
 Text#1 Text (32, 16) 42.399994x40 role=Text label="Display"
-Rectangle#2 Rectangle (82.399994, 16) 16x40
+Rectangle#1 Rectangle (82.399994, 16) 16x40
 Icon#1 Icon (83.399994, 29) 14x14 role=Image

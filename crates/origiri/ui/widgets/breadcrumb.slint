@@ -1,4 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Wash } from "@origiri/paint/wash.slint";
 import { Navigable } from "@origiri/behavior/navigable.slint";
 
 // Clickable path breadcrumb -- ported from origiri/qml/views/
@@ -74,7 +75,9 @@ export component Breadcrumb inherits Navigable {
                             return root.dropped(seg.path, event);
                         }
 
-                        Rectangle {
+                        Wash {
+                            ground: Ground.background;
+                            highlighted: seg-touch.has-hover || (root.has-focus && i == root.cursor) || (root.enable-drop && crumb-drop.has-drag);
                             width: parent.width;
                             height: parent.height;
                             accessible-role: button;
@@ -82,10 +85,6 @@ export component Breadcrumb inherits Navigable {
                             accessible-item-index: i;
                             accessible-item-count: root.segments.length;
                             accessible-action-default => { root.activate(i); }
-                            background: ((seg-touch.has-hover || (root.has-focus && i == root.cursor)) || (root.enable-drop && crumb-drop.has-drag)) ? Tokens.on(Ground.background).hover : transparent;
-                            border-radius: Tokens.corner-radius;
-
-                            animate background { duration: 80ms; }
 
                             seg-touch := TouchArea {
                                 mouse-cursor: pointer;

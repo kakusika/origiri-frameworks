@@ -1,4 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Wash } from "@origiri/paint/wash.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { MenuButton } from "menu_button.slint";
 import { TablerIcons } from "@origiri-icons/icons.slint";
@@ -89,7 +90,10 @@ export component PaneManager inherits Navigable {
             spacing: 1px; // lint-allow: 1px hairline list item gap
             alignment: start;
 
-            for row[i] in root.rows: Rectangle {
+            for row[i] in root.rows: Wash {
+                ground: Ground.background;
+                selected: row.active;
+                highlighted: touch.has-hover || (root.has-focus && i == root.cursor);
                 accessible-role: list-item;
                 accessible-label: row.title;
                 accessible-item-index: i;
@@ -98,8 +102,6 @@ export component PaneManager inherits Navigable {
                 accessible-item-selected: row.active;
                 accessible-action-default => { root.activate(i); }
                 height: 28px;
-                border-radius: Tokens.corner-radius;
-                background: row.active ? Tokens.on(Ground.background).selected : ((touch.has-hover || (root.has-focus && i == root.cursor)) ? Tokens.on(Ground.background).hover : transparent);
 
                 touch := TouchArea {
                     mouse-cursor: row.leaf-id >= 0 ? pointer : default;
