@@ -72,8 +72,6 @@ export component DisclosureHeader inherits Rectangle {
             // A header usually sits flush in a clipping frame: the ring is
             // drawn inside, rounded like the frame's corners.
             FocusRing {
-                width: parent.width;
-                height: parent.height;
                 shown: disclosure.focus-visible;
                 inset: true;
                 border-radius: Tokens.corner-radius;

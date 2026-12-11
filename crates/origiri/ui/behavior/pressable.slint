@@ -16,6 +16,11 @@ export component Pressable inherits KeyFocusScope {
 
     callback clicked();
 
+    // It covers what it is placed in. (The relative size also makes Slint
+    // inline it, so it costs no more than its two elements.)
+    width: 100%;
+    height: 100%;
+
     // Fires `clicked` unless disabled.
     public function activate() {
         if (root.enabled) {

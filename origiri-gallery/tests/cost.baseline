@@ -12,6 +12,9 @@
 #   (a Navigable ring, a focus ring, list / radio roles on every item).
 # 2026-12-12 items +1, properties +8, bindings +6: ColorSwatchRow selects by
 #   color (each swatch compares its own); the picker centers its 5 columns.
-AppWindow: items=3550 properties=6109 bindings=18643 two_way_bindings=12 change_callbacks=95 animations=353
-MenuBarClearanceHarness: items=366 properties=832 bindings=1990 two_way_bindings=0 change_callbacks=43 animations=5
+# 2026-12-12 properties -432, bindings -506: Pressable, Separator and
+#   VerticalSeparator size themselves relatively (100%), so Slint inlines
+#   them instead of building a sub-component per instance.
+AppWindow: items=3550 properties=5677 bindings=18137 two_way_bindings=12 change_callbacks=95 animations=353
+MenuBarClearanceHarness: items=366 properties=781 bindings=1951 two_way_bindings=0 change_callbacks=43 animations=5
 SliderFocusHarness: items=28 properties=53 bindings=158 two_way_bindings=0 change_callbacks=1 animations=3

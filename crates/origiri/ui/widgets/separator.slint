@@ -1,13 +1,12 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 
-// A horizontal dividing line, as thick as the theme's border width (none
-// when borders are disabled). A plain element's width/height default to
-// filling its container when left unset (rather than to 0), so leaving the
-// cross-axis dimension unset here is what makes that happen -- Slint has no
-// way to express "unset" conditionally on a single component, so the
-// vertical variant is its own component (`VerticalSeparator`) instead of one
-// with an orientation property.
+// A horizontal dividing line across its container, as thick as the theme's
+// border width (none when borders are disabled). The vertical one is its own
+// component (`VerticalSeparator`), not an orientation property: the two
+// size different axes. (The relative width also makes Slint inline it, so
+// it costs what a plain Rectangle costs.)
 export component Separator inherits Rectangle {
+    width: 100%;
     height: Tokens.border-width;
     background: Tokens.on(Ground.background).divider;
 }

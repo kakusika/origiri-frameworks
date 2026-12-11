@@ -52,8 +52,6 @@ export component PressableFrame inherits Rectangle {
     @children
 
     FocusRing {
-        width: parent.width;
-        height: parent.height;
         shown: press.focus-visible;
         inset: root.focus-ring-inset;
         border-radius: root.border-radius;

@@ -15,10 +15,13 @@ export component FocusRing inherits Rectangle {
     in property <bool> shown;
     in property <bool> inset: false;
 
-    // Positioned so it stays out of the parent's layout; an unpositioned,
-    // unsized child fills its parent.
+    // Positioned so it stays out of the parent's layout, and as large as
+    // the parent unless placed otherwise. (The relative size also makes
+    // Slint inline it, so it costs what a plain Rectangle costs.)
     x: 0px;
     y: 0px;
+    width: 100%;
+    height: 100%;
     visible: root.shown;
 
     if !root.inset: Rectangle {
