@@ -1,0 +1,8 @@
+import { Face } from "@lib/paint/face.slint";
+import { Press } from "@lib/behavior/press.slint";
+import { AppButton } from "../widgets/button.slint"; // expect: layer-imports
+
+export component Frame inherits Face {
+    accessible-role: button;
+    Press { }
+}

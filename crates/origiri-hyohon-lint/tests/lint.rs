@@ -103,20 +103,39 @@ fn layer_rules_report_exactly_the_marked_lines() {
     let report = Lint::new(fixtures())
         .sources(["layers"])
         .rule(
-            rules::LayerImports::new(
-                "@lib",
-                "layers/lib",
-                ["tokens.slint", "impl", "ground", "behavior", "widgets"],
-            )
-            .entries(["barrel.slint"]),
+            rules::LayerImports::new("@lib", "layers/lib")
+                .layer(["layers/lib/tokens.slint"])
+                .layer(["layers/lib/paint", "layers/lib/behavior"])
+                .layer(["layers/lib/assembly"])
+                .layer(["layers/lib/widgets"])
+                .layer(["layers/lib/templates", "layers/views"])
+                .entries(["layers/lib/barrel.slint"]),
         )
+        .rule(
+            rules::ForbiddenElements::new(
+                "behavior-draws-nothing",
+                ["layers/lib/behavior"],
+                ["Rectangle", "Text"],
+            )
+            .hint("behavior only turns input into state"),
+        )
+        .rule(rules::ForbiddenElements::new(
+            "paint-takes-no-input",
+            ["layers/lib/paint"],
+            ["TouchArea", "FocusScope"],
+        ))
+        .rule(rules::ForbiddenBindings::new(
+            "a11y-in-assembly",
+            ["layers/lib/paint", "layers/lib/behavior"],
+            ["accessible-"],
+        ))
         .rule(
             rules::ForbiddenProperties::new("ground-colors", "Tokens", ["on-surface"])
                 .hint("use `Tokens.on()`"),
         )
         .run();
 
-    assert_eq!(report.files, 8);
+    assert_eq!(report.files, 12);
     assert_reports_exactly_the_marked_lines(&report, "layers");
 }
 

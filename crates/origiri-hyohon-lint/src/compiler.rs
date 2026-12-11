@@ -12,6 +12,7 @@ use i_slint_compiler::parser::{SyntaxKind, SyntaxNode, identifier_text};
 use i_slint_compiler::source_path::SourcePath;
 use i_slint_compiler::typeloader::TypeLoader;
 
+use crate::cost::Cost;
 use crate::syntax::{
     BindingNode, ComponentNode, ElementKind, ElementNode, Import, SourceFile, Token, TokenKind,
 };
@@ -61,6 +62,64 @@ pub fn exported_components(
     names.sort();
     names.dedup();
     Ok(names)
+}
+
+/// The compiled cost of each component `file` exports, after every
+/// optimization pass of the generated (Rust / C++) code: what one instance
+/// creates, counting each repeated or conditional template and each popup
+/// once. `library_paths` resolves `@name` imports.
+pub fn compiled_cost(
+    file: &Path,
+    library_paths: &HashMap<String, PathBuf>,
+) -> Result<Vec<(String, Cost)>, String> {
+    use i_slint_compiler::llr::{CompilationUnit, SubComponentIdx};
+
+    fn count(unit: &CompilationUnit, index: SubComponentIdx) -> Cost {
+        let c = &unit.sub_components[index];
+        let mut cost = Cost {
+            items: c.items.len(),
+            properties: c.properties.len(),
+            bindings: c.property_init.len(),
+            two_way_bindings: c.two_way_bindings.len(),
+            change_callbacks: c.change_callbacks.len(),
+            animations: c.animations.len(),
+        };
+        for child in &c.sub_components {
+            cost += count(unit, child.ty);
+        }
+        for repeated in &c.repeated {
+            cost += count(unit, repeated.sub_tree.root);
+        }
+        for popup in &c.popup_windows {
+            cost += count(unit, popup.item_tree.root);
+        }
+        cost
+    }
+
+    let source = std::fs::read_to_string(file).map_err(|e| format!("{}: {e}", file.display()))?;
+    let mut config = CompilerConfiguration::new(OutputFormat::Llr);
+    config.library_paths = library_paths.clone();
+    let mut diagnostics = BuildDiagnostics::default();
+    let syntax =
+        i_slint_compiler::parser::parse(source, Some(SourcePath::new(file)), &mut diagnostics);
+    let (document, diagnostics, _) = block_on(i_slint_compiler::compile_syntax_node(
+        syntax,
+        diagnostics,
+        config.clone(),
+    ));
+    if diagnostics.has_errors() {
+        return Err(format!(
+            "{} does not compile:\n{}",
+            file.display(),
+            diagnostics.to_string_vec().join("\n")
+        ));
+    }
+    let unit = i_slint_compiler::llr::lower_to_item_tree::lower_to_item_tree(&document, &config);
+    Ok(unit
+        .public_components
+        .iter()
+        .map(|c| (c.name.to_string(), count(&unit, c.item_tree.root)))
+        .collect())
 }
 
 /// The compiler's loading is synchronous behind an async API.

@@ -72,18 +72,16 @@ impl Rule for LengthLiterals {
                     .iter()
                     .find(|t| t.px().is_some_and(|v| v != 0.0))
                 {
-                    let hint = if self.hint.is_empty() {
-                        String::new()
-                    } else {
-                        format!(" ({})", self.hint)
-                    };
                     findings.push(Finding::new(
                         self,
                         file,
                         px.line,
                         format!(
-                            "`{}: {}` uses a raw `{}` literal{hint}",
-                            binding.name, binding.text, px.text
+                            "`{}: {}` uses a raw `{}` literal{}",
+                            binding.name,
+                            binding.text,
+                            px.text,
+                            hint(&self.hint)
                         ),
                     ));
                 }
@@ -464,32 +462,39 @@ impl Rule for ForbiddenGlyphs {
     }
 }
 
-/// The layers of one library: a file may import only from its own layer or
-/// one below it. Every `.slint` file under the library's directory must be
-/// in a layer, or be one of its entries (e.g. a barrel, which may import
-/// anything). Imports from outside the library are not checked.
+/// The layers of one library, lowest first. A layer is one or more parts
+/// (directories or files) side by side: a file imports only from its own
+/// part or from a lower layer, never from a part beside its own or from a
+/// higher layer. Every `.slint` file under the library's directory must be
+/// in a part, or be one of its entries (e.g. a barrel, which may import
+/// anything). A part may lie outside the library's directory (code built on
+/// the library that sits beside its top layer, e.g. an app's views).
+/// Imports of other libraries are not checked. All paths are relative to
+/// the lint root.
 pub struct LayerImports {
     alias: String,
     root: PathBuf,
-    layers: Vec<PathBuf>,
+    layers: Vec<Vec<PathBuf>>,
     entries: Vec<PathBuf>,
 }
 
 impl LayerImports {
-    /// `alias` is the library's import prefix (`@name`), `root` its
-    /// directory (relative to the lint root), and `layers` the files and
-    /// directories under `root` that make up each layer, lowest first.
-    pub fn new(
-        alias: impl Into<String>,
-        root: impl Into<PathBuf>,
-        layers: impl IntoIterator<Item = impl Into<PathBuf>>,
-    ) -> Self {
+    /// `alias` is the library's import prefix (`@name`) and `root` its
+    /// directory.
+    pub fn new(alias: impl Into<String>, root: impl Into<PathBuf>) -> Self {
         Self {
             alias: alias.into(),
             root: root.into(),
-            layers: layers.into_iter().map(Into::into).collect(),
+            layers: Vec::new(),
             entries: Vec::new(),
         }
+    }
+
+    /// The next layer up, made of `parts` that do not import each other.
+    pub fn layer(mut self, parts: impl IntoIterator<Item = impl Into<PathBuf>>) -> Self {
+        self.layers
+            .push(parts.into_iter().map(Into::into).collect());
+        self
     }
 
     /// Files under `root` outside every layer, whose imports are free.
@@ -498,13 +503,17 @@ impl LayerImports {
         self
     }
 
-    /// The layer of `path` (relative to `root`).
-    fn layer(&self, path: &Path) -> Option<usize> {
-        self.layers.iter().position(|layer| path.starts_with(layer))
+    /// The layer and part `path` is in.
+    fn part(&self, path: &Path) -> Option<(usize, &Path)> {
+        self.layers.iter().enumerate().find_map(|(layer, parts)| {
+            parts
+                .iter()
+                .find(|part| path.starts_with(part))
+                .map(|part| (layer, part.as_path()))
+        })
     }
 
-    /// The library file (relative to `root`) that `import` in `from`
-    /// names, if it is one of `files`.
+    /// The file that `import` in `from` names, if it is one of `files`.
     fn resolve(&self, from: &Path, import: &str, files: &[SourceFile]) -> Option<PathBuf> {
         let path = match import.strip_prefix(&format!("{}/", self.alias)) {
             Some(rest) => self.root.join(rest),
@@ -512,12 +521,7 @@ impl LayerImports {
             None => from.parent()?.join(import),
         };
         let path = normalize(&path);
-        files.iter().any(|f| f.path == path).then_some(())?;
-        path.strip_prefix(&self.root).ok().map(Path::to_path_buf)
-    }
-
-    fn describe(&self, layer: usize) -> String {
-        format!("`{}`", self.layers[layer].display())
+        files.iter().any(|f| f.path == path).then_some(path)
     }
 }
 
@@ -527,42 +531,48 @@ impl Rule for LayerImports {
     }
 
     fn check(&self, file: &SourceFile, files: &[SourceFile], findings: &mut Vec<Finding>) {
-        let Ok(path) = file.path.strip_prefix(&self.root) else {
-            return;
-        };
-        if self.entries.iter().any(|entry| path == entry) {
+        if self.entries.contains(&file.path) {
             return;
         }
-        let Some(layer) = self.layer(path) else {
-            findings.push(Finding::new(
-                self,
-                file,
-                1,
-                format!(
-                    "`{}` is in no layer of `{}` (move it into one, or remove it)",
-                    path.display(),
-                    self.alias
-                ),
-            ));
+        let Some((layer, part)) = self.part(&file.path) else {
+            if file.path.starts_with(&self.root) {
+                findings.push(Finding::new(
+                    self,
+                    file,
+                    1,
+                    format!(
+                        "`{}` is in no layer of `{}` (move it into one, or remove it)",
+                        file.path.display(),
+                        self.alias
+                    ),
+                ));
+            }
             return;
         };
         for import in &file.imports {
             let Some(target) = self.resolve(&file.path, &import.path, files) else {
                 continue;
             };
-            let message = match self.layer(&target) {
-                Some(to) if to <= layer => continue,
-                Some(to) => format!(
-                    "{} imports `{}` from the higher layer {} (a layer imports only from itself and the layers below)",
-                    self.describe(layer),
+            let message = match self.part(&target) {
+                Some((to, to_part)) if to < layer || to_part == part => continue,
+                Some((to, to_part)) if to == layer => format!(
+                    "`{}` imports `{}` from `{}`, which sits beside it (parts of one layer do not import each other)",
+                    part.display(),
                     target.display(),
-                    self.describe(to)
+                    to_part.display()
                 ),
-                None => format!(
-                    "{} imports `{}`, which is in no layer",
-                    self.describe(layer),
+                Some((_, to_part)) => format!(
+                    "`{}` imports `{}` from the higher layer `{}` (a layer imports only from itself and the layers below)",
+                    part.display(),
+                    target.display(),
+                    to_part.display()
+                ),
+                None if target.starts_with(&self.root) => format!(
+                    "`{}` imports `{}`, which is in no layer",
+                    part.display(),
                     target.display()
                 ),
+                None => continue,
             };
             findings.push(Finding::new(self, file, import.line, message));
         }
@@ -626,18 +636,169 @@ impl Rule for ForbiddenProperties {
                 && w[2].kind == TokenKind::Ident
                 && self.properties.contains(&w[2].text)
             {
-                let hint = if self.hint.is_empty() {
-                    String::new()
-                } else {
-                    format!(" ({})", self.hint)
-                };
                 findings.push(Finding::new(
                     self,
                     file,
                     w[2].line,
-                    format!("`{}.{}` is used directly{hint}", self.global, w[2].text),
+                    format!(
+                        "`{}.{}` is used directly{}",
+                        self.global,
+                        w[2].text,
+                        hint(&self.hint)
+                    ),
                 ));
             }
         }
+    }
+}
+
+/// Element types that files under `paths` must not use, directly or through
+/// a component that inherits one (e.g. a layer that only computes state may
+/// not draw, one that only draws may not take input). A component's base
+/// counts as a use.
+pub struct ForbiddenElements {
+    name: String,
+    paths: Vec<PathBuf>,
+    types: Vec<String>,
+    hint: String,
+}
+
+impl ForbiddenElements {
+    /// `paths` are relative to the lint root.
+    pub fn new(
+        name: impl Into<String>,
+        paths: impl IntoIterator<Item = impl Into<PathBuf>>,
+        types: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        Self {
+            name: name.into(),
+            paths: paths.into_iter().map(Into::into).collect(),
+            types: types.into_iter().map(Into::into).collect(),
+            hint: String::new(),
+        }
+    }
+
+    /// Why, appended to the message.
+    pub fn hint(mut self, hint: impl Into<String>) -> Self {
+        self.hint = hint.into();
+        self
+    }
+
+    /// The forbidden type `name` is or inherits (through any number of
+    /// components).
+    fn forbidden<'a>(&'a self, name: &str, files: &[SourceFile], depth: usize) -> Option<&'a str> {
+        if let Some(found) = self.types.iter().find(|t| *t == name) {
+            return Some(found);
+        }
+        if depth > 16 {
+            return None;
+        }
+        let base = files
+            .iter()
+            .flat_map(|f| &f.components)
+            .find(|c| !c.global && c.name == name)?
+            .root
+            .type_name
+            .as_deref()?;
+        self.forbidden(base, files, depth + 1)
+    }
+}
+
+impl Rule for ForbiddenElements {
+    fn name(&self) -> &str {
+        &self.name
+    }
+
+    fn check(&self, file: &SourceFile, files: &[SourceFile], findings: &mut Vec<Finding>) {
+        if !self.paths.iter().any(|p| file.path.starts_with(p)) {
+            return;
+        }
+        file.walk(|element, _| {
+            let Some(name) = element.type_name.as_deref() else {
+                return;
+            };
+            let Some(found) = self.forbidden(name, files, 0) else {
+                return;
+            };
+            let what = if found == name {
+                format!("`{name}`")
+            } else {
+                format!("`{name}` (a `{found}`)")
+            };
+            findings.push(Finding::new(
+                self,
+                file,
+                element.line,
+                format!("uses {what}{}", hint(&self.hint)),
+            ));
+        });
+    }
+}
+
+/// Properties and callbacks that files under `paths` must not declare,
+/// bind or handle, by name prefix (e.g. `accessible-`).
+pub struct ForbiddenBindings {
+    name: String,
+    paths: Vec<PathBuf>,
+    prefixes: Vec<String>,
+    hint: String,
+}
+
+impl ForbiddenBindings {
+    /// `paths` are relative to the lint root.
+    pub fn new(
+        name: impl Into<String>,
+        paths: impl IntoIterator<Item = impl Into<PathBuf>>,
+        prefixes: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        Self {
+            name: name.into(),
+            paths: paths.into_iter().map(Into::into).collect(),
+            prefixes: prefixes.into_iter().map(Into::into).collect(),
+            hint: String::new(),
+        }
+    }
+
+    /// Why, appended to the message.
+    pub fn hint(mut self, hint: impl Into<String>) -> Self {
+        self.hint = hint.into();
+        self
+    }
+}
+
+impl Rule for ForbiddenBindings {
+    fn name(&self) -> &str {
+        &self.name
+    }
+
+    fn check(&self, file: &SourceFile, _: &[SourceFile], findings: &mut Vec<Finding>) {
+        if !self.paths.iter().any(|p| file.path.starts_with(p)) {
+            return;
+        }
+        for w in file.tokens.windows(2) {
+            if w[0].kind == TokenKind::Ident
+                && self
+                    .prefixes
+                    .iter()
+                    .any(|p| w[0].text.starts_with(p.as_str()))
+                && [":", "=>", "<=>"].iter().any(|p| w[1].is_punct(p))
+            {
+                findings.push(Finding::new(
+                    self,
+                    file,
+                    w[0].line,
+                    format!("sets `{}`{}", w[0].text, hint(&self.hint)),
+                ));
+            }
+        }
+    }
+}
+
+/// ` (hint)`, or nothing.
+fn hint(hint: &str) -> String {
+    if hint.is_empty() {
+        String::new()
+    } else {
+        format!(" ({hint})")
     }
 }

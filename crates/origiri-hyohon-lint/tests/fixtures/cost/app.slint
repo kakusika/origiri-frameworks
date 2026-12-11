@@ -1,0 +1,9 @@
+component Frame inherits Rectangle {
+    in property <bool> on;
+    background: root.on ? red : blue;
+}
+
+export component App inherits Window {
+    Frame { on: true; }
+    for i in 3: Rectangle { x: i * 10px; }
+}

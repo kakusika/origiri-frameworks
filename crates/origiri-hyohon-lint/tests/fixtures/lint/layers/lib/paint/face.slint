@@ -1,0 +1,8 @@
+import { Tokens } from "@lib/tokens.slint";
+import { Press } from "../behavior/press.slint"; // expect: layer-imports
+
+export component Face inherits Rectangle {
+    accessible-role: button; // expect: a11y-in-assembly
+    background: Tokens.on();
+    TouchArea { } // expect: paint-takes-no-input
+}
