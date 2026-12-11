@@ -11,7 +11,7 @@ export component ToggleGroupSpecimen inherits Window {
         { id: "b", label: "Beta", has-icon: false },
         { id: "c", label: "Gamma", has-icon: false },
     ];
-    in property <int> selected-index: 0;
+    in property <string> selected-id: "a";
 
     background: Tokens.background;
 
@@ -24,12 +24,12 @@ export component ToggleGroupSpecimen inherits Window {
 
             ToggleGroup {
                 items: root.items;
-                selected-index: root.selected-index;
+                selected-id: root.selected-id;
             }
         }
     }
 }
 
 export component ToggleGroupLastSelected inherits ToggleGroupSpecimen {
-    selected-index: 2;
+    selected-id: "c";
 }

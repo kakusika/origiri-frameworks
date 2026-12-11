@@ -1,14 +1,13 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { TablerIcons } from "@origiri-icons/icons.slint";
 import {
-    ActionButton,
-    ButtonEmphasis,
     Badge,
     Separator,
     NumberInput,
     PropertyRow,
     Section,
     StatusBar,
+    ToggleGroup,
     ToggleSwitch,
 } from "@origiri/widgets.slint";
 import { RadialMenu, RadialItemData } from "@origiri-overlay/radial_menu.slint";
@@ -188,35 +187,14 @@ export component OverlayPage inherits Rectangle {
                 }
 
                 // Mode selector
-                HorizontalLayout {
-                    spacing: Tokens.spacing-small;
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "Radial Menu";
-                            emphasis: root.mode == 0 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => { root.set-mode(0); }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "Pie Menu";
-                            emphasis: root.mode == 1 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => { root.set-mode(1); }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "Radial Palette";
-                            emphasis: root.mode == 2 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => { root.set-mode(2); }
-                        }
-                    }
+                ToggleGroup {
+                    items: [
+                        { id: "0", label: "Radial Menu" },
+                        { id: "1", label: "Pie Menu" },
+                        { id: "2", label: "Radial Palette" },
+                    ];
+                    selected-id: root.mode;
+                    selected(id) => { root.set-mode(id.to-float()); }
                 }
 
                 // Interactive Canvas + Controls side-by-side
@@ -370,44 +348,10 @@ export component OverlayPage inherits Rectangle {
                             PropertyRow {
                                 label: "Sectors";
 
-                                HorizontalLayout {
-                                    spacing: Tokens.spacing-small;
-
-                                    VerticalLayout {
-                                        alignment: center;
-                                        ActionButton {
-                                            text: "4";
-                                            emphasis: root.sector-count == 4 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                                            clicked => { root.set-sector-count(4); }
-                                        }
-                                    }
-
-                                    VerticalLayout {
-                                        alignment: center;
-                                        ActionButton {
-                                            text: "6";
-                                            emphasis: root.sector-count == 6 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                                            clicked => { root.set-sector-count(6); }
-                                        }
-                                    }
-
-                                    VerticalLayout {
-                                        alignment: center;
-                                        ActionButton {
-                                            text: "8";
-                                            emphasis: root.sector-count == 8 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                                            clicked => { root.set-sector-count(8); }
-                                        }
-                                    }
-
-                                    VerticalLayout {
-                                        alignment: center;
-                                        ActionButton {
-                                            text: "10";
-                                            emphasis: root.sector-count == 10 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                                            clicked => { root.set-sector-count(10); }
-                                        }
-                                    }
+                                ToggleGroup {
+                                    items: [{ id: "4", label: "4" }, { id: "6", label: "6" }, { id: "8", label: "8" }, { id: "10", label: "10" }];
+                                    selected-id: root.sector-count;
+                                    selected(id) => { root.set-sector-count(id.to-float()); }
                                 }
                             }
 
@@ -525,35 +469,10 @@ export component OverlayPage inherits Rectangle {
                             PropertyRow {
                                 label: "Sectors";
 
-                                HorizontalLayout {
-                                    spacing: Tokens.spacing-small;
-
-                                    VerticalLayout {
-                                        alignment: center;
-                                        ActionButton {
-                                            text: "4";
-                                            emphasis: root.pie-sector-count == 4 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                                            clicked => { root.pie-set-sector-count(4); }
-                                        }
-                                    }
-
-                                    VerticalLayout {
-                                        alignment: center;
-                                        ActionButton {
-                                            text: "6";
-                                            emphasis: root.pie-sector-count == 6 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                                            clicked => { root.pie-set-sector-count(6); }
-                                        }
-                                    }
-
-                                    VerticalLayout {
-                                        alignment: center;
-                                        ActionButton {
-                                            text: "8";
-                                            emphasis: root.pie-sector-count == 8 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                                            clicked => { root.pie-set-sector-count(8); }
-                                        }
-                                    }
+                                ToggleGroup {
+                                    items: [{ id: "4", label: "4" }, { id: "6", label: "6" }, { id: "8", label: "8" }];
+                                    selected-id: root.pie-sector-count;
+                                    selected(id) => { root.pie-set-sector-count(id.to-float()); }
                                 }
                             }
 

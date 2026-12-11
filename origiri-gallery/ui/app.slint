@@ -106,12 +106,12 @@ export component AppWindow inherits Window {
     // SettingsPage property forwardings
     in-out property <string> settings-scheme: "origiri";
     in-out property <string> settings-variant: "dark";
-    in-out property <string> settings-accent: "";
+    // "system", "default" (the theme's own) or "custom" (a swatch).
+    in-out property <string> settings-accent-mode: "default";
     in-out property <color> settings-accent-color;
-    in-out property <bool> settings-accent-is-system: false;
     in-out property <string> settings-corner-radius: "small";
     in-out property <string> settings-border-width: "default";
-    in-out property <float> settings-ui-scale: 1.0;
+    in-out property <string> settings-ui-scale: "1.0";
     in-out property <string> settings-anim-speed: "normal";
     in-out property <bool> settings-system-scheme-available: false;
 
@@ -121,7 +121,7 @@ export component AppWindow inherits Window {
     callback set-accent-system();
     callback set-corner-radius(string);
     callback set-border-width(string);
-    callback set-ui-scale(float);
+    callback set-ui-scale(string);
     callback set-anim-speed(string);
     callback reset-settings-defaults();
 
@@ -315,7 +315,6 @@ export component AppWindow inherits Window {
                             max-width: self.preferred-width;
                             tabs: root.nav-tabs;
                             current-index <=> root.current-tab;
-                            pill-style: true;
                         }
                     }
                 }
@@ -331,7 +330,6 @@ export component AppWindow inherits Window {
                         width: self.preferred-width;
                         tabs: root.nav-tabs;
                         current-index <=> root.current-tab;
-                        pill-style: true;
                     }
                 }
             }
@@ -397,15 +395,14 @@ export component AppWindow inherits Window {
         if root.current-tab == 6: SettingsPage {
             horizontal-stretch: 1;
             vertical-stretch: 1;
-            current-scheme: root.settings-scheme;
-            current-variant: root.settings-variant;
-            current-accent: root.settings-accent;
+            current-scheme <=> root.settings-scheme;
+            current-variant <=> root.settings-variant;
+            current-accent-mode <=> root.settings-accent-mode;
             current-accent-color: root.settings-accent-color;
-            current-accent-is-system: root.settings-accent-is-system;
-            current-corner-radius: root.settings-corner-radius;
-            current-border-width: root.settings-border-width;
-            current-ui-scale: root.settings-ui-scale;
-            current-anim-speed: root.settings-anim-speed;
+            current-corner-radius <=> root.settings-corner-radius;
+            current-border-width <=> root.settings-border-width;
+            current-ui-scale <=> root.settings-ui-scale;
+            current-anim-speed <=> root.settings-anim-speed;
             system-scheme-available: root.settings-system-scheme-available;
             set-scheme(s) => { root.set-scheme(s); }
             set-variant(v) => { root.set-variant(v); }
@@ -423,7 +420,7 @@ export component AppWindow inherits Window {
             keys: root.keyboard-keys;
             width-u: root.keyboard-width-u;
             height-u: root.keyboard-height-u;
-            active-preset: root.keyboard-active-preset;
+            active-preset <=> root.keyboard-active-preset;
             active-preset-name: root.keyboard-active-preset-name;
             key-count: root.keyboard-key-count;
             selected-key-info: root.keyboard-selected-info;

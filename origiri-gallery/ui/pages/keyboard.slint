@@ -1,12 +1,11 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import {
-    ActionButton,
-    ButtonEmphasis,
     Badge,
     Separator,
     Section,
     SectionLabel,
     StatusBar,
+    ToggleGroup,
     ToggleSwitch,
 } from "@origiri/widgets.slint";
 import { KeyboardView, KeyboardKey } from "@origiri-keyboard/keyboard_view.slint";
@@ -17,7 +16,7 @@ export component KeyboardPage inherits Rectangle {
     in property <[KeyboardKey]> keys: [];
     in property <float> width-u: 14.5;
     in property <float> height-u: 4.75;
-    in property <string> active-preset: "corne_6col";
+    in-out property <string> active-preset: "corne_6col";
     in property <string> active-preset-name: "Corne (6-col, 42 keys)";
     in property <int> key-count: 0;
     in property <string> selected-key-info: "Click any keycap to select it.";
@@ -70,39 +69,14 @@ export component KeyboardPage inherits Rectangle {
                 Section {
                     title: "Controls";
 
-                    HorizontalLayout {
-                        spacing: Tokens.spacing-small;
-
-                        VerticalLayout {
-                            alignment: center;
-                            ActionButton {
-                                text: "Corne (6-col, 42 keys)";
-                                emphasis: root.active-preset == "corne_6col" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                                clicked => { root.select-preset("corne_6col"); }
-                            }
-                        }
-
-                        VerticalLayout {
-                            alignment: center;
-                            ActionButton {
-                                text: "US (ANSI)";
-                                emphasis: root.active-preset == "us_ansi" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                                clicked => { root.select-preset("us_ansi"); }
-                            }
-                        }
-
-                        VerticalLayout {
-                            alignment: center;
-                            ActionButton {
-                                text: "JIS (Japanese)";
-                                emphasis: root.active-preset == "jis" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                                clicked => { root.select-preset("jis"); }
-                            }
-                        }
-
-                        Rectangle {
-                            horizontal-stretch: 1;
-                        }
+                    ToggleGroup {
+                        items: [
+                            { id: "corne_6col", label: "Corne (6-col, 42 keys)" },
+                            { id: "us_ansi", label: "US (ANSI)" },
+                            { id: "jis", label: "JIS (Japanese)" },
+                        ];
+                        selected-id <=> root.active-preset;
+                        selected(id) => { root.select-preset(id); }
                     }
 
                     Separator { }

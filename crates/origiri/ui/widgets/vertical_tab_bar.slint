@@ -1,0 +1,98 @@
+import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Wash } from "@origiri/paint/wash.slint";
+import { TabItem, TabLabel } from "@origiri/paint/tab_label.slint";
+import { NavigableFrame } from "@origiri/assembly/navigable_frame.slint";
+
+// A column of tabs beside the content it switches (a settings sidebar):
+// the `TabBar` turned on its side. Each tab is a row as wide as the
+// column; the current one is marked by an accent line on its leading edge.
+// It is as tall as its tabs: a shorter space scrolls it in its parent.
+export component VerticalTabBar inherits NavigableFrame {
+    // What it sits on.
+    in property <Ground> ground: Ground.surface;
+    in property <[TabItem]> tabs: [];
+    in-out property <int> current-index: 0;
+    callback tab-selected(int, string);
+
+    accessible-role: tab-list;
+
+    count: root.tabs.length;
+    current: root.current-index;
+    orientation: Orientation.vertical;
+    moved(index) => { root.select(index); }
+
+    function select(index: int) {
+        root.current-index = index;
+        root.tab-selected(index, root.tabs[index].id);
+    }
+
+    property <length> tab-height: 32px;
+    // The shape of the focus ring.
+    border-radius: Tokens.corner-radius;
+    // As wide as its widest title; a narrower column elides the titles.
+    preferred-width: column.preferred-width;
+    min-width: 0px;
+    preferred-height: column.preferred-height;
+    max-height: self.preferred-height;
+
+    if root.current-index >= 0 && root.current-index < root.tabs.length: marker := Rectangle {
+        x: 0px;
+        y: root.current-index * root.tab-height;
+        width: 2px;
+        height: root.tab-height;
+        border-radius: 1px;
+        background: Tokens.accent;
+
+        animate y {
+            duration: Tokens.anim-short * 1ms;
+            easing: cubic-bezier(0.2, 0.9, 0.3, 1.0);
+        }
+    }
+
+    column := VerticalLayout {
+        x: 0px;
+        y: 0px;
+        width: parent.width;
+        height: parent.height;
+        alignment: start;
+
+        for tab[i] in root.tabs: Wash {
+            ground: root.ground;
+            highlighted: i != root.current-index && tab-touch.has-hover;
+            height: root.tab-height;
+            // A narrow column elides the titles: keep each tab's content inside it.
+            clip: true;
+            min-width: 0px;
+            // Qualified: the repeater variable is also called `tab`.
+            accessible-role: AccessibleRole.tab;
+            accessible-label: tab.title;
+            accessible-item-selectable: true;
+            accessible-item-selected: i == root.current-index;
+            accessible-item-index: i;
+            accessible-item-count: root.tabs.length;
+            accessible-action-default => { root.select(i); }
+
+            // Directly in the tab, so the tab reports its content's width
+            // to the column.
+            TabLabel {
+                padding-left: Tokens.spacing-medium;
+                padding-right: Tokens.spacing-medium;
+                alignment: start;
+                ground: root.ground;
+                tab: tab;
+                current: i == root.current-index;
+                hovered: tab-touch.has-hover;
+            }
+
+            tab-touch := TouchArea {
+                mouse-cursor: pointer;
+                pointer-event(event) => {
+                    if (event.kind == PointerEventKind.down) {
+                        root.focus-by-pointer();
+                    }
+                }
+                clicked => { root.select(i); }
+            }
+        }
+    }
+}

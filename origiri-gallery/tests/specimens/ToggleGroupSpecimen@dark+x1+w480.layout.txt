@@ -1,16 +1,22 @@
 VerticalLayout#1 VerticalLayout (0, 0) 480x64 layout=VerticalLayout
 HorizontalLayout#1 HorizontalLayout (16, 16) 448x32 layout=HorizontalLayout
-ToggleGroup#1 ToggleGroup (16, 16) 276x32 role=TabList
-NavigableFrame::nav Navigable (16, 16) 276x32
-ToggleGroup::pill Rectangle (19, 19) 90x26
-HorizontalLayout#2 HorizontalLayout (16, 16) 276x32 layout=HorizontalLayout
-ToggleGroup::item-btn Wash (19, 19) 90x26 role=Tab label="Alpha"
-Text#1 Text (19, 19) 90x26 role=Text label="Alpha"
-ToggleGroup::item-touch TouchArea (19, 19) 90x26
-ToggleGroup::item-btn Wash (109, 19) 90x26 role=Tab label="Beta"
-Text#2 Text (109, 19) 90x26 role=Text label="Beta"
-ToggleGroup::item-touch TouchArea (109, 19) 90x26
-ToggleGroup::item-btn Wash (199, 19) 90x26 role=Tab label="Gamma"
-Text#3 Text (199, 19) 90x26 role=Text label="Gamma"
-ToggleGroup::item-touch TouchArea (199, 19) 90x26
-#1  (16, 16) 0x0
+ToggleGroup#1 ToggleGroup (16, 16) 183x32 role=RadioGroup
+NavigableFrame::nav Navigable (16, 16) 183x32
+ToggleGroup::raised Raised (19, 19) 57x26
+ToggleGroup::row HorizontalLayout (16, 16) 183x32 layout=HorizontalLayout
+ToggleGroup::item-btn Wash (19, 19) 57x26 role=RadioButton label="Alpha"
+#1  (19, 19) 57x26
+HorizontalLayout#2 HorizontalLayout (19, 19) 57x26 layout=HorizontalLayout
+Text#1 Text (27, 19) 41x26 role=Text label="Alpha"
+ToggleGroup::item-touch TouchArea (19, 19) 57x26
+ToggleGroup::item-btn Wash (76, 19) 48x26 role=RadioButton label="Beta"
+#2  (76, 19) 48x26
+HorizontalLayout#3 HorizontalLayout (76, 19) 48x26 layout=HorizontalLayout
+Text#2 Text (84, 19) 32x26 role=Text label="Beta"
+ToggleGroup::item-touch TouchArea (76, 19) 48x26
+ToggleGroup::item-btn Wash (124, 19) 72x26 role=RadioButton label="Gamma"
+#3  (124, 19) 72x26
+HorizontalLayout#4 HorizontalLayout (124, 19) 72x26 layout=HorizontalLayout
+Text#3 Text (132, 19) 56x26 role=Text label="Gamma"
+ToggleGroup::item-touch TouchArea (124, 19) 72x26
+#4  (16, 16) 0x0

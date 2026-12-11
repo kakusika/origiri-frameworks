@@ -1,23 +1,16 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Wash } from "@origiri/paint/wash.slint";
-import { Icon } from "@origiri-icons/icons.slint";
+import { TabItem, TabLabel } from "@origiri/paint/tab_label.slint";
 import { NavigableFrame } from "@origiri/assembly/navigable_frame.slint";
 
-export struct TabItem {
-    id: string,
-    title: string,
-    icon: image,
-    has-icon: bool,
-    badge: string,
-}
-
+// A row of tabs: picks which content is shown. Each tab is as wide as its
+// title; the current one is underlined in the accent. The column of tabs
+// beside content is a `VerticalTabBar`.
 export component TabBar inherits NavigableFrame {
-    // What it sits on (as a pill, it is a surface of its own).
+    // What it sits on.
     in property <Ground> ground: Ground.surface;
-    property <Ground> item-ground: root.pill-style ? Ground.surface : root.ground;
     in property <[TabItem]> tabs: [];
     in-out property <int> current-index: 0;
-    in property <bool> pill-style: true;
     callback tab-selected(int, string);
 
     accessible-role: tab-list;
@@ -31,30 +24,25 @@ export component TabBar inherits NavigableFrame {
         root.tab-selected(index, root.tabs[index].id);
     }
 
-    property <length> pad: root.pill-style ? (Tokens.spacing-small / 2 + Tokens.border-width) : 0px;
     height: 36px;
+    // The shape of the focus ring.
+    border-radius: Tokens.corner-radius;
     // Each tab is as wide as its title; a wider bar shares the extra width
     // out evenly, a narrower one elides the titles.
     preferred-width: row.preferred-width;
     min-width: 0px;
-    // As a pill: a surface of its own, like a ToggleGroup.
-    background: root.pill-style ? Tokens.surface : transparent;
-    border-radius: root.pill-style ? Tokens.corner-radius-large : 0px;
-    border-width: root.pill-style ? Tokens.border-width : 0px;
-    border-color: Tokens.on(Ground.surface).border;
 
     // Where the current tab is: it reports its own place (tabs differ in
-    // width), and the indicator slides there.
+    // width), and the underline slides there.
     property <length> current-x;
     property <length> current-width;
 
-    // Single continuous sliding indicator
-    if root.current-index >= 0 && root.current-index < root.tabs.length: indicator := Rectangle {
+    if root.current-index >= 0 && root.current-index < root.tabs.length: underline := Rectangle {
         x: root.current-x;
-        y: root.pill-style ? root.pad : parent.height - 2px;
+        y: parent.height - self.height;
         width: root.current-width;
-        height: root.pill-style ? parent.height - root.pad * 2 : 2px;
-        border-radius: root.pill-style ? Tokens.corner-radius : 1px;
+        height: 2px;
+        border-radius: 1px;
         background: Tokens.accent;
 
         animate x {
@@ -69,11 +57,9 @@ export component TabBar inherits NavigableFrame {
         y: 0px;
         width: parent.width;
         height: parent.height;
-        padding: root.pad;
-        spacing: 0px;
 
         for tab[i] in root.tabs: Wash {
-            ground: root.item-ground;
+            ground: root.ground;
             highlighted: i != root.current-index && tab-touch.has-hover;
             // A narrow bar elides the titles: keep each tab's content inside it.
             clip: true;
@@ -101,58 +87,16 @@ export component TabBar inherits NavigableFrame {
             init => { self.report(); }
             changed place => { self.report(); }
 
-            // A layout directly in the tab, so the tab reports its content's
-            // width to the bar.
-            HorizontalLayout {
+            // Directly in the tab, so the tab reports its content's width
+            // to the bar.
+            TabLabel {
                 padding-left: Tokens.spacing-medium;
                 padding-right: Tokens.spacing-medium;
                 alignment: center;
-                spacing: Tokens.spacing-small;
-
-                if tab.has-icon: Rectangle {
-                    width: 16px;
-                    height: 100%;
-
-                    Icon {
-                        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
-                        source: tab.icon;
-                        colorize: i == root.current-index ? (root.pill-style ? Tokens.text-on-accent : Tokens.accent) : Tokens.on(root.item-ground).text-secondary;
-                        width: 16px;
-                        height: 16px;
-                    }
-                }
-
-                Text {
-                    height: 100%;
-                    text: tab.title;
-                    overflow: elide;
-                    color: i == root.current-index ? (root.pill-style ? Tokens.text-on-accent : Tokens.accent) : (tab-touch.has-hover ? Tokens.text-primary : Tokens.on(root.item-ground).text-secondary);
-                    font-size: Tokens.font-size-normal;
-                    vertical-alignment: center;
-                    horizontal-alignment: center;
-                    animate color { duration: Tokens.anim-very-short * 1ms; }
-                }
-
-                if tab.badge != "": VerticalLayout {
-                    alignment: center;
-                    Rectangle {
-                        background: i == root.current-index ? (root.pill-style ? Tokens.accent-pressed : Tokens.accent) : Tokens.on(root.item-ground).divider;
-                        border-radius: 6px;
-                        height: 16px;
-                        width: max(16px, badge-text.preferred-width + 6px);
-
-                        badge-text := Text {
-                            width: 100%;
-                            height: 100%;
-                            text: tab.badge;
-                            color: i == root.current-index ? Tokens.text-on-accent : Tokens.on(root.item-ground).text-secondary;
-                            font-size: 10px;
-                            font-weight: 700;
-                            horizontal-alignment: center;
-                            vertical-alignment: center;
-                        }
-                    }
-                }
+                ground: root.ground;
+                tab: tab;
+                current: i == root.current-index;
+                hovered: tab-touch.has-hover;
             }
 
             tab-touch := TouchArea {

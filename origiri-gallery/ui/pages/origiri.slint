@@ -55,7 +55,7 @@ export component OrigiriPage inherits Rectangle {
     property <color> demo-color: #3b82f6;
 
     property <float> demo-number: 16;
-    property <int> toggle-group-idx: 0;
+    property <string> view-type: "grid";
     property <bool> demo-toggle: true;
     property <bool> demo-detail-toggle: false;
 
@@ -294,7 +294,7 @@ export component OrigiriPage inherits Rectangle {
                     VerticalLayout {
                         spacing: Tokens.spacing-small;
                         Text {
-                            text: "ToggleGroup (Segmented Buttons)";
+                            text: "ToggleGroup";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
                             color: Tokens.on(Ground.background).text-secondary;
@@ -306,9 +306,9 @@ export component OrigiriPage inherits Rectangle {
                                 { id: "list", label: "List View", icon: TablerIcons.file, has-icon: false },
                                 { id: "tree", label: "Tree View", icon: TablerIcons.grip-vertical, has-icon: false },
                             ];
-                            selected-index <=> root.toggle-group-idx;
-                            selected(idx, id) => {
-                                root.status = "ToggleGroup: selected " + id + " (index " + idx + ")";
+                            selected-id <=> root.view-type;
+                            selected(id) => {
+                                root.status = "ToggleGroup: selected " + id;
                             }
                         }
                     }

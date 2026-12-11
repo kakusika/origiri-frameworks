@@ -8,7 +8,7 @@ import {
     ColorSwatchRow,
     Slider,
     Section,
-    SidebarCategoryList,
+    VerticalTabBar,
     CheckBox,
     Chip,
     RadioButton,
@@ -38,7 +38,7 @@ export component FoundationPage inherits Rectangle {
     property <float> demo-progress: 0.68;
     property <string> selected-chip: "Notes";
     property <int> demo-tab: 0;
-    property <int> demo-sidebar-idx: 0;
+    property <int> demo-vertical-tab: 0;
 
     VerticalLayout {
         x: 0px;
@@ -318,11 +318,11 @@ export component FoundationPage inherits Rectangle {
                     spacing: Tokens.spacing-large;
                     padding-top: Tokens.spacing-small;
 
-                    // Pill Style TabBar
+                    // TabBar
                     VerticalLayout {
                         spacing: Tokens.spacing-small;
                         Text {
-                            text: "Pill Style TabBar (Continuous Sliding Indicator)";
+                            text: "TabBar";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
                             color: Tokens.on(Ground.background).text-secondary;
@@ -354,50 +354,32 @@ export component FoundationPage inherits Rectangle {
                                 },
                             ];
                             current-index <=> root.demo-tab;
-                            pill-style: true;
                             tab-selected(idx, id) => {
                                 root.status = "TabBar: selected " + id + " (index " + idx + ")";
                             }
                         }
                     }
 
-                    // Underline Style TabBar
+                    // VerticalTabBar
                     VerticalLayout {
                         spacing: Tokens.spacing-small;
                         Text {
-                            text: "Underline Style TabBar";
+                            text: "VerticalTabBar";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
                             color: Tokens.on(Ground.background).text-secondary;
                         }
 
-                        TabBar {
-                            tabs: [
-                                { id: "t1", title: "Editor", icon: TablerIcons.maximize, has-icon: false, badge: "" },
-                                { id: "t2", title: "Canvas", icon: TablerIcons.maximize, has-icon: false, badge: "" },
-                                { id: "t3", title: "Terminal", icon: TablerIcons.maximize, has-icon: false, badge: "" },
-                            ];
-                            current-index: 0;
-                            pill-style: false;
-                        }
-                    }
-
-                    // SidebarCategoryList
-                    VerticalLayout {
-                        spacing: Tokens.spacing-small;
-                        Text {
-                            text: "SidebarCategoryList";
-                            font-weight: 600;
-                            font-size: Tokens.font-size-small;
-                            color: Tokens.on(Ground.background).text-secondary;
-                        }
-
-                        SidebarCategoryList {
+                        VerticalTabBar {
                             width: 220px;
-                            categories: ["General Settings", "Appearance", "Plugins & Extensions"];
-                            current-index <=> root.demo-sidebar-idx;
-                            selected(idx) => {
-                                root.status = "SidebarCategoryList: selected index " + idx;
+                            tabs: [
+                                { id: "general", title: "General Settings" },
+                                { id: "appearance", title: "Appearance" },
+                                { id: "plugins", title: "Plugins & Extensions", badge: "3" },
+                            ];
+                            current-index <=> root.demo-vertical-tab;
+                            tab-selected(idx, id) => {
+                                root.status = "VerticalTabBar: selected " + id + " (index " + idx + ")";
                             }
                         }
                     }

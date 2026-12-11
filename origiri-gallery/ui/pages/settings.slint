@@ -1,10 +1,10 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import {
     ActionButton,
-    ButtonEmphasis,
     Section,
     ColorSwatchRow,
     StatusBar,
+    ToggleGroup,
 } from "@origiri/widgets.slint";
 import { PageHeader } from "../page_header.slint";
 
@@ -13,13 +13,13 @@ export component SettingsPage inherits Rectangle {
 
     in-out property <string> current-scheme: "origiri";
     in-out property <string> current-variant: "dark";
-    in-out property <string> current-accent: "";
+    // "system", "default" (the theme's own) or "custom" (a swatch).
+    in-out property <string> current-accent-mode: "default";
     // The accent in effect as a color (transparent: the theme's own).
     in property <color> current-accent-color;
-    in-out property <bool> current-accent-is-system: false;
     in-out property <string> current-corner-radius: "small";
     in-out property <string> current-border-width: "default";
-    in-out property <float> current-ui-scale: 1.0;
+    in-out property <string> current-ui-scale: "1.0";
     in-out property <string> current-anim-speed: "normal";
     in-out property <bool> system-scheme-available: false;
 
@@ -29,7 +29,7 @@ export component SettingsPage inherits Rectangle {
     callback set-accent-system();
     callback set-corner-radius(string);
     callback set-border-width(string);
-    callback set-ui-scale(float);
+    callback set-ui-scale(string);
     callback set-anim-speed(string);
     callback reset-defaults();
 
@@ -75,91 +75,14 @@ export component SettingsPage inherits Rectangle {
             Section {
                 title: "1. カラーテーマ (Scheme)";
 
-                HorizontalLayout {
-                    spacing: Tokens.spacing-small;
-
-                    if root.system-scheme-available: VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "システム (System)";
-                            emphasis: root.current-scheme == "system" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-scheme("system");
-                                root.status = "Scheme: System";
-                            }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "Origiri";
-                            emphasis: root.current-scheme == "origiri" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-scheme("origiri");
-                                root.status = "Scheme: Origiri";
-                            }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "Fluent";
-                            emphasis: root.current-scheme == "fluent" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-scheme("fluent");
-                                root.status = "Scheme: Fluent";
-                            }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "Blender";
-                            emphasis: root.current-scheme == "blender" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-scheme("blender");
-                                root.status = "Scheme: Blender";
-                            }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "TokyoNight";
-                            emphasis: root.current-scheme == "tokyonight" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-scheme("tokyonight");
-                                root.status = "Scheme: TokyoNight";
-                            }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "Catppuccin";
-                            emphasis: root.current-scheme == "catppuccin" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-scheme("catppuccin");
-                                root.status = "Scheme: Catppuccin";
-                            }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "Flexoki";
-                            emphasis: root.current-scheme == "flexoki" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-scheme("flexoki");
-                                root.status = "Scheme: Flexoki";
-                            }
-                        }
+                ToggleGroup {
+                    items: root.system-scheme-available
+                        ? [{ id: "system", label: "システム (System)" }, { id: "origiri", label: "Origiri" }, { id: "fluent", label: "Fluent" }, { id: "blender", label: "Blender" }, { id: "tokyonight", label: "TokyoNight" }, { id: "catppuccin", label: "Catppuccin" }, { id: "flexoki", label: "Flexoki" }]
+                        : [{ id: "origiri", label: "Origiri" }, { id: "fluent", label: "Fluent" }, { id: "blender", label: "Blender" }, { id: "tokyonight", label: "TokyoNight" }, { id: "catppuccin", label: "Catppuccin" }, { id: "flexoki", label: "Flexoki" }];
+                    selected-id <=> root.current-scheme;
+                    selected(id) => {
+                        root.set-scheme(id);
+                        root.status = "Scheme: " + id;
                     }
                 }
 
@@ -216,43 +139,14 @@ export component SettingsPage inherits Rectangle {
             Section {
                 title: "2. バリエーション (Variant)";
 
-                HorizontalLayout {
-                    spacing: Tokens.spacing-small;
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: root.current-scheme == "origiri" ? "海苔むすび (ダーク)" : "ダーク (Dark)";
-                            emphasis: root.current-variant == "dark" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-variant("dark");
-                                root.status = "Variant: Dark";
-                            }
-                        }
-                    }
-
-                    if root.current-scheme == "origiri": VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "海苔むすび (白米カード)";
-                            emphasis: root.current-variant == "origiri-rice-card" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-variant("origiri-rice-card");
-                                root.status = "Variant: 海苔むすび (白米カード)";
-                            }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: root.current-scheme == "origiri" ? "塩むすび (ライト)" : "ライト (Light)";
-                            emphasis: root.current-variant == "light" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-variant("light");
-                                root.status = "Variant: Light";
-                            }
-                        }
+                ToggleGroup {
+                    items: root.current-scheme == "origiri"
+                        ? [{ id: "dark", label: "海苔むすび (ダーク)" }, { id: "origiri-rice-card", label: "海苔むすび (白米カード)" }, { id: "light", label: "塩むすび (ライト)" }]
+                        : [{ id: "dark", label: "ダーク (Dark)" }, { id: "light", label: "ライト (Light)" }];
+                    selected-id <=> root.current-variant;
+                    selected(id) => {
+                        root.set-variant(id);
+                        root.status = "Variant: " + id;
                     }
                 }
             }
@@ -267,24 +161,17 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        ActionButton {
-                            text: "システム (System)";
-                            emphasis: root.current-accent-is-system ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-accent-system();
-                                root.status = "Accent: System";
-                            }
-                        }
-                    }
 
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "テーマ標準";
-                            emphasis: !root.current-accent-is-system && root.current-accent == "" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-accent("");
-                                root.status = "Accent: theme default";
+                        ToggleGroup {
+                            items: [{ id: "system", label: "システム (System)" }, { id: "default", label: "テーマ標準" }];
+                            selected-id <=> root.current-accent-mode;
+                            selected(id) => {
+                                if (id == "system") {
+                                    root.set-accent-system();
+                                } else {
+                                    root.set-accent("");
+                                }
+                                root.status = "Accent: " + id;
                             }
                         }
                     }
@@ -293,7 +180,7 @@ export component SettingsPage inherits Rectangle {
                         alignment: center;
                         ColorSwatchRow {
                             swatches: root.accent-colors;
-                            selected-color: root.current-accent-is-system ? transparent : root.current-accent-color;
+                            selected-color: root.current-accent-mode == "custom" ? root.current-accent-color : transparent;
                             picked(i) => {
                                 root.set-accent(root.accent-hexes[i]);
                                 root.status = "Accent: " + root.accent-hexes[i];
@@ -313,67 +200,12 @@ export component SettingsPage inherits Rectangle {
                     font-size: Tokens.font-size-small;
                 }
 
-                HorizontalLayout {
-                    spacing: Tokens.spacing-small;
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "なし (0px)";
-                            emphasis: root.current-corner-radius == "none" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-corner-radius("none");
-                                root.status = "Corner Radius: none (0px)";
-                            }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "小 (4px)";
-                            emphasis: root.current-corner-radius == "small" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-corner-radius("small");
-                                root.status = "Corner Radius: small (4px)";
-                            }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "中 (8px)";
-                            emphasis: root.current-corner-radius == "medium" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-corner-radius("medium");
-                                root.status = "Corner Radius: medium (8px)";
-                            }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "大 (12px)";
-                            emphasis: root.current-corner-radius == "large" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-corner-radius("large");
-                                root.status = "Corner Radius: large (12px)";
-                            }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "円 (Full)";
-                            emphasis: root.current-corner-radius == "full" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-corner-radius("full");
-                                root.status = "Corner Radius: full";
-                            }
-                        }
+                ToggleGroup {
+                    items: [{ id: "none", label: "なし (0px)" }, { id: "small", label: "小 (4px)" }, { id: "medium", label: "中 (8px)" }, { id: "large", label: "大 (12px)" }, { id: "full", label: "円 (Full)" }];
+                    selected-id <=> root.current-corner-radius;
+                    selected(id) => {
+                        root.set-corner-radius(id);
+                        root.status = "Corner Radius: " + id;
                     }
                 }
             }
@@ -388,55 +220,12 @@ export component SettingsPage inherits Rectangle {
                     font-size: Tokens.font-size-small;
                 }
 
-                HorizontalLayout {
-                    spacing: Tokens.spacing-small;
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "なし (0px)";
-                            emphasis: root.current-border-width == "none" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-border-width("none");
-                                root.status = "Border Width: none (0px)";
-                            }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "細 (0.5px)";
-                            emphasis: root.current-border-width == "thin" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-border-width("thin");
-                                root.status = "Border Width: thin (0.5px)";
-                            }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "標準 (1px)";
-                            emphasis: root.current-border-width == "default" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-border-width("default");
-                                root.status = "Border Width: default (1px)";
-                            }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "太 (2px)";
-                            emphasis: root.current-border-width == "thick" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-border-width("thick");
-                                root.status = "Border Width: thick (2px)";
-                            }
-                        }
+                ToggleGroup {
+                    items: [{ id: "none", label: "なし (0px)" }, { id: "thin", label: "細 (0.5px)" }, { id: "default", label: "標準 (1px)" }, { id: "thick", label: "太 (2px)" }];
+                    selected-id <=> root.current-border-width;
+                    selected(id) => {
+                        root.set-border-width(id);
+                        root.status = "Border Width: " + id;
                     }
                 }
             }
@@ -445,55 +234,12 @@ export component SettingsPage inherits Rectangle {
             Section {
                 title: "6. UI スケール (余白・サイズ)";
 
-                HorizontalLayout {
-                    spacing: Tokens.spacing-small;
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "0.8x";
-                            emphasis: root.current-ui-scale == 0.8 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-ui-scale(0.8);
-                                root.status = "UI Scale: 0.8x (Compact)";
-                            }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "1.0x";
-                            emphasis: root.current-ui-scale == 1.0 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-ui-scale(1.0);
-                                root.status = "UI Scale: 1.0x (Standard)";
-                            }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "1.2x";
-                            emphasis: root.current-ui-scale == 1.2 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-ui-scale(1.2);
-                                root.status = "UI Scale: 1.2x (Spacious)";
-                            }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "1.5x";
-                            emphasis: root.current-ui-scale == 1.5 ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-ui-scale(1.5);
-                                root.status = "UI Scale: 1.5x (Large)";
-                            }
-                        }
+                ToggleGroup {
+                    items: [{ id: "0.8", label: "0.8x" }, { id: "1.0", label: "1.0x" }, { id: "1.2", label: "1.2x" }, { id: "1.5", label: "1.5x" }];
+                    selected-id <=> root.current-ui-scale;
+                    selected(id) => {
+                        root.set-ui-scale(id);
+                        root.status = "UI Scale: " + id + "x";
                     }
                 }
             }
@@ -502,55 +248,12 @@ export component SettingsPage inherits Rectangle {
             Section {
                 title: "7. アニメーション速度";
 
-                HorizontalLayout {
-                    spacing: Tokens.spacing-small;
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "なし (0ms)";
-                            emphasis: root.current-anim-speed == "none" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-anim-speed("none");
-                                root.status = "Animation Speed: none (0ms)";
-                            }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "速い (Fast)";
-                            emphasis: root.current-anim-speed == "fast" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-anim-speed("fast");
-                                root.status = "Animation Speed: fast";
-                            }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "標準 (Normal)";
-                            emphasis: root.current-anim-speed == "normal" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-anim-speed("normal");
-                                root.status = "Animation Speed: normal";
-                            }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        ActionButton {
-                            text: "遅い (Slow)";
-                            emphasis: root.current-anim-speed == "slow" ? ButtonEmphasis.primary : ButtonEmphasis.normal;
-                            clicked => {
-                                root.set-anim-speed("slow");
-                                root.status = "Animation Speed: slow";
-                            }
-                        }
+                ToggleGroup {
+                    items: [{ id: "none", label: "なし (0ms)" }, { id: "fast", label: "速い (Fast)" }, { id: "normal", label: "標準 (Normal)" }, { id: "slow", label: "遅い (Slow)" }];
+                    selected-id <=> root.current-anim-speed;
+                    selected(id) => {
+                        root.set-anim-speed(id);
+                        root.status = "Animation: " + id;
                     }
                 }
             }

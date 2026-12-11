@@ -653,6 +653,9 @@ fn setup_settings(app: &AppWindow) {
                     show_accent(&app, Some(accent), true);
                 }
                 apply_fn();
+            } else if let Some(app) = app_weak.upgrade() {
+                // The picker already shows "system": show the accent kept.
+                show_accent(&app, theme_settings.borrow().accent, false);
             }
         });
     }
@@ -703,7 +706,7 @@ fn setup_settings(app: &AppWindow) {
         let apply_fn = apply_theme_fn.clone();
         let app_weak = app.as_weak();
         app.on_set_ui_scale(move |scale| {
-            theme_settings.borrow_mut().ui_scale = scale;
+            theme_settings.borrow_mut().ui_scale = scale.parse().unwrap_or(1.0);
             if let Some(app) = app_weak.upgrade() {
                 app.set_settings_ui_scale(scale);
             }
@@ -751,7 +754,7 @@ fn setup_settings(app: &AppWindow) {
                 show_accent(&app, None, false);
                 app.set_settings_corner_radius("small".into());
                 app.set_settings_border_width("default".into());
-                app.set_settings_ui_scale(1.0);
+                app.set_settings_ui_scale("1.0".into());
                 app.set_settings_anim_speed("normal".into());
             }
             apply_fn();
@@ -1239,11 +1242,15 @@ fn sync_overlay_view(state: &OverlayDemoState, app: &AppWindow) {
 /// Shows the accent in effect on the settings page: its hex (empty: the
 /// theme's own), its color (for the swatches), and whether it is the OS's.
 fn show_accent(app: &AppWindow, accent: Option<RgbColor>, is_system: bool) {
-    app.set_settings_accent(accent.map(|a| a.to_hex()).unwrap_or_default().into());
+    let mode = match (is_system, accent) {
+        (true, _) => "system",
+        (false, Some(_)) => "custom",
+        (false, None) => "default",
+    };
+    app.set_settings_accent_mode(mode.into());
     app.set_settings_accent_color(accent.map_or(slint::Color::default(), |a| {
         slint::Color::from_rgb_u8(a.r, a.g, a.b)
     }));
-    app.set_settings_accent_is_system(is_system);
 }
 
 fn setup_overlay(app: &AppWindow) {

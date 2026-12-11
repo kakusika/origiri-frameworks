@@ -1,0 +1,70 @@
+import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Icon } from "@origiri-icons/icons.slint";
+
+// A tab: what it shows (its icon, when `has-icon`; its title; its badge,
+// when not empty) and the id it is picked by.
+export struct TabItem {
+    id: string,
+    title: string,
+    icon: image,
+    has-icon: bool,
+    badge: string,
+}
+
+// What a tab shows: its icon, its title and its badge, in the colors of
+// its state (the current tab in the accent). They keep together (the title
+// grows no wider than itself); the composer places them with the layout's
+// alignment and insets. A narrow tab elides the title.
+export component TabLabel inherits HorizontalLayout {
+    // What the tab sits on.
+    in property <Ground> ground: Ground.surface;
+    in property <TabItem> tab;
+    in property <bool> current;
+    in property <bool> hovered;
+
+    spacing: Tokens.spacing-small;
+
+    if root.tab.has-icon: Rectangle {
+        width: 16px;
+        height: 100%;
+
+        Icon {
+            y: round(((parent.height - self.height) / 2) / 1px) * 1px;
+            source: root.tab.icon;
+            colorize: root.current ? Tokens.accent : Tokens.on(root.ground).text-secondary;
+        }
+    }
+
+    Text {
+        height: 100%;
+        max-width: self.preferred-width;
+        text: root.tab.title;
+        overflow: elide;
+        color: root.current ? Tokens.accent : root.hovered ? Tokens.text-primary : Tokens.on(root.ground).text-secondary;
+        font-size: Tokens.font-size-normal;
+        vertical-alignment: center;
+        animate color { duration: Tokens.anim-very-short * 1ms; }
+    }
+
+    if root.tab.badge != "": VerticalLayout {
+        alignment: center;
+
+        Rectangle {
+            background: root.current ? Tokens.accent : Tokens.on(root.ground).divider;
+            border-radius: 6px;
+            height: 16px;
+            width: max(16px, badge-text.preferred-width + 6px);
+
+            badge-text := Text {
+                width: 100%;
+                height: 100%;
+                text: root.tab.badge;
+                color: root.current ? Tokens.text-on-accent : Tokens.on(root.ground).text-secondary;
+                font-size: 10px;
+                font-weight: 700;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+    }
+}

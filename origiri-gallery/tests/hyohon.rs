@@ -195,7 +195,7 @@ fn toolbar_widths() -> Vec<Only<Size>> {
 /// vertically and leave asymmetric bottom padding.
 fn tall_heights() -> Vec<Only<Size>> {
     vec![Only::specimens(
-        ["SidebarCategoryList", "ToggleGroup", "TabBar"],
+        ["VerticalTabBar", "ToggleGroup", "TabBar"],
         Size::Height(320.0),
     )]
 }
@@ -219,8 +219,6 @@ fn thick_borders() -> Vec<Only<ThickBorders>> {
     const TIGHT_INSET: &[&str] = &[
         "ProgressBar",
         "ToggleGroup",
-        "TabBar",
-        "SidebarCategoryList",
         "ToggleSwitch",
         "ButtonGroup",
         "ValueSlider",
@@ -311,9 +309,10 @@ fn behavior_keys() -> Vec<Only<Keys>> {
             ],
             Keys::new("keys-right", [Tab, RightArrow]),
         ),
-        // Down moves a whole laid-out row (seven swatches here).
+        // Down moves a whole laid-out row (seven swatches here), and to the
+        // next tab of a column.
         Only::specimens(
-            ["ColorSwatchRowSpecimen"],
+            ["ColorSwatchRowSpecimen", "VerticalTabBarSpecimen"],
             Keys::new("keys-down", [Tab, DownArrow]),
         ),
     ]
@@ -384,7 +383,7 @@ fn symmetric_padding() -> observe::SymmetricPadding {
         .vertical("OverflowColumn", ["OverflowColumn::row"])
         .vertical("ThemedMenu::flick", ["ThemedMenu::row-rect"])
         .vertical("HeaderMenuBar::titles", ["HeaderMenuBar::entry"])
-        .vertical("SidebarCategoryList", ["SidebarCategoryList::itemArea"])
+        .vertical("VerticalTabBar", ["VerticalTabBar::tab-touch"])
         .vertical("ToggleGroup", ["ToggleGroup::item-btn"])
         .vertical("TabBar", ["TabBar::tab-touch"])
 }
@@ -409,7 +408,13 @@ fn specimens() {
         )
         // A segmented control holds a handful of options by contract (see
         // the ButtonGroup docs): thirty segments cannot fit any row.
-        .edge_cases(EdgeCases::default().unsupported("ButtonGroup", "items=x10"))
+        // A column of tabs is as tall as its tabs (a row cannot elide like a
+        // title): a shorter space scrolls it in its parent.
+        .edge_cases(
+            EdgeCases::default()
+                .unsupported("ButtonGroup", "items=x10")
+                .unsupported("VerticalTabBar", "tabs=x10"),
+        )
         .probes(Interaction::all())
         .probes(slot_widths())
         .probes(toolbar_widths())

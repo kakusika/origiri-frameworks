@@ -1,25 +1,25 @@
 VerticalLayout#1 VerticalLayout (0, 0) 360x68 layout=VerticalLayout
 TabBar#1 TabBar (16, 16) 328x36 role=TabList
 NavigableFrame::nav Navigable (16, 16) 328x36
-TabBar::indicator Rectangle (19, 19) 88.66667x30
+TabBar::underline Rectangle (16, 50) 90.66667x2
 TabBar::row HorizontalLayout (16, 16) 328x36 layout=HorizontalLayout
-Wash#1 Wash (19, 19) 88.66667x30 role=Tab label="Files"
-#1  (19, 19) 88.66667x30
-HorizontalLayout#1 HorizontalLayout (19, 19) 88.66667x30 layout=HorizontalLayout
-Text#1 Text (47.333336, 19) 32x30 role=Text label="Files"
-TabBar::tab-touch TouchArea (19, 19) 88.66667x30
-Wash#2 Wash (107.66667, 19) 124.66667x30 role=Tab label="Search"
-#2  (107.66667, 19) 124.66667x30
-HorizontalLayout#2 HorizontalLayout (107.66667, 19) 124.66667x30 layout=HorizontalLayout
-Text#2 Text (136, 19) 48x30 role=Text label="Search"
-VerticalLayout#2 VerticalLayout (188, 19) 16x30 layout=VerticalLayout
+Wash#1 Wash (16, 16) 90.66667x36 role=Tab label="Files"
+#1  (16, 16) 90.66667x36
+TabLabel#1 TabLabel (16, 16) 90.66667x36 layout=HorizontalLayout
+Text#1 Text (45.333336, 16) 32x36 role=Text label="Files"
+TabBar::tab-touch TouchArea (16, 16) 90.66667x36
+Wash#2 Wash (106.66667, 16) 126.66667x36 role=Tab label="Search"
+#2  (106.66667, 16) 126.66667x36
+TabLabel#2 TabLabel (106.66667, 16) 126.66667x36 layout=HorizontalLayout
+Text#2 Text (136, 16) 48x36 role=Text label="Search"
+VerticalLayout#2 VerticalLayout (188, 16) 16x36 layout=VerticalLayout
 Rectangle#1 Rectangle (188, 26) 16x16
-TabBar::badge-text Text (188, 26) 16x16 role=Text label="3"
-TabBar::tab-touch TouchArea (107.66667, 19) 124.66667x30
-Wash#3 Wash (232.33334, 19) 108.66667x30 role=Tab label="Outline"
-#3  (232.33334, 19) 108.66667x30
-HorizontalLayout#3 HorizontalLayout (232.33334, 19) 108.66667x30 layout=HorizontalLayout
-Text#3 Text (260.6667, 19) 52x30 role=Text label="Outline"
-TabBar::tab-touch TouchArea (232.33334, 19) 108.66667x30
+TabLabel::badge-text Text (188, 26) 16x16 role=Text label="3"
+TabBar::tab-touch TouchArea (106.66667, 16) 126.66667x36
+Wash#3 Wash (233.33334, 16) 110.66667x36 role=Tab label="Outline"
+#3  (233.33334, 16) 110.66667x36
+TabLabel#3 TabLabel (233.33334, 16) 110.66667x36 layout=HorizontalLayout
+Text#3 Text (262.6667, 16) 52x36 role=Text label="Outline"
+TabBar::tab-touch TouchArea (233.33334, 16) 110.66667x36
 #4  (16, 16) 0x0
 focus order: NavigableFrame::nav

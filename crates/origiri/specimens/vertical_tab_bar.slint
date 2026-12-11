@@ -1,0 +1,30 @@
+// Specimens for VerticalTabBar (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { TabItem } from "@origiri/paint/tab_label.slint";
+import { VerticalTabBar } from "@origiri/widgets/vertical_tab_bar.slint";
+
+export { Tokens }
+
+export component VerticalTabBarSpecimen inherits Window {
+    in property <[TabItem]> tabs: [
+        { id: "general", title: "General" },
+        { id: "appearance", title: "Appearance" },
+        { id: "keyboard", title: "Keyboard", badge: "2" },
+        { id: "plugins", title: "Plugins" },
+    ];
+    in property <int> current-index: 0;
+
+    preferred-width: 200px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        VerticalTabBar {
+            tabs: root.tabs;
+            current-index: root.current-index;
+        }
+    }
+}
