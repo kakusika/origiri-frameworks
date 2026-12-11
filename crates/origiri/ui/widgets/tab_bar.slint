@@ -101,7 +101,7 @@ export component TabBar inherits NavigableFrame {
                     Icon {
                         y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                         source: tab.icon;
-                        color: i == root.current-index ? (root.pill-style ? Tokens.text-on-accent : Tokens.accent) : Tokens.on(root.item-ground).text-secondary;
+                        colorize: i == root.current-index ? (root.pill-style ? Tokens.text-on-accent : Tokens.accent) : Tokens.on(root.item-ground).text-secondary;
                         width: 16px;
                         height: 16px;
                     }

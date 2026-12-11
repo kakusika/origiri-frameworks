@@ -97,7 +97,7 @@ export component DisclosureHeader inherits Rectangle {
                 // Swapped, not rotated: a rotated colorized Image does not
                 // render rotated in the software renderer.
                 source: root.expanded ? TablerIcons.chevron-up : TablerIcons.chevron-down;
-                color: Tokens.on(Ground.surface).text-secondary;
+                colorize: Tokens.on(Ground.surface).text-secondary;
             }
         }
     }

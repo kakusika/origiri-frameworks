@@ -62,7 +62,7 @@ export component CheckBox {
 
                 if root.checked: Icon {
                     source: TablerIcons.check;
-                    color: root.enabled ? Tokens.text-on-accent : Tokens.text-primary;
+                    colorize: root.enabled ? Tokens.text-on-accent : Tokens.text-primary;
                     width: control.pressed ? 10px : 13px;
                     height: control.pressed ? 10px : 13px;
                     x: round(((parent.width - self.width) / 2) / 1px) * 1px;

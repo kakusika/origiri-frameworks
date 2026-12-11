@@ -114,7 +114,7 @@ export component RadialPalette inherits Rectangle {
                 source: slot.icon;
                 width: root.icon-size;
                 height: root.icon-size;
-                color: slot.active ? Tokens.accent : Tokens.text-primary;
+                colorize: slot.active ? Tokens.accent : Tokens.text-primary;
                 x: round(((parent.width - self.width) / 2) / 1px) * 1px;
                 y: round(((parent.height - self.height) / 2) / 1px) * 1px;
             }

@@ -8,9 +8,8 @@ import { Separator } from "@origiri/widgets/separator.slint";
 
 // Full color picker popup: preset swatch palette, HSV sliders, hex field,
 // and a live preview -- ported from origiri/qml/widgets/popups/
-// ColorPickerPopup.qml. Reuses `origiri-slint`'s existing `ColorSwatchRow`
-// (preset palette) and `Slider` (H/S/V sliders) rather than
-// reinventing either.
+// ColorPickerPopup.qml. The preset palette is a `ColorSwatchRow` and the
+// H/S/V sliders are `Slider`s.
 //
 // HSV state is tracked as its own `h`/`s`/`v` properties (mirroring the
 // QML original's own `_hue`/`_saturation`/`_value`) rather than derived
@@ -22,19 +21,13 @@ import { Separator } from "@origiri/widgets/separator.slint";
 // QML original's own `onSelectedColorChanged`/`Component.onCompleted`
 // used.
 //
-// All HSV<->RGB math is composed from small `pure function`s rather than
-// using local variables inside one big function body -- Slint functions
-// don't support local variable declarations, only a single `return`
-// expression (composed function calls are the way to factor out a
-// repeated subexpression instead).
+// The HSV<->RGB conversion is Slint's own (`hsv()` and `color.to-hsv()`);
+// `h` is kept in 0..1 like `s` and `v`, so the three sliders share a range.
 //
-// Dropped the QML original's own live hex-field round trip (typing a hex
-// string directly parses it back into `selected-color`) -- Slint's
-// expression language has no string-to-color parsing at all, only
-// compile-time hex/named-color literals. `hex-text`/`hex-edited` instead
-// hands the raw typed string to a consumer's Rust to parse and push back
-// via `selected-color`'s own setter -- same "Rust owns parsing/mutation"
-// split this whole workspace's Slint side already uses everywhere else.
+// The hex field does not parse what is typed (Slint has no string-to-color
+// conversion): `hex-edited` hands the raw string to the consumer, which
+// parses it and sets `selected-color` -- the consumer owns parsing and
+// mutation, as everywhere else in this workspace.
 // A consumer should only refresh `hex-text` in response to a *non*-hex-
 // field change (a slider drag, a swatch pick) to avoid fighting the
 // user's own in-progress typing.
@@ -66,74 +59,19 @@ export component ColorPickerPopup inherits PopupWindow {
         #ffffff
     ];
 
-    pure function rgb-max(r: float, g: float, b: float) -> float { return max(r, max(g, b)); }
-    pure function rgb-min(r: float, g: float, b: float) -> float { return min(r, min(g, b)); }
-    pure function rgb-delta(r: float, g: float, b: float) -> float { return rgb-max(r, g, b) - rgb-min(r, g, b); }
-
-    pure function hsv-v(r: float, g: float, b: float) -> float {
-        return rgb-max(r, g, b);
-    }
-    pure function hsv-s(r: float, g: float, b: float) -> float {
-        return rgb-max(r, g, b) <= 0 ? 0 : rgb-delta(r, g, b) / rgb-max(r, g, b);
-    }
-    pure function hsv-h(r: float, g: float, b: float) -> float {
-        return rgb-delta(r, g, b) <= 0.0001 ? 0 :
-            rgb-max(r, g, b) == r ? mod((g - b) / rgb-delta(r, g, b) + 6.0, 6.0) / 6.0 :
-            rgb-max(r, g, b) == g ? ((b - r) / rgb-delta(r, g, b) + 2.0) / 6.0 :
-            ((r - g) / rgb-delta(r, g, b) + 4.0) / 6.0;
-    }
-
-    pure function hsv-chroma(s: float, v: float) -> float { return v * s; }
-    pure function hsv-hprime(h: float) -> float { return mod(h * 6.0, 6.0); }
-    pure function hsv-x(h: float, s: float, v: float) -> float {
-        return hsv-chroma(s, v) * (1.0 - abs(mod(hsv-hprime(h), 2.0) - 1.0));
-    }
-    pure function hsv-m(s: float, v: float) -> float { return v - hsv-chroma(s, v); }
-
-    pure function hsv-r-raw(h: float, s: float, v: float) -> float {
-        return hsv-hprime(h) < 1.0 ? hsv-chroma(s, v) :
-            hsv-hprime(h) < 2.0 ? hsv-x(h, s, v) :
-            hsv-hprime(h) < 4.0 ? 0.0 :
-            hsv-hprime(h) < 5.0 ? hsv-x(h, s, v) : hsv-chroma(s, v);
-    }
-    pure function hsv-g-raw(h: float, s: float, v: float) -> float {
-        return hsv-hprime(h) < 1.0 ? hsv-x(h, s, v) :
-            hsv-hprime(h) < 3.0 ? hsv-chroma(s, v) :
-            hsv-hprime(h) < 4.0 ? hsv-x(h, s, v) : 0.0;
-    }
-    pure function hsv-b-raw(h: float, s: float, v: float) -> float {
-        return hsv-hprime(h) < 2.0 ? 0.0 :
-            hsv-hprime(h) < 3.0 ? hsv-x(h, s, v) :
-            hsv-hprime(h) < 5.0 ? hsv-chroma(s, v) : hsv-x(h, s, v);
-    }
-
-    pure function hsv-to-color(h: float, s: float, v: float) -> color {
-        return rgb(
-            round((hsv-r-raw(h, s, v) + hsv-m(s, v)) * 255),
-            round((hsv-g-raw(h, s, v) + hsv-m(s, v)) * 255),
-            round((hsv-b-raw(h, s, v) + hsv-m(s, v)) * 255),
-        );
-    }
-
-    // Guards against a real feedback loop caught while diagnosing
-    // choppy slider-drag interaction in `origiri-gallery-slint`: an
-    // H/S/V slider write sets `h`/`s`/`v` *then* derives `selected-
-    // color` from them -- without this guard, that assignment alone
-    // re-triggers this very `changed` handler, which re-derives
-    // `h`/`s`/`v` right back from the just-written RGB color. RGB is
-    // only 8-bit per channel, so that round trip doesn't reproduce the
-    // original float `h`/`s`/`v` exactly -- the slider's own displayed
-    // position then visibly corrects itself by the rounding error on
-    // every single drag tick, which is the actual jank, not a Slint or
-    // rendering-backend limitation (a smooth `cettila-slint` running in
-    // the same environment ruled that out first).
+    // An H/S/V slider sets `h`/`s`/`v` and then derives `selected-color`
+    // from them; without this guard that assignment re-triggers the
+    // `changed` handler below, which derives `h`/`s`/`v` back from the
+    // 8-bit color -- not exactly the values just set, so the slider would
+    // jump by the rounding error on every drag tick.
     property <bool> syncing-from-hsv: false;
 
     changed selected-color => {
         if (!root.syncing-from-hsv) {
-            root.h = hsv-h(root.selected-color.red / 255.0, root.selected-color.green / 255.0, root.selected-color.blue / 255.0);
-            root.s = hsv-s(root.selected-color.red / 255.0, root.selected-color.green / 255.0, root.selected-color.blue / 255.0);
-            root.v = hsv-v(root.selected-color.red / 255.0, root.selected-color.green / 255.0, root.selected-color.blue / 255.0);
+            let c = root.selected-color.to-hsv();
+            root.h = c.hue / 360;
+            root.s = c.saturation;
+            root.v = c.value;
         }
     }
 
@@ -190,7 +128,7 @@ export component ColorPickerPopup inherits PopupWindow {
                 value-changed(nv) => {
                     root.h = nv;
                     root.syncing-from-hsv = true;
-                    root.selected-color = root.hsv-to-color(root.h, root.s, root.v);
+                    root.selected-color = hsv(root.h * 360, root.s, root.v);
                     root.syncing-from-hsv = false;
                 }
             }
@@ -205,7 +143,7 @@ export component ColorPickerPopup inherits PopupWindow {
                 value-changed(nv) => {
                     root.s = nv;
                     root.syncing-from-hsv = true;
-                    root.selected-color = root.hsv-to-color(root.h, root.s, root.v);
+                    root.selected-color = hsv(root.h * 360, root.s, root.v);
                     root.syncing-from-hsv = false;
                 }
             }
@@ -220,7 +158,7 @@ export component ColorPickerPopup inherits PopupWindow {
                 value-changed(nv) => {
                     root.v = nv;
                     root.syncing-from-hsv = true;
-                    root.selected-color = root.hsv-to-color(root.h, root.s, root.v);
+                    root.selected-color = hsv(root.h * 360, root.s, root.v);
                     root.syncing-from-hsv = false;
                 }
             }

@@ -68,7 +68,7 @@ export component FileTile inherits Rectangle {
 
             if !root.cell.has-thumbnail: Icon {
                 source: root.cell.is-dir ? TablerIcons.folder : TablerIcons.file;
-                color: root.highlighted ? Tokens.accent : Tokens.on(Ground.raised).text-secondary;
+                colorize: root.highlighted ? Tokens.accent : Tokens.on(Ground.raised).text-secondary;
                 width: min(48px, max(24px, parent.width * 0.38));
                 height: min(48px, max(24px, parent.height * 0.38));
                 x: round(((parent.width - self.width) / 2) / 1px) * 1px;
@@ -87,7 +87,7 @@ export component FileTile inherits Rectangle {
 
                 Icon {
                     source: TablerIcons.external-link;
-                    color: Tokens.text-on-accent;
+                    colorize: Tokens.text-on-accent;
                     width: 9px;
                     height: 9px;
                     x: round(((parent.width - self.width) / 2) / 1px) * 1px;

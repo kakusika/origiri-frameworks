@@ -185,7 +185,7 @@ export component HeaderMenuBar inherits Rectangle {
 
             Icon {
                 source: TablerIcons.dots;
-                color: Tokens.on(Ground.surface).text-secondary;
+                colorize: Tokens.on(Ground.surface).text-secondary;
                 width: 14px;
                 height: 14px;
                 x: round(((parent.width - self.width) / 2) / 1px) * 1px;
@@ -284,7 +284,6 @@ export component HeaderMenuBar inherits Rectangle {
     }
 
     fs := KeyFocusScope {
-        enabled: true;
         key-pressed(event) => {
             if (event.text == Key.LeftArrow || event.text == Key.RightArrow) {
                 let next = root.next-slot(root.cursor, event.text == Key.LeftArrow ? -1 : 1);

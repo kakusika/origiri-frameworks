@@ -105,7 +105,7 @@ export component ToggleGroup inherits NavigableFrame {
                     Icon {
                         y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                         source: item.icon;
-                        color: i == root.selected-index ? Tokens.text-on-accent : Tokens.on(Ground.surface).text-secondary;
+                        colorize: i == root.selected-index ? Tokens.text-on-accent : Tokens.on(Ground.surface).text-secondary;
                         width: 14px;
                         height: 14px;
                     }

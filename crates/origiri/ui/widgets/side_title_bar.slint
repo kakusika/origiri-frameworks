@@ -95,7 +95,7 @@ export component SideTitleBar inherits NavigableFrame {
 
         Icon {
             source: entry.icon;
-            color: (root.hover-index == i || (root.keyboard-shown && root.cursor == i)) ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary;
+            colorize: (root.hover-index == i || (root.keyboard-shown && root.cursor == i)) ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary;
             width: 20px;
             height: 20px;
             x: round(((parent.width - self.width) / 2) / 1px) * 1px;

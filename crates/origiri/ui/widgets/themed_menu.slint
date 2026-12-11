@@ -198,7 +198,7 @@ export component ThemedMenu inherits PopupWindow {
                                 alignment: center;
                                 Icon {
                                     source: row.icon;
-                                    color: row.enabled ? Tokens.text-primary : Tokens.on(Ground.raised).text-disabled;
+                                    colorize: row.enabled ? Tokens.text-primary : Tokens.on(Ground.raised).text-disabled;
                                     width: 14px;
                                     height: 14px;
                                 }
@@ -217,7 +217,7 @@ export component ThemedMenu inherits PopupWindow {
                                 alignment: center;
                                 Icon {
                                     source: TablerIcons.chevron-right;
-                                    color: Tokens.on(Ground.raised).text-secondary;
+                                    colorize: Tokens.on(Ground.raised).text-secondary;
                                     width: Tokens.mark-size;
                                     height: Tokens.mark-size;
                                 }
@@ -343,7 +343,7 @@ export component ThemedMenu inherits PopupWindow {
                         alignment: center;
                         Icon {
                             source: sub.icon;
-                            color: sub.enabled ? Tokens.text-primary : Tokens.on(Ground.raised).text-disabled;
+                            colorize: sub.enabled ? Tokens.text-primary : Tokens.on(Ground.raised).text-disabled;
                             width: 14px;
                             height: 14px;
                         }

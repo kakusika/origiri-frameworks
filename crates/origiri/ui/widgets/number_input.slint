@@ -67,7 +67,7 @@ export component NumberInput inherits FieldFace {
 
             step-down-text := Icon {
                 source: TablerIcons.chevron-left;
-                color: root.value <= root.minimum ? Tokens.on(Ground.surface).text-disabled : (step-down-touch.has-hover ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary);
+                colorize: root.value <= root.minimum ? Tokens.on(Ground.surface).text-disabled : (step-down-touch.has-hover ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary);
                 width: Tokens.mark-size;
                 height: Tokens.mark-size;
                 x: round(((parent.width - self.width) / 2) / 1px) * 1px;
@@ -163,7 +163,7 @@ export component NumberInput inherits FieldFace {
 
             step-up-text := Icon {
                 source: TablerIcons.chevron-right;
-                color: root.value >= root.maximum ? Tokens.on(Ground.surface).text-disabled : (step-up-touch.has-hover ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary);
+                colorize: root.value >= root.maximum ? Tokens.on(Ground.surface).text-disabled : (step-up-touch.has-hover ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary);
                 width: Tokens.mark-size;
                 height: Tokens.mark-size;
                 x: round(((parent.width - self.width) / 2) / 1px) * 1px;

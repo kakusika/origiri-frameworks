@@ -35,7 +35,7 @@ export component IconButton inherits Rectangle {
 
         Icon {
             source: root.icon;
-            color: root.enabled ? root.tint : Colors.muted.with-alpha(0.35);
+            colorize: root.enabled ? root.tint : Colors.muted.with-alpha(0.35);
             x: round((parent.width - self.width) / 2 / 1px) * 1px;
             y: round((parent.height - self.height) / 2 / 1px) * 1px;
         }

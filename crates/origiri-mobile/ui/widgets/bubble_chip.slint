@@ -52,7 +52,7 @@ export component BubbleChip inherits Rectangle {
 
                 Icon {
                     source: root.icon;
-                    color: root.enabled ? root.tint : Colors.muted.with-alpha(0.35);
+                    colorize: root.enabled ? root.tint : Colors.muted.with-alpha(0.35);
                     width: Metrics.icon-sm;
                     height: Metrics.icon-sm;
                     y: round((parent.height - self.height) / 2 / 1px) * 1px;

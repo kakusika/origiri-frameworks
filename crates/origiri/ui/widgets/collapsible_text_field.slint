@@ -5,7 +5,10 @@ import { Icon } from "@origiri-icons/icons.slint";
 import { PressableWash } from "@origiri/assembly/pressable_wash.slint";
 
 // Collapsible icon + text field (e.g. a search box or address entry) --
-// ported from origiri/qml/views/CollapsibleTextField.qml. Collapses to
+// ported from origiri/qml/views/CollapsibleTextField.qml. Not a
+// `SearchField`: that one searches (its own icon, a clear button, keys for a
+// list) and never folds; this one is any field that folds to its icon when
+// narrow. Its icon, placeholder and focus look match the other fields'. Collapses to
 // an icon-only square once its allocated width drops at or below
 // `comfortable-width`; the collapsed square still opens a small popup
 // text field on click, same fallback the QML original used.
@@ -33,9 +36,9 @@ export component CollapsibleTextField inherits FieldFace {
             alignment: center;
             Icon {
                 source: root.icon;
-                color: input.has-focus ? Tokens.accent : Tokens.on(Ground.surface).text-secondary;
-                width: 16px;
-                height: 16px;
+                colorize: input.has-focus ? Tokens.accent : Tokens.on(Ground.surface).text-secondary;
+                width: 14px;
+                height: 14px;
                 vertical-alignment: center;
             }
         }
@@ -45,7 +48,8 @@ export component CollapsibleTextField inherits FieldFace {
             // The text input inside would otherwise set the minimum to its text width.
             min-width: 0px;
 
-            if root.text == "" && root.placeholder-text != "": Text {
+            // Hidden while focused, as in every other field.
+            if root.text == "" && root.placeholder-text != "" && !input.has-focus: Text {
                 text: root.placeholder-text;
                 color: Tokens.on(Ground.surface).text-disabled;
                 font-size: Tokens.font-size-normal;
@@ -83,7 +87,7 @@ export component CollapsibleTextField inherits FieldFace {
 
         Icon {
             source: root.icon;
-            color: collapsed-button.highlighted ? Tokens.accent : Tokens.text-primary;
+            colorize: collapsed-button.highlighted ? Tokens.accent : Tokens.text-primary;
             x: round(((parent.width - self.width) / 2) / 1px) * 1px;
             y: round(((parent.height - self.height) / 2) / 1px) * 1px;
             width: 16px;

@@ -474,7 +474,7 @@ export component PaneHost inherits Rectangle {
                 border-radius: 3px;
                 Icon {
                     source: TablerIcons.x;
-                    color: close-touch.has-hover ? Tokens.text-on-accent : Tokens.on(Ground.surface).text-secondary;
+                    colorize: close-touch.has-hover ? Tokens.text-on-accent : Tokens.on(Ground.surface).text-secondary;
                     width: 10px;
                     height: 10px;
                     x: round(((parent.width - self.width) / 2) / 1px) * 1px;
@@ -525,7 +525,7 @@ export component PaneHost inherits Rectangle {
                 clicked => { root.convert-group(cell.id); }
                 Icon {
                     source: TablerIcons.switch-horizontal;
-                    color: convert-drawer-touch.has-hover ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary;
+                    colorize: convert-drawer-touch.has-hover ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary;
                     width: 8px;
                     height: 8px;
                     x: round(((parent.width - self.width) / 2) / 1px) * 1px;
@@ -551,7 +551,7 @@ export component PaneHost inherits Rectangle {
 
             if cell.width < cell.height: Icon {
                 source: cell.view-type == "file-grid" || cell.title == "Explorer" ? TablerIcons.folder : TablerIcons.file;
-                color: Tokens.on(Ground.raised).text-secondary;
+                colorize: Tokens.on(Ground.raised).text-secondary;
                 width: 16px;
                 height: 16px;
                 x: round(((parent.width - self.width) / 2) / 1px) * 1px;
@@ -600,7 +600,7 @@ export component PaneHost inherits Rectangle {
                 clicked => { root.convert-group(cell.id); }
                 Icon {
                     source: TablerIcons.switch-horizontal;
-                    color: convert-tabs-touch.has-hover ? Tokens.text-primary : Tokens.on(Ground.raised).text-secondary;
+                    colorize: convert-tabs-touch.has-hover ? Tokens.text-primary : Tokens.on(Ground.raised).text-secondary;
                     width: 8px;
                     height: 8px;
                     x: round(((parent.width - self.width) / 2) / 1px) * 1px;

@@ -1,12 +1,12 @@
 // Thin wrapper around `Image` for a vendored icon set's svgs (see each
-// set's own icons/<set>/LICENSE.md) -- `colorize` re-tints the whole
-// (monochrome, stroke-only) icon per call site, since Slint has no way to
-// pick an `@image-url` path at runtime, only a fixed literal per call site.
+// set's own icons/<set>/LICENSE.md): a 16px square, tinted black unless the
+// call site sets `colorize` (Image's own property, which re-tints the whole
+// monochrome, stroke-only icon; no alias of it, so an icon costs only its
+// Image).
 export component Icon inherits Image {
-    in property <brush> color: black;
     width: 16px;
     height: 16px;
-    colorize: root.color;
+    colorize: black;
 }
 
 // `@image-url()` literals are always resolved relative to the `.slint`

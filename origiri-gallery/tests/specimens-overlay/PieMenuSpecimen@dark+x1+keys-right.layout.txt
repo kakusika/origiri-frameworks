@@ -9,26 +9,26 @@ Rectangle#4 Rectangle (182, 37) 128x34 role=ListItem label="Home"
 HorizontalLayout#2 HorizontalLayout (182, 37) 128x34 layout=HorizontalLayout
 VerticalLayout#2 VerticalLayout (190, 37) 16x34 layout=VerticalLayout
 Icon#1 Icon (190, 46) 16x16 role=Image
-Text#1 Text (210, 37) 81x34 role=Text label="Home"
-Text#2 Text (295, 37) 7x34 role=Text label="1"
+Text#1 Text (210, 37) 80x34 role=Text label="Home"
+Text#2 Text (294, 37) 8x34 role=Text label="1"
 Rectangle#5 Rectangle (330, 138) 128x34 role=ListItem label="Display"
 HorizontalLayout#3 HorizontalLayout (330, 138) 128x34 layout=HorizontalLayout
 VerticalLayout#3 VerticalLayout (338, 138) 16x34 layout=VerticalLayout
 Icon#2 Icon (338, 147) 16x16 role=Image
-Text#3 Text (358, 138) 81x34 role=Text label="Display"
-Text#4 Text (443, 138) 7x34 role=Text label="2"
+Text#3 Text (358, 138) 80x34 role=Text label="Display"
+Text#4 Text (442, 138) 8x34 role=Text label="2"
 Rectangle#6 Rectangle (182, 239) 128x34 role=ListItem label="Settings"
 HorizontalLayout#4 HorizontalLayout (182, 239) 128x34 layout=HorizontalLayout
 VerticalLayout#4 VerticalLayout (190, 239) 16x34 layout=VerticalLayout
 Icon#3 Icon (190, 248) 16x16 role=Image
-Text#5 Text (210, 239) 81x34 role=Text label="Settings"
-Text#6 Text (295, 239) 7x34 role=Text label="3"
+Text#5 Text (210, 239) 80x34 role=Text label="Settings"
+Text#6 Text (294, 239) 8x34 role=Text label="3"
 Rectangle#7 Rectangle (34, 138) 128x34 role=ListItem label="Metrics"
 HorizontalLayout#5 HorizontalLayout (34, 138) 128x34 layout=HorizontalLayout
 VerticalLayout#5 VerticalLayout (42, 138) 16x34 layout=VerticalLayout
 Icon#4 Icon (42, 147) 16x16 role=Image
-Text#7 Text (62, 138) 81x34 role=Text label="Metrics"
-Text#8 Text (147, 138) 7x34 role=Text label="4"
+Text#7 Text (62, 138) 80x34 role=Text label="Metrics"
+Text#8 Text (146, 138) 8x34 role=Text label="4"
 TouchArea#1 TouchArea (18, 21) 456x268
 #1  (18, 21) 0x0
 FocusRing#1 FocusRing (217, 126) 58x58

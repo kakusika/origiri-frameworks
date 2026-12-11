@@ -127,7 +127,7 @@ component MenuColumn inherits Raised {
                             width: 10px;
                             Icon {
                                 source: TablerIcons.chevron-right;
-                                color: Tokens.on(Ground.raised).text-secondary;
+                                colorize: Tokens.on(Ground.raised).text-secondary;
                                 width: Tokens.mark-size;
                                 height: Tokens.mark-size;
                                 x: round(((parent.width - self.width) / 2) / 1px) * 1px;
@@ -198,7 +198,7 @@ component OverflowColumn inherits Raised {
 
                     Icon {
                         source: menu.icon;
-                        color: Tokens.text-primary;
+                        colorize: Tokens.text-primary;
                         width: 13px;
                         height: 13px;
                         x: round(((parent.width - self.width) / 2) / 1px) * 1px;
@@ -219,7 +219,7 @@ component OverflowColumn inherits Raised {
                     width: 10px;
                     Icon {
                         source: TablerIcons.chevron-right;
-                        color: Tokens.on(Ground.raised).text-secondary;
+                        colorize: Tokens.on(Ground.raised).text-secondary;
                         width: Tokens.mark-size;
                         height: Tokens.mark-size;
                         x: round(((parent.width - self.width) / 2) / 1px) * 1px;
@@ -256,7 +256,7 @@ component MenuButtonFace inherits HorizontalLayout {
 
         Icon {
             source: menu.icon;
-            color: menu.label == "" ? Tokens.text-primary : Tokens.on(Ground.background).text-secondary;
+            colorize: menu.label == "" ? Tokens.text-primary : Tokens.on(Ground.background).text-secondary;
             width: 13px;
             height: 13px;
             x: round(((parent.width - self.width) / 2) / 1px) * 1px;
@@ -282,7 +282,7 @@ component MenuButtonFace inherits HorizontalLayout {
 
         Icon {
             source: TablerIcons.chevron-down;
-            color: Tokens.on(Ground.background).text-secondary;
+            colorize: Tokens.on(Ground.background).text-secondary;
             width: Tokens.mark-size;
             height: Tokens.mark-size;
             x: round(((parent.width - self.width) / 2) / 1px) * 1px;
@@ -794,7 +794,7 @@ export component MenuBar inherits Rectangle {
 
             Icon {
                 source: TablerIcons.dots;
-                color: Tokens.on(Ground.background).text-secondary;
+                colorize: Tokens.on(Ground.background).text-secondary;
                 width: 13px;
                 height: 13px;
                 x: round(((parent.width - self.width) / 2) / 1px) * 1px;
@@ -828,7 +828,6 @@ export component MenuBar inherits Rectangle {
     }
 
     fs := KeyFocusScope {
-        enabled: true;
         key-pressed(event) => {
             root.key(event)
         }

@@ -56,7 +56,7 @@ export component DetailToggleButton inherits ButtonFace {
                 Icon {
                     y: round((parent.height - self.height) / 2 / 1px) * 1px;
                     source: root.icon;
-                    color: !root.enabled ? Tokens.on(Ground.surface).text-disabled : (root.checked ? Tokens.accent : Tokens.on(Ground.surface).text-secondary);
+                    colorize: !root.enabled ? Tokens.on(Ground.surface).text-disabled : (root.checked ? Tokens.accent : Tokens.on(Ground.surface).text-secondary);
                     width: 22px;
                     height: 22px;
                     vertical-alignment: center;
@@ -99,7 +99,7 @@ export component DetailToggleButton inherits ButtonFace {
 
                     if root.checked: Icon {
                         source: TablerIcons.check;
-                        color: Tokens.text-on-accent;
+                        colorize: Tokens.text-on-accent;
                         width: 10px;
                         height: 10px;
                         x: round(((parent.width - self.width) / 2) / 1px) * 1px;

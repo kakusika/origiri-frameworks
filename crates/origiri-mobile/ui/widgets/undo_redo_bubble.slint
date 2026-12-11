@@ -36,7 +36,7 @@ export component UndoRedoBubble inherits Rectangle {
 
                 Icon {
                     source: TablerIcons.arrow-back-up;
-                    color: root.can-undo ? Colors.foreground : Colors.muted.with-alpha(0.3);
+                    colorize: root.can-undo ? Colors.foreground : Colors.muted.with-alpha(0.3);
                     width: Metrics.icon-md;
                     height: Metrics.icon-md;
                     x: round((parent.width - self.width) / 2 / 1px) * 1px;
@@ -66,7 +66,7 @@ export component UndoRedoBubble inherits Rectangle {
 
                 Icon {
                     source: TablerIcons.arrow-forward-up;
-                    color: root.can-redo ? Colors.foreground : Colors.muted.with-alpha(0.3);
+                    colorize: root.can-redo ? Colors.foreground : Colors.muted.with-alpha(0.3);
                     width: Metrics.icon-md;
                     height: Metrics.icon-md;
                     x: round((parent.width - self.width) / 2 / 1px) * 1px;

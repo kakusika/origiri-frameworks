@@ -44,13 +44,13 @@ export component BubbleButton inherits Rectangle {
 
         Icon {
             source: root.icon;
-            color: root.enabled ? root.tint : Colors.muted.with-alpha(0.35);
+            colorize: root.enabled ? root.tint : Colors.muted.with-alpha(0.35);
             width: Metrics.icon-md;
             height: Metrics.icon-md;
             x: round((parent.width - self.width) / 2 / 1px) * 1px;
             y: round((parent.height - self.height) / 2 / 1px) * 1px;
             transform-rotation: root.spin-angle;
-            animate color {
+            animate colorize {
                 duration: 120ms;
                 easing: ease-out;
             }

@@ -148,7 +148,7 @@ export component PieMenu inherits Rectangle {
                         source: item.icon;
                         width: root.icon-size;
                         height: root.icon-size;
-                        color: item.selected ? Tokens.accent : Tokens.on(Ground.surface).text-secondary;
+                        colorize: item.selected ? Tokens.accent : Tokens.on(Ground.surface).text-secondary;
                     }
                 }
 
@@ -165,7 +165,7 @@ export component PieMenu inherits Rectangle {
                 if item.shortcut != "": Text {
                     text: item.shortcut;
                     horizontal-stretch: 0;
-                    font-size: 11px;
+                    font-size: Tokens.font-size-small;
                     color: Tokens.on(Ground.surface).text-secondary;
                     vertical-alignment: center;
                 }

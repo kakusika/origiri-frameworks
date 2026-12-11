@@ -30,8 +30,8 @@ Icon#4 Icon (79, 181) 18x18 role=Image
 Text#4 Text (42, 201) 92x18 role=Text label="Remap"
 Rectangle#10 Rectangle (156, 156) 88x88
 VerticalLayout#6 VerticalLayout (156, 156) 88x88 layout=VerticalLayout
-Text#5 Text (160, 183) 80x18 role=Text label="Remap"
-Text#6 Text (160, 203) 80x14 role=Text label="Active"
+Text#5 Text (160, 181) 80x18 role=Text label="Remap"
+Text#6 Text (160, 201) 80x18 role=Text label="Active"
 Rectangle#11 Rectangle (155, 155) 90x90
 Rectangle#12 Rectangle (160, 160) 80x80
 TouchArea#1 TouchArea (20, 20) 360x360

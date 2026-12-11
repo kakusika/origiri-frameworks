@@ -126,7 +126,7 @@ export component PaneManager inherits NavigableFrame {
                         alignment: center;
                         Icon {
                             source: row.kind == "pane" ? TablerIcons.file : (row.kind == "split" ? TablerIcons.switch-horizontal : TablerIcons.folder);
-                            color: row.active ? Tokens.accent : Tokens.on(Ground.background).text-secondary;
+                            colorize: row.active ? Tokens.accent : Tokens.on(Ground.background).text-secondary;
                             width: 14px;
                             height: 14px;
                         }

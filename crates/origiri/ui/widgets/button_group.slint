@@ -70,7 +70,7 @@ export component ButtonGroup inherits Rectangle {
                         alignment: center;
                         Icon {
                             source: item.icon;
-                            color: !btn.enabled ? Tokens.on(Ground.surface).text-disabled :
+                            colorize: !btn.enabled ? Tokens.on(Ground.surface).text-disabled :
                                 item.active ? Tokens.accent : Tokens.text-primary;
                             width: 16px;
                             height: 16px;

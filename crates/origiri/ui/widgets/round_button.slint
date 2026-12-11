@@ -20,7 +20,7 @@ export component RoundButton inherits PressableFace {
 
     if root.has-icon: Icon {
         source: root.icon;
-        color: root.foreground();
+        colorize: root.foreground();
         width: root.size * 0.45;
         height: root.size * 0.45;
         x: round(((parent.width - self.width) / 2) / 1px) * 1px;

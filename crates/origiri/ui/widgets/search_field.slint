@@ -51,7 +51,7 @@ export component SearchField inherits FieldFace {
                 width: 14px;
                 height: 14px;
                 source: TablerIcons.search;
-                color: input.has-focus ? Tokens.accent : (root.enabled ? Tokens.on(Ground.surface).text-secondary : Tokens.on(Ground.surface).text-disabled);
+                colorize: input.has-focus ? Tokens.accent : (root.enabled ? Tokens.on(Ground.surface).text-secondary : Tokens.on(Ground.surface).text-disabled);
             }
         }
 
@@ -87,7 +87,8 @@ export component SearchField inherits FieldFace {
     }
 
     if root.text == "" && root.placeholder-text != "" && !input.has-focus: Text {
-        x: Tokens.spacing-small + 4px + 16px + Tokens.spacing-small;
+        // Where the input starts: the padding, the icon's slot, the spacing.
+        x: Tokens.spacing-medium + 16px + Tokens.spacing-small;
         width: parent.width - self.x - Tokens.spacing-small;
         height: 100%;
         text: root.placeholder-text;

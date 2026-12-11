@@ -18,8 +18,8 @@ Rectangle#5 Rectangle (62, 189) 52x22 role=ListItem label="Remap"
 Icon#4 Icon (79, 191) 18x18 role=Image
 Rectangle#6 Rectangle (156, 156) 88x88
 VerticalLayout#2 VerticalLayout (156, 156) 88x88 layout=VerticalLayout
-Text#1 Text (160, 183) 80x18 role=Text label="Home"
-Text#2 Text (160, 203) 80x14 role=Text label="Local PC"
+Text#1 Text (160, 181) 80x18 role=Text label="Home"
+Text#2 Text (160, 201) 80x18 role=Text label="Local PC"
 Rectangle#7 Rectangle (155, 155) 90x90
 Rectangle#8 Rectangle (160, 160) 80x80
 TouchArea#1 TouchArea (20, 20) 360x360 pressed

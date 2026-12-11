@@ -32,7 +32,7 @@ component ListButton inherits PressableFace {
 
     Icon {
         source: root.icon;
-        color: root.enabled && root.destructive && root.hovered ? Tokens.destructive : root.foreground();
+        colorize: root.enabled && root.destructive && root.hovered ? Tokens.destructive : root.foreground();
         width: 14px;
         height: 14px;
         x: round(((parent.width - self.width) / 2) / 1px) * 1px;
