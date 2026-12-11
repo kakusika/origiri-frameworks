@@ -64,7 +64,10 @@ impl Condition for Drag {
         let button = PointerEventButton::Left;
         let start = at(self.from.0, self.from.1);
         window.dispatch_event(WindowEvent::PointerMoved { position: start });
-        window.dispatch_event(WindowEvent::PointerPressed { position: start, button });
+        window.dispatch_event(WindowEvent::PointerPressed {
+            position: start,
+            button,
+        });
         stage.advance(16);
         const STEPS: usize = 8;
         for step in 1..=STEPS {
@@ -77,7 +80,10 @@ impl Condition for Drag {
             stage.advance(16);
         }
         let end = at(self.to.0, self.to.1);
-        window.dispatch_event(WindowEvent::PointerReleased { position: end, button });
+        window.dispatch_event(WindowEvent::PointerReleased {
+            position: end,
+            button,
+        });
         stage.advance(16);
         Ok(())
     }
@@ -99,10 +105,18 @@ impl Condition for AltKey {
         click(stage, self.click.0, self.click.1);
         let window = stage.window();
         let key = |k: &Key| slint::SharedString::from(k.clone());
-        window.dispatch_event(WindowEvent::KeyPressed { text: key(&Key::Alt) });
-        window.dispatch_event(WindowEvent::KeyPressed { text: key(&self.key) });
-        window.dispatch_event(WindowEvent::KeyReleased { text: key(&self.key) });
-        window.dispatch_event(WindowEvent::KeyReleased { text: key(&Key::Alt) });
+        window.dispatch_event(WindowEvent::KeyPressed {
+            text: key(&Key::Alt),
+        });
+        window.dispatch_event(WindowEvent::KeyPressed {
+            text: key(&self.key),
+        });
+        window.dispatch_event(WindowEvent::KeyReleased {
+            text: key(&self.key),
+        });
+        window.dispatch_event(WindowEvent::KeyReleased {
+            text: key(&Key::Alt),
+        });
         stage.advance(16);
         Ok(())
     }

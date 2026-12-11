@@ -292,10 +292,7 @@ fn menu_keys() -> Vec<Only<Keys>> {
 fn centering() -> observe::Centered {
     observe::Centered::default()
         // Bars: mixed-height controls share one centre line.
-        .within(
-            "Bar",
-            ["MenuButton", "IconStack", "Text"],
-        )
+        .within("Bar", ["MenuButton", "IconStack", "Text"])
         .within_inset(
             "ToolBar",
             1.0,
