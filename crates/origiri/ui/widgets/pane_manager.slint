@@ -137,7 +137,6 @@ export component PaneManager inherits NavigableFrame {
                         vertical-alignment: center;
                         overflow: elide;
                         font-size: Tokens.font-size-normal;
-                        font-weight: row.is-current-tab ? 700 : 400;
                         color: row.active ? Tokens.accent : Tokens.text-primary;
                         text: row.kind == "pane" ? row.title
                             : row.kind == "tabs" ? "Tabs (" + row.child-count + ")"

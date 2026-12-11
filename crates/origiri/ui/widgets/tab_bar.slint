@@ -113,7 +113,6 @@ export component TabBar inherits NavigableFrame {
                     overflow: elide;
                     color: i == root.current-index ? (root.pill-style ? Tokens.text-on-accent : Tokens.accent) : (tab-touch.has-hover ? Tokens.text-primary : Tokens.on(root.item-ground).text-secondary);
                     font-size: Tokens.font-size-normal;
-                    font-weight: i == root.current-index ? 600 : 400;
                     vertical-alignment: center;
                     horizontal-alignment: center;
                     animate color { duration: Tokens.anim-very-short * 1ms; }

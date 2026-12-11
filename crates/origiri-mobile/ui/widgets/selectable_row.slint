@@ -64,7 +64,7 @@ export component SelectableRow inherits Rectangle {
                 Text {
                     text: root.label-text;
                     font-size: Metrics.font-body;
-                    font-weight: (root.bold || root.highlighted) ? 600 : 400;
+                    font-weight: root.bold ? 600 : 400;
                     color: root.highlighted ? Colors.primary : Colors.foreground;
                     vertical-alignment: center;
                     overflow: elide;

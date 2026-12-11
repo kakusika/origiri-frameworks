@@ -11,10 +11,10 @@ TabBar::tab-touch TouchArea (19, 19) 107.333336x30
 Wash#2 Wash (126.333336, 19) 107.333336x30 role=Tab label="Search"
 #2  (126.333336, 19) 107.333336x30
 HorizontalLayout#3 HorizontalLayout (126.333336, 19) 107.333336x30 layout=HorizontalLayout
-Text#2 Text (145, 19) 50x30 role=Text label="Search"
-VerticalLayout#2 VerticalLayout (199, 19) 16x30 layout=VerticalLayout
-Rectangle#1 Rectangle (199, 26) 16x16
-TabBar::badge-text Text (199, 26) 16x16 role=Text label="3"
+Text#2 Text (146, 19) 48x30 role=Text label="Search"
+VerticalLayout#2 VerticalLayout (198, 19) 16x30 layout=VerticalLayout
+Rectangle#1 Rectangle (198, 26) 16x16
+TabBar::badge-text Text (198, 26) 16x16 role=Text label="3"
 TabBar::tab-touch TouchArea (126.333336, 19) 107.333336x30
 Wash#3 Wash (233.66667, 19) 107.333336x30 role=Tab label="Outline"
 #3  (233.66667, 19) 107.333336x30

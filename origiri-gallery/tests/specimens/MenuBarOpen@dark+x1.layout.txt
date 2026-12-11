@@ -28,14 +28,16 @@ MenuColumn::entries VerticalLayout (16, 42) 160x95 layout=VerticalLayout
 #9  (20, 46) 0x0
 MenuColumn::row Rectangle (20, 46) 152x26
 Wash#1 Wash (20, 46) 152x26 role=ListItem label="New"
+Image#1 Image (28, 53) 12x12 role=Image
 HorizontalLayout#1 HorizontalLayout (20, 46) 152x26 layout=HorizontalLayout
-Text#3 Text (28, 46) 136x26 role=Text label="New"
+Text#3 Text (44, 46) 120x26 role=Text label="New"
 MenuColumn::entry-touch TouchArea (20, 46) 152x26
 #10  (20, 72) 0x0
 MenuColumn::row Rectangle (20, 72) 152x26
 Wash#2 Wash (20, 72) 152x26 role=ListItem label="Open Recent"
+Image#2 Image (28, 79) 12x12 role=Image
 HorizontalLayout#2 HorizontalLayout (20, 72) 152x26 layout=HorizontalLayout
-Text#4 Text (28, 72) 120x26 role=Text label="Open Recent"
+Text#4 Text (44, 72) 104x26 role=Text label="Open Recent"
 Rectangle#1 Rectangle (154, 72) 10x26
 Icon#1 Icon (153, 79) 12x12 role=Image
 MenuColumn::entry-touch TouchArea (20, 72) 152x26
@@ -47,8 +49,9 @@ Separator#1 Separator (20, 102) 152x1
 #14  (20, 107) 0x0
 MenuColumn::row Rectangle (20, 107) 152x26
 Wash#3 Wash (20, 107) 152x26 role=ListItem label="Quit"
+Image#3 Image (28, 114) 12x12 role=Image
 HorizontalLayout#3 HorizontalLayout (20, 107) 152x26 layout=HorizontalLayout
-Text#5 Text (28, 107) 136x26 role=Text label="Quit"
+Text#5 Text (44, 107) 120x26 role=Text label="Quit"
 MenuColumn::entry-touch TouchArea (20, 107) 152x26
 MenuColumn#1 MenuColumn (176, 42) 220x60 role=List
 MenuColumn::flick Flickable (176, 42) 220x60
@@ -59,14 +62,16 @@ MenuColumn::entries VerticalLayout (176, 42) 220x60 layout=VerticalLayout
 #18  (180, 46) 0x0
 MenuColumn::row Rectangle (180, 46) 212x26
 Wash#4 Wash (180, 46) 212x26 role=ListItem label="notes.md"
+Image#4 Image (188, 53) 12x12 role=Image
 HorizontalLayout#4 HorizontalLayout (180, 46) 212x26 layout=HorizontalLayout
-Text#6 Text (188, 46) 196x26 role=Text label="notes.md"
+Text#6 Text (204, 46) 180x26 role=Text label="notes.md"
 MenuColumn::entry-touch TouchArea (180, 46) 212x26
 #19  (180, 72) 0x0
 MenuColumn::row Rectangle (180, 72) 212x26
 Wash#5 Wash (180, 72) 212x26 role=ListItem label="todo.md"
+Image#5 Image (188, 79) 12x12 role=Image
 HorizontalLayout#5 HorizontalLayout (180, 72) 212x26 layout=HorizontalLayout
-Text#7 Text (188, 72) 196x26 role=Text label="todo.md"
+Text#7 Text (204, 72) 180x26 role=Text label="todo.md"
 MenuColumn::entry-touch TouchArea (180, 72) 212x26
 #20  (180, 98) 0x0
 #21  (180, 98) 0x0

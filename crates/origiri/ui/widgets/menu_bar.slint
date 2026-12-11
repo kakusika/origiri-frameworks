@@ -108,18 +108,30 @@ component MenuColumn inherits Raised {
                     accessible-expandable: entry.has-submenu;
                     accessible-expanded: root.open-child == j;
 
+                    // The check of a checked entry (transparent otherwise), in the room the
+                    // layout leaves before its content: outside the layout, so it needs no
+                    // slot, and a plain Image, so it is no sub-component of its own.
+                    Image {
+                        source: TablerIcons.check;
+                        colorize: !entry.selected ? transparent : entry.enabled ? Tokens.accent : Tokens.on(Ground.raised).text-disabled;
+                        x: Tokens.spacing-medium;
+                        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
+                        width: Tokens.mark-size;
+                        height: Tokens.mark-size;
+                    }
+
                     // A layout directly in the entry, so the entry reports its
                     // text width and the popover can size to the widest one.
                     HorizontalLayout {
-                        padding-left: Tokens.spacing-medium;
+                        // Room for the check before the content.
+                        padding-left: Tokens.spacing-medium + Tokens.mark-size + Tokens.spacing-small;
                         padding-right: Tokens.spacing-medium;
                         spacing: Tokens.spacing-small * 1.5;
 
                         Text {
                             text: entry.label;
-                            color: !entry.enabled ? Tokens.on(Ground.raised).text-disabled : (entry.selected ? Tokens.accent : Tokens.text-primary);
+                            color: !entry.enabled ? Tokens.on(Ground.raised).text-disabled : Tokens.text-primary;
                             font-size: Tokens.font-size-small;
-                            font-weight: entry.selected ? 600 : 400;
                             vertical-alignment: center;
                         }
 

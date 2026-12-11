@@ -57,6 +57,7 @@ MenuColumn::entries VerticalLayout (260, 42) 220x34 layout=VerticalLayout
 #16  (264, 46) 0x0
 MenuColumn::row Rectangle (264, 46) 212x26
 Wash#1 Wash (264, 46) 212x26 role=ListItem label="Tile"
+Image#1 Image (272, 53) 12x12 role=Image
 HorizontalLayout#4 HorizontalLayout (264, 46) 212x26 layout=HorizontalLayout
-Text#6 Text (272, 46) 196x26 role=Text label="Tile"
+Text#6 Text (288, 46) 180x26 role=Text label="Tile"
 MenuColumn::entry-touch TouchArea (264, 46) 212x26

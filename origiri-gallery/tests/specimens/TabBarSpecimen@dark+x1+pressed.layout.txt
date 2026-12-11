@@ -6,7 +6,7 @@ HorizontalLayout#1 HorizontalLayout (16, 16) 328x36 layout=HorizontalLayout
 Wash#1 Wash (19, 19) 107.333336x30 role=Tab label="Files"
 #1  (19, 19) 107.333336x30
 HorizontalLayout#2 HorizontalLayout (19, 19) 107.333336x30 layout=HorizontalLayout
-Text#1 Text (55.666668, 19) 34x30 role=Text label="Files"
+Text#1 Text (56.666668, 19) 32x30 role=Text label="Files"
 TabBar::tab-touch TouchArea (19, 19) 107.333336x30 pressed
 Wash#2 Wash (126.333336, 19) 107.333336x30 role=Tab label="Search"
 #2  (126.333336, 19) 107.333336x30

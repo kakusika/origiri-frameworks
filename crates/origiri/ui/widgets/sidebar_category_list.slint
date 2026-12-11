@@ -65,7 +65,6 @@ export component SidebarCategoryList inherits NavigableFrame {
                 text: cat;
                 color: i == root.current-index ? Tokens.text-on-accent : (itemArea.has-hover ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary);
                 font-size: Tokens.font-size-normal;
-                font-weight: i == root.current-index ? 600 : 400;
                 vertical-alignment: center;
                 x: Tokens.spacing-medium;
                 width: parent.width - Tokens.spacing-medium * 2;
