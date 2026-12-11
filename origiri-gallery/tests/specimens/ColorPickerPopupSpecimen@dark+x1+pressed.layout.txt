@@ -1,82 +1,81 @@
-VerticalLayout#1 VerticalLayout (0, 0) 320x492 layout=VerticalLayout
-Raised#1 Raised (0, 0) 220x447
-#1  (0, 0) 220x447
-VerticalLayout#2 VerticalLayout (0, 0) 220x447 layout=VerticalLayout
-Text#1 Text (8, 8) 204x21 role=Text label="Color Picker"
-ColorWheel#1 ColorWheel (8, 33) 204x204
-HueRing#1 HueRing (8, 33) 204x204 role=Slider label="Hue"
-HueRing::face HueRingFace (8, 33) 204x204
-HueRing::pad PointerPad (8, 33) 204x204
-PointerPad::touch TouchArea (8, 33) 204x204
-ColorKnob#1 ColorKnob (45, 202) 16x16
-Rectangle#1 Rectangle (44, 201) 18x18
-#2  (8, 33) 0x0
-SaturationValueSquare#1 SaturationValueSquare (55, 80) 110x110 role=Slider label="Saturation and value"
-SaturationValueSquareFace#1 SaturationValueSquareFace (55, 80) 110x110
-Rectangle#2 Rectangle (55, 80) 110x110
-SaturationValueSquare::pad PointerPad (55, 80) 110x110 focused
-PointerPad::touch TouchArea (55, 80) 110x110 pressed
-ColorKnob#2 ColorKnob (102, 127) 16x16
-Rectangle#3 Rectangle (101, 126) 18x18
-#3  (55, 80) 0x0
-Rectangle#4 Rectangle (8, 241) 204x32
-HorizontalLayout#1 HorizontalLayout (8, 277) 204x90 layout=HorizontalLayout
-ColorSwatchRow#1 ColorSwatchRow (33, 277) 154x90 role=RadioGroup
-ColorSwatchRow::nav Navigable (33, 277) 154x90
-ColorSwatchRow::swatch-flow FlexboxLayout (33, 277) 154x90 layout=FlexboxLayout
-Rectangle#5 Rectangle (33, 277) 26x26 role=RadioButton label="Color 1"
-ColorSwatchRow::swatch-touch TouchArea (33, 277) 26x26
-Rectangle#6 Rectangle (65, 277) 26x26 role=RadioButton label="Color 2"
-ColorSwatchRow::swatch-touch TouchArea (65, 277) 26x26
-Rectangle#7 Rectangle (97, 277) 26x26 role=RadioButton label="Color 3"
-ColorSwatchRow::swatch-touch TouchArea (97, 277) 26x26
-Rectangle#8 Rectangle (129, 277) 26x26 role=RadioButton label="Color 4"
-ColorSwatchRow::swatch-touch TouchArea (129, 277) 26x26
-Rectangle#9 Rectangle (161, 277) 26x26 role=RadioButton label="Color 5"
-ColorSwatchRow::swatch-touch TouchArea (161, 277) 26x26
-Rectangle#10 Rectangle (33, 309) 26x26 role=RadioButton label="Color 6"
-ColorSwatchRow::swatch-touch TouchArea (33, 309) 26x26
-Rectangle#11 Rectangle (65, 309) 26x26 role=RadioButton label="Color 7"
-ColorSwatchRow::swatch-touch TouchArea (65, 309) 26x26
-Rectangle#12 Rectangle (97, 309) 26x26 role=RadioButton label="Color 8"
-ColorSwatchRow::swatch-touch TouchArea (97, 309) 26x26
-Rectangle#13 Rectangle (129, 309) 26x26 role=RadioButton label="Color 9"
-ColorSwatchRow::swatch-touch TouchArea (129, 309) 26x26
-Rectangle#14 Rectangle (161, 309) 26x26 role=RadioButton label="Color 10"
-ColorSwatchRow::swatch-touch TouchArea (161, 309) 26x26
-Rectangle#15 Rectangle (33, 341) 26x26 role=RadioButton label="Color 11"
-ColorSwatchRow::swatch-touch TouchArea (33, 341) 26x26
-Rectangle#16 Rectangle (65, 341) 26x26 role=RadioButton label="Color 12"
-ColorSwatchRow::swatch-touch TouchArea (65, 341) 26x26
-Rectangle#17 Rectangle (97, 341) 26x26 role=RadioButton label="Color 13"
-ColorSwatchRow::swatch-touch TouchArea (97, 341) 26x26
-Rectangle#18 Rectangle (129, 341) 26x26 role=RadioButton label="Color 14"
-ColorSwatchRow::swatch-touch TouchArea (129, 341) 26x26
-Rectangle#19 Rectangle (161, 341) 26x26 role=RadioButton label="Color 15"
-ColorSwatchRow::swatch-touch TouchArea (161, 341) 26x26
-#4  (33, 277) 0x0
-HorizontalLayout#2 HorizontalLayout (8, 371) 204x32 layout=HorizontalLayout
-Text#2 Text (8, 371) 25x32 role=Text label="Hex"
-VerticalLayout#3 VerticalLayout (41, 371) 171x32 layout=VerticalLayout
-ColorPickerPopup::hex-input TextField (41, 371) 171x32
-#5  (41, 371) 171x32
-HorizontalLayout#3 HorizontalLayout (41, 371) 171x32 layout=HorizontalLayout
-TextField::input TextInput (49, 371) 155x32 role=TextInput label="#rrggbb"
-TextField::touch TouchArea (41, 371) 171x32
-HorizontalLayout#4 HorizontalLayout (8, 407) 204x32 layout=HorizontalLayout
-VerticalLayout#4 VerticalLayout (80, 407) 64x32 layout=VerticalLayout
-ActionButton#1 ActionButton (80, 407) 64x32 role=Button label="Cancel"
-ActionButton::frame PressableFace (80, 407) 64x32
-PressableFace::press Pressable (80, 407) 64x32
-Pressable::touch TouchArea (80, 407) 64x32
-ActionButton::label Text (88, 407) 48x32 role=Text label="Cancel"
-#6  (80, 407) 0x0
-VerticalLayout#5 VerticalLayout (148, 407) 64x32 layout=VerticalLayout
-ActionButton#2 ActionButton (148, 407) 64x32 role=Button label="OK"
-ActionButton::frame PressableFace (148, 407) 64x32
-PressableFace::press Pressable (148, 407) 64x32
-Pressable::touch TouchArea (148, 407) 64x32
-ActionButton::label Text (156, 407) 48x32 role=Text label="OK"
-#7  (148, 407) 0x0
-Rectangle#20 Rectangle (16, 16) 288x460
-ColorPickerPopupSpecimen::popup ColorPickerPopup (0, 0) 220x447
+VerticalLayout#1 VerticalLayout (0, 0) 320x467 layout=VerticalLayout
+Raised#1 Raised (0, 0) 220x422
+#1  (0, 0) 220x422
+VerticalLayout#2 VerticalLayout (0, 0) 220x422 layout=VerticalLayout
+ColorWheel#1 ColorWheel (8, 8) 204x204
+HueRing#1 HueRing (8, 8) 204x204 role=Slider label="Hue"
+HueRing::face HueRingFace (8, 8) 204x204
+HueRing::pad PointerPad (8, 8) 204x204
+PointerPad::touch TouchArea (8, 8) 204x204
+ColorKnob#1 ColorKnob (45, 177) 16x16
+Rectangle#1 Rectangle (44, 176) 18x18
+#2  (8, 8) 0x0
+SaturationValueSquare#1 SaturationValueSquare (55, 55) 110x110 role=Slider label="Saturation and value"
+SaturationValueSquareFace#1 SaturationValueSquareFace (55, 55) 110x110
+Rectangle#2 Rectangle (55, 55) 110x110
+SaturationValueSquare::pad PointerPad (55, 55) 110x110 focused
+PointerPad::touch TouchArea (55, 55) 110x110 pressed
+ColorKnob#2 ColorKnob (102, 102) 16x16
+Rectangle#3 Rectangle (101, 101) 18x18
+#3  (55, 55) 0x0
+Rectangle#4 Rectangle (8, 216) 204x32
+HorizontalLayout#1 HorizontalLayout (8, 252) 204x90 layout=HorizontalLayout
+ColorSwatchRow#1 ColorSwatchRow (33, 252) 154x90 role=RadioGroup
+ColorSwatchRow::nav Navigable (33, 252) 154x90
+ColorSwatchRow::swatch-flow FlexboxLayout (33, 252) 154x90 layout=FlexboxLayout
+Rectangle#5 Rectangle (33, 252) 26x26 role=RadioButton label="Color 1"
+ColorSwatchRow::swatch-touch TouchArea (33, 252) 26x26
+Rectangle#6 Rectangle (65, 252) 26x26 role=RadioButton label="Color 2"
+ColorSwatchRow::swatch-touch TouchArea (65, 252) 26x26
+Rectangle#7 Rectangle (97, 252) 26x26 role=RadioButton label="Color 3"
+ColorSwatchRow::swatch-touch TouchArea (97, 252) 26x26
+Rectangle#8 Rectangle (129, 252) 26x26 role=RadioButton label="Color 4"
+ColorSwatchRow::swatch-touch TouchArea (129, 252) 26x26
+Rectangle#9 Rectangle (161, 252) 26x26 role=RadioButton label="Color 5"
+ColorSwatchRow::swatch-touch TouchArea (161, 252) 26x26
+Rectangle#10 Rectangle (33, 284) 26x26 role=RadioButton label="Color 6"
+ColorSwatchRow::swatch-touch TouchArea (33, 284) 26x26
+Rectangle#11 Rectangle (65, 284) 26x26 role=RadioButton label="Color 7"
+ColorSwatchRow::swatch-touch TouchArea (65, 284) 26x26
+Rectangle#12 Rectangle (97, 284) 26x26 role=RadioButton label="Color 8"
+ColorSwatchRow::swatch-touch TouchArea (97, 284) 26x26
+Rectangle#13 Rectangle (129, 284) 26x26 role=RadioButton label="Color 9"
+ColorSwatchRow::swatch-touch TouchArea (129, 284) 26x26
+Rectangle#14 Rectangle (161, 284) 26x26 role=RadioButton label="Color 10"
+ColorSwatchRow::swatch-touch TouchArea (161, 284) 26x26
+Rectangle#15 Rectangle (33, 316) 26x26 role=RadioButton label="Color 11"
+ColorSwatchRow::swatch-touch TouchArea (33, 316) 26x26
+Rectangle#16 Rectangle (65, 316) 26x26 role=RadioButton label="Color 12"
+ColorSwatchRow::swatch-touch TouchArea (65, 316) 26x26
+Rectangle#17 Rectangle (97, 316) 26x26 role=RadioButton label="Color 13"
+ColorSwatchRow::swatch-touch TouchArea (97, 316) 26x26
+Rectangle#18 Rectangle (129, 316) 26x26 role=RadioButton label="Color 14"
+ColorSwatchRow::swatch-touch TouchArea (129, 316) 26x26
+Rectangle#19 Rectangle (161, 316) 26x26 role=RadioButton label="Color 15"
+ColorSwatchRow::swatch-touch TouchArea (161, 316) 26x26
+#4  (33, 252) 0x0
+HorizontalLayout#2 HorizontalLayout (8, 346) 204x32 layout=HorizontalLayout
+Text#1 Text (8, 346) 25x32 role=Text label="Hex"
+VerticalLayout#3 VerticalLayout (41, 346) 171x32 layout=VerticalLayout
+ColorPickerPopup::hex-input TextField (41, 346) 171x32
+#5  (41, 346) 171x32
+HorizontalLayout#3 HorizontalLayout (41, 346) 171x32 layout=HorizontalLayout
+TextField::input TextInput (49, 346) 155x32 role=TextInput label="#rrggbb"
+TextField::touch TouchArea (41, 346) 171x32
+HorizontalLayout#4 HorizontalLayout (8, 382) 204x32 layout=HorizontalLayout
+VerticalLayout#4 VerticalLayout (80, 382) 64x32 layout=VerticalLayout
+ActionButton#1 ActionButton (80, 382) 64x32 role=Button label="Cancel"
+ActionButton::frame PressableFace (80, 382) 64x32
+PressableFace::press Pressable (80, 382) 64x32
+Pressable::touch TouchArea (80, 382) 64x32
+ActionButton::label Text (88, 382) 48x32 role=Text label="Cancel"
+#6  (80, 382) 0x0
+VerticalLayout#5 VerticalLayout (148, 382) 64x32 layout=VerticalLayout
+ActionButton#2 ActionButton (148, 382) 64x32 role=Button label="OK"
+ActionButton::frame PressableFace (148, 382) 64x32
+PressableFace::press Pressable (148, 382) 64x32
+Pressable::touch TouchArea (148, 382) 64x32
+ActionButton::label Text (156, 382) 48x32 role=Text label="OK"
+#7  (148, 382) 0x0
+Rectangle#20 Rectangle (16, 16) 288x435
+ColorPickerPopupSpecimen::popup ColorPickerPopup (0, 0) 220x422
