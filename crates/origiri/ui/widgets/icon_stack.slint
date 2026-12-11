@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
 
 // Slint port of origiri/qml/widgets/controls/IconStack.qml.
@@ -7,7 +7,7 @@ import { Icon } from "@origiri-icons/icons.slint";
 // each icon. More than `max-cells` icons collapse the tail into a "+N" cell.
 export component IconStack inherits Rectangle {
     in property <[image]> icons: [];
-    in property <color> icon-color: Tokens.text-secondary;
+    in property <color> icon-color: Tokens.on(Ground.background).text-secondary;
     // false = horizontal line, true = vertical line
     in property <bool> vertical: false;
     in property <int> max-cells: 4;

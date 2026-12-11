@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon } from "@origiri-icons/icons.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
@@ -28,9 +28,9 @@ export component CollapsibleTextField inherits Rectangle {
     property <bool> collapsed: root.width <= root.comfortable-width;
 
     height: root.square-size;
-    background: (root.collapsed && collapsed-touch.has-hover) ? Tokens.hover : Tokens.background;
+    background: (root.collapsed && collapsed-touch.has-hover) ? Tokens.on(Ground.background).hover : Tokens.background;
     border-width: Tokens.border-width;
-    border-color: (!root.collapsed && input.has-focus) ? Tokens.accent : Tokens.border;
+    border-color: (!root.collapsed && input.has-focus) ? Tokens.accent : Tokens.on(Ground.background).border;
     border-radius: Tokens.corner-radius;
 
     animate border-color { duration: 100ms; }
@@ -46,7 +46,7 @@ export component CollapsibleTextField inherits Rectangle {
             alignment: center;
             Icon {
                 source: root.icon;
-                color: input.has-focus ? Tokens.accent : Tokens.text-secondary;
+                color: input.has-focus ? Tokens.accent : Tokens.on(Ground.background).text-secondary;
                 width: 16px;
                 height: 16px;
                 vertical-alignment: center;
@@ -60,7 +60,7 @@ export component CollapsibleTextField inherits Rectangle {
 
             if root.text == "" && root.placeholder-text != "": Text {
                 text: root.placeholder-text;
-                color: Tokens.text-disabled;
+                color: Tokens.on(Ground.background).text-disabled;
                 font-size: Tokens.font-size-normal;
                 vertical-alignment: center;
                 width: parent.width;
@@ -122,7 +122,7 @@ export component CollapsibleTextField inherits Rectangle {
         Rectangle {
             background: Tokens.surface-raised;
             border-width: Tokens.border-width;
-            border-color: popup-input.has-focus ? Tokens.accent : Tokens.border-on-raised;
+            border-color: popup-input.has-focus ? Tokens.accent : Tokens.on(Ground.raised).border;
             border-radius: Tokens.corner-radius;
 
             Rectangle {
@@ -132,7 +132,7 @@ export component CollapsibleTextField inherits Rectangle {
 
                 if root.text == "" && root.placeholder-text != "": Text {
                     text: root.placeholder-text;
-                    color: Tokens.text-disabled-on-raised;
+                    color: Tokens.on(Ground.raised).text-disabled;
                     font-size: Tokens.font-size-normal;
                     vertical-alignment: center;
                     width: parent.width;

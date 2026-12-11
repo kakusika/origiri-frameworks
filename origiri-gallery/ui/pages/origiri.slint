@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { TablerIcons } from "@origiri-icons/icons.slint";
 import {
     AppButton,
@@ -152,7 +152,7 @@ export component OrigiriPage inherits Rectangle {
                             text: "ActionButton";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
-                            color: Tokens.text-secondary;
+                            color: Tokens.on(Ground.background).text-secondary;
                         }
 
                         HorizontalLayout {
@@ -196,7 +196,7 @@ export component OrigiriPage inherits Rectangle {
                             text: "RoundButton & ToggleButton & DetailToggleButton";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
-                            color: Tokens.text-secondary;
+                            color: Tokens.on(Ground.background).text-secondary;
                         }
 
                         HorizontalLayout {
@@ -279,7 +279,7 @@ export component OrigiriPage inherits Rectangle {
                             text: "ToggleGroup (Segmented Buttons)";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
-                            color: Tokens.text-secondary;
+                            color: Tokens.on(Ground.background).text-secondary;
                         }
 
                         ToggleGroup {
@@ -315,7 +315,7 @@ export component OrigiriPage inherits Rectangle {
                             text: "ValueSlider (Blender Style: Drag to scrub / Click to type)";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
-                            color: Tokens.text-secondary;
+                            color: Tokens.on(Ground.background).text-secondary;
                         }
 
                         HorizontalLayout {
@@ -355,7 +355,7 @@ export component OrigiriPage inherits Rectangle {
                             text: "SearchField (Search input with clear button)";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
-                            color: Tokens.text-secondary;
+                            color: Tokens.on(Ground.background).text-secondary;
                         }
 
                         HorizontalLayout {
@@ -382,7 +382,7 @@ export component OrigiriPage inherits Rectangle {
                             text: "RubberBandArea (hold Shift and drag over the grid)";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
-                            color: Tokens.text-secondary;
+                            color: Tokens.on(Ground.background).text-secondary;
                         }
 
                         Rectangle {
@@ -429,7 +429,7 @@ export component OrigiriPage inherits Rectangle {
                             text: "NumberInput (Blender Style: Drag to scrub / Click to edit)";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
-                            color: Tokens.text-secondary;
+                            color: Tokens.on(Ground.background).text-secondary;
                         }
 
                         HorizontalLayout {
@@ -476,7 +476,7 @@ export component OrigiriPage inherits Rectangle {
                             text: "CollapsibleTextField";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
-                            color: Tokens.text-secondary;
+                            color: Tokens.on(Ground.background).text-secondary;
                         }
 
                         CollapsibleTextField {
@@ -493,7 +493,7 @@ export component OrigiriPage inherits Rectangle {
                             text: "ColorPickerPopup";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
-                            color: Tokens.text-secondary;
+                            color: Tokens.on(Ground.background).text-secondary;
                         }
 
                         HorizontalLayout {
@@ -523,7 +523,7 @@ export component OrigiriPage inherits Rectangle {
                                     border-radius: Tokens.corner-radius;
                                     background: root.demo-color;
                                     border-width: Tokens.border-width;
-                                    border-color: Tokens.border;
+                                    border-color: Tokens.on(Ground.background).border;
                                 }
                             }
                         }
@@ -549,7 +549,7 @@ export component OrigiriPage inherits Rectangle {
                             text: "EditableListView (Interactive List Manager)";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
-                            color: Tokens.text-secondary;
+                            color: Tokens.on(Ground.background).text-secondary;
                         }
 
                         EditableListView {
@@ -569,7 +569,7 @@ export component OrigiriPage inherits Rectangle {
                             text: "FileGrid (FileTile Grid)";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
-                            color: Tokens.text-secondary;
+                            color: Tokens.on(Ground.background).text-secondary;
                         }
 
                         FileGrid {
@@ -588,7 +588,7 @@ export component OrigiriPage inherits Rectangle {
                             text: "Breadcrumb";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
-                            color: Tokens.text-secondary;
+                            color: Tokens.on(Ground.background).text-secondary;
                         }
 
                         Breadcrumb {
@@ -609,7 +609,7 @@ export component OrigiriPage inherits Rectangle {
                             text: "ViewTypePicker";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
-                            color: Tokens.text-secondary;
+                            color: Tokens.on(Ground.background).text-secondary;
                         }
 
                         HorizontalLayout {
@@ -653,7 +653,7 @@ export component OrigiriPage inherits Rectangle {
                             text: "ThemedMenu & Dialogs";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
-                            color: Tokens.text-secondary;
+                            color: Tokens.on(Ground.background).text-secondary;
                         }
 
                         HorizontalLayout {
@@ -738,7 +738,7 @@ export component OrigiriPage inherits Rectangle {
                                     title: "Base ModalDialog";
                                     Text {
                                         text: "Arbitrary @children content goes here.";
-                                        color: Tokens.text-secondary;
+                                        color: Tokens.on(Ground.background).text-secondary;
                                     }
                                 }
                             }
@@ -789,7 +789,7 @@ export component OrigiriPage inherits Rectangle {
                             text: "IoErrorBanner";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
-                            color: Tokens.text-secondary;
+                            color: Tokens.on(Ground.background).text-secondary;
                         }
 
                         AppButton {
@@ -811,7 +811,7 @@ export component OrigiriPage inherits Rectangle {
                             text: "ToastNotification";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
-                            color: Tokens.text-secondary;
+                            color: Tokens.on(Ground.background).text-secondary;
                         }
 
                         // Driven through the app-wide `Notifications` global
@@ -883,7 +883,7 @@ export component OrigiriPage inherits Rectangle {
                     spacing: Tokens.spacing-small;
                     Text {
                         text: "Section is a framed, titled group. The header sits inside the frame and shares the body's inset, so the title lines up with the content whether or not the section collapses. Optional header badges, an enable switch and an expand chevron sit on the trailing edge.";
-                        color: Tokens.text-secondary;
+                        color: Tokens.on(Ground.background).text-secondary;
                         font-size: Tokens.font-size-normal;
                         wrap: word-wrap;
                     }
@@ -929,14 +929,14 @@ export component OrigiriPage inherits Rectangle {
 
                     Text {
                         text: "TableView provides virtualized rows, resizable columns, sortable headers, and zebra striping.";
-                        color: Tokens.text-secondary;
+                        color: Tokens.on(Ground.background).text-secondary;
                         font-size: Tokens.font-size-small;
                     }
 
                     Rectangle {
                         height: 140px;
                         border-width: Tokens.border-width;
-                        border-color: Tokens.border-on-surface;
+                        border-color: Tokens.on(Ground.surface).border;
                         border-radius: Tokens.corner-radius;
                         clip: true;
 

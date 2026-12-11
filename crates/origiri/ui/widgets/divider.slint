@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 
 export component Divider inherits Rectangle {
     in property <bool> vertical: false;
@@ -9,5 +9,5 @@ export component Divider inherits Rectangle {
     max-height: root.vertical ? 100000px : 1px;
     min-width: 1px;
     max-width: root.vertical ? 1px : 100000px;
-    background: Tokens.divider;
+    background: Tokens.on(Ground.background).divider;
 }

@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { MenuButton } from "menu_button.slint";
@@ -71,7 +71,7 @@ export component PaneManager inherits Rectangle {
 
     if root.rows.length == 0: Text {
         text: "No panes.";
-        color: Tokens.text-secondary;
+        color: Tokens.on(Ground.background).text-secondary;
         font-size: Tokens.font-size-normal;
         x: Tokens.spacing-large;
         y: Tokens.spacing-large;
@@ -95,7 +95,7 @@ export component PaneManager inherits Rectangle {
                 accessible-action-default => { root.activate(i); }
                 height: 28px;
                 border-radius: Tokens.corner-radius;
-                background: row.active ? Tokens.selected : ((touch.has-hover || (fs.has-focus && i == root.cursor)) ? Tokens.hover : transparent);
+                background: row.active ? Tokens.on(Ground.background).selected : ((touch.has-hover || (fs.has-focus && i == root.cursor)) ? Tokens.on(Ground.background).hover : transparent);
 
                 touch := TouchArea {
                     mouse-cursor: row.leaf-id >= 0 ? pointer : default;
@@ -120,7 +120,7 @@ export component PaneManager inherits Rectangle {
                         alignment: center;
                         Icon {
                             source: row.kind == "pane" ? TablerIcons.file : (row.kind == "split" ? TablerIcons.switch-horizontal : TablerIcons.folder);
-                            color: row.active ? Tokens.accent : Tokens.text-secondary;
+                            color: row.active ? Tokens.accent : Tokens.on(Ground.background).text-secondary;
                             width: 14px;
                             height: 14px;
                         }

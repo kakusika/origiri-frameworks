@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon } from "@origiri-icons/icons.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
@@ -11,7 +11,7 @@ import { FocusRing } from "@origiri/impl/focus_ring.slint";
 export component InlineIconButton {
     in property <image> icon;
     in property <length> icon-size: 12px;
-    in property <brush> icon-color: Tokens.text-secondary-on-surface;
+    in property <brush> icon-color: Tokens.on(Ground.surface).text-secondary;
     in property <brush> icon-hover-color: Tokens.text-primary;
     in property <brush> hover-background: transparent;
     in property <length> corner-radius: Tokens.corner-radius;

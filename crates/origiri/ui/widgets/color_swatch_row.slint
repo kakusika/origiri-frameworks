@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
@@ -59,7 +59,7 @@ export component ColorSwatchRow {
             border-radius: self.height / 2;
             background: c;
             border-width: Tokens.border-width;
-            border-color: i == root.selected-index ? Tokens.text-primary : (swatch-touch.has-hover ? Tokens.text-secondary : Tokens.border);
+            border-color: i == root.selected-index ? Tokens.text-primary : (swatch-touch.has-hover ? Tokens.on(Ground.background).text-secondary : Tokens.on(Ground.background).border);
 
             animate border-color { duration: 100ms; }
 

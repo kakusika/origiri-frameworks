@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 
 // Rubber-band (marquee) selection gesture and box -- ported from cettila's
 // features/catalogs/core/qml/RubberBandArea.qml.
@@ -22,7 +22,7 @@ export component RubberBandArea inherits Rectangle {
     in property <bool> enabled: true;
     in property <bool> require-shift: true;
     in property <length> drag-threshold: 4px;
-    in property <brush> fill-color: Tokens.selected;
+    in property <brush> fill-color: Tokens.on(Ground.background).selected;
     in property <brush> stroke-color: Tokens.accent;
     out property <bool> dragging: false;
 

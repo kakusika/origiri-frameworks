@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 
 // Slint port of origiri/qml/widgets/controls/DragHandle.qml.
 // Six-dot "grab here" glyph (2x3 vertical or 3x2 horizontal). Purely
@@ -6,7 +6,7 @@ import { Tokens } from "@origiri/tokens.slint";
 // TouchArea. Drawn with plain Rectangles rather than an icon so it renders
 // the same regardless of the icon set.
 export component DragHandle inherits Rectangle {
-    in property <color> dot-color: Tokens.text-secondary;
+    in property <color> dot-color: Tokens.on(Ground.background).text-secondary;
     in property <length> dot-size: 2px;
     in property <length> dot-spacing: 2px;
     // false = vertical (2 cols x 3 rows), true = horizontal (3 cols x 2 rows)

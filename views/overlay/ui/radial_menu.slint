@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
 
 export struct RadialItemData {
@@ -65,8 +65,8 @@ export component RadialMenu inherits Rectangle {
         viewbox-width: root.viewbox-extent;
         viewbox-height: root.viewbox-extent;
         commands: item.wedge-path;
-        fill: item.selected ? Tokens.selected-on-surface : Tokens.surface;
-        stroke: item.selected ? Tokens.accent : Tokens.border-on-surface;
+        fill: item.selected ? Tokens.on(Ground.surface).selected : Tokens.surface;
+        stroke: item.selected ? Tokens.accent : Tokens.on(Ground.surface).border;
         stroke-width: item.selected ? 2px : Tokens.border-width;
     }
 
@@ -103,7 +103,7 @@ export component RadialMenu inherits Rectangle {
                     source: item.icon;
                     width: root.icon-size;
                     height: root.icon-size;
-                    color: item.selected ? Tokens.accent : Tokens.text-secondary-on-surface;
+                    color: item.selected ? Tokens.accent : Tokens.on(Ground.surface).text-secondary;
                 }
             }
 
@@ -118,7 +118,7 @@ export component RadialMenu inherits Rectangle {
 
             if item.subtitle != "" && !item.has-icon: Text {
                 text: item.subtitle;
-                color: Tokens.text-secondary-on-surface;
+                color: Tokens.on(Ground.surface).text-secondary;
                 font-size: 11px;
                 horizontal-alignment: center;
                 overflow: elide;
@@ -153,7 +153,7 @@ export component RadialMenu inherits Rectangle {
 
             if root.effective-center-hint != "": Text {
                 text: root.effective-center-hint;
-                color: Tokens.text-secondary;
+                color: Tokens.on(Ground.background).text-secondary;
                 font-size: 10px;
                 horizontal-alignment: center;
                 overflow: elide;
@@ -187,7 +187,7 @@ export component RadialMenu inherits Rectangle {
         border-radius: root.center-radius + Tokens.border-width;
         background: transparent;
         border-width: Tokens.border-width;
-        border-color: Tokens.border-on-surface;
+        border-color: Tokens.on(Ground.surface).border;
     }
 
     Rectangle {
@@ -199,7 +199,7 @@ export component RadialMenu inherits Rectangle {
         border-radius: self.inner-border-radius;
         background: transparent;
         border-width: Tokens.border-width;
-        border-color: Tokens.border-on-surface;
+        border-color: Tokens.on(Ground.surface).border;
     }
 
     TouchArea {

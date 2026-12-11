@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 
 // Slint port of origiri/qml/regions/bar/Bar.qml.
 // Toolbar container for hosting action buttons, view switchers, search fields, and separators.
@@ -6,7 +6,7 @@ export component ToolBar inherits Rectangle {
     height: 40px;
     background: Tokens.layer;
     border-width: Tokens.border-width;
-    border-color: Tokens.border-on-surface;
+    border-color: Tokens.on(Ground.surface).border;
     clip: true;
 
     HorizontalLayout {

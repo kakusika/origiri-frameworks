@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { MenuState } from "@origiri/impl/menu_state.slint";
@@ -60,7 +60,7 @@ component MenuColumn inherits Rectangle {
     height: min(entries.preferred-height, root.column-max-height);
     background: Tokens.surface-raised;
     border-width: Tokens.border-width;
-    border-color: Tokens.border-on-raised;
+    border-color: Tokens.on(Ground.raised).border;
     border-radius: Tokens.corner-radius;
     accessible-role: list;
 
@@ -106,7 +106,7 @@ component MenuColumn inherits Rectangle {
                     accessible-item-selected: row.cursor-here;
                     accessible-expandable: entry.has-submenu;
                     accessible-expanded: root.open-child == j;
-                    background: ((entry-touch.has-hover || root.open-child == j || row.cursor-here) && entry.enabled) ? Tokens.hover-on-raised : transparent;
+                    background: ((entry-touch.has-hover || root.open-child == j || row.cursor-here) && entry.enabled) ? Tokens.on(Ground.raised).hover : transparent;
                     border-radius: 3px;
 
                     // A layout directly in the entry, so the entry reports its
@@ -118,7 +118,7 @@ component MenuColumn inherits Rectangle {
 
                         Text {
                             text: entry.label;
-                            color: !entry.enabled ? Tokens.text-disabled-on-raised : (entry.selected ? Tokens.accent : Tokens.text-primary);
+                            color: !entry.enabled ? Tokens.on(Ground.raised).text-disabled : (entry.selected ? Tokens.accent : Tokens.text-primary);
                             font-size: Tokens.font-size-small;
                             font-weight: entry.selected ? 600 : 400;
                             vertical-alignment: center;
@@ -128,7 +128,7 @@ component MenuColumn inherits Rectangle {
                             width: 10px;
                             Icon {
                                 source: TablerIcons.chevron-right;
-                                color: Tokens.text-secondary-on-raised;
+                                color: Tokens.on(Ground.raised).text-secondary;
                                 width: 10px;
                                 height: 10px;
                                 x: round(((parent.width - self.width) / 2) / 1px) * 1px;
@@ -173,7 +173,7 @@ component OverflowColumn inherits Rectangle {
     height: entries.preferred-height;
     background: Tokens.surface-raised;
     border-width: Tokens.border-width;
-    border-color: Tokens.border-on-raised;
+    border-color: Tokens.on(Ground.raised).border;
     border-radius: Tokens.corner-radius;
     accessible-role: list;
 
@@ -190,7 +190,7 @@ component OverflowColumn inherits Rectangle {
             accessible-item-selected: root.cursor == i;
             accessible-expandable: true;
             accessible-expanded: root.open-child == i;
-            background: (touch.has-hover || root.open-child == i || root.cursor == i) ? Tokens.hover-on-raised : transparent;
+            background: (touch.has-hover || root.open-child == i || root.cursor == i) ? Tokens.on(Ground.raised).hover : transparent;
             border-radius: 3px;
 
             HorizontalLayout {
@@ -224,7 +224,7 @@ component OverflowColumn inherits Rectangle {
                     width: 10px;
                     Icon {
                         source: TablerIcons.chevron-right;
-                        color: Tokens.text-secondary-on-raised;
+                        color: Tokens.on(Ground.raised).text-secondary;
                         width: 10px;
                         height: 10px;
                         x: round(((parent.width - self.width) / 2) / 1px) * 1px;
@@ -261,7 +261,7 @@ component MenuButtonFace inherits HorizontalLayout {
 
         Icon {
             source: menu.icon;
-            color: menu.label == "" ? Tokens.text-primary : Tokens.text-secondary;
+            color: menu.label == "" ? Tokens.text-primary : Tokens.on(Ground.background).text-secondary;
             width: 13px;
             height: 13px;
             x: round(((parent.width - self.width) / 2) / 1px) * 1px;
@@ -276,7 +276,7 @@ component MenuButtonFace inherits HorizontalLayout {
         overflow: elide;
         min-width: 0px;
         horizontal-stretch: 1;
-        color: menu.bold ? Tokens.text-primary : Tokens.text-secondary;
+        color: menu.bold ? Tokens.text-primary : Tokens.on(Ground.background).text-secondary;
         font-size: Tokens.font-size-small;
         font-weight: menu.bold ? 600 : 400;
         vertical-alignment: center;
@@ -287,7 +287,7 @@ component MenuButtonFace inherits HorizontalLayout {
 
         Icon {
             source: TablerIcons.chevron-down;
-            color: Tokens.text-secondary;
+            color: Tokens.on(Ground.background).text-secondary;
             width: 10px;
             height: 10px;
             x: round(((parent.width - self.width) / 2) / 1px) * 1px;
@@ -721,7 +721,7 @@ export component MenuBar inherits Rectangle {
                 // A pinned menu leaves room for "..." and elides.
                 max-width: (menu.pinned && root.overflowing) ? max(Tokens.target-min, root.limit) : 100000px;
                 border-radius: Tokens.corner-radius;
-                background: btn.open ? Tokens.selected : ((touch.has-hover || (fs.has-focus && i == root.cursor)) ? Tokens.hover : transparent);
+                background: btn.open ? Tokens.on(Ground.background).selected : ((touch.has-hover || (fs.has-focus && i == root.cursor)) ? Tokens.on(Ground.background).hover : transparent);
 
                 // Geometry the bar needs from its laid-out buttons.
                 init => {
@@ -793,11 +793,11 @@ export component MenuBar inherits Rectangle {
                 }
             }
             border-radius: Tokens.corner-radius;
-            background: root.overflow-open ? Tokens.selected : ((more-touch.has-hover || (fs.has-focus && root.cursor == root.overflow-index)) ? Tokens.hover : transparent);
+            background: root.overflow-open ? Tokens.on(Ground.background).selected : ((more-touch.has-hover || (fs.has-focus && root.cursor == root.overflow-index)) ? Tokens.on(Ground.background).hover : transparent);
 
             Icon {
                 source: TablerIcons.dots;
-                color: Tokens.text-secondary;
+                color: Tokens.on(Ground.background).text-secondary;
                 width: 13px;
                 height: 13px;
                 x: round(((parent.width - self.width) / 2) / 1px) * 1px;

@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 
 // Slint port of origiri/qml/regions/statusbar/StatusBar.qml.
@@ -12,7 +12,7 @@ export component StatusBar inherits Rectangle {
     height: 28px;
     background: Tokens.surface-raised;
     border-width: Tokens.border-width;
-    border-color: Tokens.border-on-raised;
+    border-color: Tokens.on(Ground.raised).border;
 
     HorizontalLayout {
         padding-left: Tokens.spacing-medium;
@@ -57,7 +57,7 @@ export component StatusBar inherits Rectangle {
                 width: 100%;
                 height: 100%;
                 text: root.center-text;
-                color: Tokens.text-secondary-on-raised;
+                color: Tokens.on(Ground.raised).text-secondary;
                 font-size: Tokens.font-size-small;
                 horizontal-alignment: center;
                 vertical-alignment: center;
@@ -69,7 +69,7 @@ export component StatusBar inherits Rectangle {
         if root.right-info-text != "": Text {
             horizontal-stretch: 0;
             text: root.right-info-text;
-            color: Tokens.text-secondary-on-raised;
+            color: Tokens.on(Ground.raised).text-secondary;
             font-size: Tokens.font-size-small;
             vertical-alignment: center;
             overflow: elide;

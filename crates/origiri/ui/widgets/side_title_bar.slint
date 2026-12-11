@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon } from "@origiri-icons/icons.slint";
 import { ThemedMenu, MenuItemEntry } from "themed_menu.slint";
@@ -78,11 +78,11 @@ export component SideTitleBar inherits Rectangle {
         width: root.button-size;
         height: root.button-size;
         border-radius: Tokens.corner-radius;
-        background: (root.hover-index == i || (root.keyboard-shown && root.cursor == i)) ? Tokens.hover-on-surface : transparent;
+        background: (root.hover-index == i || (root.keyboard-shown && root.cursor == i)) ? Tokens.on(Ground.surface).hover : transparent;
 
         Icon {
             source: entry.icon;
-            color: (root.hover-index == i || (root.keyboard-shown && root.cursor == i)) ? Tokens.text-primary : Tokens.text-secondary-on-surface;
+            color: (root.hover-index == i || (root.keyboard-shown && root.cursor == i)) ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary;
             width: 20px;
             height: 20px;
             x: round(((parent.width - self.width) / 2) / 1px) * 1px;
@@ -111,7 +111,7 @@ export component SideTitleBar inherits Rectangle {
         height: label.preferred-height + Tokens.spacing-small * 2;
         background: Tokens.surface-raised;
         border-width: Tokens.border-width;
-        border-color: Tokens.border-on-raised;
+        border-color: Tokens.on(Ground.raised).border;
         border-radius: Tokens.corner-radius;
 
         label := Text {

@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { ReorderDrag } from "@origiri/impl/reorder_drag.slint";
 import { DragHandle } from "drag_handle.slint";
 
@@ -175,7 +175,7 @@ export component ReorderHandle inherits Rectangle {
     DragHandle {
         x: round(((parent.width - self.width) / 2) / 1px) * 1px;
         y: round(((parent.height - self.height) / 2) / 1px) * 1px;
-        dot-color: touch.has-hover || root.pressed ? Tokens.text-primary : Tokens.text-secondary-on-surface;
+        dot-color: touch.has-hover || root.pressed ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary;
     }
 
     touch := TouchArea {

@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
@@ -43,7 +43,7 @@ export component EditableListView inherits Rectangle {
             horizontal-stretch: 1;
             background: Tokens.background;
             border-width: Tokens.border-width;
-            border-color: Tokens.border;
+            border-color: Tokens.on(Ground.background).border;
             border-radius: Tokens.corner-radius;
 
             Flickable {
@@ -66,7 +66,7 @@ export component EditableListView inherits Rectangle {
     accessible-item-count: root.items.length;
     accessible-action-default => { root.current-index = i; }
                         height: 28px;
-                        background: i == root.current-index ? Tokens.selected : (row-touch.has-hover ? Tokens.hover : transparent);
+                        background: i == root.current-index ? Tokens.on(Ground.background).selected : (row-touch.has-hover ? Tokens.on(Ground.background).hover : transparent);
                         border-radius: Tokens.corner-radius;
 
                         animate background { duration: 80ms; }
@@ -142,9 +142,9 @@ export component EditableListView inherits Rectangle {
                 Rectangle {
                     width: parent.width;
                     height: parent.height;
-                    background: add-touch.has-hover ? Tokens.hover-on-surface : Tokens.surface;
+                    background: add-touch.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface;
                     border-width: Tokens.border-width;
-                    border-color: Tokens.border-on-surface;
+                    border-color: Tokens.on(Ground.surface).border;
                     border-radius: Tokens.corner-radius;
 
                     animate background { duration: 80ms; }
@@ -195,16 +195,16 @@ export component EditableListView inherits Rectangle {
                 Rectangle {
                     width: parent.width;
                     height: parent.height;
-                    background: !remove-touch.enabled ? Tokens.background : remove-touch.has-hover ? Tokens.destructive-soft-on-surface : Tokens.surface;
+                    background: !remove-touch.enabled ? Tokens.background : remove-touch.has-hover ? Tokens.on(Ground.surface).destructive-soft : Tokens.surface;
                     border-width: Tokens.border-width;
-                    border-color: Tokens.border-on-surface;
+                    border-color: Tokens.on(Ground.surface).border;
                     border-radius: Tokens.corner-radius;
 
                     animate background { duration: 80ms; }
 
                     Icon {
                         source: TablerIcons.x;
-                        color: remove-touch.enabled ? (remove-touch.has-hover ? Tokens.destructive : Tokens.text-primary) : Tokens.text-disabled-on-surface;
+                        color: remove-touch.enabled ? (remove-touch.has-hover ? Tokens.destructive : Tokens.text-primary) : Tokens.on(Ground.surface).text-disabled;
                         width: 14px;
                         height: 14px;
                         x: round(((parent.width - self.width) / 2) / 1px) * 1px;
@@ -231,7 +231,7 @@ export component EditableListView inherits Rectangle {
 
             Rectangle {
                 height: 1px;
-                background: Tokens.divider;
+                background: Tokens.on(Ground.background).divider;
             }
 
             up-touch := TouchArea {
@@ -253,16 +253,16 @@ export component EditableListView inherits Rectangle {
                 Rectangle {
                     width: parent.width;
                     height: parent.height;
-                    background: !up-touch.enabled ? Tokens.background : up-touch.has-hover ? Tokens.hover-on-surface : Tokens.surface;
+                    background: !up-touch.enabled ? Tokens.background : up-touch.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface;
                     border-width: Tokens.border-width;
-                    border-color: Tokens.border-on-surface;
+                    border-color: Tokens.on(Ground.surface).border;
                     border-radius: Tokens.corner-radius;
 
                     animate background { duration: 80ms; }
 
                     Icon {
                         source: TablerIcons.chevron-up;
-                        color: up-touch.enabled ? Tokens.text-primary : Tokens.text-disabled-on-surface;
+                        color: up-touch.enabled ? Tokens.text-primary : Tokens.on(Ground.surface).text-disabled;
                         width: 14px;
                         height: 14px;
                         x: round(((parent.width - self.width) / 2) / 1px) * 1px;
@@ -306,16 +306,16 @@ export component EditableListView inherits Rectangle {
                 Rectangle {
                     width: parent.width;
                     height: parent.height;
-                    background: !down-touch.enabled ? Tokens.background : down-touch.has-hover ? Tokens.hover-on-surface : Tokens.surface;
+                    background: !down-touch.enabled ? Tokens.background : down-touch.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface;
                     border-width: Tokens.border-width;
-                    border-color: Tokens.border-on-surface;
+                    border-color: Tokens.on(Ground.surface).border;
                     border-radius: Tokens.corner-radius;
 
                     animate background { duration: 80ms; }
 
                     Icon {
                         source: TablerIcons.chevron-down;
-                        color: down-touch.enabled ? Tokens.text-primary : Tokens.text-disabled-on-surface;
+                        color: down-touch.enabled ? Tokens.text-primary : Tokens.on(Ground.surface).text-disabled;
                         width: 14px;
                         height: 14px;
                         x: round(((parent.width - self.width) / 2) / 1px) * 1px;

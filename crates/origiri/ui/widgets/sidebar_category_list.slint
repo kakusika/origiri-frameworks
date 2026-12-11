@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
@@ -25,7 +25,7 @@ export component SidebarCategoryList inherits Rectangle {
     max-height: self.preferred-height;
     background: Tokens.layer;
     border-width: Tokens.border-width;
-    border-color: Tokens.border-on-surface;
+    border-color: Tokens.on(Ground.surface).border;
     border-radius: Tokens.corner-radius;
 
     // Single continuous sliding indicator
@@ -56,13 +56,13 @@ export component SidebarCategoryList inherits Rectangle {
             accessible-item-count: root.categories.length;
             accessible-action-default => { root.select(i); }
             height: 32px;
-            background: (i != root.current-index && itemArea.has-hover) ? Tokens.hover-on-surface : transparent;
+            background: (i != root.current-index && itemArea.has-hover) ? Tokens.on(Ground.surface).hover : transparent;
             border-radius: Tokens.corner-radius;
             animate background { duration: Tokens.anim-very-short * 1ms; }
 
             Text {
                 text: cat;
-                color: i == root.current-index ? Tokens.text-on-accent : (itemArea.has-hover ? Tokens.text-primary : Tokens.text-secondary-on-surface);
+                color: i == root.current-index ? Tokens.text-on-accent : (itemArea.has-hover ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary);
                 font-size: Tokens.font-size-normal;
                 font-weight: i == root.current-index ? 600 : 400;
                 vertical-alignment: center;

@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
@@ -33,7 +33,7 @@ export component HeaderMenuBar inherits Rectangle {
     height: 30px;
     background: Tokens.layer;
     border-width: Tokens.border-width;
-    border-color: Tokens.border-on-surface;
+    border-color: Tokens.on(Ground.surface).border;
     // Fits as many titles as there is room for; the rest go to "...".
     min-width: root.pad * 2 + root.more-width;
     preferred-width: row.preferred-width;
@@ -120,7 +120,7 @@ export component HeaderMenuBar inherits Rectangle {
                 accessible-action-default => { root.open(i, item-rect.x); }
                 width: item-label.preferred-width + Tokens.spacing-medium * 2;
                 border-radius: Tokens.corner-radius;
-                background: root.active-index == i ? Tokens.selected-on-surface : (item-rect.highlighted ? Tokens.hover-on-surface : transparent);
+                background: root.active-index == i ? Tokens.on(Ground.surface).selected : (item-rect.highlighted ? Tokens.on(Ground.surface).hover : transparent);
 
                 animate background { duration: 80ms; }
 
@@ -150,7 +150,7 @@ export component HeaderMenuBar inherits Rectangle {
                     width: 100%;
                     height: 100%;
                     text: item.label;
-                    color: !item.enabled ? Tokens.text-disabled-on-surface : (root.active-index == i ? Tokens.accent : (item-rect.highlighted ? Tokens.text-primary : Tokens.text-secondary-on-surface));
+                    color: !item.enabled ? Tokens.on(Ground.surface).text-disabled : (root.active-index == i ? Tokens.accent : (item-rect.highlighted ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary));
                     font-size: Tokens.font-size-normal;
                     font-weight: 500;
                     horizontal-alignment: center;
@@ -181,11 +181,11 @@ export component HeaderMenuBar inherits Rectangle {
             accessible-label: "More menus";
             accessible-action-default => { root.open-overflow(false); }
             border-radius: Tokens.corner-radius;
-            background: (more-touch.has-hover || (fs.has-focus && root.cursor == root.overflow-index)) ? Tokens.hover-on-surface : transparent;
+            background: (more-touch.has-hover || (fs.has-focus && root.cursor == root.overflow-index)) ? Tokens.on(Ground.surface).hover : transparent;
 
             Icon {
                 source: TablerIcons.dots;
-                color: Tokens.text-secondary-on-surface;
+                color: Tokens.on(Ground.surface).text-secondary;
                 width: 14px;
                 height: 14px;
                 x: round(((parent.width - self.width) / 2) / 1px) * 1px;
@@ -219,7 +219,7 @@ export component HeaderMenuBar inherits Rectangle {
             height: parent.height;
             background: Tokens.surface-raised;
             border-width: Tokens.border-width;
-            border-color: Tokens.border-on-raised;
+            border-color: Tokens.on(Ground.raised).border;
             border-radius: Tokens.corner-radius;
             accessible-role: list;
 
@@ -235,7 +235,7 @@ export component HeaderMenuBar inherits Rectangle {
                     accessible-enabled: item.enabled;
                     accessible-item-selected: root.list-cursor == i;
                     border-radius: 3px;
-                    background: ((entry-touch.has-hover || root.list-cursor == i) && item.enabled) ? Tokens.hover-on-raised : transparent;
+                    background: ((entry-touch.has-hover || root.list-cursor == i) && item.enabled) ? Tokens.on(Ground.raised).hover : transparent;
 
                     HorizontalLayout {
                         padding-left: Tokens.spacing-medium;
@@ -243,7 +243,7 @@ export component HeaderMenuBar inherits Rectangle {
 
                         Text {
                             text: item.label;
-                            color: item.enabled ? Tokens.text-primary : Tokens.text-disabled-on-raised;
+                            color: item.enabled ? Tokens.text-primary : Tokens.on(Ground.raised).text-disabled;
                             font-size: Tokens.font-size-normal;
                             vertical-alignment: center;
                         }

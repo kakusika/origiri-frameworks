@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon } from "@origiri-icons/icons.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
@@ -35,7 +35,7 @@ export component TabBar inherits Rectangle {
     background: root.pill-style ? Tokens.surface-raised : transparent;
     border-radius: root.pill-style ? Tokens.corner-radius + 2px : 0px;
     border-width: root.pill-style ? Tokens.border-width : 0px;
-    border-color: Tokens.border-on-raised;
+    border-color: Tokens.on(Ground.raised).border;
 
     // `item-width` reads the bar's own width; nothing inside the bar's layout
     // may feed back into that width (see the positioned HorizontalLayout).
@@ -81,7 +81,7 @@ export component TabBar inherits Rectangle {
             accessible-action-default => { root.select(i); }
             width: root.item-width;
             border-radius: Tokens.corner-radius;
-            background: (i != root.current-index && tab-touch.has-hover) ? Tokens.hover-on-raised : transparent;
+            background: (i != root.current-index && tab-touch.has-hover) ? Tokens.on(Ground.raised).hover : transparent;
             animate background { duration: Tokens.anim-very-short * 1ms; }
 
             HorizontalLayout {
@@ -97,7 +97,7 @@ export component TabBar inherits Rectangle {
                     Icon {
                         y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                         source: tab.icon;
-                        color: i == root.current-index ? (root.pill-style ? Tokens.text-on-accent : Tokens.accent) : Tokens.text-secondary-on-raised;
+                        color: i == root.current-index ? (root.pill-style ? Tokens.text-on-accent : Tokens.accent) : Tokens.on(Ground.raised).text-secondary;
                         width: 16px;
                         height: 16px;
                     }
@@ -107,7 +107,7 @@ export component TabBar inherits Rectangle {
                     height: 100%;
                     text: tab.title;
                     overflow: elide;
-                    color: i == root.current-index ? (root.pill-style ? Tokens.text-on-accent : Tokens.accent) : (tab-touch.has-hover ? Tokens.text-primary : Tokens.text-secondary-on-raised);
+                    color: i == root.current-index ? (root.pill-style ? Tokens.text-on-accent : Tokens.accent) : (tab-touch.has-hover ? Tokens.text-primary : Tokens.on(Ground.raised).text-secondary);
                     font-size: Tokens.font-size-normal;
                     font-weight: i == root.current-index ? 600 : 400;
                     vertical-alignment: center;
@@ -127,7 +127,7 @@ export component TabBar inherits Rectangle {
                             width: 100%;
                             height: 100%;
                             text: tab.badge;
-                            color: i == root.current-index ? Tokens.text-on-accent : Tokens.text-secondary-on-raised;
+                            color: i == root.current-index ? Tokens.text-on-accent : Tokens.on(Ground.raised).text-secondary;
                             font-size: 10px;
                             font-weight: 700;
                             horizontal-alignment: center;

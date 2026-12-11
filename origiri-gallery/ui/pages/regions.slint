@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { TablerIcons } from "@origiri-icons/icons.slint";
 import {
     AppButton,
@@ -114,7 +114,7 @@ export component RegionsPage inherits Rectangle {
             height: 30px;
             background: Tokens.surface;
             border-width: Tokens.border-width;
-            border-color: Tokens.border-on-surface;
+            border-color: Tokens.on(Ground.surface).border;
 
             HorizontalLayout {
                 padding-left: Tokens.spacing-small;
@@ -193,7 +193,7 @@ export component RegionsPage inherits Rectangle {
 
             if root.width >= 820px: Text {
                 text: "Interactive Desktop Shell Canvas";
-                color: Tokens.text-disabled;
+                color: Tokens.on(Ground.background).text-disabled;
                 font-size: Tokens.font-size-small;
                 min-width: 0px;
                 horizontal-stretch: 1;
@@ -292,7 +292,7 @@ export component RegionsPage inherits Rectangle {
                 BarCenter {
                     Text {
                         text: "Centered on the whole bar";
-                        color: Tokens.text-secondary-on-raised;
+                        color: Tokens.on(Ground.raised).text-secondary;
                         font-size: Tokens.font-size-small;
                         vertical-alignment: center;
                     }
@@ -387,7 +387,7 @@ export component RegionsPage inherits Rectangle {
                     y: Tokens.spacing-large;
                     width: parent.width - Tokens.spacing-large * 2;
                     text: "Drag the title bar of the floating window to move, or drag the bottom-right corner to resize.";
-                    color: Tokens.text-disabled;
+                    color: Tokens.on(Ground.background).text-disabled;
                     font-size: Tokens.font-size-normal;
                     wrap: word-wrap;
                 }
@@ -403,7 +403,7 @@ export component RegionsPage inherits Rectangle {
 
                     Text {
                         text: "Collapse with the arrow";
-                        color: Tokens.text-secondary;
+                        color: Tokens.on(Ground.background).text-secondary;
                         font-size: Tokens.font-size-small;
                     }
                 }
@@ -418,7 +418,7 @@ export component RegionsPage inherits Rectangle {
 
                     Text {
                         text: "Toggle with the arrow above the body";
-                        color: Tokens.text-secondary;
+                        color: Tokens.on(Ground.background).text-secondary;
                         font-size: Tokens.font-size-small;
                     }
                 }
@@ -447,7 +447,7 @@ export component RegionsPage inherits Rectangle {
 
                         Text {
                             text: "This virtual window floats above the workspace. It supports live dragging, smooth resizing, maximize toggle, and minimization.";
-                            color: Tokens.text-secondary;
+                            color: Tokens.on(Ground.background).text-secondary;
                             font-size: Tokens.font-size-small;
                             wrap: word-wrap;
                         }

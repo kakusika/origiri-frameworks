@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 
 export component ProgressBar inherits Rectangle {
     in property <float> progress: 0.0;
@@ -8,7 +8,7 @@ export component ProgressBar inherits Rectangle {
     border-radius: self.height / 2;
     background: Tokens.surface-raised;
     border-width: Tokens.border-width;
-    border-color: Tokens.border-on-raised;
+    border-color: Tokens.on(Ground.raised).border;
 
     Rectangle {
         x: Tokens.border-width;

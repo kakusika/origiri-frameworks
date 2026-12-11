@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { InlineIconButton } from "@origiri/impl/inline_icon_button.slint";
 
@@ -18,10 +18,10 @@ export component IoErrorBanner inherits Rectangle {
 
     visible: root.message != "";
     height: root.message == "" ? 0px : max(36px, layout.preferred-height + Tokens.spacing-medium * 2);
-    background: Tokens.destructive-soft;
+    background: Tokens.on(Ground.background).destructive-soft;
     border-radius: Tokens.corner-radius;
     border-width: Tokens.border-width;
-    border-color: Tokens.destructive-border;
+    border-color: Tokens.on(Ground.background).destructive-border;
     clip: true;
 
     // Left accent indicator line
@@ -82,7 +82,7 @@ export component IoErrorBanner inherits Rectangle {
                 icon: TablerIcons.x;
                 icon-color: Tokens.destructive;
                 icon-hover-color: Tokens.text-on-destructive;
-                hover-background: Tokens.destructive-soft;
+                hover-background: Tokens.on(Ground.background).destructive-soft;
                 accessible-label: "Dismiss error";
                 clicked => { root.dismissed(); }
             }

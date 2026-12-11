@@ -1,6 +1,6 @@
 import { ListView } from "std-widgets.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { RubberBandArea } from "rubber_band_area.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
@@ -42,9 +42,9 @@ export component FileTile inherits Rectangle {
     accessible-action-default => { root.double-clicked(); }
 
     border-radius: Tokens.corner-radius + 2px;
-    background: root.highlighted ? Tokens.selected-on-surface : (area.has-hover ? Tokens.hover-on-surface : Tokens.layer);
+    background: root.highlighted ? Tokens.on(Ground.surface).selected : (area.has-hover ? Tokens.on(Ground.surface).hover : Tokens.layer);
     border-width: Tokens.border-width;
-    border-color: (root.highlighted || root.drop-hover) ? Tokens.accent : (area.has-hover ? Tokens.accent : Tokens.border-on-surface);
+    border-color: (root.highlighted || root.drop-hover) ? Tokens.accent : (area.has-hover ? Tokens.accent : Tokens.on(Ground.surface).border);
     clip: true;
 
     animate background { duration: 80ms; }
@@ -68,7 +68,7 @@ export component FileTile inherits Rectangle {
 
             if !root.cell.has-thumbnail: Icon {
                 source: root.cell.is-dir ? TablerIcons.folder : TablerIcons.file;
-                color: root.highlighted ? Tokens.accent : Tokens.text-secondary-on-raised;
+                color: root.highlighted ? Tokens.accent : Tokens.on(Ground.raised).text-secondary;
                 width: min(48px, max(24px, parent.width * 0.38));
                 height: min(48px, max(24px, parent.height * 0.38));
                 x: round(((parent.width - self.width) / 2) / 1px) * 1px;

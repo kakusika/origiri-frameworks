@@ -175,8 +175,9 @@ pub struct GroundTokens {
 }
 
 impl ColorTokens {
-    /// Every color under the name of its `Tokens` property in
-    /// `ui/tokens.slint` (`text-secondary`, `hover-on-surface`, ...).
+    /// Every color under its path in `ui/tokens.slint`'s `Tokens`: a color
+    /// property (`text-primary`) or a field of a ground's `GroundColors`
+    /// property (`on-surface.hover`).
     pub fn slint_properties(&self) -> Vec<(String, Rgba)> {
         let mut out: Vec<(String, Rgba)> = vec![
             ("background".into(), self.background),
@@ -196,10 +197,10 @@ impl ColorTokens {
             ("success".into(), self.success),
             ("warning".into(), self.warning),
         ];
-        for (suffix, g) in [
-            ("", &self.on_background),
-            ("-on-surface", &self.on_surface),
-            ("-on-raised", &self.on_raised),
+        for (ground, g) in [
+            ("on-background", &self.on_background),
+            ("on-surface", &self.on_surface),
+            ("on-raised", &self.on_raised),
         ] {
             for (name, color) in [
                 ("border", g.border),
@@ -217,7 +218,7 @@ impl ColorTokens {
                 ("success-soft", g.success_soft),
                 ("success-border", g.success_border),
             ] {
-                out.push((format!("{name}{suffix}"), color));
+                out.push((format!("{ground}.{name}"), color));
             }
         }
         out
@@ -979,19 +980,36 @@ mod tests {
     #[test]
     fn tokens_slint_defaults_match_the_resolved_default_theme() {
         let slint = include_str!("../../origiri/ui/tokens.slint");
-        let declared = |name: &str| -> Option<String> {
-            let prefix = format!("in-out property <color> {name}: ");
-            slint.lines().find_map(|l| {
+        // `name` is a color property, `set.field` a field of a
+        // `GroundColors` property (declared one field per line).
+        let declared = |path: &str| -> Option<String> {
+            let value = |l: &str, prefix: &str, end: char| {
                 l.trim()
-                    .strip_prefix(&prefix)
-                    .map(|v| v.trim_end_matches(';').to_string())
-            })
+                    .strip_prefix(prefix)
+                    .map(|v| v.trim_end_matches(end).to_string())
+            };
+            match path.split_once('.') {
+                None => {
+                    let prefix = format!("in-out property <color> {path}: ");
+                    slint.lines().find_map(|l| value(l, &prefix, ';'))
+                }
+                Some((set, field)) => {
+                    let start = format!("in-out property <GroundColors> {set}: {{");
+                    let prefix = format!("{field}: ");
+                    slint
+                        .lines()
+                        .skip_while(|l| l.trim() != start)
+                        .skip(1)
+                        .take_while(|l| l.trim() != "};")
+                        .find_map(|l| value(l, &prefix, ','))
+                }
+            }
         };
         let mut wrong = Vec::new();
-        for (name, c) in resolve(&ThemeSettings::default()).colors.slint_properties() {
+        for (path, c) in resolve(&ThemeSettings::default()).colors.slint_properties() {
             let want = format!("#{:02x}{:02x}{:02x}", c.r, c.g, c.b);
-            if declared(&name).as_deref() != Some(want.as_str()) {
-                wrong.push(format!("    in-out property <color> {name}: {want};"));
+            if declared(&path).as_deref() != Some(want.as_str()) {
+                wrong.push(format!("    {path}: {want}"));
             }
         }
         assert!(

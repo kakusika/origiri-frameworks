@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import {
     AppButton,
     Section,
@@ -169,7 +169,7 @@ export component SettingsPage inherits Rectangle {
 
                         Text {
                             text: "Origiriテーマ: おにぎりをモチーフにした配色。ライトは「塩むすび」、ダークは上質な焼き海苔の漆黒に米粒トーンの「海苔むすび」、さらに漆黒海苔の上に白いご飯が乗るバイカラーの「海苔むすび (白米カード)」も選べます。アクセントは紀州南高梅の真紅 (#d43838) です。";
-                            color: Tokens.text-secondary-on-raised;
+                            color: Tokens.on(Ground.raised).text-secondary;
                             font-size: Tokens.font-size-small;
                             wrap: word-wrap;
                         }
@@ -185,7 +185,7 @@ export component SettingsPage inherits Rectangle {
 
                         Text {
                             text: "Fluentテーマ: Windows 11 Fluent Design / WinUI 3 のニュートラルサーフェストークンに準拠した配色です。";
-                            color: Tokens.text-secondary-on-raised;
+                            color: Tokens.on(Ground.raised).text-secondary;
                             font-size: Tokens.font-size-small;
                             wrap: word-wrap;
                         }
@@ -201,7 +201,7 @@ export component SettingsPage inherits Rectangle {
 
                         Text {
                             text: "Blenderテーマ: DCCツールBlender公式準拠のダークグレー (#303030) とBlenderブルー (#4772b3)。無彩色を基調とした精密な作業用配色です。";
-                            color: Tokens.text-secondary-on-raised;
+                            color: Tokens.on(Ground.raised).text-secondary;
                             font-size: Tokens.font-size-small;
                             wrap: word-wrap;
                         }
@@ -311,7 +311,7 @@ export component SettingsPage inherits Rectangle {
 
                 Text {
                     text: "※ Blenderらしさを出すには「なし (0px)」または「小 (4px)」が最適です。";
-                    color: Tokens.text-secondary-on-surface;
+                    color: Tokens.on(Ground.surface).text-secondary;
                     font-size: Tokens.font-size-small;
                 }
 
@@ -386,7 +386,7 @@ export component SettingsPage inherits Rectangle {
 
                 Text {
                     text: "※ Blenderらしさを出すには「細 (0.5px)」または「標準 (1px)」が最適です。";
-                    color: Tokens.text-secondary-on-surface;
+                    color: Tokens.on(Ground.surface).text-secondary;
                     font-size: Tokens.font-size-small;
                 }
 
@@ -599,7 +599,7 @@ export component SettingsPage inherits Rectangle {
                             border-radius: Tokens.corner-radius;
                             background: Tokens.surface-raised;
                             border-width: Tokens.border-width;
-                            border-color: Tokens.border-on-raised;
+                            border-color: Tokens.on(Ground.raised).border;
 
                             Text {
                                 width: 100%;

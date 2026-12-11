@@ -8,29 +8,53 @@
 // sane compile-time fallback so a UI still renders sensibly before that push
 // happens -- they mirror `origiri-theme`'s `ColorTokens`/`ShapeTokens`/
 // `SpacingTokens` 1:1; keep both in sync by hand if either changes.
+// The three grounds a widget can sit on. `background` is the window's own
+// ground; `surface` is an in-window `layer` (a pane, a card, a section) and
+// the opaque `surface`; `raised` is `surface-raised` (menus, popups,
+// dialogs, tooltips, toasts).
+export enum Ground { background, surface, raised }
+
+// What is drawn on one ground (borders, hover, selection, quiet text, accent
+// washes), each color already blended against that ground: a widget picks
+// the set for the ground it sits on and never tints a color at the point of
+// use. Mirrors `origiri_theme::GroundTokens`.
+export struct GroundColors {
+    border: color,
+    border-hover: color,
+    divider: color,
+    hover: color,
+    pressed: color,
+    selected: color,
+    text-secondary: color,
+    text-disabled: color,
+    accent-soft: color,
+    accent-strong: color,
+    destructive-soft: color,
+    destructive-border: color,
+    success-soft: color,
+    success-border: color,
+}
+
 export global Tokens {
     // -- Colors (Origiri Norimusubi & Umeboshi Palette; the dark preset resolved) --
-    // Every color is opaque, except with a system backdrop (below). The three
-    // grounds come first; what is drawn on a ground (borders, hover,
-    // selection, quiet text, accent washes) is declared once per ground -- no
-    // suffix for `background`, `-on-surface` for `surface`, `-on-raised` for
-    // `surface-raised` -- already blended against it, so a view picks the set
-    // for the ground it sits on and never tints a color at the point of use.
+    // Every color is opaque, except with a system backdrop (below). The
+    // grounds come first, then the colors that do not depend on a ground,
+    // then one `GroundColors` set per ground, read through `on(ground)`.
     //
     // `window-background` is what the window's own ground paints (the root
     // `Window` and shell regions that are the background ground); everything
     // else that needs the background color (popups, dialogs, disabled fills)
     // paints `background`. They are equal unless the app shows a system
     // backdrop (`ThemeSettings::backdrop`, e.g. Windows 11 Mica): then
-    // `window-background` is transparent and the background-ground washes are
-    // translucent, while `background` stays opaque.
+    // `window-background` is transparent and the washes of `on-background`
+    // are translucent, while `background` stays opaque.
     //
-    // `layer` is an in-window layer on the window's ground (a card, a
-    // section); floating things (menus, popups, dialogs, toasts, tooltips)
-    // paint `surface` / `surface-raised`, which always stay opaque. Both use
-    // the `-on-surface` set. With a backdrop `layer` turns translucent so the
-    // backdrop tints it, and the `-on-surface` washes turn translucent too
-    // (identical on the opaque `surface`).
+    // `layer` is an in-window layer on the window's ground (a pane, a card,
+    // a section); floating things (menus, popups, dialogs, toasts, tooltips)
+    // paint `surface` / `surface-raised`, which always stay opaque. `layer`
+    // and `surface` are both the `surface` ground. With a backdrop `layer`
+    // turns translucent so the backdrop tints it, and the washes of
+    // `on-surface` turn translucent too (identical on the opaque `surface`).
     in-out property <color> background: #070908;
     in-out property <color> window-background: #070908;
     in-out property <color> surface: #1c221e;
@@ -48,50 +72,66 @@ export global Tokens {
     in-out property <color> success: #10b981;
     in-out property <color> warning: #f59e0b;
 
-    in-out property <color> border: #232524;
-    in-out property <color> border-hover: #535553;
-    in-out property <color> divider: #363837;
-    in-out property <color> hover: #26100f;
-    in-out property <color> pressed: #6e2120;
-    in-out property <color> selected: #3a1514;
-    in-out property <color> text-secondary: #a1a2a1;
-    in-out property <color> text-disabled: #727372;
-    in-out property <color> accent-soft: #4f1919;
-    in-out property <color> accent-strong: #822525;
-    in-out property <color> destructive-soft: #311517;
-    in-out property <color> destructive-border: #71272e;
-    in-out property <color> success-soft: #092c20;
-    in-out property <color> success-border: #0c6145;
+    in-out property <GroundColors> on-background: {
+        border: #232524,
+        border-hover: #535553,
+        divider: #363837,
+        hover: #26100f,
+        pressed: #6e2120,
+        selected: #3a1514,
+        text-secondary: #a1a2a1,
+        text-disabled: #727372,
+        accent-soft: #4f1919,
+        accent-strong: #822525,
+        destructive-soft: #311517,
+        destructive-border: #71272e,
+        success-soft: #092c20,
+        success-border: #0c6145,
+    };
+    in-out property <GroundColors> on-surface: {
+        border: #363b38,
+        border-hover: #616662,
+        divider: #474c49,
+        hover: #382522,
+        pressed: #782d2b,
+        selected: #4a2825,
+        text-secondary: #a8aba8,
+        text-disabled: #7d817e,
+        accent-soft: #5c2a27,
+        accent-strong: #8a2f2e,
+        destructive-soft: #422929,
+        destructive-border: #7b3339,
+        success-soft: #1a4032,
+        success-border: #166e50,
+    };
+    in-out property <GroundColors> on-raised: {
+        border: #424944,
+        border-hover: #6b706c,
+        divider: #525954,
+        hover: #44332e,
+        pressed: #7f3532,
+        selected: #55342f,
+        text-secondary: #adb1ad,
+        text-disabled: #858a86,
+        accent-soft: #663430,
+        accent-strong: #903633,
+        destructive-soft: #4d3634,
+        destructive-border: #823b40,
+        success-soft: #254d3d,
+        success-border: #1d7657,
+    };
 
-    in-out property <color> border-on-surface: #363b38;
-    in-out property <color> border-hover-on-surface: #616662;
-    in-out property <color> divider-on-surface: #474c49;
-    in-out property <color> hover-on-surface: #382522;
-    in-out property <color> pressed-on-surface: #782d2b;
-    in-out property <color> selected-on-surface: #4a2825;
-    in-out property <color> text-secondary-on-surface: #a8aba8;
-    in-out property <color> text-disabled-on-surface: #7d817e;
-    in-out property <color> accent-soft-on-surface: #5c2a27;
-    in-out property <color> accent-strong-on-surface: #8a2f2e;
-    in-out property <color> destructive-soft-on-surface: #422929;
-    in-out property <color> destructive-border-on-surface: #7b3339;
-    in-out property <color> success-soft-on-surface: #1a4032;
-    in-out property <color> success-border-on-surface: #166e50;
-
-    in-out property <color> border-on-raised: #424944;
-    in-out property <color> border-hover-on-raised: #6b706c;
-    in-out property <color> divider-on-raised: #525954;
-    in-out property <color> hover-on-raised: #44332e;
-    in-out property <color> pressed-on-raised: #7f3532;
-    in-out property <color> selected-on-raised: #55342f;
-    in-out property <color> text-secondary-on-raised: #adb1ad;
-    in-out property <color> text-disabled-on-raised: #858a86;
-    in-out property <color> accent-soft-on-raised: #663430;
-    in-out property <color> accent-strong-on-raised: #903633;
-    in-out property <color> destructive-soft-on-raised: #4d3634;
-    in-out property <color> destructive-border-on-raised: #823b40;
-    in-out property <color> success-soft-on-raised: #254d3d;
-    in-out property <color> success-border-on-raised: #1d7657;
+    // The colors drawn on `ground`. The only way to read a ground's colors:
+    // a widget passes the ground it sits on (`Tokens.on(root.ground).hover`).
+    public pure function on(ground: Ground) -> GroundColors {
+        if (ground == Ground.raised) {
+            return self.on-raised;
+        }
+        if (ground == Ground.surface) {
+            return self.on-surface;
+        }
+        self.on-background
+    }
 
     // -- Spacing --
     in-out property <length> spacing-small: 4px;

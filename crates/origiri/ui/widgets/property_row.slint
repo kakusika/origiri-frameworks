@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 
 // PropertyRow: standard two-column layout for inspector panels and settings views.
 // Label and optional description on the left, interactive control (@children) on the right.
@@ -17,7 +17,7 @@ export component PropertyRow inherits HorizontalLayout {
 
         Text {
             text: root.label;
-            color: root.enabled ? Tokens.text-primary : Tokens.text-disabled-on-surface;
+            color: root.enabled ? Tokens.text-primary : Tokens.on(Ground.surface).text-disabled;
             font-size: Tokens.font-size-normal;
             overflow: elide;
             vertical-alignment: center;
@@ -25,7 +25,7 @@ export component PropertyRow inherits HorizontalLayout {
 
         if root.description != "": Text {
             text: root.description;
-            color: Tokens.text-secondary-on-surface;
+            color: Tokens.on(Ground.surface).text-secondary;
             font-size: Tokens.font-size-small;
             overflow: elide;
             vertical-alignment: center;
@@ -50,7 +50,7 @@ export component PropertySection inherits VerticalLayout {
 
     if root.show-divider: Rectangle {
         height: 1px;
-        background: Tokens.divider-on-surface;
+        background: Tokens.on(Ground.surface).divider;
     }
 
     if root.title != "": Text {
@@ -63,7 +63,7 @@ export component PropertySection inherits VerticalLayout {
     if root.description != "": Text {
         text: root.description;
         font-size: Tokens.font-size-small;
-        color: Tokens.text-secondary-on-surface;
+        color: Tokens.on(Ground.surface).text-secondary;
         wrap: word-wrap;
     }
 

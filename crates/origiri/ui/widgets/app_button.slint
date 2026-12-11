@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
@@ -35,8 +35,8 @@ export component AppButton {
     frame := Rectangle {
         border-radius: Tokens.corner-radius;
         border-width: Tokens.border-width;
-        border-color: !root.enabled ? Tokens.border-on-surface : root.destructive ? (area.has-hover ? Tokens.destructive-hover : Tokens.destructive) : root.primary ? (area.has-hover ? Tokens.accent-hover : Tokens.accent) : area.has-hover ? Tokens.accent : Tokens.border-on-surface;
-        background: !root.enabled ? Tokens.surface : root.destructive ? (area.pressed ? Tokens.destructive-pressed : area.has-hover ? Tokens.destructive-hover : Tokens.destructive) : root.primary ? (area.pressed ? Tokens.accent-pressed : area.has-hover ? Tokens.accent-hover : Tokens.accent) : area.pressed ? Tokens.pressed-on-surface : area.has-hover ? Tokens.hover-on-surface : Tokens.surface;
+        border-color: !root.enabled ? Tokens.on(Ground.surface).border : root.destructive ? (area.has-hover ? Tokens.destructive-hover : Tokens.destructive) : root.primary ? (area.has-hover ? Tokens.accent-hover : Tokens.accent) : area.has-hover ? Tokens.accent : Tokens.on(Ground.surface).border;
+        background: !root.enabled ? Tokens.surface : root.destructive ? (area.pressed ? Tokens.destructive-pressed : area.has-hover ? Tokens.destructive-hover : Tokens.destructive) : root.primary ? (area.pressed ? Tokens.accent-pressed : area.has-hover ? Tokens.accent-hover : Tokens.accent) : area.pressed ? Tokens.on(Ground.surface).pressed : area.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface;
         animate background {
             duration: Tokens.anim-very-short * 1ms;
             easing: ease-out;
@@ -51,7 +51,7 @@ export component AppButton {
         width: 100%;
         height: 100%;
         text: root.text;
-        color: !root.enabled ? Tokens.text-disabled-on-surface : root.destructive ? Tokens.text-on-destructive : root.primary ? Tokens.text-on-accent : Tokens.text-primary;
+        color: !root.enabled ? Tokens.on(Ground.surface).text-disabled : root.destructive ? Tokens.text-on-destructive : root.primary ? Tokens.text-on-accent : Tokens.text-primary;
         font-size: Tokens.font-size-normal;
         font-weight: (root.primary || root.destructive) ? 600 : 400;
         horizontal-alignment: center;

@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon } from "@origiri-icons/icons.slint";
 import { CornerBadge } from "@origiri/widgets/badge.slint";
@@ -40,17 +40,17 @@ export component ActionButton {
     frame := Rectangle {
         border-radius: Tokens.corner-radius;
         border-width: Tokens.border-width;
-        border-color: !root.enabled ? Tokens.border-on-surface :
+        border-color: !root.enabled ? Tokens.on(Ground.surface).border :
             root.destructive ? (touch.has-hover ? Tokens.destructive-hover : Tokens.destructive) :
             root.primary ? (touch.has-hover ? Tokens.accent-hover : Tokens.accent) :
             root.active ? Tokens.accent :
-            (touch.has-hover ? Tokens.accent : Tokens.border-on-surface);
+            (touch.has-hover ? Tokens.accent : Tokens.on(Ground.surface).border);
 
         background: !root.enabled ? Tokens.surface :
             root.destructive ? (touch.has-hover ? Tokens.destructive-hover : Tokens.destructive) :
             root.primary ? (touch.has-hover ? Tokens.accent-hover : Tokens.accent) :
-            root.active ? Tokens.selected-on-surface :
-            (touch.has-hover ? Tokens.hover-on-surface : Tokens.surface);
+            root.active ? Tokens.on(Ground.surface).selected :
+            (touch.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface);
 
         animate background {
             duration: Tokens.anim-very-short * 1ms;
@@ -72,7 +72,7 @@ export component ActionButton {
             alignment: center;
             Icon {
                 source: root.icon;
-                color: !root.enabled ? Tokens.text-disabled-on-surface : (root.destructive ? Tokens.text-on-destructive : root.primary ? Tokens.text-on-accent : (root.active ? Tokens.accent : Tokens.text-primary));
+                color: !root.enabled ? Tokens.on(Ground.surface).text-disabled : (root.destructive ? Tokens.text-on-destructive : root.primary ? Tokens.text-on-accent : (root.active ? Tokens.accent : Tokens.text-primary));
                 width: 16px;
                 height: 16px;
                 vertical-alignment: center;
@@ -81,7 +81,7 @@ export component ActionButton {
 
         if root.text != "": Text {
             text: root.text;
-            color: !root.enabled ? Tokens.text-disabled-on-surface : (root.destructive ? Tokens.text-on-destructive : root.primary ? Tokens.text-on-accent : (root.active ? Tokens.accent : Tokens.text-primary));
+            color: !root.enabled ? Tokens.on(Ground.surface).text-disabled : (root.destructive ? Tokens.text-on-destructive : root.primary ? Tokens.text-on-accent : (root.active ? Tokens.accent : Tokens.text-primary));
             font-size: Tokens.font-size-normal;
             font-weight: (root.primary || root.active) ? 600 : 400;
             vertical-alignment: center;
@@ -90,7 +90,7 @@ export component ActionButton {
 
         if root.shortcut-text != "": Text {
             text: root.shortcut-text;
-            color: !root.enabled ? Tokens.text-disabled-on-surface : (root.primary || root.destructive ? Tokens.text-on-accent : Tokens.text-secondary-on-surface);
+            color: !root.enabled ? Tokens.on(Ground.surface).text-disabled : (root.primary || root.destructive ? Tokens.text-on-accent : Tokens.on(Ground.surface).text-secondary);
             font-size: Tokens.font-size-small;
             vertical-alignment: center;
             overflow: elide;

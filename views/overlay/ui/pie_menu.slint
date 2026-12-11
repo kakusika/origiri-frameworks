@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
 
 export struct PieItemData {
@@ -73,7 +73,7 @@ export component PieMenu inherits Rectangle {
         border-radius: root.center-radius + Tokens.border-width;
         background: transparent;
         border-width: Tokens.border-width;
-        border-color: Tokens.border-on-raised;
+        border-color: Tokens.on(Ground.raised).border;
     }
 
     Rectangle {
@@ -85,7 +85,7 @@ export component PieMenu inherits Rectangle {
         border-radius: self.inner-border-radius;
         background: transparent;
         border-width: Tokens.border-width;
-        border-color: Tokens.border-on-raised;
+        border-color: Tokens.on(Ground.raised).border;
     }
 
     // Independent pill cards positioned radially around the hub.
@@ -95,8 +95,8 @@ export component PieMenu inherits Rectangle {
         width: root.item-width;
         height: root.item-height;
         border-radius: Tokens.corner-radius;
-        background: item.selected ? Tokens.selected-on-surface : Tokens.surface;
-        border-color: item.selected ? Tokens.accent : Tokens.border-on-surface;
+        background: item.selected ? Tokens.on(Ground.surface).selected : Tokens.surface;
+        border-color: item.selected ? Tokens.accent : Tokens.on(Ground.surface).border;
         border-width: item.selected ? 2px : Tokens.border-width;
 
         HorizontalLayout {
@@ -112,7 +112,7 @@ export component PieMenu inherits Rectangle {
                     source: item.icon;
                     width: root.icon-size;
                     height: root.icon-size;
-                    color: item.selected ? Tokens.accent : Tokens.text-secondary-on-surface;
+                    color: item.selected ? Tokens.accent : Tokens.on(Ground.surface).text-secondary;
                 }
             }
 
@@ -130,7 +130,7 @@ export component PieMenu inherits Rectangle {
                 text: item.shortcut;
                 horizontal-stretch: 0;
                 font-size: 11px;
-                color: Tokens.text-secondary-on-surface;
+                color: Tokens.on(Ground.surface).text-secondary;
                 vertical-alignment: center;
             }
         }

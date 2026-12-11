@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { StatusBar } from "@origiri/widgets.slint";
 import { Metrics, Colors as MobileColors } from "@origiri-mobile/tokens.slint";
 import { TablerIcons } from "@origiri-icons/icons.slint";
@@ -50,7 +50,7 @@ export component MobilePage inherits Rectangle {
                     background: Tokens.surface;
                     border-radius: Tokens.corner-radius + 2px;
                     border-width: Tokens.border-width;
-                    border-color: Tokens.border-on-surface;
+                    border-color: Tokens.on(Ground.surface).border;
 
                     VerticalLayout {
                         padding: Tokens.spacing-large;
@@ -65,7 +65,7 @@ export component MobilePage inherits Rectangle {
 
                         Text {
                             text: "origiri-mobile's touch-first widgets (IconButton, TopBar, BubbleButton/Chip, PillButton, UndoRedoBubble, ActionRow, SegmentedControl, Fab, AppScrollView), framed at phone width. Colors here follow the OS palette (Theme.use-custom: false) unless pushed from origiri-theme.";
-                            color: Tokens.text-secondary-on-surface;
+                            color: Tokens.on(Ground.surface).text-secondary;
                             font-size: Tokens.font-size-normal;
                             wrap: word-wrap;
                         }

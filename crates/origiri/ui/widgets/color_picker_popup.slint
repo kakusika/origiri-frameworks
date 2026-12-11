@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { AppButton } from "@origiri/widgets/app_button.slint";
 import { ColorSwatchRow } from "@origiri/widgets/color_swatch_row.slint";
 import { OptionSlider } from "@origiri/widgets/option_slider.slint";
@@ -142,7 +142,7 @@ export component ColorPickerPopup inherits PopupWindow {
         clip: true;
         background: Tokens.surface-raised;
         border-width: Tokens.border-width;
-        border-color: Tokens.border-on-raised;
+        border-color: Tokens.on(Ground.raised).border;
         border-radius: Tokens.corner-radius;
 
         VerticalLayout {
@@ -161,7 +161,7 @@ export component ColorPickerPopup inherits PopupWindow {
                 border-radius: Tokens.corner-radius;
                 background: root.selected-color;
                 border-width: Tokens.border-width;
-                border-color: Tokens.border;
+                border-color: Tokens.on(Ground.background).border;
             }
 
             ColorSwatchRow {
@@ -173,7 +173,7 @@ export component ColorPickerPopup inherits PopupWindow {
 
             Rectangle {
                 height: 1px;
-                background: Tokens.divider-on-raised;
+                background: Tokens.on(Ground.raised).divider;
             }
 
             OptionSlider {
@@ -221,7 +221,7 @@ export component ColorPickerPopup inherits PopupWindow {
 
                 Text {
                     text: "Hex";
-                    color: Tokens.text-secondary-on-raised;
+                    color: Tokens.on(Ground.raised).text-secondary;
                     font-size: Tokens.font-size-small;
                     font-weight: 600;
                     vertical-alignment: center;
@@ -234,7 +234,7 @@ export component ColorPickerPopup inherits PopupWindow {
                         height: 28px;
                         background: Tokens.background;
                         border-width: Tokens.border-width;
-                        border-color: hex-input.has-focus ? Tokens.accent : Tokens.border;
+                        border-color: hex-input.has-focus ? Tokens.accent : Tokens.on(Ground.background).border;
                         border-radius: Tokens.corner-radius;
 
                         animate border-color { duration: 100ms; }

@@ -12,6 +12,7 @@
 
 use std::path::PathBuf;
 
+use origiri::NamedColorToken;
 use origiri_gallery::theme;
 use origiri_hyohon::{
     Condition, EdgeCases, Hyohon, Interaction, Keys, Matrix, Only, Scale, Size, Stage, Value,
@@ -58,12 +59,18 @@ impl Condition for OrigiriTheme {
             ..ThemeSettings::default()
         };
         let resolved = origiri_theme::resolve(&settings);
-        for (name, rgba) in origiri::color_tokens_by_name!(resolved.colors) {
-            stage.set_global(
-                "Tokens",
-                &name,
-                Value::Brush(Brush::SolidColor(theme::color(rgba))),
-            )?;
+        let brush = |rgba| Value::Brush(Brush::SolidColor(theme::color(rgba)));
+        for (name, token) in origiri::color_tokens_by_name!(resolved.colors) {
+            let value = match token {
+                NamedColorToken::Color(rgba) => brush(rgba),
+                NamedColorToken::Ground(colors) => Value::Struct(
+                    colors
+                        .into_iter()
+                        .map(|(field, rgba)| (field, brush(rgba)))
+                        .collect(),
+                ),
+            };
+            stage.set_global("Tokens", &name, value)?;
         }
         for (name, value) in theme::scalar_tokens(&resolved) {
             stage.set_global("Tokens", name, Value::Number(f64::from(value)))?;

@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { AppButton } from "@origiri/widgets/app_button.slint";
 import { ModalDialog } from "modal_dialog.slint";
 
@@ -36,14 +36,14 @@ export component ConfirmDialog inherits ModalDialog {
 
     Text {
         text: root.message;
-        color: Tokens.text-secondary;
+        color: Tokens.on(Ground.background).text-secondary;
         font-size: Tokens.font-size-normal;
         wrap: word-wrap;
     }
 
     Rectangle {
         height: 1px;
-        background: Tokens.divider;
+        background: Tokens.on(Ground.background).divider;
     }
 
     HorizontalLayout {

@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { AppButton } from "@origiri/widgets/app_button.slint";
 import { ModalDialog } from "modal_dialog.slint";
 
@@ -22,7 +22,7 @@ export component PromptDialog inherits ModalDialog {
 
     if root.message != "": Text {
         text: root.message;
-        color: Tokens.text-secondary;
+        color: Tokens.on(Ground.background).text-secondary;
         font-size: Tokens.font-size-normal;
         wrap: word-wrap;
     }
@@ -31,7 +31,7 @@ export component PromptDialog inherits ModalDialog {
         height: 32px;
         border-radius: Tokens.corner-radius;
         border-width: Tokens.border-width;
-        border-color: text-field.has-focus ? Tokens.accent : (field-touch.has-hover ? Tokens.border-hover-on-surface : Tokens.border-on-surface);
+        border-color: text-field.has-focus ? Tokens.accent : (field-touch.has-hover ? Tokens.on(Ground.surface).border-hover : Tokens.on(Ground.surface).border);
         background: Tokens.surface;
 
         animate border-color {
@@ -67,7 +67,7 @@ export component PromptDialog inherits ModalDialog {
             width: parent.width - Tokens.spacing-medium * 2;
             height: 100%;
             text: root.placeholder-text;
-            color: Tokens.text-disabled-on-surface;
+            color: Tokens.on(Ground.surface).text-disabled;
             font-size: Tokens.font-size-normal;
             vertical-alignment: center;
             overflow: elide;
@@ -76,7 +76,7 @@ export component PromptDialog inherits ModalDialog {
 
     Rectangle {
         height: 1px;
-        background: Tokens.divider;
+        background: Tokens.on(Ground.background).divider;
     }
 
     HorizontalLayout {

@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 
 // A thin divider line -- one shared component instead of each caller hand-rolling its own `Rectangle` (see
 // `.agents/tasks/widget-parity-beyond-panes.md`), matching the original QML framework's shared
@@ -9,5 +9,5 @@ import { Tokens } from "@origiri/tokens.slint";
 // one with an orientation property.
 export component Separator inherits Rectangle {
     height: Tokens.border-width;
-    background: Tokens.divider;
+    background: Tokens.on(Ground.background).divider;
 }

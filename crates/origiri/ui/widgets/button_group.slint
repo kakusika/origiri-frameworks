@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon } from "@origiri-icons/icons.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
@@ -38,7 +38,7 @@ export component ButtonGroup inherits Rectangle {
     background: Tokens.surface;
     border-radius: Tokens.corner-radius;
     border-width: Tokens.border-width;
-    border-color: Tokens.border-on-surface;
+    border-color: Tokens.on(Ground.surface).border;
     clip: true;
 
     layout := HorizontalLayout {
@@ -51,7 +51,7 @@ export component ButtonGroup inherits Rectangle {
 
             if i > 0: Rectangle {
                 width: 1px;
-                background: Tokens.border-on-surface;
+                background: Tokens.on(Ground.surface).border;
             }
 
             btn := Rectangle {
@@ -64,8 +64,8 @@ export component ButtonGroup inherits Rectangle {
                 min-width: Tokens.target-min;
                 horizontal-stretch: 1;
                 background: !btn.item-enabled ? transparent :
-                    item.active ? Tokens.selected-on-surface :
-                    (touch.has-hover ? Tokens.hover-on-surface : transparent);
+                    item.active ? Tokens.on(Ground.surface).selected :
+                    (touch.has-hover ? Tokens.on(Ground.surface).hover : transparent);
 
                 animate background {
                     duration: Tokens.anim-very-short * 1ms;
@@ -82,7 +82,7 @@ export component ButtonGroup inherits Rectangle {
                         alignment: center;
                         Icon {
                             source: item.icon;
-                            color: !btn.item-enabled ? Tokens.text-disabled-on-surface :
+                            color: !btn.item-enabled ? Tokens.on(Ground.surface).text-disabled :
                                 item.active ? Tokens.accent : Tokens.text-primary;
                             width: 16px;
                             height: 16px;
@@ -92,7 +92,7 @@ export component ButtonGroup inherits Rectangle {
 
                     if item.text != "": Text {
                         text: item.text;
-                        color: !btn.item-enabled ? Tokens.text-disabled-on-surface :
+                        color: !btn.item-enabled ? Tokens.on(Ground.surface).text-disabled :
                             item.active ? Tokens.accent : Tokens.text-primary;
                         font-size: Tokens.font-size-normal;
                         font-weight: item.active ? 600 : 400;

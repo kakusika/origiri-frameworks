@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
@@ -69,7 +69,7 @@ export component ValueSlider inherits Rectangle {
     background: Tokens.surface;
     border-radius: Tokens.corner-radius;
     border-width: Tokens.border-width;
-    border-color: root.editing ? Tokens.accent : Tokens.border-on-surface;
+    border-color: root.editing ? Tokens.accent : Tokens.on(Ground.surface).border;
 
     animate border-color {
         duration: Tokens.anim-very-short * 1ms;
@@ -91,7 +91,7 @@ export component ValueSlider inherits Rectangle {
             x: 0px;
             width: parent.width * root.progress;
             height: parent.height;
-            background: !root.enabled ? Tokens.border-hover : touch.pressed ? Tokens.accent-pressed : Tokens.accent;
+            background: !root.enabled ? Tokens.on(Ground.background).border-hover : touch.pressed ? Tokens.accent-pressed : Tokens.accent;
         }
     }
 
@@ -101,7 +101,7 @@ export component ValueSlider inherits Rectangle {
         width: 100%;
         height: 100%;
         text: (root.label != "" ? root.label + ": " : "") + root.value.to-fixed(root.decimals);
-        color: root.enabled ? Tokens.text-primary : Tokens.text-disabled-on-surface;
+        color: root.enabled ? Tokens.text-primary : Tokens.on(Ground.surface).text-disabled;
         font-size: Tokens.font-size-small;
         font-weight: 500;
         horizontal-alignment: center;

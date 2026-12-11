@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 
 export component AppTextField inherits Rectangle {
     in-out property <string> text <=> input.text;
@@ -13,7 +13,7 @@ export component AppTextField inherits Rectangle {
     height: 32px;
     border-radius: Tokens.corner-radius;
     border-width: Tokens.border-width;
-    border-color: !root.enabled ? Tokens.border-on-surface : input.has-focus ? Tokens.accent : (touch.has-hover ? Tokens.border-hover-on-surface : Tokens.border-on-surface);
+    border-color: !root.enabled ? Tokens.on(Ground.surface).border : input.has-focus ? Tokens.accent : (touch.has-hover ? Tokens.on(Ground.surface).border-hover : Tokens.on(Ground.surface).border);
     background: !root.enabled ? Tokens.background : Tokens.surface;
     clip: true;
 
@@ -35,7 +35,7 @@ export component AppTextField inherits Rectangle {
             enabled: root.enabled;
             read-only: root.read-only;
             input-type: root.input-type;
-            color: root.enabled ? Tokens.text-primary : Tokens.text-disabled-on-surface;
+            color: root.enabled ? Tokens.text-primary : Tokens.on(Ground.surface).text-disabled;
             font-size: Tokens.font-size-normal;
             vertical-alignment: center;
             horizontal-alignment: left;
@@ -49,7 +49,7 @@ export component AppTextField inherits Rectangle {
         width: parent.width - Tokens.spacing-medium * 2;
         height: 100%;
         text: root.placeholder-text;
-        color: Tokens.text-disabled-on-surface;
+        color: Tokens.on(Ground.surface).text-disabled;
         font-size: Tokens.font-size-normal;
         vertical-alignment: center;
         overflow: elide;

@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { TablerIcons } from "@origiri-icons/icons.slint";
 import { IconButton } from "icon_button.slint";
 
@@ -58,7 +58,7 @@ export component CollapsiblePanel inherits Rectangle {
         background: root.panel-color;
         border-radius: Tokens.corner-radius;
         border-width: Tokens.border-width;
-        border-color: Tokens.border;
+        border-color: Tokens.on(Ground.background).border;
 
         body := VerticalLayout {
             padding: Tokens.spacing-medium;

@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
@@ -67,7 +67,7 @@ export component OptionSlider inherits Rectangle {
 
             Text {
                 text: Math.round(root.value * 100) / 100;
-                color: Tokens.text-secondary;
+                color: Tokens.on(Ground.background).text-secondary;
                 font-size: Tokens.font-size-small;
             }
         }
@@ -85,7 +85,7 @@ export component OptionSlider inherits Rectangle {
                 border-radius: 3px;
                 background: Tokens.surface-raised;
                 border-width: Tokens.border-width;
-                border-color: Tokens.border-on-raised;
+                border-color: Tokens.on(Ground.raised).border;
             }
 
             // Filled active track from left edge to handle center
@@ -105,7 +105,7 @@ export component OptionSlider inherits Rectangle {
                 border-radius: self.height / 2;
                 background: slider-touch.pressed ? Tokens.accent-hover : white;
                 border-width: Tokens.border-width;
-                border-color: slider-touch.pressed ? Tokens.accent : Tokens.border;
+                border-color: slider-touch.pressed ? Tokens.accent : Tokens.on(Ground.background).border;
                 y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                 // On whole pixels, so its border stays sharp.
                 x: round((parent.width - self.width) * track.progress / 1px) * 1px;

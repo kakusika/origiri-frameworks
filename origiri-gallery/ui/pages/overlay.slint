@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { TablerIcons } from "@origiri-icons/icons.slint";
 import {
     AppButton,
@@ -301,7 +301,7 @@ export component OverlayPage inherits Rectangle {
 
                                                     Text {
                                                         text: "Enabled";
-                                                        color: Tokens.text-secondary;
+                                                        color: Tokens.on(Ground.background).text-secondary;
                                                         font-size: Tokens.font-size-small;
                                                         vertical-alignment: center;
                                                     }

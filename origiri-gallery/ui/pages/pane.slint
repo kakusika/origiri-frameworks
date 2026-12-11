@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import {
     AppButton,
     PaneGrounds,
@@ -39,7 +39,7 @@ export component PanePage inherits Rectangle {
             height: 36px;
             background: Tokens.surface-raised;
             border-width: Tokens.border-width;
-            border-color: Tokens.border-on-raised;
+            border-color: Tokens.on(Ground.raised).border;
 
             HorizontalLayout {
                 padding-left: Tokens.spacing-large;
@@ -57,7 +57,7 @@ export component PanePage inherits Rectangle {
 
                 Text {
                     text: "Real-time tile splitting, tab docking, divider resizing & drawer rails.";
-                    color: Tokens.text-secondary-on-raised;
+                    color: Tokens.on(Ground.raised).text-secondary;
                     font-size: Tokens.font-size-small;
                     vertical-alignment: center;
                 }
@@ -104,7 +104,7 @@ export component PanePage inherits Rectangle {
                         cell.view-type == "notes" ? #3a2e1e : #252830;
                     border-radius: Tokens.corner-radius;
                     border-width: Tokens.border-width;
-                    border-color: Tokens.border;
+                    border-color: Tokens.on(Ground.background).border;
 
                     VerticalLayout {
                         padding: Tokens.spacing-large;
@@ -121,7 +121,7 @@ export component PanePage inherits Rectangle {
 
                         Text {
                             text: "Type: " + cell.kind + " | ID: " + cell.id;
-                            color: Tokens.text-secondary;
+                            color: Tokens.on(Ground.background).text-secondary;
                             font-size: Tokens.font-size-small;
                             horizontal-alignment: center;
                         }

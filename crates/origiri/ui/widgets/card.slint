@@ -1,9 +1,9 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 
 // A framed container on the window's ground: the `layer` background (which a
-// system backdrop tints), the theme's `border-on-surface` frame and rounded
-// corners that clip what is inside. Content drawn on a card uses the
-// `-on-surface` token set. Floating things (menus, popups, dialogs) are not
+// system backdrop tints), the surface ground's `border` frame and rounded
+// corners that clip what is inside. Content drawn on a card sits on
+// `Ground.surface`. Floating things (menus, popups, dialogs) are not
 // cards: they paint the opaque `surface` / `surface-raised`.
 //
 // The children are stacked top to bottom, flush with the frame (a header's
@@ -36,10 +36,10 @@ export component Card inherits Rectangle {
     in property <bool> expanded: true;
     in property <length> collapsed-height: 0px;
 
-    background: root.selected ? Tokens.selected-on-surface : Tokens.layer;
+    background: root.selected ? Tokens.on(Ground.surface).selected : Tokens.layer;
     border-radius: Tokens.corner-radius;
     border-width: Tokens.border-width;
-    border-color: root.selected ? Tokens.accent : Tokens.border-on-surface;
+    border-color: root.selected ? Tokens.accent : Tokens.on(Ground.surface).border;
     clip: true;
 
     // The content is positioned explicitly (so folding can clip it), so its

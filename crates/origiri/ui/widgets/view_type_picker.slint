@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 
 // Slint port of origiri/qml/pane/picker/ViewTypePickerButton.qml +
 // ViewTypePickerPopup.qml. The registry itself (which view types exist,
@@ -41,7 +41,7 @@ export component ViewTypePicker inherits PopupWindow {
         accessible-expanded: true;
         background: Tokens.surface-raised;
         border-width: Tokens.border-width;
-        border-color: Tokens.border-on-raised;
+        border-color: Tokens.on(Ground.raised).border;
         border-radius: Tokens.corner-radius;
         clip: true;
 
@@ -54,7 +54,7 @@ export component ViewTypePicker inherits PopupWindow {
                 height: 28px;
                 background: Tokens.background;
                 border-width: Tokens.border-width;
-                border-color: search-input.has-focus ? Tokens.accent : Tokens.border;
+                border-color: search-input.has-focus ? Tokens.accent : Tokens.on(Ground.background).border;
                 border-radius: Tokens.corner-radius;
 
                 animate border-color { duration: 100ms; }
@@ -93,7 +93,7 @@ export component ViewTypePicker inherits PopupWindow {
                     width: parent.width - Tokens.spacing-small * 2;
                     height: parent.height;
                     text: "Search view types...";
-                    color: Tokens.text-disabled;
+                    color: Tokens.on(Ground.background).text-disabled;
                     font-size: Tokens.font-size-small;
                     vertical-alignment: center;
                 }
@@ -111,7 +111,7 @@ export component ViewTypePicker inherits PopupWindow {
 
                         if row.is-header: Text {
                             text: row.label;
-                            color: Tokens.text-secondary-on-raised;
+                            color: Tokens.on(Ground.raised).text-secondary;
                             font-size: Tokens.font-size-small;
                             font-weight: 700;
                             vertical-alignment: center;
@@ -127,7 +127,7 @@ export component ViewTypePicker inherits PopupWindow {
                             accessible-item-selectable: true;
                             accessible-item-selected: i == root.cursor;
                             accessible-action-default => { root.picked(row.view-type, row.label); }
-                            background: (item-area.has-hover || i == root.cursor) ? Tokens.hover-on-raised : transparent;
+                            background: (item-area.has-hover || i == root.cursor) ? Tokens.on(Ground.raised).hover : transparent;
                             border-radius: Tokens.corner-radius;
 
                             animate background { duration: 80ms; }

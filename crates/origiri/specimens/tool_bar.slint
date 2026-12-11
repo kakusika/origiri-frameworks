@@ -1,6 +1,6 @@
 // Specimens for ToolBar / ToolBarSeparator (run by origiri-hyohon).
 
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { TablerIcons } from "@origiri-icons/icons.slint";
 import { ToolBar } from "@origiri/widgets/tool_bar.slint";
 import { ToolBarSeparator } from "@origiri/widgets/tool_bar_separator.slint";
@@ -54,7 +54,7 @@ export component ToolBarMixedSpecimen inherits Window {
 
             Text {
                 text: "Status";
-                color: Tokens.text-disabled;
+                color: Tokens.on(Ground.background).text-disabled;
                 font-size: Tokens.font-size-small;
                 overflow: elide;
                 vertical-alignment: center;
@@ -93,7 +93,7 @@ export component ToolBarFit inherits Window {
 
             Text {
                 text: "Interactive Desktop Shell Canvas";
-                color: Tokens.text-disabled;
+                color: Tokens.on(Ground.background).text-disabled;
                 font-size: Tokens.font-size-small;
                 min-width: 0px;
                 horizontal-stretch: 1;

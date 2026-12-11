@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import {
     AppButton,
     Badge,
@@ -161,7 +161,7 @@ export component KeyboardPage inherits Rectangle {
 
                         Text {
                             text: (Math.round(root.width-u * 100) / 100) + "u x " + (Math.round(root.height-u * 100) / 100) + "u";
-                            color: Tokens.text-secondary-on-surface;
+                            color: Tokens.on(Ground.surface).text-secondary;
                             font-size: Tokens.font-size-small;
                             vertical-alignment: center;
                         }

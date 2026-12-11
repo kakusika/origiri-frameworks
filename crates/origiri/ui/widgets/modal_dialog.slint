@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 
 // Shared chrome for a modal prompt/dialog popup: a `dialog-width` card, a
 // bold title, and a content slot (`@children`) for everything below it
@@ -56,7 +56,7 @@ export component ModalDialog inherits PopupWindow {
         Rectangle {
             background: Tokens.surface-raised;
             border-width: Tokens.border-width;
-            border-color: Tokens.border-on-raised;
+            border-color: Tokens.on(Ground.raised).border;
             border-radius: Tokens.corner-radius;
 
             VerticalLayout {

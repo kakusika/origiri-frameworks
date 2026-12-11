@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import {
     AppButton,
     PaneCell,
@@ -245,7 +245,7 @@ export component AppWindow inherits Window {
             height: header-layout.preferred-height;
             background: Tokens.surface;
             border-width: Tokens.border-width;
-            border-color: Tokens.border-on-surface;
+            border-color: Tokens.on(Ground.surface).border;
 
             header-layout := VerticalLayout {
                 x: 0px;

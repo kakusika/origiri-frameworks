@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
@@ -60,7 +60,7 @@ export component DisclosureHeader inherits Rectangle {
         accessible-action-default => { root.press(); }
         accessible-action-expand => { root.set-expanded(true); }
 
-        background: touch.has-hover ? Tokens.hover-on-surface : transparent;
+        background: touch.has-hover ? Tokens.on(Ground.surface).hover : transparent;
 
         animate background { duration: Tokens.anim-very-short * 1ms; }
 
@@ -134,7 +134,7 @@ export component DisclosureHeader inherits Rectangle {
                 // Swapped, not rotated: a rotated colorized Image does not
                 // render rotated in the software renderer.
                 source: root.expanded ? TablerIcons.chevron-up : TablerIcons.chevron-down;
-                color: Tokens.text-secondary-on-surface;
+                color: Tokens.on(Ground.surface).text-secondary;
             }
         }
     }

@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 
 // The heading of a gallery page: its title and a one-line description, with
 // optional trailing status or actions (@children) on the right.
@@ -28,7 +28,7 @@ export component PageHeader inherits HorizontalLayout {
 
         if root.description != "": Text {
             text: root.description;
-            color: Tokens.text-secondary;
+            color: Tokens.on(Ground.background).text-secondary;
             font-size: Tokens.font-size-normal;
             wrap: word-wrap;
         }

@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
 
 export struct PaletteSlotData {
@@ -36,7 +36,7 @@ export component RadialPalette inherits Rectangle {
         border-radius: root.outer-radius;
         background: Tokens.surface;
         border-width: Tokens.border-width;
-        border-color: Tokens.border-on-surface;
+        border-color: Tokens.on(Ground.surface).border;
         opacity: 0.92;
     }
 
@@ -49,7 +49,7 @@ export component RadialPalette inherits Rectangle {
         border-radius: root.inner-radius;
         background: Tokens.background;
         border-width: Tokens.border-width;
-        border-color: Tokens.border-on-surface;
+        border-color: Tokens.on(Ground.surface).border;
         clip: true;
 
         @children
@@ -62,9 +62,9 @@ export component RadialPalette inherits Rectangle {
         width: root.slot-radius * 2;
         height: root.slot-radius * 2;
         border-radius: root.slot-radius;
-        background: slot.active ? Tokens.selected-on-surface : (slot-ta.has-hover ? Tokens.hover-on-surface : Tokens.surface);
+        background: slot.active ? Tokens.on(Ground.surface).selected : (slot-ta.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface);
         border-width: slot.active ? 2px : Tokens.border-width;
-        border-color: slot.active ? Tokens.accent : Tokens.border-on-surface;
+        border-color: slot.active ? Tokens.accent : Tokens.on(Ground.surface).border;
 
         slot-ta := TouchArea {
             width: 100%;

@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import {
     AppButton,
     ToggleSwitch,
@@ -57,7 +57,7 @@ export component ViewportPage inherits Rectangle {
                 background: #0d0f14;
                 border-radius: Tokens.corner-radius + 2px;
                 border-width: Tokens.border-width;
-                border-color: Tokens.border-on-surface;
+                border-color: Tokens.on(Ground.surface).border;
                 clip: true;
 
                 init => {
@@ -119,7 +119,7 @@ export component ViewportPage inherits Rectangle {
                 background: Tokens.surface;
                 border-radius: Tokens.corner-radius + 2px;
                 border-width: Tokens.border-width;
-                border-color: Tokens.border-on-surface;
+                border-color: Tokens.on(Ground.surface).border;
 
                 VerticalLayout {
                     padding: Tokens.spacing-large;
@@ -158,7 +158,7 @@ export component ViewportPage inherits Rectangle {
                         spacing: Tokens.spacing-small;
                         Text {
                             text: "Rotation Speed (" + (Math.round(root.rotation-speed * 10) / 10) + "x)";
-                            color: Tokens.text-secondary-on-surface;
+                            color: Tokens.on(Ground.surface).text-secondary;
                             font-size: Tokens.font-size-small;
                         }
 
@@ -182,7 +182,7 @@ export component ViewportPage inherits Rectangle {
 
                     Text {
                         text: "• ViewportBridge synchronizes wgpu render target directly with Slint rendering loop\n• Textures converted to slint::Image on GPU without CPU copy\n• Automatic resize tracking handles UI layout and HiDPI changes seamlessly";
-                        color: Tokens.text-secondary-on-surface;
+                        color: Tokens.on(Ground.surface).text-secondary;
                         font-size: Tokens.font-size-small;
                         wrap: word-wrap;
                     }

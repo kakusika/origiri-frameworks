@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { InlineIconButton } from "@origiri/impl/inline_icon_button.slint";
 
@@ -77,7 +77,7 @@ export component ToastNotification {
                 alignment: center;
                 close-btn := InlineIconButton {
                     icon: TablerIcons.x;
-                    icon-color: Tokens.text-secondary-on-raised;
+                    icon-color: Tokens.on(Ground.raised).text-secondary;
                     accessible-label: "Dismiss notification";
                     clicked => { root.showing = false; }
                 }

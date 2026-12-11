@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
@@ -64,7 +64,7 @@ export component NumberInput inherits Rectangle {
     background: root.enabled ? Tokens.surface : Tokens.background;
     border-radius: Tokens.corner-radius;
     border-width: Tokens.border-width;
-    border-color: root.editing ? Tokens.accent : (drag-touch.has-hover ? Tokens.border-hover-on-surface : Tokens.border-on-surface);
+    border-color: root.editing ? Tokens.accent : (drag-touch.has-hover ? Tokens.on(Ground.surface).border-hover : Tokens.on(Ground.surface).border);
 
     animate border-color {
         duration: Tokens.anim-very-short * 1ms;
@@ -86,12 +86,12 @@ export component NumberInput inherits Rectangle {
         step-down-rect := Rectangle {
             width: Tokens.target-min;
             height: 100%;
-            background: step-down-touch.has-hover ? Tokens.hover-on-surface : transparent;
+            background: step-down-touch.has-hover ? Tokens.on(Ground.surface).hover : transparent;
             animate background { duration: Tokens.anim-very-short * 1ms; }
 
             step-down-text := Icon {
                 source: TablerIcons.chevron-left;
-                color: root.value <= root.minimum ? Tokens.text-disabled-on-surface : (step-down-touch.has-hover ? Tokens.text-primary : Tokens.text-secondary-on-surface);
+                color: root.value <= root.minimum ? Tokens.on(Ground.surface).text-disabled : (step-down-touch.has-hover ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary);
                 width: 12px;
                 height: 12px;
                 x: round(((parent.width - self.width) / 2) / 1px) * 1px;
@@ -122,7 +122,7 @@ export component NumberInput inherits Rectangle {
                 width: 100%;
                 height: 100%;
                 text: (root.label != "" ? root.label + ": " : "") + root.value-text;
-                color: root.enabled ? Tokens.text-primary : Tokens.text-disabled-on-surface;
+                color: root.enabled ? Tokens.text-primary : Tokens.on(Ground.surface).text-disabled;
                 font-size: Tokens.font-size-small;
                 font-weight: 500;
                 horizontal-alignment: center;
@@ -137,7 +137,7 @@ export component NumberInput inherits Rectangle {
                 width: 100%;
                 height: 100%;
                 text: root.value;
-                color: root.enabled ? Tokens.text-primary : Tokens.text-disabled-on-surface;
+                color: root.enabled ? Tokens.text-primary : Tokens.on(Ground.surface).text-disabled;
                 font-size: Tokens.font-size-small;
                 font-weight: 600;
                 horizontal-alignment: center;
@@ -213,12 +213,12 @@ export component NumberInput inherits Rectangle {
         step-up-rect := Rectangle {
             width: Tokens.target-min;
             height: 100%;
-            background: step-up-touch.has-hover ? Tokens.hover-on-surface : transparent;
+            background: step-up-touch.has-hover ? Tokens.on(Ground.surface).hover : transparent;
             animate background { duration: Tokens.anim-very-short * 1ms; }
 
             step-up-text := Icon {
                 source: TablerIcons.chevron-right;
-                color: root.value >= root.maximum ? Tokens.text-disabled-on-surface : (step-up-touch.has-hover ? Tokens.text-primary : Tokens.text-secondary-on-surface);
+                color: root.value >= root.maximum ? Tokens.on(Ground.surface).text-disabled : (step-up-touch.has-hover ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary);
                 width: 12px;
                 height: 12px;
                 x: round(((parent.width - self.width) / 2) / 1px) * 1px;

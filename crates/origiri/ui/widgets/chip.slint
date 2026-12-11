@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
@@ -39,17 +39,17 @@ export component Chip {
         border-radius: Tokens.corner-radius;
         border-width: Tokens.border-width;
         border-color: !root.enabled
-            ? Tokens.border-on-surface
+            ? Tokens.on(Ground.surface).border
             : root.active
                 ? Tokens.accent
-                : (touch.has-hover ? Tokens.border-hover-on-surface : Tokens.border-on-surface);
+                : (touch.has-hover ? Tokens.on(Ground.surface).border-hover : Tokens.on(Ground.surface).border);
         background: !root.enabled
             ? Tokens.surface
             : root.active
-                ? Tokens.selected-on-surface
+                ? Tokens.on(Ground.surface).selected
                 : (touch.pressed
-                    ? Tokens.pressed-on-surface
-                    : (touch.has-hover ? Tokens.hover-on-surface : Tokens.surface));
+                    ? Tokens.on(Ground.surface).pressed
+                    : (touch.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface));
 
         animate background { duration: Tokens.anim-very-short * 1ms; }
         animate border-color { duration: Tokens.anim-very-short * 1ms; }
@@ -75,8 +75,8 @@ export component Chip {
         label := Text {
             text: root.text;
             color: !root.enabled
-                ? Tokens.text-disabled-on-surface
-                : (root.active ? Tokens.accent : (touch.has-hover ? Tokens.text-primary : Tokens.text-secondary-on-surface));
+                ? Tokens.on(Ground.surface).text-disabled
+                : (root.active ? Tokens.accent : (touch.has-hover ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary));
             font-size: Tokens.font-size-small;
             font-weight: root.active ? 600 : 400;
             horizontal-alignment: center;

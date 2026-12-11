@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { ResizeEdges } from "resize_edges.slint";
 import { InlineIconButton } from "@origiri/impl/inline_icon_button.slint";
@@ -68,16 +68,16 @@ export component FloatingWindow inherits Rectangle {
     background: Tokens.surface-raised;
     border-radius: root.is-maximized ? 0px : Tokens.corner-radius + 2px;
     border-width: Tokens.border-width;
-    border-color: root.active ? Tokens.accent : Tokens.border-on-raised;
+    border-color: root.active ? Tokens.accent : Tokens.on(Ground.raised).border;
     clip: true;
 
     VerticalLayout {
         // Title bar header
         header := Rectangle {
             height: 36px;
-            background: header-touch.has-hover ? Tokens.hover-on-surface : Tokens.surface;
+            background: header-touch.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface;
             border-width: Tokens.border-width;
-            border-color: Tokens.border-on-surface;
+            border-color: Tokens.on(Ground.surface).border;
 
             HorizontalLayout {
                 padding-left: Tokens.spacing-medium;
@@ -128,7 +128,7 @@ export component FloatingWindow inherits Rectangle {
                         alignment: center;
                         min-btn := InlineIconButton {
                             icon: root.is-minimized ? TablerIcons.square : TablerIcons.minus;
-                            hover-background: Tokens.hover-on-surface;
+                            hover-background: Tokens.on(Ground.surface).hover;
                             accessible-label: root.is-minimized ? "Restore" : "Minimize";
                             clicked => {
                                 root.is-minimized = !root.is-minimized;
@@ -140,7 +140,7 @@ export component FloatingWindow inherits Rectangle {
                         alignment: center;
                         max-btn := InlineIconButton {
                             icon: root.is-maximized ? TablerIcons.minimize : TablerIcons.maximize;
-                            hover-background: Tokens.hover-on-surface;
+                            hover-background: Tokens.on(Ground.surface).hover;
                             accessible-label: root.is-maximized ? "Restore size" : "Maximize";
                             clicked => {
                                 if (!root.is-maximized) {

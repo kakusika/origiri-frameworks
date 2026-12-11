@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
@@ -49,9 +49,9 @@ export component ToggleSwitch {
                 width: 32px + self.pad * 2;
                 height: 16px + self.pad * 2;
                 border-radius: self.height / 2;
-                background: root.checked ? (switch-touch.has-hover ? Tokens.accent-hover : Tokens.accent) : (switch-touch.has-hover ? Tokens.hover-on-raised : Tokens.surface-raised);
+                background: root.checked ? (switch-touch.has-hover ? Tokens.accent-hover : Tokens.accent) : (switch-touch.has-hover ? Tokens.on(Ground.raised).hover : Tokens.surface-raised);
                 border-width: Tokens.border-width;
-                border-color: root.checked ? Tokens.accent : (switch-touch.has-hover ? Tokens.border-hover-on-raised : Tokens.border-on-raised);
+                border-color: root.checked ? Tokens.accent : (switch-touch.has-hover ? Tokens.on(Ground.raised).border-hover : Tokens.on(Ground.raised).border);
 
                 animate background { duration: Tokens.anim-short * 1ms; }
                 animate border-color { duration: Tokens.anim-short * 1ms; }

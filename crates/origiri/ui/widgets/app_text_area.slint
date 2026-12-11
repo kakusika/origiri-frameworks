@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 
 export component AppTextArea inherits Rectangle {
     in-out property <string> text <=> input.text;
@@ -12,7 +12,7 @@ export component AppTextArea inherits Rectangle {
     min-height: 72px;
     border-radius: Tokens.corner-radius;
     border-width: Tokens.border-width;
-    border-color: !root.enabled ? Tokens.border-on-surface : input.has-focus ? Tokens.accent : (touch.has-hover ? Tokens.border-hover-on-surface : Tokens.border-on-surface);
+    border-color: !root.enabled ? Tokens.on(Ground.surface).border : input.has-focus ? Tokens.accent : (touch.has-hover ? Tokens.on(Ground.surface).border-hover : Tokens.on(Ground.surface).border);
     background: !root.enabled ? Tokens.background : Tokens.surface;
 
     animate border-color {
@@ -29,7 +29,7 @@ export component AppTextArea inherits Rectangle {
             enabled: root.enabled;
             read-only: root.read-only;
             wrap: root.wrap;
-            color: root.enabled ? Tokens.text-primary : Tokens.text-disabled-on-surface;
+            color: root.enabled ? Tokens.text-primary : Tokens.on(Ground.surface).text-disabled;
             font-size: Tokens.font-size-normal;
             single-line: false;
             edited => { root.edited(self.text); }
@@ -44,7 +44,7 @@ export component AppTextArea inherits Rectangle {
         text: root.placeholder-text;
         wrap: word-wrap;
         overflow: elide;
-        color: Tokens.text-disabled-on-surface;
+        color: Tokens.on(Ground.surface).text-disabled;
         font-size: Tokens.font-size-normal;
     }
 

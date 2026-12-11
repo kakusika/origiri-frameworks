@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
@@ -24,8 +24,8 @@ export component DropdownButton inherits Rectangle {
     width: 200px;
     border-radius: Tokens.corner-radius;
     border-width: Tokens.border-width;
-    border-color: area.has-hover ? Tokens.accent : Tokens.border-on-surface;
-    background: area.pressed ? Tokens.pressed-on-surface : area.has-hover ? Tokens.hover-on-surface : Tokens.surface;
+    border-color: area.has-hover ? Tokens.accent : Tokens.on(Ground.surface).border;
+    background: area.pressed ? Tokens.on(Ground.surface).pressed : area.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface;
 
     animate background { duration: 100ms; }
     animate border-color { duration: 100ms; }
@@ -52,7 +52,7 @@ export component DropdownButton inherits Rectangle {
             Icon {
                 y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                 source: TablerIcons.chevron-down;
-                color: Tokens.text-secondary-on-surface;
+                color: Tokens.on(Ground.surface).text-secondary;
                 width: 14px;
                 height: 14px;
             }
@@ -77,7 +77,7 @@ export component DropdownButton inherits Rectangle {
         Rectangle {
             background: Tokens.surface-raised;
             border-width: Tokens.border-width;
-            border-color: Tokens.border-on-raised;
+            border-color: Tokens.on(Ground.raised).border;
             border-radius: Tokens.corner-radius;
 
             VerticalLayout {
@@ -86,7 +86,7 @@ export component DropdownButton inherits Rectangle {
 
                 for opt[i] in root.options: Rectangle {
                     height: 28px;
-                    background: itemArea.has-hover ? Tokens.hover-on-raised : transparent;
+                    background: itemArea.has-hover ? Tokens.on(Ground.raised).hover : transparent;
                     border-radius: Tokens.corner-radius;
 
                     animate background { duration: 80ms; }

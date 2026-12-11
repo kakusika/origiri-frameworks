@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { InlineIconButton } from "@origiri/impl/inline_icon_button.slint";
 
@@ -31,7 +31,7 @@ export component SearchField inherits Rectangle {
     height: 32px;
     border-radius: Tokens.corner-radius;
     border-width: Tokens.border-width;
-    border-color: !root.enabled ? Tokens.border-on-surface : input.has-focus ? Tokens.accent : (touch.has-hover ? Tokens.border-hover-on-surface : Tokens.border-on-surface);
+    border-color: !root.enabled ? Tokens.on(Ground.surface).border : input.has-focus ? Tokens.accent : (touch.has-hover ? Tokens.on(Ground.surface).border-hover : Tokens.on(Ground.surface).border);
     background: !root.enabled ? Tokens.background : Tokens.surface;
 
     animate border-color {
@@ -61,7 +61,7 @@ export component SearchField inherits Rectangle {
                 width: 14px;
                 height: 14px;
                 source: TablerIcons.search;
-                color: input.has-focus ? Tokens.accent : (root.enabled ? Tokens.text-secondary-on-surface : Tokens.text-disabled-on-surface);
+                color: input.has-focus ? Tokens.accent : (root.enabled ? Tokens.on(Ground.surface).text-secondary : Tokens.on(Ground.surface).text-disabled);
             }
         }
 
@@ -73,7 +73,7 @@ export component SearchField inherits Rectangle {
             min-width: 0px;
             accessible-label: root.effective-placeholder;
             enabled: root.enabled;
-            color: root.enabled ? Tokens.text-primary : Tokens.text-disabled-on-surface;
+            color: root.enabled ? Tokens.text-primary : Tokens.on(Ground.surface).text-disabled;
             font-size: Tokens.font-size-normal;
             vertical-alignment: center;
             single-line: true;
@@ -87,7 +87,7 @@ export component SearchField inherits Rectangle {
             clear-btn := InlineIconButton {
                 icon: TablerIcons.x;
                 corner-radius: self.height / 2;
-                hover-background: Tokens.hover-on-surface;
+                hover-background: Tokens.on(Ground.surface).hover;
                 accessible-label: "Clear search";
                 clicked => { root.clear(); }
             }
@@ -99,7 +99,7 @@ export component SearchField inherits Rectangle {
         width: parent.width - self.x - Tokens.spacing-small;
         height: 100%;
         text: root.effective-placeholder;
-        color: Tokens.text-disabled-on-surface;
+        color: Tokens.on(Ground.surface).text-disabled;
         font-size: Tokens.font-size-normal;
         vertical-alignment: center;
         overflow: elide;

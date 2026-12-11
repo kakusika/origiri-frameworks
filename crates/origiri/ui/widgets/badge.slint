@@ -1,4 +1,4 @@
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 
 // No base type: outside a layout it takes its preferred size, inside one it
 // can shrink (eliding its text) -- a Rectangle base would stretch to the
@@ -21,15 +21,15 @@ export component Badge {
 
     frame := Rectangle {
         border-radius: self.height / 2;
-        background: root.variant == "destructive" ? Tokens.destructive-soft-on-raised :
+        background: root.variant == "destructive" ? Tokens.on(Ground.raised).destructive-soft :
             root.variant == "neutral" ? Tokens.surface-raised :
-            root.variant == "success" ? Tokens.success-soft-on-raised :
-            Tokens.accent-soft-on-raised;
+            root.variant == "success" ? Tokens.on(Ground.raised).success-soft :
+            Tokens.on(Ground.raised).accent-soft;
         border-width: Tokens.border-width;
-        border-color: root.variant == "destructive" ? Tokens.destructive-border-on-raised :
-            root.variant == "neutral" ? Tokens.border-on-raised :
-            root.variant == "success" ? Tokens.success-border-on-raised :
-            Tokens.accent-strong-on-raised;
+        border-color: root.variant == "destructive" ? Tokens.on(Ground.raised).destructive-border :
+            root.variant == "neutral" ? Tokens.on(Ground.raised).border :
+            root.variant == "success" ? Tokens.on(Ground.raised).success-border :
+            Tokens.on(Ground.raised).accent-strong;
     }
 
     label := Text {
@@ -39,7 +39,7 @@ export component Badge {
         font-size: Tokens.font-size-small;
         font-weight: 600;
         color: root.variant == "destructive" ? Tokens.destructive :
-            root.variant == "neutral" ? Tokens.text-secondary-on-raised :
+            root.variant == "neutral" ? Tokens.on(Ground.raised).text-secondary :
             root.variant == "success" ? Tokens.success :
             Tokens.accent;
         horizontal-alignment: center;

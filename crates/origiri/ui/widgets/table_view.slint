@@ -1,6 +1,6 @@
 import { ListView } from "std-widgets.slint";
 import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
-import { Tokens } from "@origiri/tokens.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { FocusRing } from "@origiri/impl/focus_ring.slint";
 
@@ -48,13 +48,13 @@ export component TableView inherits Rectangle {
     accessible-label: "Sort by " + name;
     accessible-action-default => { root.sort-requested(i); }
                     width: root.widths[i];
-                    background: head-touch.has-hover ? Tokens.hover-on-surface : Tokens.surface-raised;
+                    background: head-touch.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface-raised;
 
                     // Bottom divider line
                     Rectangle {
                         y: parent.height - 1px;
                         height: 1px;
-                        background: Tokens.border-on-surface;
+                        background: Tokens.on(Ground.surface).border;
                     }
 
                     head-touch := TouchArea {
@@ -157,7 +157,7 @@ export component TableView inherits Rectangle {
     accessible-item-count: root.rows.length;
     accessible-action-default => { root.row-clicked(r); }
                     height: root.row-height;
-                    background: r == root.selected-row ? Tokens.selected : (row-touch.has-hover ? Tokens.hover-on-surface : (mod(r, 2) == 1 ? Tokens.surface-raised : transparent));
+                    background: r == root.selected-row ? Tokens.on(Ground.background).selected : (row-touch.has-hover ? Tokens.on(Ground.surface).hover : (mod(r, 2) == 1 ? Tokens.surface-raised : transparent));
 
                     row-touch := TouchArea {
                         mouse-cursor: root.resizing ? col-resize : default;
