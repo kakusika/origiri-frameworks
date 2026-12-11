@@ -1,0 +1,10 @@
+# Compiled cost of ui/app.slint (tests/cost.rs). Rewrite with
+# HYOHON_UPDATE_COST=1; note every rise below with its reason. Review the
+# design for a rise over 0.5% in one change, or over 1% since the last
+# "reviewed" note.
+# 2026-12-12 reviewed: layered widgets (paint / behavior / assembly). Against
+#   5fd2586e: items -19, properties -253, bindings +77 (DisclosureHeader's
+#   behavior split: +5 per Section header), animations -29 (Wash).
+AppWindow: items=3537 properties=6090 bindings=18566 two_way_bindings=12 change_callbacks=95 animations=353
+MenuBarClearanceHarness: items=366 properties=832 bindings=1990 two_way_bindings=0 change_callbacks=43 animations=5
+SliderFocusHarness: items=28 properties=53 bindings=158 two_way_bindings=0 change_callbacks=1 animations=3
