@@ -14,6 +14,7 @@ members = [
   "crates/origiri-theme",
   "crates/origiri-viewport",
   "crates/origiri-windows",
+  "views/explorer",
   "views/keyboard",
   "views/overlay",
   "views/richtext",
@@ -32,6 +33,7 @@ rust-version = "1.95"
 origiri               = { path = "crates/origiri" }
 origiri-build         = { path = "crates/origiri-build" }
 origiri-config        = { path = "crates/origiri-config" }
+origiri-explorer      = { path = "views/explorer" }
 origiri-hyohon        = { path = "crates/origiri-hyohon" }
 origiri-hyohon-lint   = { path = "crates/origiri-hyohon-lint" }
 origiri-icons         = { path = "crates/origiri-icons" }

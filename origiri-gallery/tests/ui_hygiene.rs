@@ -191,7 +191,7 @@ fn headless_click_away_focus_dismissal() {
         );
 
         // Clicking empty space in AppWindow header/background restores root focus.
-        dispatch_click(&window, 240.0, 24.0);
+        dispatch_click(&window, 240.0, 3.0);
         let _ = snapshot::render_settled_frame(&window, 1040, 760);
         assert!(
             app.get_bg_has_focus(),

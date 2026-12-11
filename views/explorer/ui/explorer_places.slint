@@ -1,0 +1,178 @@
+import { ListView } from "std-widgets.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
+import { IconButton } from "@origiri/widgets/icon_button.slint";
+import { NavigableFrame } from "@origiri/assembly/navigable_frame.slint";
+import { PressableWash } from "@origiri/assembly/pressable_wash.slint";
+import { Separator } from "@origiri/paint/separator.slint";
+
+// One entry in the places / bookmarks sidebar. `header` is set on the first
+// item of each section ("Places", "Bookmarks").
+export struct ExplorerPlace {
+    name: string,
+    path: string,
+    header: string,
+    can-remove: bool,
+    active: bool,
+}
+
+// Sidebar listing standard user folders and user-added bookmarks.
+export component ExplorerPlacesView inherits Rectangle {
+    in property <[ExplorerPlace]> places: [];
+    callback place-opened(string);
+    callback add-bookmark();
+    callback remove-bookmark(string);
+
+    property <int> cursor: 0;
+    background: Tokens.surface;
+
+    VerticalLayout {
+        nav := NavigableFrame {
+            vertical-stretch: 1;
+            count: root.places.length;
+            current: root.cursor;
+            orientation: Orientation.vertical;
+            border-radius: Tokens.corner-radius;
+            focus-ring-inset: true;
+            moved(index) => { root.cursor = index; }
+            key-pressed(event) => {
+                if ((event.text == Key.Return || event.text == Key.Space) && root.cursor >= 0 && root.cursor < root.places.length) {
+                    root.place-opened(root.places[root.cursor].path);
+                    return accept;
+                }
+                reject
+            }
+
+            ListView {
+                for place[i] in root.places: VerticalLayout {
+                    if place.header != "": Rectangle {
+                        height: Tokens.target-min;
+
+                        Text {
+                            x: Tokens.spacing-medium;
+                            width: parent.width - Tokens.spacing-medium * 2;
+                            height: 100%;
+                            text: place.header;
+                            color: Tokens.on(Ground.surface).text-secondary;
+                            font-size: Tokens.font-size-small;
+                            font-weight: 700;
+                            vertical-alignment: center;
+                            overflow: elide;
+                        }
+                    }
+
+                    Rectangle {
+                        height: Tokens.control-height;
+
+                        Rectangle {
+                            border-radius: Tokens.corner-radius;
+                            background: place.active ? Tokens.on(Ground.surface).selected
+                                : (area.has-hover || (nav.has-focus && i == root.cursor)) ? Tokens.on(Ground.surface).hover
+                                : transparent;
+                        }
+
+                        HorizontalLayout {
+                            padding-left: Tokens.spacing-small;
+                            padding-right: Tokens.spacing-small;
+                            spacing: Tokens.spacing-small;
+
+                            Rectangle {
+                                horizontal-stretch: 1;
+
+                                area := TouchArea {
+                                    accessible-role: button;
+                                    accessible-label: place.name;
+                                    mouse-cursor: pointer;
+                                    pointer-event(event) => {
+                                        if (event.kind == PointerEventKind.down) {
+                                            nav.focus-by-pointer();
+                                        }
+                                    }
+                                    clicked => {
+                                        root.cursor = i;
+                                        root.place-opened(place.path);
+                                    }
+                                }
+
+                                HorizontalLayout {
+                                    padding-left: Tokens.spacing-small;
+                                    spacing: Tokens.spacing-small;
+
+                                    VerticalLayout {
+                                        alignment: center;
+                                        Icon {
+                                            source: place.can-remove ? TablerIcons.bookmark : TablerIcons.folder;
+                                            colorize: place.active ? Tokens.accent : Tokens.on(Ground.surface).text-secondary;
+                                        }
+                                    }
+
+                                    Text {
+                                        text: place.name;
+                                        color: Tokens.text-primary;
+                                        font-size: Tokens.font-size-small;
+                                        vertical-alignment: center;
+                                        overflow: elide;
+                                        horizontal-stretch: 1;
+                                    }
+                                }
+                            }
+
+                            if place.can-remove: VerticalLayout {
+                                alignment: center;
+                                IconButton {
+                                    icon: TablerIcons.x;
+                                    size: Tokens.target-min;
+                                    icon-size: 14px;
+                                    icon-hover-color: Tokens.destructive;
+                                    accessible-label: "Remove bookmark " + place.name;
+                                    ground: Ground.surface;
+                                    clicked => { root.remove-bookmark(place.path); }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        Separator { }
+
+        Rectangle {
+            height: Tokens.control-height + Tokens.spacing-small * 2;
+
+            HorizontalLayout {
+                padding: Tokens.spacing-small;
+
+                PressableWash {
+                    horizontal-stretch: 1;
+                    height: 100%;
+                    ground: Ground.surface;
+                    accessible-label: "Bookmark current folder";
+                    clicked => { root.add-bookmark(); }
+
+                    HorizontalLayout {
+                        padding-left: Tokens.spacing-small;
+                        padding-right: Tokens.spacing-small;
+                        spacing: Tokens.spacing-small;
+                        alignment: center;
+
+                        VerticalLayout {
+                            alignment: center;
+                            Icon {
+                                source: TablerIcons.bookmark-plus;
+                                colorize: Tokens.on(Ground.surface).text-secondary;
+                            }
+                        }
+                        Text {
+                            text: "Bookmark";
+                            color: Tokens.text-primary;
+                            font-size: Tokens.font-size-small;
+                            vertical-alignment: center;
+                            overflow: elide;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

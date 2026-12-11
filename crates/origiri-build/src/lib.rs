@@ -115,9 +115,23 @@ pub fn overlay_ui_dir() -> Option<PathBuf> {
     )
 }
 
+/// Returns the path to the `@origiri-explorer` Slint UI library directory,
+/// or `None` if unavailable.
+pub fn explorer_ui_dir() -> Option<PathBuf> {
+    optional_ui_dir(
+        "DEP_ORIGIRI_EXPLORER_UI_DIR",
+        "../../views/explorer/ui",
+        &[
+            "../views/explorer/ui",
+            "../../views/explorer/ui",
+            "../../../origiri-frameworks/views/explorer/ui",
+        ],
+    )
+}
+
 /// Returns a HashMap mapping `"origiri"` and `"origiri-icons"` to their UI
 /// directory paths, plus `"origiri-mobile"`, `"origiri-keyboard"`, and
-/// `"origiri-overlay"` when those are also available.
+/// `"origiri-overlay"`, and `"origiri-explorer"` when those are also available.
 pub fn library_paths() -> HashMap<String, PathBuf> {
     let mut paths = HashMap::new();
     paths.insert("origiri".to_string(), ui_dir());
@@ -130,6 +144,9 @@ pub fn library_paths() -> HashMap<String, PathBuf> {
     }
     if let Some(overlay_dir) = overlay_ui_dir() {
         paths.insert("origiri-overlay".to_string(), overlay_dir);
+    }
+    if let Some(explorer_dir) = explorer_ui_dir() {
+        paths.insert("origiri-explorer".to_string(), explorer_dir);
     }
     paths
 }
@@ -150,6 +167,15 @@ mod tests {
 
         let paths = library_paths();
         assert_eq!(paths.get("origiri-keyboard"), Some(&dir));
+    }
+
+    #[test]
+    fn discovers_explorer_ui_dir_and_registers_library_path() {
+        let dir = explorer_ui_dir().expect("views/explorer/ui should be discoverable");
+        assert!(dir.join("file_picker.slint").is_file());
+
+        let paths = library_paths();
+        assert_eq!(paths.get("origiri-explorer"), Some(&dir));
     }
 
     #[test]

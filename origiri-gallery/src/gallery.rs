@@ -11,8 +11,9 @@ use serde_json::json;
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 
 use crate::{
-    AppWindow, EditableListEntry, KeyboardKey, OverlayDemoIcons, PaletteSlotData, PaneCell,
-    PaneOutlineRow, PieItemData, RadialItemData, theme, viewport_demo,
+    AppWindow, BreadcrumbSegment, EditableListEntry, ExplorerPlace, ExplorerTreeRow, FileGridCell,
+    KeyboardKey, OverlayDemoIcons, PaletteSlotData, PaneCell, PaneOutlineRow, PieItemData,
+    RadialItemData, theme, viewport_demo,
 };
 
 /// Holds long-lived resources (such as repeating timers) required by the
@@ -31,6 +32,7 @@ pub fn setup_app(app: &AppWindow) -> GalleryContext {
     setup_settings(app);
     setup_keyboard(app);
     setup_overlay(app);
+    setup_explorer(app);
 
     GalleryContext {
         _redraw_timer: redraw_timer,
@@ -1767,4 +1769,306 @@ fn setup_overlay(app: &AppWindow) {
             }
         });
     }
+}
+
+// ---------------------------------------------------------------------------
+// Explorer (file picker) demo
+// ---------------------------------------------------------------------------
+
+struct ExplorerDemo {
+    mode_id: String,
+    picker: origiri_explorer::FilePicker,
+    result: String,
+    message: String,
+    /// A save over this existing file awaits a second OK.
+    pending_overwrite: Option<std::path::PathBuf>,
+}
+
+fn explorer_picker(mode_id: &str, start: std::path::PathBuf) -> origiri_explorer::FilePicker {
+    use origiri_explorer::{FilePicker, Filter, PickerMode, StdFs};
+    let mode = match mode_id {
+        "open-files" => PickerMode::OpenFiles,
+        "folder" => PickerMode::PickFolder,
+        "save" => PickerMode::Save,
+        _ => PickerMode::OpenFile,
+    };
+    let filters = vec![
+        Filter::all(),
+        Filter::new("Images", ["png", "jpg", "jpeg", "svg"]),
+        Filter::new("Text", ["txt", "md", "toml", "rs"]),
+    ];
+    FilePicker::new(Rc::new(StdFs), mode, start, filters)
+}
+
+fn sync_explorer(d: &mut ExplorerDemo, app: &AppWindow) {
+    use origiri_explorer::{PickerMode, PlaceGroup, ViewMode, format_modified, format_size};
+
+    let mut last_group: Option<PlaceGroup> = None;
+    let current_dir = d.picker.current_dir().to_path_buf();
+    let places: Vec<ExplorerPlace> = d
+        .picker
+        .places()
+        .iter()
+        .map(|p| {
+            let header = if last_group != Some(p.group) {
+                last_group = Some(p.group);
+                p.group.header()
+            } else {
+                ""
+            };
+            ExplorerPlace {
+                name: p.name.as_str().into(),
+                path: p.path.to_string_lossy().as_ref().into(),
+                header: header.into(),
+                can_remove: p.can_remove(),
+                active: p.path == current_dir,
+            }
+        })
+        .collect();
+
+    let (tree_rows, grid_cells, cursor) = match d.picker.view_mode() {
+        ViewMode::Tree => {
+            let tree = d.picker.tree_rows();
+            let cursor = d.picker.tree_cursor_index(&tree).map_or(-1, |i| i as i32);
+            let rows = tree
+                .into_iter()
+                .map(|r| ExplorerTreeRow {
+                    path: r.path.to_string_lossy().as_ref().into(),
+                    name: r.name.into(),
+                    depth: r.depth as i32,
+                    is_dir: r.is_dir,
+                    is_symlink: r.is_symlink,
+                    is_broken_link: r.is_broken_link,
+                    size_text: if r.is_dir {
+                        "".into()
+                    } else {
+                        format_size(r.size).into()
+                    },
+                    modified_text: format_modified(r.modified).into(),
+                    expanded: r.expanded,
+                    selected: d.picker.is_selected(&r.path),
+                })
+                .collect();
+            (rows, Vec::new(), cursor)
+        }
+        ViewMode::Grid => {
+            let entries = d.picker.list();
+            let cursor = d.picker.cursor_index(&entries).map_or(-1, |i| i as i32);
+            let cells = entries
+                .iter()
+                .map(|e| FileGridCell {
+                    name: e.name.as_str().into(),
+                    path: e.path.to_string_lossy().as_ref().into(),
+                    is_dir: e.is_dir,
+                    thumbnail: slint::Image::default(),
+                    has_thumbnail: false,
+                    is_symlink: e.is_symlink,
+                    is_broken_symlink: e.is_broken_link,
+                    selected: d.picker.is_selected(&e.path),
+                })
+                .collect();
+            (Vec::new(), cells, cursor)
+        }
+    };
+
+    let segments: Vec<BreadcrumbSegment> = d
+        .picker
+        .segments()
+        .into_iter()
+        .map(|s| BreadcrumbSegment {
+            label: s.label.into(),
+            path: s.path.to_string_lossy().as_ref().into(),
+        })
+        .collect();
+
+    let labels: Vec<SharedString> =
+        d.picker.filters().iter().map(|f| f.display_label().into()).collect();
+    let (name_label, confirm_text) = match d.picker.mode() {
+        PickerMode::PickFolder => ("Folder", "Select"),
+        PickerMode::Save => ("Name", "Save"),
+        _ => ("Name", "Open"),
+    };
+    let view_mode = match d.picker.view_mode() {
+        ViewMode::Tree => "tree",
+        ViewMode::Grid => "grid",
+    };
+
+    let list_error = d.picker.error();
+    let shown_message = if d.message.is_empty() {
+        list_error.unwrap_or_default()
+    } else {
+        d.message.clone()
+    };
+
+    app.set_explorer_mode_id(d.mode_id.as_str().into());
+    app.set_explorer_places(ModelRc::from(Rc::new(VecModel::from(places))));
+    app.set_explorer_tree_rows(ModelRc::from(Rc::new(VecModel::from(tree_rows))));
+    app.set_explorer_grid_cells(ModelRc::from(Rc::new(VecModel::from(grid_cells))));
+    app.set_explorer_cursor(cursor);
+    app.set_explorer_view_mode(view_mode.into());
+    app.set_explorer_segments(ModelRc::from(Rc::new(VecModel::from(segments))));
+    app.set_explorer_can_back(d.picker.can_back());
+    app.set_explorer_can_forward(d.picker.can_forward());
+    app.set_explorer_can_up(d.picker.can_up());
+    app.set_explorer_show_hidden(d.picker.show_hidden());
+    app.set_explorer_filter_labels(ModelRc::from(Rc::new(VecModel::from(labels))));
+    app.set_explorer_filter_index(d.picker.filter_index() as i32);
+    app.set_explorer_name_label(name_label.into());
+    app.set_explorer_confirm_text(confirm_text.into());
+    app.set_explorer_message(shown_message.as_str().into());
+    app.set_explorer_result(d.result.as_str().into());
+    app.set_explorer_file_name(d.picker.file_name().into());
+}
+
+/// Handles what OK came to; `overwrite_ok` is the second OK of a save over an existing file.
+fn explorer_confirm(d: &mut ExplorerDemo) {
+    use origiri_explorer::{Outcome, Reject};
+    let outcome = match d.picker.confirm() {
+        Outcome::ConfirmOverwrite(p) if d.pending_overwrite.as_ref() == Some(&p) => {
+            Outcome::Done(vec![p])
+        }
+        other => other,
+    };
+    d.pending_overwrite = None;
+    d.message.clear();
+    match outcome {
+        Outcome::Done(paths) => {
+            d.result = paths
+                .iter()
+                .map(|p| p.display().to_string())
+                .collect::<Vec<_>>()
+                .join("\n");
+        }
+        Outcome::Navigated => {}
+        Outcome::ConfirmOverwrite(p) => {
+            d.message = format!("{} exists: press Save again to overwrite.", p.display());
+            d.pending_overwrite = Some(p);
+        }
+        Outcome::Rejected(Reject::NothingSelected) => d.message = "Nothing is selected.".into(),
+        Outcome::Rejected(Reject::NotFound(p)) => d.message = format!("{} does not exist.", p.display()),
+        Outcome::Rejected(Reject::NotAFolder(p)) => d.message = format!("{} is not a folder.", p.display()),
+        Outcome::Rejected(Reject::ParentNotFound(p)) => d.message = format!("Folder {} does not exist.", p.display()),
+        Outcome::Rejected(Reject::MixedSelection) => d.message = "Cannot open files and folders together.".into(),
+        Outcome::Cancelled => d.result = "Cancelled.".into(),
+    }
+}
+
+fn setup_explorer(app: &AppWindow) {
+    let start = std::env::var_os("HOME")
+        .map(std::path::PathBuf::from)
+        .filter(|p| p.is_dir())
+        .unwrap_or_else(|| std::path::PathBuf::from("/"));
+    let state = Rc::new(RefCell::new(ExplorerDemo {
+        mode_id: "open-file".into(),
+        picker: explorer_picker("open-file", start),
+        result: "Nothing picked yet.".into(),
+        message: String::new(),
+        pending_overwrite: None,
+    }));
+    sync_explorer(&mut state.borrow_mut(), app);
+
+    // Runs `f` on the model, then redraws; any action but OK drops a pending overwrite.
+    fn run(
+        state: &Rc<RefCell<ExplorerDemo>>,
+        app: &slint::Weak<AppWindow>,
+        keep_pending: bool,
+        f: impl FnOnce(&mut ExplorerDemo),
+    ) {
+        let Some(app) = app.upgrade() else { return };
+        let mut d = state.borrow_mut();
+        if !keep_pending {
+            d.pending_overwrite = None;
+            d.message.clear();
+        }
+        f(&mut d);
+        sync_explorer(&mut d, &app);
+    }
+
+    macro_rules! bind {
+        ($on:ident, $keep:expr, |$d:ident $(, $arg:ident)*| $body:expr) => {{
+            let s = state.clone();
+            let w = app.as_weak();
+            app.$on(move |$($arg),*| run(&s, &w, $keep, |$d| { $body; }));
+        }};
+    }
+    use std::path::Path;
+
+    bind!(on_explorer_set_mode, false, |d, id| {
+        let start = d.picker.current_dir().to_path_buf();
+        let view_mode = d.picker.view_mode();
+        d.mode_id = id.to_string();
+        d.picker = explorer_picker(&d.mode_id, start);
+        d.picker.set_view_mode(view_mode);
+    });
+    bind!(on_explorer_back, false, |d| d.picker.back());
+    bind!(on_explorer_forward, false, |d| d.picker.forward());
+    bind!(on_explorer_up, false, |d| d.picker.up());
+    bind!(on_explorer_refresh, false, |d| d.picker.refresh());
+    bind!(on_explorer_segment_clicked, false, |d, path| d.picker.navigate(path.as_str()));
+    bind!(on_explorer_place_opened, false, |d, path| d.picker.navigate(path.as_str()));
+    bind!(on_explorer_add_bookmark, false, |d| { d.picker.add_bookmark(); });
+    bind!(on_explorer_remove_bookmark, false, |d, path| {
+        d.picker.remove_bookmark(Path::new(path.as_str()));
+    });
+    bind!(on_explorer_view_mode_changed, false, |d, mode| {
+        use origiri_explorer::ViewMode;
+        d.picker.set_view_mode(if mode.as_str() == "grid" {
+            ViewMode::Grid
+        } else {
+            ViewMode::Tree
+        });
+    });
+    bind!(on_explorer_show_hidden_toggled, false, |d, on| d.picker.set_show_hidden(on));
+    bind!(on_explorer_create_folder, false, |d, name| {
+        if let Err(err) = d.picker.create_folder(name.as_str()) {
+            d.message = err;
+        }
+    });
+    bind!(on_explorer_filter_picked, false, |d, i| d.picker.set_filter(i.max(0) as usize));
+    bind!(on_explorer_name_edited, false, |d, text| d.picker.set_file_name(text.as_str()));
+    bind!(on_explorer_tree_toggled, false, |d, path| d.picker.tree_toggle(Path::new(path.as_str())));
+    bind!(on_explorer_tree_key_left, false, |d, path| d.picker.tree_key_left(Path::new(path.as_str())));
+    bind!(on_explorer_tree_key_right, false, |d, path| d.picker.tree_key_right(Path::new(path.as_str())));
+    bind!(on_explorer_row_clicked, false, |d, index, ctrl, shift| {
+        if let Some(p) = d.picker.visible_paths().get(index.max(0) as usize) {
+            d.picker.click(Path::new(p), ctrl, shift);
+        }
+    });
+    bind!(on_explorer_row_activated, true, |d, index| {
+        if let Some(p) = d.picker.visible_paths().get(index.max(0) as usize) {
+            let path = std::path::PathBuf::from(p);
+            match d.picker.activate(&path) {
+                origiri_explorer::Outcome::Done(paths) => {
+                    d.result = paths
+                        .iter()
+                        .map(|p| p.display().to_string())
+                        .collect::<Vec<_>>()
+                        .join("\n");
+                }
+                origiri_explorer::Outcome::Navigated => {}
+                origiri_explorer::Outcome::ConfirmOverwrite(p) => {
+                    d.message = format!("{} exists: press Save again to overwrite.", p.display());
+                    d.pending_overwrite = Some(p);
+                }
+                origiri_explorer::Outcome::Rejected(r) => {
+                    use origiri_explorer::Reject;
+                    d.message = match r {
+                        Reject::NothingSelected => "Nothing is selected.".into(),
+                        Reject::NotFound(p) => format!("{} does not exist.", p.display()),
+                        Reject::NotAFolder(p) => format!("{} is not a folder.", p.display()),
+                        Reject::ParentNotFound(p) => format!("Folder {} does not exist.", p.display()),
+                        Reject::MixedSelection => "Cannot open files and folders together.".into(),
+                    };
+                }
+                origiri_explorer::Outcome::Cancelled => d.result = "Cancelled.".into(),
+            }
+        }
+    });
+    bind!(on_explorer_select_all, false, |d| d.picker.select_all());
+    bind!(on_explorer_confirmed, true, |d| explorer_confirm(d));
+    bind!(on_explorer_cancelled, false, |d| {
+        if matches!(d.picker.cancel(), origiri_explorer::Outcome::Cancelled) {
+            d.result = "Cancelled.".into();
+        }
+    });
 }

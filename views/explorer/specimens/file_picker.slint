@@ -1,0 +1,131 @@
+// Specimens for FilePickerView (run by origiri-hyohon).
+//
+// Every `export component ... inherits Window` here is one specimen; its root
+// `in property`s are its args. Variants are plain inheritance.
+
+import { Tokens } from "@origiri/tokens.slint";
+import {
+    FilePickerView,
+    ExplorerPlacesView,
+    ExplorerTreeView,
+    ExplorerPlace,
+    ExplorerTreeRow,
+    FileGridCell,
+    BreadcrumbSegment,
+} from "@origiri-explorer/file_picker.slint";
+
+export { Tokens }
+
+export component FilePickerViewSpecimen inherits Window {
+    in property <[ExplorerPlace]> places: [
+        { name: "Home", path: "/home/me", header: "Places", can-remove: false, active: true },
+        { name: "Desktop", path: "/home/me/Desktop", header: "", can-remove: false, active: false },
+        { name: "Documents", path: "/home/me/docs", header: "", can-remove: false, active: false },
+        { name: "Pictures", path: "/home/me/pictures", header: "Bookmarks", can-remove: true, active: false },
+    ];
+    in property <[ExplorerTreeRow]> tree-rows: [
+        { path: "/home/me/docs", name: "docs", depth: 0, is-dir: true, expanded: true, size-text: "", modified-text: "2026-12-01 09:12" },
+        { path: "/home/me/docs/spec.md", name: "spec.md", depth: 1, is-dir: false, size-text: "4.1 KB", modified-text: "2026-12-02 10:00" },
+        { path: "/home/me/pictures", name: "pictures", depth: 0, is-dir: true, expanded: false, size-text: "", modified-text: "2026-11-20 18:40" },
+        { path: "/home/me/a.png", name: "a.png", depth: 0, is-dir: false, size-text: "1.4 MB", modified-text: "2026-12-12 20:43", selected: true },
+        { path: "/home/me/notes.md", name: "notes.md", depth: 0, is-dir: false, size-text: "3.2 KB", modified-text: "2026-12-10 07:05" },
+        { path: "/home/me/link.png", name: "link.png", depth: 0, is-dir: false, is-symlink: true, size-text: "420 B", modified-text: "2026-12-10 07:05" },
+        { path: "/home/me/broken", name: "broken", depth: 0, is-dir: false, is-symlink: true, is-broken-link: true, size-text: "0 B", modified-text: "" },
+    ];
+    in property <[FileGridCell]> grid-cells: [
+        { name: "docs", path: "/home/me/docs", is-dir: true },
+        { name: "pictures", path: "/home/me/pictures", is-dir: true },
+        { name: "a.png", path: "/home/me/a.png", is-dir: false, selected: true },
+        { name: "notes.md", path: "/home/me/notes.md", is-dir: false },
+        { name: "link.png", path: "/home/me/link.png", is-dir: false, is-symlink: true },
+        { name: "broken", path: "/home/me/broken", is-dir: false, is-symlink: true, is-broken-symlink: true },
+    ];
+    in property <[BreadcrumbSegment]> segments: [
+        { label: "/", path: "/" },
+        { label: "home", path: "/home" },
+        { label: "me", path: "/home/me" },
+    ];
+    in property <[string]> filter-labels: ["Images (*.png, *.jpg, *.jpeg, *.svg)", "All files"];
+    in property <string> view-mode: "tree";
+    in property <string> message: "";
+    in property <bool> show-places: true;
+    in property <bool> creating-folder: false;
+    in property <string> file-name: "a.png";
+
+    preferred-width: 780px;
+    preferred-height: 460px;
+
+    FilePickerView {
+        places: root.places;
+        tree-rows: root.tree-rows;
+        grid-cells: root.grid-cells;
+        cursor: 3;
+        view-mode: root.view-mode;
+        segments: root.segments;
+        can-back: true;
+        can-up: true;
+        show-places: root.show-places;
+        creating-folder: root.creating-folder;
+        filter-labels: root.filter-labels;
+        message: root.message;
+        file-name: root.file-name;
+    }
+}
+
+export component FilePickerViewGridSpecimen inherits FilePickerViewSpecimen {
+    view-mode: "grid";
+}
+
+export component FilePickerViewSaveSpecimen inherits FilePickerViewSpecimen {
+    file-name: "very-long-export-filename-2026-12-13.png";
+    message: "/home/me/very-long-export-filename-2026-12-13.png exists: press Save again to overwrite.";
+    tree-rows: [
+        { path: "/home/me/docs", name: "docs", depth: 0, is-dir: true, size-text: "", modified-text: "2026-12-01 09:12" },
+    ];
+}
+
+export component FilePickerViewEmptySpecimen inherits FilePickerViewSpecimen {
+    show-places: false;
+    creating-folder: true;
+    tree-rows: [];
+    file-name: "";
+}
+
+export component FilePickerViewMultiSelectSpecimen inherits FilePickerViewSpecimen {
+    file-name: "\"a.png\" \"notes.md\"";
+    tree-rows: [
+        { path: "/home/me/docs", name: "docs", depth: 0, is-dir: true, size-text: "", modified-text: "2026-12-01 09:12" },
+        { path: "/home/me/a.png", name: "a.png", depth: 0, is-dir: false, size-text: "1.4 MB", modified-text: "2026-12-12 20:43", selected: true },
+        { path: "/home/me/notes.md", name: "notes.md", depth: 0, is-dir: false, size-text: "3.2 KB", modified-text: "2026-12-10 07:05", selected: true },
+        { path: "/home/me/extremely-long-file-name-that-should-elide-cleanly-in-the-tree-view.txt", name: "extremely-long-file-name-that-should-elide-cleanly-in-the-tree-view.txt", depth: 0, is-dir: false, size-text: "12 B", modified-text: "2026-12-12 01:00" },
+    ];
+}
+
+export component ExplorerPlacesViewSpecimen inherits Window {
+    in property <[ExplorerPlace]> places: [
+        { name: "Home", path: "/home/me", header: "Places", can-remove: false, active: true },
+        { name: "Documents", path: "/home/me/docs", header: "", can-remove: false, active: false },
+        { name: "Pictures", path: "/home/me/pictures", header: "Bookmarks", can-remove: true, active: false },
+    ];
+    preferred-width: 220px;
+    preferred-height: 240px;
+
+    ExplorerPlacesView {
+        places: root.places;
+    }
+}
+
+export component ExplorerTreeViewSpecimen inherits Window {
+    in property <[ExplorerTreeRow]> rows: [
+        { path: "/home/me/docs", name: "docs", depth: 0, is-dir: true, expanded: true, size-text: "", modified-text: "2026-12-01 09:12" },
+        { path: "/home/me/docs/spec.md", name: "spec.md", depth: 1, is-dir: false, size-text: "4.1 KB", modified-text: "2026-12-02 10:00", selected: true },
+        { path: "/home/me/notes.md", name: "notes.md", depth: 0, is-dir: false, size-text: "3.2 KB", modified-text: "2026-12-10 07:05" },
+    ];
+    preferred-width: 520px;
+    preferred-height: 220px;
+
+    ExplorerTreeView {
+        rows: root.rows;
+        cursor: 1;
+    }
+}

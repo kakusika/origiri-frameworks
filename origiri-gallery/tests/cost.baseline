@@ -51,6 +51,20 @@
 #   both ways to the state they pick; TabBar is underline only.
 # 2026-12-12 items and bindings fall: ColorPickerPopup has no title (its
 #   wheel says what it is).
-AppWindow: items=3399 properties=5455 bindings=17200 two_way_bindings=23 change_callbacks=114 animations=201
-MenuBarClearanceHarness: items=375 properties=772 bindings=1938 two_way_bindings=0 change_callbacks=43 animations=2
+# 2026-12-13 reviewed (accepted by the author): items +242, properties +459,
+#   bindings +1308, animations +24: the Explorer tab (file picker demo: a
+#   page, FilePickerView with its tree and list, and the page's forwarded
+#   properties and callbacks). A new page is new content, not a design cost.
+# 2026-12-13 reviewed: items +48, properties +74, bindings +247, animations +5:
+#   explorer follow-up (draggable tree/list splitter, font-sized columns and
+#   filter dropdown, symlink/broken-link icon, inline new-folder bar).
+# 2026-12-13 items +8, properties +8, bindings +20: proportional tree-ratio
+#   split, unclamped filter dropdown, and draggable Size/Modified column grips.
+# 2026-12-13 items +1, properties +1: wrap ExplorerPage's ToggleGroup in
+#   HorizontalLayout so its max-width does not clamp AppWindow's width.
+# 2026-12-13 reviewed: Places/Bookmarks sidebar, expandable Tree in main
+#   area (chevron expand/collapse, click select, double-click enter), and Grid
+#   view mode (FileGrid).
+AppWindow: items=3790 properties=6152 bindings=19230 two_way_bindings=27 change_callbacks=116 animations=241
+MenuBarClearanceHarness: items=375 properties=778 bindings=1944 two_way_bindings=0 change_callbacks=43 animations=2
 SliderFocusHarness: items=28 properties=48 bindings=151 two_way_bindings=0 change_callbacks=1 animations=3

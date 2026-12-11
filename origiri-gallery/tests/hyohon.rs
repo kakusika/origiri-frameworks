@@ -593,3 +593,59 @@ fn overlay_specimens() {
         .run()
         .assert_clean();
 }
+
+/// Keyboard use of the file picker: navigating the tree and list, toggling
+/// folders, and dismissing with Escape.
+fn explorer_keys() -> Vec<Only<Keys>> {
+    use Key::{DownArrow, Escape, LeftArrow, Return, RightArrow, Tab, UpArrow};
+    vec![
+        Only::specimens(
+            ["ExplorerTreeViewSpecimen"],
+            Keys::new("keys-tree-nav", [Tab, UpArrow, DownArrow, LeftArrow, RightArrow, Return]),
+        ),
+        Only::specimens(
+            ["FilePickerViewSpecimen"],
+            Keys::new("keys-escape", [Tab, Escape]),
+        ),
+    ]
+}
+
+/// The origiri-explorer suite: the file picker under origiri's dark and light
+/// themes across desktop scale factors.
+#[test]
+fn explorer_specimens() {
+    let workspace_root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..");
+    let library_paths = origiri_build::library_paths();
+    let widgets = origiri_hyohon_lint::exported_components(
+        &workspace_root.join("views/explorer/ui/file_picker.slint"),
+        &library_paths,
+    )
+    .unwrap_or_else(|e| panic!("{e}"));
+
+    Hyohon::new(workspace_root)
+        .library_paths(library_paths)
+        .specimens("views/explorer/specimens")
+        .conditions(
+            Matrix::new()
+                .axis(OrigiriTheme::light_and_dark())
+                .axis(Scale::of([1.0, 1.25, 1.5, 2.0])),
+        )
+        .probes(Interaction::all())
+        .probes(explorer_keys())
+        .observe_all(observe::Standard {
+            accessibility: observe::Accessibility::default().pointer_only([
+                "FilePickerView::splitter-area",
+                "ExplorerTreeView::size-grip",
+                "ExplorerTreeView::modified-grip",
+            ]),
+            ..observe::Standard::default()
+        })
+        .observe(observe::Coverage::new(widgets))
+        .golden(
+            "origiri-gallery/tests/specimens-explorer",
+            env!("CARGO_TARGET_TMPDIR"),
+        )
+        .baseline("origiri-gallery/tests/hyohon-explorer.baseline")
+        .run()
+        .assert_clean();
+}

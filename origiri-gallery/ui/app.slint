@@ -17,6 +17,8 @@ import { SettingsPage } from "pages/settings.slint";
 import { KeyboardPage } from "pages/keyboard.slint";
 import { KeyboardKey } from "@origiri-keyboard/keyboard_view.slint";
 import { OverlayPage, OverlayDemoIcons } from "pages/overlay.slint";
+import { ExplorerPage } from "pages/explorer.slint";
+import { ExplorerPlace, ExplorerTreeRow, FileGridCell, BreadcrumbSegment } from "@origiri-explorer/file_picker.slint";
 import { RadialItemData } from "@origiri-overlay/radial_menu.slint";
 import { PieItemData } from "@origiri-overlay/pie_menu.slint";
 import { PaletteSlotData } from "@origiri-overlay/radial_palette.slint";
@@ -56,6 +58,7 @@ export component AppWindow inherits Window {
         { id: "settings", title: "Settings", icon: @image-url(""), has-icon: false, badge: "" },
         { id: "keyboard", title: "Keyboard", icon: @image-url(""), has-icon: false, badge: "" },
         { id: "overlay", title: "Overlay", icon: @image-url(""), has-icon: false, badge: "" },
+        { id: "explorer", title: "Explorer", icon: @image-url(""), has-icon: false, badge: "" },
     ];
 
     // OrigiriPage property forwardings
@@ -227,6 +230,49 @@ export component AppWindow inherits Window {
     callback overlay-palette-slot-hovered(int);
     callback overlay-palette-center-toggled(bool);
     callback overlay-palette-center-value-changed(float);
+
+    // ExplorerPage property forwardings
+    in-out property <string> explorer-mode-id: "open-file";
+    in-out property <[ExplorerPlace]> explorer-places: [];
+    in-out property <[ExplorerTreeRow]> explorer-tree-rows: [];
+    in-out property <[FileGridCell]> explorer-grid-cells: [];
+    in-out property <int> explorer-cursor: -1;
+    in-out property <string> explorer-view-mode: "tree";
+    in-out property <[BreadcrumbSegment]> explorer-segments: [];
+    in-out property <bool> explorer-can-back: false;
+    in-out property <bool> explorer-can-forward: false;
+    in-out property <bool> explorer-can-up: false;
+    in-out property <bool> explorer-show-hidden: false;
+    in-out property <[string]> explorer-filter-labels: ["All files"];
+    in-out property <int> explorer-filter-index: 0;
+    in-out property <string> explorer-name-label: "Name";
+    in-out property <string> explorer-confirm-text: "Open";
+    in-out property <string> explorer-message: "";
+    in-out property <string> explorer-result: "Nothing picked yet.";
+    in-out property <string> explorer-file-name: "";
+
+    callback explorer-set-mode(string);
+    callback explorer-back();
+    callback explorer-forward();
+    callback explorer-up();
+    callback explorer-refresh();
+    callback explorer-segment-clicked(string);
+    callback explorer-place-opened(string);
+    callback explorer-add-bookmark();
+    callback explorer-remove-bookmark(string);
+    callback explorer-view-mode-changed(string);
+    callback explorer-show-hidden-toggled(bool);
+    callback explorer-create-folder(string);
+    callback explorer-filter-picked(int);
+    callback explorer-name-edited(string);
+    callback explorer-tree-toggled(string);
+    callback explorer-tree-key-left(string);
+    callback explorer-tree-key-right(string);
+    callback explorer-row-clicked(int, bool, bool);
+    callback explorer-row-activated(int);
+    callback explorer-select-all();
+    callback explorer-confirmed();
+    callback explorer-cancelled();
 
     property <bool> compact-header: root.width < 980px;
     out property <bool> bg-has-focus: root-focus.has-focus;
@@ -518,6 +564,51 @@ export component AppWindow inherits Window {
             palette-slot-hovered(idx) => { root.overlay-palette-slot-hovered(idx); }
             palette-center-toggled(v) => { root.overlay-palette-center-toggled(v); }
             palette-center-value-changed(v) => { root.overlay-palette-center-value-changed(v); }
+        }
+        if root.current-tab == 9: ExplorerPage {
+            horizontal-stretch: 1;
+            vertical-stretch: 1;
+            mode-id <=> root.explorer-mode-id;
+            places: root.explorer-places;
+            tree-rows: root.explorer-tree-rows;
+            grid-cells: root.explorer-grid-cells;
+            cursor: root.explorer-cursor;
+            view-mode <=> root.explorer-view-mode;
+            segments: root.explorer-segments;
+            can-back: root.explorer-can-back;
+            can-forward: root.explorer-can-forward;
+            can-up: root.explorer-can-up;
+            show-hidden: root.explorer-show-hidden;
+            filter-labels: root.explorer-filter-labels;
+            filter-index: root.explorer-filter-index;
+            name-label: root.explorer-name-label;
+            confirm-text: root.explorer-confirm-text;
+            message: root.explorer-message;
+            result: root.explorer-result;
+            file-name <=> root.explorer-file-name;
+
+            set-mode(id) => { root.explorer-set-mode(id); }
+            back => { root.explorer-back(); }
+            forward => { root.explorer-forward(); }
+            up => { root.explorer-up(); }
+            refresh => { root.explorer-refresh(); }
+            segment-clicked(path) => { root.explorer-segment-clicked(path); }
+            place-opened(path) => { root.explorer-place-opened(path); }
+            add-bookmark => { root.explorer-add-bookmark(); }
+            remove-bookmark(path) => { root.explorer-remove-bookmark(path); }
+            view-mode-changed(mode) => { root.explorer-view-mode-changed(mode); }
+            show-hidden-toggled(on) => { root.explorer-show-hidden-toggled(on); }
+            create-folder(name) => { root.explorer-create-folder(name); }
+            filter-picked(index) => { root.explorer-filter-picked(index); }
+            name-edited(text) => { root.explorer-name-edited(text); }
+            tree-toggled(path) => { root.explorer-tree-toggled(path); }
+            tree-key-left(path) => { root.explorer-tree-key-left(path); }
+            tree-key-right(path) => { root.explorer-tree-key-right(path); }
+            row-clicked(index, ctrl, shift) => { root.explorer-row-clicked(index, ctrl, shift); }
+            row-activated(index) => { root.explorer-row-activated(index); }
+            select-all => { root.explorer-select-all(); }
+            confirmed => { root.explorer-confirmed(); }
+            cancelled => { root.explorer-cancelled(); }
         }
     }
 }

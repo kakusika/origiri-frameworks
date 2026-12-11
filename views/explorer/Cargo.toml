@@ -1,0 +1,13 @@
+[package]
+name                   = "origiri-explorer"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+# Exposes `ui/` to the consuming app's Slint build as
+# `DEP_ORIGIRI_EXPLORER_UI_DIR` (same mechanism `origiri-overlay` uses).
+links = "origiri_explorer"
+build = "build.rs"
+
+[dependencies]
+directories       = { workspace = true }
+origiri-selection = { workspace = true }

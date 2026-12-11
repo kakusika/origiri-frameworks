@@ -1,0 +1,299 @@
+import { ListView } from "std-widgets.slint";
+import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
+import { NavigableFrame } from "@origiri/assembly/navigable_frame.slint";
+import { Separator } from "@origiri/paint/separator.slint";
+
+// One visible row of the main expandable tree (folders + filtered files).
+export struct ExplorerTreeRow {
+    path: string,
+    name: string,
+    depth: int,
+    is-dir: bool,
+    is-symlink: bool,
+    is-broken-link: bool,
+    size-text: string,
+    modified-text: string,
+    expanded: bool,
+    selected: bool,
+}
+
+// Expandable tree + detail columns:
+// - Clicking the disclosure chevron expands or collapses a folder in place (`toggled`).
+// - Clicking a row selects it (`row-clicked`, with Ctrl/Shift).
+// - Double-clicking or pressing Return opens a folder or picks a file (`row-activated`).
+// - Left/Right keys collapse/expand or walk between parent and child (`key-left`, `key-right`).
+export component ExplorerTreeView inherits NavigableFrame {
+    in property <[ExplorerTreeRow]> rows: [];
+    in property <int> cursor: -1;
+    in-out property <length> size-width: ceil(size-probe.preferred-width / 1px) * 1px;
+    in-out property <length> modified-width: ceil(modified-probe.preferred-width / 1px) * 1px;
+    property <length> flag-width: 16px;
+
+    callback toggled(string);
+    callback key-left(string);
+    callback key-right(string);
+    callback row-clicked(int, bool, bool);
+    callback row-activated(int);
+    callback select-all();
+
+    accessible-role: tree;
+
+    count: root.rows.length;
+    current: root.cursor;
+    orientation: Orientation.vertical;
+    border-radius: Tokens.corner-radius;
+    focus-ring-inset: true;
+    moved(index) => { root.row-clicked(index, false, false); }
+    key-pressed(event) => {
+        if (event.text == "a" && event.modifiers.control) {
+            root.select-all();
+            return accept;
+        }
+        if (root.cursor < 0 || root.cursor >= root.rows.length) {
+            return reject;
+        }
+        if (event.text == Key.LeftArrow) {
+            root.key-left(root.rows[root.cursor].path);
+            return accept;
+        }
+        if (event.text == Key.RightArrow) {
+            root.key-right(root.rows[root.cursor].path);
+            return accept;
+        }
+        if (event.text == Key.Return) {
+            root.row-activated(root.cursor);
+            return accept;
+        }
+        reject
+    }
+
+    // Unseen: their widths size the columns above.
+    size-probe := Text {
+        visible: false;
+        text: "1023.9 MB";
+        font-size: Tokens.font-size-small;
+    }
+    modified-probe := Text {
+        visible: false;
+        text: "0000-00-00 00:00";
+        font-size: Tokens.font-size-small;
+    }
+
+    VerticalLayout {
+        Rectangle {
+            height: Tokens.control-height;
+
+            HorizontalLayout {
+                padding-left: Tokens.spacing-medium;
+                padding-right: Tokens.spacing-medium;
+                spacing: Tokens.spacing-small;
+
+                Text {
+                    text: "Name";
+                    color: Tokens.on(Ground.surface).text-secondary;
+                    font-size: Tokens.font-size-small;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                }
+                Rectangle {
+                    width: root.flag-width;
+                }
+                Rectangle {
+                    width: root.size-width;
+
+                    Text {
+                        width: 100%;
+                        height: 100%;
+                        text: "Size";
+                        color: Tokens.on(Ground.surface).text-secondary;
+                        font-size: Tokens.font-size-small;
+                        vertical-alignment: center;
+                        horizontal-alignment: right;
+                        overflow: elide;
+                    }
+
+                    Rectangle {
+                        x: -12px;
+                        width: 24px;
+                        height: parent.height;
+
+                        if size-grip.has-hover || size-grip.pressed: Rectangle {
+                            width: 3px;
+                            x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                            background: Tokens.accent;
+                        }
+
+                        size-grip := TouchArea {
+                            mouse-cursor: col-resize;
+                            moved => {
+                                if (self.pressed) {
+                                    root.size-width = clamp(
+                                        round((root.size-width - (self.mouse-x - self.pressed-x)) / 1px) * 1px,
+                                        Tokens.control-height,
+                                        max(Tokens.control-height, root.width - root.modified-width - Tokens.control-height * 3)
+                                    );
+                                }
+                            }
+                        }
+                    }
+                }
+                Rectangle {
+                    width: root.modified-width;
+
+                    Text {
+                        width: 100%;
+                        height: 100%;
+                        text: "Modified";
+                        color: Tokens.on(Ground.surface).text-secondary;
+                        font-size: Tokens.font-size-small;
+                        vertical-alignment: center;
+                        overflow: elide;
+                    }
+
+                    Rectangle {
+                        x: -12px;
+                        width: 24px;
+                        height: parent.height;
+
+                        if modified-grip.has-hover || modified-grip.pressed: Rectangle {
+                            width: 3px;
+                            x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                            background: Tokens.accent;
+                        }
+
+                        modified-grip := TouchArea {
+                            mouse-cursor: col-resize;
+                            moved => {
+                                if (self.pressed) {
+                                    root.modified-width = clamp(
+                                        round((root.modified-width - (self.mouse-x - self.pressed-x)) / 1px) * 1px,
+                                        Tokens.control-height * 2,
+                                        max(Tokens.control-height * 2, root.width - root.size-width - Tokens.control-height * 3)
+                                    );
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            Separator {
+                y: parent.height - self.height;
+            }
+        }
+
+        ListView {
+            for row[i] in root.rows: item := Rectangle {
+                height: Tokens.control-height;
+
+                accessible-role: list-item;
+                accessible-label: row.name;
+                accessible-expandable: row.is-dir;
+                accessible-expanded: row.expanded;
+                accessible-item-selectable: true;
+                accessible-item-selected: row.selected;
+                accessible-action-default => { root.row-activated(i); }
+
+                property <KeyboardModifiers> press-modifiers;
+
+                Rectangle {
+                    border-radius: Tokens.corner-radius;
+                    background: row.selected ? Tokens.on(Ground.surface).selected
+                        : area.has-hover ? Tokens.on(Ground.surface).hover
+                        : transparent;
+                }
+
+                area := TouchArea {
+                    mouse-cursor: pointer;
+                    pointer-event(event) => {
+                        if (event.kind == PointerEventKind.down) {
+                            root.focus-by-pointer();
+                            item.press-modifiers = event.modifiers;
+                        }
+                    }
+                    clicked => {
+                        root.row-clicked(i, item.press-modifiers.control, item.press-modifiers.shift);
+                    }
+                    double-clicked => { root.row-activated(i); }
+                }
+
+                HorizontalLayout {
+                    padding-left: Tokens.spacing-small + row.depth * Tokens.spacing-large;
+                    padding-right: Tokens.spacing-medium;
+                    spacing: Tokens.spacing-small;
+
+                    // Disclosure chevron: clicking here expands/collapses in place.
+                    Rectangle {
+                        width: Tokens.target-min;
+
+                        if row.is-dir: Icon {
+                            source: row.expanded ? TablerIcons.chevron-down : TablerIcons.chevron-right;
+                            colorize: Tokens.on(Ground.surface).text-secondary;
+                            width: 14px;
+                            height: 14px;
+                            x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                            y: round(((parent.height - self.height) / 2) / 1px) * 1px;
+                        }
+                        if row.is-dir: TouchArea {
+                            accessible-role: button;
+                            accessible-label: row.expanded ? "Collapse " + row.name : "Expand " + row.name;
+                            mouse-cursor: pointer;
+                            clicked => {
+                                root.focus-by-pointer();
+                                root.toggled(row.path);
+                            }
+                        }
+                    }
+
+                    VerticalLayout {
+                        alignment: center;
+                        Icon {
+                            source: row.is-dir ? TablerIcons.folder : TablerIcons.file;
+                            colorize: row.selected ? Tokens.accent : Tokens.on(Ground.surface).text-secondary;
+                        }
+                    }
+
+                    Text {
+                        text: row.name;
+                        color: Tokens.text-primary;
+                        font-size: Tokens.font-size-normal;
+                        vertical-alignment: center;
+                        overflow: elide;
+                        horizontal-stretch: 1;
+                    }
+
+                    Rectangle {
+                        width: root.flag-width;
+                        if row.is-symlink: Icon {
+                            source: row.is-broken-link ? TablerIcons.link-off : TablerIcons.link;
+                            colorize: row.is-broken-link ? Tokens.destructive : Tokens.on(Ground.surface).text-secondary;
+                            width: 14px;
+                            height: 14px;
+                            x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                            y: round(((parent.height - self.height) / 2) / 1px) * 1px;
+                        }
+                    }
+
+                    Text {
+                        text: row.size-text;
+                        color: Tokens.on(Ground.surface).text-secondary;
+                        font-size: Tokens.font-size-small;
+                        vertical-alignment: center;
+                        horizontal-alignment: right;
+                        width: root.size-width;
+                    }
+
+                    Text {
+                        text: row.modified-text;
+                        color: Tokens.on(Ground.surface).text-secondary;
+                        font-size: Tokens.font-size-small;
+                        vertical-alignment: center;
+                        width: root.modified-width;
+                        overflow: elide;
+                    }
+                }
+            }
+        }
+    }
+}

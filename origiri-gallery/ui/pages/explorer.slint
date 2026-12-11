@@ -1,0 +1,151 @@
+import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Badge, Section, ToggleGroup } from "@origiri/widgets.slint";
+import { PageHeader } from "../page_header.slint";
+import {
+    FilePickerView,
+    ExplorerPlace,
+    ExplorerTreeRow,
+    FileGridCell,
+    BreadcrumbSegment,
+} from "@origiri-explorer/file_picker.slint";
+
+// Interactive showcase of origiri-explorer's file picker: the headless
+// `FilePicker` model (Rust) drives `FilePickerView` through the gallery.
+export component ExplorerPage inherits Rectangle {
+    in-out property <string> mode-id: "open-file";
+    in property <[ExplorerPlace]> places: [];
+    in property <[ExplorerTreeRow]> tree-rows: [];
+    in property <[FileGridCell]> grid-cells: [];
+    in property <int> cursor: -1;
+    in-out property <string> view-mode: "tree";
+    in property <[BreadcrumbSegment]> segments: [];
+    in property <bool> can-back: false;
+    in property <bool> can-forward: false;
+    in property <bool> can-up: false;
+    in property <bool> show-hidden: false;
+    in property <[string]> filter-labels: ["All files"];
+    in property <int> filter-index: 0;
+    in property <string> name-label: "Name";
+    in property <string> confirm-text: "Open";
+    in property <string> message: "";
+    in property <string> result: "Nothing picked yet.";
+    in-out property <string> file-name;
+
+    callback set-mode(string);
+    callback back();
+    callback forward();
+    callback up();
+    callback refresh();
+    callback segment-clicked(string);
+    callback place-opened(string);
+    callback add-bookmark();
+    callback remove-bookmark(string);
+    callback view-mode-changed(string);
+    callback show-hidden-toggled(bool);
+    callback create-folder(string);
+    callback filter-picked(int);
+    callback name-edited(string);
+    callback tree-toggled(string);
+    callback tree-key-left(string);
+    callback tree-key-right(string);
+    callback row-clicked(int, bool, bool);
+    callback row-activated(int);
+    callback select-all();
+    callback confirmed();
+    callback cancelled();
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        spacing: Tokens.spacing-medium;
+
+        PageHeader {
+            title: "File Picker (origiri-explorer)";
+            description: "An OS open / save dialog replacement: places & bookmarks sidebar, expandable tree and grid views, extension filters, multi-select.";
+
+            VerticalLayout {
+                alignment: center;
+                Badge {
+                    text: "Result";
+                    variant: "neutral";
+                }
+            }
+        }
+
+        HorizontalLayout {
+            alignment: start;
+            height: Tokens.control-height;
+
+            ToggleGroup {
+                height: 100%;
+                items: [
+                    { id: "open-file", label: "Open file" },
+                    { id: "open-files", label: "Open files" },
+                    { id: "folder", label: "Pick folder" },
+                    { id: "save", label: "Save" },
+                ];
+                selected-id <=> root.mode-id;
+                selected(id) => { root.set-mode(id); }
+            }
+        }
+
+        Section {
+            title: "Result";
+            Text {
+                text: root.result;
+                color: Tokens.on(Ground.surface).text-secondary;
+                font-size: Tokens.font-size-normal;
+                wrap: word-wrap;
+            }
+        }
+
+        Rectangle {
+            vertical-stretch: 1;
+            min-height: 360px;
+            border-width: Tokens.border-width;
+            border-color: Tokens.on(Ground.surface).border;
+            border-radius: Tokens.corner-radius;
+            clip: true;
+
+            FilePickerView {
+                places: root.places;
+                tree-rows: root.tree-rows;
+                grid-cells: root.grid-cells;
+                cursor: root.cursor;
+                view-mode <=> root.view-mode;
+                segments: root.segments;
+                can-back: root.can-back;
+                can-forward: root.can-forward;
+                can-up: root.can-up;
+                show-hidden: root.show-hidden;
+                filter-labels: root.filter-labels;
+                filter-index: root.filter-index;
+                name-label: root.name-label;
+                confirm-text: root.confirm-text;
+                message: root.message;
+                file-name <=> root.file-name;
+
+                back => { root.back(); }
+                forward => { root.forward(); }
+                up => { root.up(); }
+                refresh => { root.refresh(); }
+                segment-clicked(path) => { root.segment-clicked(path); }
+                place-opened(path) => { root.place-opened(path); }
+                add-bookmark => { root.add-bookmark(); }
+                remove-bookmark(path) => { root.remove-bookmark(path); }
+                view-mode-changed(mode) => { root.view-mode-changed(mode); }
+                show-hidden-toggled(on) => { root.show-hidden-toggled(on); }
+                create-folder(name) => { root.create-folder(name); }
+                filter-picked(index) => { root.filter-picked(index); }
+                name-edited(text) => { root.name-edited(text); }
+                tree-toggled(path) => { root.tree-toggled(path); }
+                tree-key-left(path) => { root.tree-key-left(path); }
+                tree-key-right(path) => { root.tree-key-right(path); }
+                row-clicked(index, ctrl, shift) => { root.row-clicked(index, ctrl, shift); }
+                row-activated(index) => { root.row-activated(index); }
+                select-all => { root.select-all(); }
+                confirmed => { root.confirmed(); }
+                cancelled => { root.cancelled(); }
+            }
+        }
+    }
+}

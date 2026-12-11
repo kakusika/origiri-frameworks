@@ -1,0 +1,429 @@
+import { Tokens, Ground } from "@origiri/tokens.slint";
+import { TablerIcons } from "@origiri-icons/icons.slint";
+import { IconButton } from "@origiri/widgets/icon_button.slint";
+import { ActionButton } from "@origiri/widgets/action_button.slint";
+import { ButtonEmphasis } from "@origiri/paint/button_face.slint";
+import { DropdownButton } from "@origiri/widgets/dropdown_button.slint";
+import { TextField } from "@origiri/widgets/text_field.slint";
+import { ToggleGroup } from "@origiri/widgets/toggle_group.slint";
+import { Breadcrumb, BreadcrumbSegment } from "@origiri/widgets/breadcrumb.slint";
+import { FileGrid, FileGridCell } from "@origiri/widgets/file_grid.slint";
+import { Separator } from "@origiri/paint/separator.slint";
+import { VerticalSeparator } from "@origiri/paint/vertical_separator.slint";
+import { ExplorerPlacesView, ExplorerPlace } from "explorer_places.slint";
+import { ExplorerTreeView, ExplorerTreeRow } from "explorer_tree.slint";
+
+export {
+    ExplorerPlace,
+    ExplorerTreeRow,
+    FileGridCell,
+    BreadcrumbSegment,
+    ExplorerPlacesView,
+    ExplorerTreeView,
+}
+
+// The file picker (an OS open / save dialog replacement):
+// - Toolbar: history, up, breadcrumb, Tree / Grid view toggle, new folder, refresh, hidden, sidebar toggle.
+// - Left sidebar: Places & Bookmarks (`ExplorerPlacesView`) with a draggable splitter.
+// - Right main area: expandable `ExplorerTreeView` (chevron toggles in place, click selects, double-click enters)
+//   or `FileGrid` (without thumbnails).
+// - Footer: file name input, extension filter dropdown, status message, Cancel / OK.
+export component FilePickerView inherits Rectangle {
+    in property <[ExplorerPlace]> places: [];
+    in property <[ExplorerTreeRow]> tree-rows: [];
+    in property <[FileGridCell]> grid-cells: [];
+    in property <int> cursor: -1;
+    in property <[BreadcrumbSegment]> segments: [];
+    in-out property <string> view-mode: "tree"; // "tree" | "grid"
+    in property <bool> can-back: false;
+    in property <bool> can-forward: false;
+    in property <bool> can-up: false;
+    in property <bool> show-hidden: false;
+    in-out property <bool> show-places: true;
+    in property <[string]> filter-labels: ["All files"];
+    in property <int> filter-index: 0;
+    // The label before the name field ("Name", "Folder").
+    in property <string> name-label: "Name";
+    in property <string> confirm-text: "Open";
+    in property <string> cancel-text: "Cancel";
+    // Shown under the listing, e.g. why OK did nothing or a folder read error.
+    in property <string> message: "";
+    in-out property <float> sidebar-ratio: 0.24;
+    in-out property <string> file-name;
+    in-out property <bool> creating-folder: false;
+    property <string> new-folder-name: "";
+
+    callback back();
+    callback forward();
+    callback up();
+    callback refresh();
+    callback segment-clicked(string);
+    callback place-opened(string);
+    callback add-bookmark();
+    callback remove-bookmark(string);
+    callback view-mode-changed(string);
+    callback show-hidden-toggled(bool);
+    callback create-folder(string);
+    callback filter-picked(int);
+    callback name-edited(string);
+    callback tree-toggled(string);
+    callback tree-key-left(string);
+    callback tree-key-right(string);
+    callback row-clicked(int, bool, bool);
+    callback row-activated(int);
+    callback select-all();
+    callback confirmed();
+    callback cancelled();
+
+    background: Tokens.layer;
+    preferred-width: 780px;
+    preferred-height: 460px;
+    forward-focus: keys;
+
+    // Unseen: measures the active filter label so the dropdown sizes to it.
+    filter-probe := Text {
+        visible: false;
+        text: root.filter-index >= 0 && root.filter-index < root.filter-labels.length
+            ? root.filter-labels[root.filter-index]
+            : "";
+        font-size: Tokens.font-size-normal;
+    }
+
+    // Escape cancels creating a folder first, otherwise cancels the picker.
+    keys := FocusScope {
+        focus-on-click: false;
+        focus-on-tab-navigation: false;
+        key-pressed(event) => {
+            if (event.text == Key.Escape) {
+                if (root.creating-folder) {
+                    root.creating-folder = false;
+                    return accept;
+                }
+                root.cancelled();
+                return accept;
+            }
+            reject
+        }
+
+        VerticalLayout {
+            // Toolbar.
+            Rectangle {
+                height: Tokens.control-height + Tokens.spacing-small * 2;
+
+                HorizontalLayout {
+                    padding: Tokens.spacing-small;
+                    spacing: Tokens.spacing-small;
+
+                    VerticalLayout {
+                        alignment: center;
+                        IconButton {
+                            icon: TablerIcons.arrow-left;
+                            accessible-label: "Back";
+                            enabled: root.can-back;
+                            ground: Ground.surface;
+                            clicked => { root.back(); }
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        IconButton {
+                            icon: TablerIcons.arrow-right;
+                            accessible-label: "Forward";
+                            enabled: root.can-forward;
+                            ground: Ground.surface;
+                            clicked => { root.forward(); }
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        IconButton {
+                            icon: TablerIcons.arrow-up;
+                            accessible-label: "Up";
+                            enabled: root.can-up;
+                            ground: Ground.surface;
+                            clicked => { root.up(); }
+                        }
+                    }
+                    Breadcrumb {
+                        segments: root.segments;
+                        horizontal-stretch: 1;
+                        navigated(path) => { root.segment-clicked(path); }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        ToggleGroup {
+                            items: [
+                                { id: "tree", label: "Tree" },
+                                { id: "grid", label: "Grid" },
+                            ];
+                            selected-id <=> root.view-mode;
+                            selected(m) => { root.view-mode-changed(m); }
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        IconButton {
+                            icon: TablerIcons.folder-plus;
+                            accessible-label: "New folder";
+                            selected: root.creating-folder;
+                            ground: Ground.surface;
+                            clicked => {
+                                root.creating-folder = !root.creating-folder;
+                                if (root.creating-folder) {
+                                    root.new-folder-name = "";
+                                }
+                            }
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        IconButton {
+                            icon: TablerIcons.refresh;
+                            accessible-label: "Refresh";
+                            ground: Ground.surface;
+                            clicked => { root.refresh(); }
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        IconButton {
+                            icon: root.show-hidden ? TablerIcons.eye : TablerIcons.eye-off;
+                            accessible-label: "Show hidden files";
+                            selected: root.show-hidden;
+                            ground: Ground.surface;
+                            clicked => { root.show-hidden-toggled(!root.show-hidden); }
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        IconButton {
+                            icon: TablerIcons.layout-sidebar;
+                            accessible-label: "Places sidebar";
+                            selected: root.show-places;
+                            ground: Ground.surface;
+                            clicked => { root.show-places = !root.show-places; }
+                        }
+                    }
+                }
+            }
+
+            Separator { }
+
+            if root.creating-folder: Rectangle {
+                height: Tokens.control-height + Tokens.spacing-small * 2;
+
+                HorizontalLayout {
+                    padding: Tokens.spacing-small;
+                    spacing: Tokens.spacing-small;
+
+                    VerticalLayout {
+                        alignment: center;
+                        Text {
+                            text: "New folder";
+                            color: Tokens.on(Ground.surface).text-secondary;
+                            font-size: Tokens.font-size-small;
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        horizontal-stretch: 1;
+                        TextField {
+                            text <=> root.new-folder-name;
+                            placeholder-text: "Folder name";
+                            horizontal-stretch: 1;
+                            init => { self.focus(); }
+                            accepted => {
+                                root.create-folder(root.new-folder-name);
+                                root.creating-folder = false;
+                            }
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        ActionButton {
+                            text: "Create";
+                            emphasis: ButtonEmphasis.primary;
+                            clicked => {
+                                root.create-folder(root.new-folder-name);
+                                root.creating-folder = false;
+                            }
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        ActionButton {
+                            text: "Cancel";
+                            clicked => { root.creating-folder = false; }
+                        }
+                    }
+                }
+
+                Separator {
+                    y: parent.height - self.height;
+                }
+            }
+
+            panes := Rectangle {
+                vertical-stretch: 1;
+                min-width: root.show-places ? 326px : 200px;
+                min-height: 160px;
+
+                property <length> sidebar-w: clamp(
+                    round(self.width * root.sidebar-ratio / 1px) * 1px,
+                    min(120px, round(self.width * 0.4 / 1px) * 1px),
+                    max(min(120px, round(self.width * 0.4 / 1px) * 1px), self.width - min(200px, round(self.width * 0.5 / 1px) * 1px))
+                );
+                property <length> splitter-w: 6px;
+                property <length> main-x: root.show-places ? self.sidebar-w + self.splitter-w : 0px;
+                property <length> main-w: max(0px, self.width - self.main-x);
+
+                if root.show-places: ExplorerPlacesView {
+                    x: 0px;
+                    y: 0px;
+                    width: panes.sidebar-w;
+                    height: 100%;
+                    places: root.places;
+                    place-opened(path) => { root.place-opened(path); }
+                    add-bookmark => { root.add-bookmark(); }
+                    remove-bookmark(path) => { root.remove-bookmark(path); }
+                }
+                if root.show-places: Rectangle {
+                    x: panes.sidebar-w;
+                    y: 0px;
+                    width: panes.splitter-w;
+                    height: 100%;
+                    background: transparent;
+
+                    VerticalSeparator {
+                        x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                    }
+
+                    if splitter-area.has-hover || splitter-area.pressed: Rectangle {
+                        width: 3px;
+                        x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                        background: Tokens.accent;
+                    }
+
+                    splitter-area := TouchArea {
+                        x: -9px;
+                        width: 24px;
+                        mouse-cursor: col-resize;
+                        moved => {
+                            if (self.pressed && panes.width > 0px) {
+                                let delta = (self.mouse-x - self.pressed-x) / 1px;
+                                root.sidebar-ratio = clamp(
+                                    root.sidebar-ratio + delta / (panes.width / 1px),
+                                    0.12,
+                                    0.65
+                                );
+                            }
+                        }
+                    }
+                }
+
+                if root.view-mode == "tree": ExplorerTreeView {
+                    x: panes.main-x;
+                    y: 0px;
+                    width: panes.main-w;
+                    height: 100%;
+                    rows: root.tree-rows;
+                    cursor: root.cursor;
+                    toggled(path) => { root.tree-toggled(path); }
+                    key-left(path) => { root.tree-key-left(path); }
+                    key-right(path) => { root.tree-key-right(path); }
+                    row-clicked(index, ctrl, shift) => { root.row-clicked(index, ctrl, shift); }
+                    row-activated(index) => { root.row-activated(index); }
+                    select-all => { root.select-all(); }
+                }
+
+                if root.view-mode == "grid": FileGrid {
+                    x: panes.main-x;
+                    y: 0px;
+                    width: panes.main-w;
+                    height: 100%;
+                    cells: root.grid-cells;
+                    external-selection: true;
+                    custom-background: Tokens.layer;
+                    tile-clicked(index, mods) => {
+                        root.row-clicked(index, mods.control, mods.shift);
+                    }
+                    tile-double-clicked(index) => {
+                        root.row-activated(index);
+                    }
+                }
+            }
+
+            Separator { }
+
+            // Name, filter, buttons.
+            VerticalLayout {
+                padding: Tokens.spacing-medium;
+                spacing: Tokens.spacing-medium;
+
+                HorizontalLayout {
+                    spacing: Tokens.spacing-medium;
+
+                    VerticalLayout {
+                        alignment: center;
+                        Text {
+                            text: root.name-label;
+                            color: Tokens.on(Ground.surface).text-secondary;
+                            font-size: Tokens.font-size-normal;
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        horizontal-stretch: 1;
+                        TextField {
+                            text <=> root.file-name;
+                            placeholder-text: root.name-label;
+                            horizontal-stretch: 1;
+                            edited(text) => { root.name-edited(text); }
+                            accepted => { root.confirmed(); }
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        DropdownButton {
+                            width: max(
+                                Tokens.control-height * 2,
+                                ceil((filter-probe.preferred-width + Tokens.spacing-medium * 2 + Tokens.spacing-small + 14px) / 1px) * 1px
+                            );
+                            text: root.filter-labels[root.filter-index];
+                            options: root.filter-labels;
+                            picked(index) => { root.filter-picked(index); }
+                        }
+                    }
+                }
+
+                HorizontalLayout {
+                    spacing: Tokens.spacing-small;
+
+                    Text {
+                        text: root.message;
+                        color: Tokens.destructive;
+                        font-size: Tokens.font-size-small;
+                        vertical-alignment: center;
+                        overflow: elide;
+                        horizontal-stretch: 1;
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        ActionButton {
+                            text: root.cancel-text;
+                            clicked => { root.cancelled(); }
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        ActionButton {
+                            text: root.confirm-text;
+                            emphasis: ButtonEmphasis.primary;
+                            clicked => { root.confirmed(); }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -3659,11 +3659,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "origiri-explorer"
+version = "0.1.0"
+dependencies = [
+ "directories",
+ "origiri-selection",
+]
+
+[[package]]
 name = "origiri-gallery"
 version = "0.1.0"
 dependencies = [
  "origiri",
  "origiri-build",
+ "origiri-explorer",
  "origiri-hyohon",
  "origiri-hyohon-lint",
  "origiri-keyboard",
