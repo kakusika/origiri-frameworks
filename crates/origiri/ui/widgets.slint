@@ -1,25 +1,30 @@
 // Public barrel: every component this library exports for consumers to use,
-// re-exported from its own file (the tokens are imported from tokens.slint). Mirrors Slint's own std-widgets.slint
-// pattern -- consumers can import everything from this one path, or import a
-// single component directly from its file.
+// re-exported from its own file (the tokens are imported from tokens.slint).
+// Mirrors Slint's own std-widgets.slint pattern -- consumers can import
+// everything from this one path, or import a single component directly from
+// its file.
 //
-// The library is layered; a file imports only from its own layer or below:
+// The library is layered by what makes a part change; a file imports only
+// from its own layer or below:
 //
-//   tokens.slint  the design tokens (`Tokens`, `Ground`)
-//   ground/       parts that are a ground for their content
-//   behavior/     how parts react to input
+//   tokens.slint  the design tokens (`Tokens`, `Ground`): the theme
+//   paint/        parts that only draw (no input, no meaning of their own):
+//                 origiri's look
+//   behavior/     how parts react to input: its interaction model
 //   widgets/      parts with a responsibility, composed from the layers below
 //
-// Internal cross-file helpers (exported only because Slint requires it to
-// share them across files, not meant to be picked by consumers) live under
-// impl/, usable from every layer, and are deliberately NOT re-exported here.
+// Whether a part is public is decided here, not by its directory: a part
+// not exported below (a mark only a behavior may draw, a global that
+// coordinates instances) is internal.
 
-// -- Grounds --
-export { Card } from "ground/card.slint";
-export { Raised } from "ground/raised.slint";
+// -- Paint --
+export { Card } from "paint/card.slint";
+export { FocusRing } from "paint/focus_ring.slint";
+export { Raised } from "paint/raised.slint";
 
 // -- Behaviors --
 export { DisclosureHeader } from "behavior/disclosure_header.slint";
+export { KeyFocusScope } from "behavior/key_focus_scope.slint";
 export { Navigable } from "behavior/navigable.slint";
 export { Pressable } from "behavior/pressable.slint";
 export { ReorderList, ReorderItem, ReorderHandle } from "behavior/reorder_list.slint";

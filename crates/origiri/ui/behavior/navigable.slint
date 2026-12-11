@@ -1,5 +1,5 @@
-import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
-import { FocusRing } from "@origiri/impl/focus_ring.slint";
+import { KeyFocusScope } from "@origiri/behavior/key_focus_scope.slint";
+import { FocusRing } from "@origiri/paint/focus_ring.slint";
 
 // A collection the keyboard moves through: one Tab stop for all its items,
 // arrow keys move from the `current` item to another. It keeps no state:
@@ -91,7 +91,7 @@ export component Navigable inherits Rectangle {
     FocusRing {
         width: parent.width;
         height: parent.height;
-        shown: fs.has-focus;
+        shown: fs.focus-visible;
         inset: root.focus-ring-inset;
         border-radius: root.border-radius;
     }

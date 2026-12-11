@@ -56,7 +56,7 @@ fn slint_sources() {
             rules::LayerImports::new(
                 "@origiri",
                 "crates/origiri/ui",
-                ["tokens.slint", "impl", "ground", "behavior", "widgets"],
+                ["tokens.slint", "paint", "behavior", "widgets"],
             )
             .entries(["widgets.slint"]),
         )

@@ -15,8 +15,11 @@ export global InputModality {
 // widget's TouchArea calls `focus-by-pointer()` on pointer down instead.
 //
 // It also keeps `InputModality` current: Tab navigation marks keyboard
-// input, `focus-by-pointer` marks pointer input.
+// input, `focus-by-pointer` marks pointer input. `focus-visible` is whether
+// its focus should show (a `FocusRing`'s `shown`).
 export component KeyFocusScope inherits FocusScope {
+    out property <bool> focus-visible: self.has-focus && InputModality.keyboard;
+
     focus-on-click: false;
 
     focus-gained(reason) => {

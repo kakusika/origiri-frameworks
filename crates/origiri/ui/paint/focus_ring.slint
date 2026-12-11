@@ -1,5 +1,4 @@
 import { Tokens } from "@origiri/tokens.slint";
-import { InputModality } from "@origiri/impl/key_focus_scope.slint";
 
 // Keyboard-focus indicator shared by button-like widgets: a 2px outline in
 // the text color drawn outside the widget's own border (matching
@@ -7,8 +6,9 @@ import { InputModality } from "@origiri/impl/key_focus_scope.slint";
 // width and color untouched, works identically when `Tokens.border-width`
 // is 0px or 2px, and never participates in layout.
 //
-// Place it after the widget's content, bind `shown` to the FocusScope's
-// `has-focus`, and pass the widget's corner radius via `border-radius`.
+// Place it after the widget's content, bind `shown` to the focus scope's
+// `focus-visible` (a press focuses without showing it), and pass the
+// widget's corner radius via `border-radius`.
 // Set `inset: true` only when the widget sits flush inside a clipping
 // parent (e.g. a segment inside ButtonGroup or Section::header).
 export component FocusRing inherits Rectangle {
@@ -19,7 +19,7 @@ export component FocusRing inherits Rectangle {
     // unsized child fills its parent.
     x: 0px;
     y: 0px;
-    visible: root.shown && InputModality.keyboard;
+    visible: root.shown;
 
     if !root.inset: Rectangle {
         x: -2px;

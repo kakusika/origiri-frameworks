@@ -1,6 +1,6 @@
 import { Tokens } from "@origiri/tokens.slint";
-import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
-import { FocusRing } from "@origiri/impl/focus_ring.slint";
+import { KeyFocusScope } from "@origiri/behavior/key_focus_scope.slint";
+import { FocusRing } from "@origiri/paint/focus_ring.slint";
 
 // ImageViewer: pan-and-zoom image viewer with mouse drag panning, wheel zooming,
 // double-click to fit, and programmatic zoom controls.
@@ -143,7 +143,7 @@ export component ImageViewer inherits Rectangle {
     }
 
     FocusRing {
-        shown: fs.has-focus;
+        shown: fs.focus-visible;
         inset: true;
         border-radius: Tokens.corner-radius;
     }

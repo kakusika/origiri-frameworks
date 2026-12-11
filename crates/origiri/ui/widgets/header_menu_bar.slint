@@ -1,8 +1,8 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { Raised } from "@origiri/ground/raised.slint";
-import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
+import { Raised } from "@origiri/paint/raised.slint";
+import { KeyFocusScope } from "@origiri/behavior/key_focus_scope.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
-import { FocusRing } from "@origiri/impl/focus_ring.slint";
+import { FocusRing } from "@origiri/paint/focus_ring.slint";
 
 export struct HeaderMenuItem {
     id: string,
@@ -307,7 +307,7 @@ export component HeaderMenuBar inherits Rectangle {
     }
 
     FocusRing {
-        shown: fs.has-focus;
+        shown: fs.focus-visible;
         border-radius: Tokens.corner-radius;
     }
 }
