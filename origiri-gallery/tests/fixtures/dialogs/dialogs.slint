@@ -3,7 +3,7 @@
 // button behind reopens the dialog.
 
 import { Tokens } from "@origiri/tokens.slint";
-import { AppButton } from "@origiri/widgets/app_button.slint";
+import { Button } from "@origiri/widgets/button.slint";
 import { ConfirmDialog } from "@origiri/widgets/confirm_dialog.slint";
 import { PromptDialog } from "@origiri/widgets/prompt_dialog.slint";
 
@@ -21,7 +21,7 @@ export component Confirm inherits Window {
     VerticalLayout {
         alignment: start;
 
-        AppButton {
+        Button {
             text: "Behind";
             clicked => {
                 root.log += " behind";
@@ -62,7 +62,7 @@ export component Prompt inherits Window {
     VerticalLayout {
         alignment: start;
 
-        AppButton {
+        Button {
             text: "Behind";
             clicked => {
                 root.log += " behind";

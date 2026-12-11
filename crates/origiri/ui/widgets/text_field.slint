@@ -1,0 +1,63 @@
+import { Tokens, Ground } from "@origiri/tokens.slint";
+
+export component TextField inherits Rectangle {
+    in-out property <string> text <=> input.text;
+    in property <string> placeholder-text;
+    in property <bool> enabled: true;
+    in property <bool> read-only: false;
+    in property <InputType> input-type: InputType.text;
+    out property <bool> has-focus: input.has-focus;
+    callback accepted();
+    callback edited(string);
+
+    height: 32px;
+    border-radius: Tokens.corner-radius;
+    border-width: Tokens.border-width;
+    border-color: !root.enabled ? Tokens.on(Ground.surface).border : input.has-focus ? Tokens.accent : (touch.has-hover ? Tokens.on(Ground.surface).border-hover : Tokens.on(Ground.surface).border);
+    background: !root.enabled ? Tokens.background : Tokens.surface;
+    clip: true;
+
+    animate border-color {
+        duration: Tokens.anim-very-short * 1ms;
+        easing: ease-out;
+    }
+    animate background { duration: Tokens.anim-very-short * 1ms; }
+
+    HorizontalLayout {
+        padding-left: Tokens.spacing-medium;
+        padding-right: Tokens.spacing-medium;
+
+        input := TextInput {
+            // Shrinks with the field instead of growing past it; the text
+            // scrolls to keep the cursor in view.
+            min-width: 0px;
+            accessible-label: root.placeholder-text;
+            enabled: root.enabled;
+            read-only: root.read-only;
+            input-type: root.input-type;
+            color: root.enabled ? Tokens.text-primary : Tokens.on(Ground.surface).text-disabled;
+            font-size: Tokens.font-size-normal;
+            vertical-alignment: center;
+            horizontal-alignment: left;
+            accepted => { root.accepted(); }
+            edited => { root.edited(self.text); }
+        }
+    }
+
+    if root.text == "" && root.placeholder-text != "" && !input.has-focus: Text {
+        x: Tokens.spacing-medium;
+        width: parent.width - Tokens.spacing-medium * 2;
+        height: 100%;
+        text: root.placeholder-text;
+        color: Tokens.on(Ground.surface).text-disabled;
+        font-size: Tokens.font-size-normal;
+        vertical-alignment: center;
+        overflow: elide;
+    }
+
+    touch := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: MouseCursor.text;
+        clicked => { input.focus(); }
+    }
+}

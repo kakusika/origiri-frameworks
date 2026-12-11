@@ -1,6 +1,6 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import {
-    AppButton,
+    Button,
     Section,
     ColorSwatchRow,
     StatusBar,
@@ -58,7 +58,7 @@ export component SettingsPage inherits Rectangle {
 
                 VerticalLayout {
                     alignment: center;
-                    AppButton {
+                    Button {
                         text: "デフォルトに戻す";
                         clicked => {
                             root.reset-defaults();
@@ -77,7 +77,7 @@ export component SettingsPage inherits Rectangle {
 
                     if root.system-scheme-available: VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "システム (System)";
                             primary: root.current-scheme == "system";
                             clicked => {
@@ -89,7 +89,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "Origiri";
                             primary: root.current-scheme == "origiri";
                             clicked => {
@@ -101,7 +101,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "Fluent";
                             primary: root.current-scheme == "fluent";
                             clicked => {
@@ -113,7 +113,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "Blender";
                             primary: root.current-scheme == "blender";
                             clicked => {
@@ -125,7 +125,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "TokyoNight";
                             primary: root.current-scheme == "tokyonight";
                             clicked => {
@@ -137,7 +137,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "Catppuccin";
                             primary: root.current-scheme == "catppuccin";
                             clicked => {
@@ -149,7 +149,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "Flexoki";
                             primary: root.current-scheme == "flexoki";
                             clicked => {
@@ -218,7 +218,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: root.current-scheme == "origiri" ? "海苔むすび (ダーク)" : "ダーク (Dark)";
                             primary: root.current-variant == "dark";
                             clicked => {
@@ -230,7 +230,7 @@ export component SettingsPage inherits Rectangle {
 
                     if root.current-scheme == "origiri": VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "海苔むすび (白米カード)";
                             primary: root.current-variant == "origiri-rice-card";
                             clicked => {
@@ -242,7 +242,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: root.current-scheme == "origiri" ? "塩むすび (ライト)" : "ライト (Light)";
                             primary: root.current-variant == "light";
                             clicked => {
@@ -264,7 +264,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "システム (System)";
                             primary: root.current-accent-is-system;
                             clicked => {
@@ -276,7 +276,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "テーマ標準";
                             primary: !root.current-accent-is-system && root.current-accent == "";
                             clicked => {
@@ -320,7 +320,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "なし (0px)";
                             primary: root.current-corner-radius == "none";
                             clicked => {
@@ -332,7 +332,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "小 (4px)";
                             primary: root.current-corner-radius == "small";
                             clicked => {
@@ -344,7 +344,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "中 (8px)";
                             primary: root.current-corner-radius == "medium";
                             clicked => {
@@ -356,7 +356,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "大 (12px)";
                             primary: root.current-corner-radius == "large";
                             clicked => {
@@ -368,7 +368,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "円 (Full)";
                             primary: root.current-corner-radius == "full";
                             clicked => {
@@ -395,7 +395,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "なし (0px)";
                             primary: root.current-border-width == "none";
                             clicked => {
@@ -407,7 +407,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "細 (0.5px)";
                             primary: root.current-border-width == "thin";
                             clicked => {
@@ -419,7 +419,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "標準 (1px)";
                             primary: root.current-border-width == "default";
                             clicked => {
@@ -431,7 +431,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "太 (2px)";
                             primary: root.current-border-width == "thick";
                             clicked => {
@@ -452,7 +452,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "0.8x";
                             primary: root.current-ui-scale == 0.8;
                             clicked => {
@@ -464,7 +464,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "1.0x";
                             primary: root.current-ui-scale == 1.0;
                             clicked => {
@@ -476,7 +476,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "1.2x";
                             primary: root.current-ui-scale == 1.2;
                             clicked => {
@@ -488,7 +488,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "1.5x";
                             primary: root.current-ui-scale == 1.5;
                             clicked => {
@@ -509,7 +509,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "なし (0ms)";
                             primary: root.current-anim-speed == "none";
                             clicked => {
@@ -521,7 +521,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "速い (Fast)";
                             primary: root.current-anim-speed == "fast";
                             clicked => {
@@ -533,7 +533,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "標準 (Normal)";
                             primary: root.current-anim-speed == "normal";
                             clicked => {
@@ -545,7 +545,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "遅い (Slow)";
                             primary: root.current-anim-speed == "slow";
                             clicked => {
@@ -567,7 +567,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "Primary Button";
                             primary: true;
                             clicked => { root.status = "Preview: Primary Button clicked"; }
@@ -576,7 +576,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "Secondary Button";
                             clicked => { root.status = "Preview: Secondary Button clicked"; }
                         }
@@ -584,7 +584,7 @@ export component SettingsPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "Destructive Button";
                             destructive: true;
                             clicked => { root.status = "Preview: Destructive Button clicked"; }

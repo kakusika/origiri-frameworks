@@ -1,5 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { AppButton } from "@origiri/widgets/app_button.slint";
+import { Button } from "@origiri/widgets/button.slint";
 import { ModalDialog } from "modal_dialog.slint";
 
 // PromptDialog: single-line text input modal dialog for rename, new item, or value prompts.
@@ -85,7 +85,7 @@ export component PromptDialog inherits ModalDialog {
 
         if root.show-cancel: VerticalLayout {
             alignment: center;
-            AppButton {
+            Button {
                 text: root.cancel-text;
                 clicked => { root.cancel(); }
             }
@@ -93,7 +93,7 @@ export component PromptDialog inherits ModalDialog {
 
         VerticalLayout {
             alignment: center;
-            AppButton {
+            Button {
                 text: root.confirm-text;
                 primary: true;
                 clicked => {

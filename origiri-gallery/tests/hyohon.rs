@@ -29,8 +29,8 @@ mod compiled {
     pub mod toggle_group {
         include!(concat!(env!("OUT_DIR"), "/specimen_toggle_group.rs"));
     }
-    pub mod app_text_field {
-        include!(concat!(env!("OUT_DIR"), "/specimen_app_text_field.rs"));
+    pub mod text_field {
+        include!(concat!(env!("OUT_DIR"), "/specimen_text_field.rs"));
     }
 }
 
@@ -432,8 +432,8 @@ fn specimens() {
             compiled::toggle_group::ToggleGroupSpecimen::new,
         )
         .parity(
-            "AppTextFieldSpecimen",
-            compiled::app_text_field::AppTextFieldSpecimen::new,
+            "TextFieldSpecimen",
+            compiled::text_field::TextFieldSpecimen::new,
         )
         .run()
         .assert_clean();

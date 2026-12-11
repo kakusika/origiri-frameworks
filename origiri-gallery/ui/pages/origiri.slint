@@ -1,7 +1,7 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { TablerIcons } from "@origiri-icons/icons.slint";
 import {
-    AppButton,
+    Button,
     ThemedMenu,
     MenuItemEntry,
     ModalDialog,
@@ -502,7 +502,7 @@ export component OrigiriPage inherits Rectangle {
 
                             VerticalLayout {
                                 alignment: center;
-                                open-color-btn := AppButton {
+                                open-color-btn := Button {
                                     text: "Open color picker";
                                     clicked => { picker2.show(); }
                                 }
@@ -616,7 +616,7 @@ export component OrigiriPage inherits Rectangle {
                             spacing: Tokens.spacing-medium;
                             VerticalLayout {
                                 alignment: center;
-                                open-picker-btn := AppButton {
+                                open-picker-btn := Button {
                                     text: "Open ViewTypePicker";
                                     clicked => { picker.show(); }
                                 }
@@ -662,7 +662,7 @@ export component OrigiriPage inherits Rectangle {
 
                             VerticalLayout {
                                 alignment: center;
-                                open-menu-btn := AppButton {
+                                open-menu-btn := Button {
                                     text: "Open ThemedMenu";
                                     clicked => { menu.show(); }
                                 }
@@ -727,7 +727,7 @@ export component OrigiriPage inherits Rectangle {
 
                             VerticalLayout {
                                 alignment: center;
-                                open-modal-btn := AppButton {
+                                open-modal-btn := Button {
                                     text: "Open ModalDialog";
                                     clicked => { modal.show(); }
                                 }
@@ -745,7 +745,7 @@ export component OrigiriPage inherits Rectangle {
 
                             VerticalLayout {
                                 alignment: center;
-                                open-confirm-btn := AppButton {
+                                open-confirm-btn := Button {
                                     text: "Open ConfirmDialog";
                                     clicked => { confirm.show(); }
                                 }
@@ -763,7 +763,7 @@ export component OrigiriPage inherits Rectangle {
 
                             VerticalLayout {
                                 alignment: center;
-                                open-prompt-btn := AppButton {
+                                open-prompt-btn := Button {
                                     text: "Open PromptDialog";
                                     clicked => { prompt.show(); }
                                 }
@@ -792,7 +792,7 @@ export component OrigiriPage inherits Rectangle {
                             color: Tokens.on(Ground.background).text-secondary;
                         }
 
-                        AppButton {
+                        Button {
                             text: banner.message == "" ? "Trigger error" : "Clear error";
                             clicked => {
                                 banner.message = banner.message == "" ? "Failed to save board.json: permission denied" : "";
@@ -820,7 +820,7 @@ export component OrigiriPage inherits Rectangle {
                             spacing: Tokens.spacing-medium;
                             VerticalLayout {
                                 alignment: center;
-                                AppButton {
+                                Button {
                                     text: "Info";
                                     clicked => { Notifications.info("Something happened"); }
                                 }
@@ -828,7 +828,7 @@ export component OrigiriPage inherits Rectangle {
 
                             VerticalLayout {
                                 alignment: center;
-                                AppButton {
+                                Button {
                                     text: "Success";
                                     clicked => { Notifications.success("Saved successfully"); }
                                 }
@@ -836,7 +836,7 @@ export component OrigiriPage inherits Rectangle {
 
                             VerticalLayout {
                                 alignment: center;
-                                AppButton {
+                                Button {
                                     text: "Warning";
                                     clicked => { Notifications.warning("Disk almost full"); }
                                 }
@@ -844,7 +844,7 @@ export component OrigiriPage inherits Rectangle {
 
                             VerticalLayout {
                                 alignment: center;
-                                AppButton {
+                                Button {
                                     text: "Failure";
                                     clicked => { Notifications.failure("Something went wrong"); }
                                 }
@@ -852,7 +852,7 @@ export component OrigiriPage inherits Rectangle {
 
                             VerticalLayout {
                                 alignment: center;
-                                AppButton {
+                                Button {
                                     text: "Report error";
                                     clicked => { Notifications.report-error("Could not read the vault"); }
                                 }

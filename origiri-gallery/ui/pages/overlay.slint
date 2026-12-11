@@ -1,7 +1,7 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { TablerIcons } from "@origiri-icons/icons.slint";
 import {
-    AppButton,
+    Button,
     Badge,
     Separator,
     NumberInput,
@@ -184,7 +184,7 @@ export component OverlayPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "Radial Menu";
                             primary: root.mode == 0;
                             clicked => { root.set-mode(0); }
@@ -193,7 +193,7 @@ export component OverlayPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "Pie Menu";
                             primary: root.mode == 1;
                             clicked => { root.set-mode(1); }
@@ -202,7 +202,7 @@ export component OverlayPage inherits Rectangle {
 
                     VerticalLayout {
                         alignment: center;
-                        AppButton {
+                        Button {
                             text: "Radial Palette";
                             primary: root.mode == 2;
                             clicked => { root.set-mode(2); }
@@ -358,7 +358,7 @@ export component OverlayPage inherits Rectangle {
 
                                     VerticalLayout {
                                         alignment: center;
-                                        AppButton {
+                                        Button {
                                             text: "4";
                                             primary: root.sector-count == 4;
                                             clicked => { root.set-sector-count(4); }
@@ -367,7 +367,7 @@ export component OverlayPage inherits Rectangle {
 
                                     VerticalLayout {
                                         alignment: center;
-                                        AppButton {
+                                        Button {
                                             text: "6";
                                             primary: root.sector-count == 6;
                                             clicked => { root.set-sector-count(6); }
@@ -376,7 +376,7 @@ export component OverlayPage inherits Rectangle {
 
                                     VerticalLayout {
                                         alignment: center;
-                                        AppButton {
+                                        Button {
                                             text: "8";
                                             primary: root.sector-count == 8;
                                             clicked => { root.set-sector-count(8); }
@@ -385,7 +385,7 @@ export component OverlayPage inherits Rectangle {
 
                                     VerticalLayout {
                                         alignment: center;
-                                        AppButton {
+                                        Button {
                                             text: "10";
                                             primary: root.sector-count == 10;
                                             clicked => { root.set-sector-count(10); }
@@ -513,7 +513,7 @@ export component OverlayPage inherits Rectangle {
 
                                     VerticalLayout {
                                         alignment: center;
-                                        AppButton {
+                                        Button {
                                             text: "4";
                                             primary: root.pie-sector-count == 4;
                                             clicked => { root.pie-set-sector-count(4); }
@@ -522,7 +522,7 @@ export component OverlayPage inherits Rectangle {
 
                                     VerticalLayout {
                                         alignment: center;
-                                        AppButton {
+                                        Button {
                                             text: "6";
                                             primary: root.pie-sector-count == 6;
                                             clicked => { root.pie-set-sector-count(6); }
@@ -531,7 +531,7 @@ export component OverlayPage inherits Rectangle {
 
                                     VerticalLayout {
                                         alignment: center;
-                                        AppButton {
+                                        Button {
                                             text: "8";
                                             primary: root.pie-sector-count == 8;
                                             clicked => { root.pie-set-sector-count(8); }

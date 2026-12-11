@@ -1,12 +1,12 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { AppButton } from "@origiri/widgets/app_button.slint";
+import { Button } from "@origiri/widgets/button.slint";
 import { ModalDialog } from "modal_dialog.slint";
 
 // A generic confirmation/message dialog popup: standard title, message,
 // confirm/cancel buttons, and destructive-action styling. Ported from
 // origiri/qml/widgets/popups/ConfirmDialog.qml, composed on top of
 // `ModalDialog` the same way the QML original composed `Origiri.
-// ModalDialog`. `AppButton`'s existing `primary`/`destructive` flags
+// ModalDialog`. `Button`'s existing `primary`/`destructive` flags
 // already cover what the QML original did with a manual `background`
 // override for the destructive case, so no per-button style override is
 // needed here.
@@ -52,7 +52,7 @@ export component ConfirmDialog inherits ModalDialog {
 
         if root.show-cancel: VerticalLayout {
             alignment: center;
-            AppButton {
+            Button {
                 text: root.cancel-text;
                 property <int> focus-requests: root.cancel-focus-requests;
                 changed focus-requests => { self.focus(); }
@@ -62,7 +62,7 @@ export component ConfirmDialog inherits ModalDialog {
 
         VerticalLayout {
             alignment: center;
-            AppButton {
+            Button {
                 text: root.confirm-text;
                 primary: !root.is-destructive;
                 destructive: root.is-destructive;

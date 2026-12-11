@@ -2,7 +2,7 @@ import { Tokens, Ground } from "@origiri/tokens.slint";
 import { TablerIcons } from "@origiri-icons/icons.slint";
 import {
     SectionLabel,
-    AppButton,
+    Button,
     ToggleSwitch,
     DropdownButton,
     ColorSwatchRow,
@@ -12,8 +12,8 @@ import {
     CheckBox,
     Chip,
     RadioButton,
-    AppTextField,
-    AppTextArea,
+    TextField,
+    TextArea,
     ProgressBar,
     Badge,
     ButtonGroup,
@@ -75,11 +75,11 @@ export component FoundationPage inherits Rectangle {
                     spacing: Tokens.spacing-large;
                     padding-top: Tokens.spacing-small;
 
-                    // AppButton
+                    // Button
                     VerticalLayout {
                         spacing: Tokens.spacing-small;
                         Text {
-                            text: "AppButton (Button Variants)";
+                            text: "Button (Variants)";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
                             color: Tokens.on(Ground.background).text-secondary;
@@ -90,33 +90,33 @@ export component FoundationPage inherits Rectangle {
                             alignment: start;
                             VerticalLayout {
                                 alignment: center;
-                                AppButton {
+                                Button {
                                     text: "Default";
-                                    clicked => { root.status = "AppButton: Default clicked"; }
+                                    clicked => { root.status = "Button: Default clicked"; }
                                 }
                             }
 
                             VerticalLayout {
                                 alignment: center;
-                                AppButton {
+                                Button {
                                     text: "Primary";
                                     primary: true;
-                                    clicked => { root.status = "AppButton: Primary clicked"; }
+                                    clicked => { root.status = "Button: Primary clicked"; }
                                 }
                             }
 
                             VerticalLayout {
                                 alignment: center;
-                                AppButton {
+                                Button {
                                     text: "Destructive";
                                     destructive: true;
-                                    clicked => { root.status = "AppButton: Destructive clicked"; }
+                                    clicked => { root.status = "Button: Destructive clicked"; }
                                 }
                             }
 
                             VerticalLayout {
                                 alignment: center;
-                                AppButton {
+                                Button {
                                     text: "Disabled";
                                     enabled: false;
                                 }
@@ -277,11 +277,11 @@ export component FoundationPage inherits Rectangle {
                         }
                     }
 
-                    // AppTextField & AppTextArea
+                    // TextField & TextArea
                     VerticalLayout {
                         spacing: Tokens.spacing-small;
                         Text {
-                            text: "AppTextField & AppTextArea";
+                            text: "TextField & TextArea";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
                             color: Tokens.on(Ground.background).text-secondary;
@@ -292,14 +292,14 @@ export component FoundationPage inherits Rectangle {
                             VerticalLayout {
                                 alignment: center;
                                 horizontal-stretch: 1;
-                                AppTextField {
+                                TextField {
                                     placeholder-text: "Type search term...";
                                     text <=> root.demo-input;
                                 }
                             }
                         }
 
-                        AppTextArea {
+                        TextArea {
                             placeholder-text: "Multi-line text editor...";
                             height: 70px;
                         }

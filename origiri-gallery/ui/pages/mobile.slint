@@ -12,7 +12,7 @@ import {
     ActionRow,
     TopBar,
     SegmentedControl,
-    AppScrollView,
+    ScrollView,
 } from "@origiri-mobile/widgets.slint";
 
 // Live showcase of origiri-mobile's touch-first widgets, framed as a phone
@@ -64,7 +64,7 @@ export component MobilePage inherits Rectangle {
                         }
 
                         Text {
-                            text: "origiri-mobile's touch-first widgets (IconButton, TopBar, BubbleButton/Chip, PillButton, UndoRedoBubble, ActionRow, SegmentedControl, Fab, AppScrollView), framed at phone width. Colors here follow the OS palette (Theme.use-custom: false) unless pushed from origiri-theme.";
+                            text: "origiri-mobile's touch-first widgets (IconButton, TopBar, BubbleButton/Chip, PillButton, UndoRedoBubble, ActionRow, SegmentedControl, Fab, ScrollView), framed at phone width. Colors here follow the OS palette (Theme.use-custom: false) unless pushed from origiri-theme.";
                             color: Tokens.on(Ground.surface).text-secondary;
                             font-size: Tokens.font-size-normal;
                             wrap: word-wrap;
@@ -115,7 +115,7 @@ export component MobilePage inherits Rectangle {
                 Rectangle {
                     vertical-stretch: 1;
 
-                    AppScrollView {
+                    ScrollView {
                         width: 100%;
                         height: 100%;
 

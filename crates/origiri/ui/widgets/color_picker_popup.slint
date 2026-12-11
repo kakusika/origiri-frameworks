@@ -1,6 +1,6 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Raised } from "@origiri/paint/raised.slint";
-import { AppButton } from "@origiri/widgets/app_button.slint";
+import { Button } from "@origiri/widgets/button.slint";
 import { ColorSwatchRow } from "@origiri/widgets/color_swatch_row.slint";
 import { OptionSlider } from "@origiri/widgets/option_slider.slint";
 
@@ -256,7 +256,7 @@ export component ColorPickerPopup inherits PopupWindow {
 
                 VerticalLayout {
                     alignment: center;
-                    AppButton {
+                    Button {
                         text: "Cancel";
                         clicked => { root.close(); }
                     }
@@ -264,7 +264,7 @@ export component ColorPickerPopup inherits PopupWindow {
 
                 VerticalLayout {
                     alignment: center;
-                    AppButton {
+                    Button {
                         text: "OK";
                         primary: true;
                         clicked => {

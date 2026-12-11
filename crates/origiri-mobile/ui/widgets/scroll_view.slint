@@ -2,7 +2,7 @@ import { Colors } from "@origiri-mobile/tokens.slint";
 
 // Clean mobile scroll view with a modern floating translucent pill scroll indicator,
 // replacing the wireframe outline scrollbar in standard widgets.
-export component AppScrollView inherits Rectangle {
+export component ScrollView inherits Rectangle {
     in property <bool> enabled: true;
     out property <length> visible-width <=> flickable.width;
     out property <length> visible-height <=> flickable.height;

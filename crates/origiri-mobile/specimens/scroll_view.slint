@@ -1,16 +1,16 @@
-// Specimens for AppScrollView (run by origiri-hyohon).
+// Specimens for ScrollView (run by origiri-hyohon).
 //
 // Every `export component ... inherits Window` here is one specimen; its root
 // `in property`s are its args. Windows are phone-width where the widget spans
 // the screen.
 
 import { Colors, Metrics } from "@origiri-mobile/tokens.slint";
-import { AppScrollView } from "@origiri-mobile/widgets/scroll_view.slint";
+import { ScrollView } from "@origiri-mobile/widgets/scroll_view.slint";
 
 // Conditions write the theme into these globals.
 export { ThemeColors, Theme } from "@origiri-mobile/tokens.slint";
 
-export component AppScrollViewSpecimen inherits Window {
+export component ScrollViewSpecimen inherits Window {
     in property <bool> enabled: true;
 
     preferred-width: 360px;
@@ -20,7 +20,7 @@ export component AppScrollViewSpecimen inherits Window {
         padding: Metrics.spacing-lg;
         alignment: start;
 
-        AppScrollView {
+        ScrollView {
             height: 200px;
             enabled: root.enabled;
 

@@ -1,6 +1,0 @@
-VerticalLayout#1 VerticalLayout (0, 0) 280x128 layout=VerticalLayout
-AppTextArea#1 AppTextArea (16, 16) 248x96
-HorizontalLayout#1 HorizontalLayout (16, 16) 248x96 layout=HorizontalLayout
-AppTextArea::input TextInput (24, 24) 232x80 role=TextInput label="Write a note"
-Text#1 Text (24, 24) 232x80 role=Text label="Write a note"
-AppTextArea::touch TouchArea (16, 16) 248x96 pressed

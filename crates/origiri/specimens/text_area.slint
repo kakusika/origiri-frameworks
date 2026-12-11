@@ -1,0 +1,38 @@
+// Specimens for TextArea (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { TextArea } from "@origiri/widgets/text_area.slint";
+
+export { Tokens }
+
+export component TextAreaSpecimen inherits Window {
+    in property <string> text;
+    in property <string> placeholder-text: "Write a note";
+    in property <bool> enabled: true;
+    in property <bool> read-only;
+
+    preferred-width: 280px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        TextArea {
+            height: 96px;
+            text: root.text;
+            placeholder-text: root.placeholder-text;
+            enabled: root.enabled;
+            read-only: root.read-only;
+        }
+    }
+}
+
+export component TextAreaFilled inherits TextAreaSpecimen {
+    text: "First line\nSecond line of the note";
+}
+
+export component TextAreaDisabled inherits TextAreaSpecimen {
+    enabled: false;
+    text: "Read only";
+}

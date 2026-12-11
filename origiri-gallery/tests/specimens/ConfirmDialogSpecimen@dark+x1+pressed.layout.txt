@@ -8,18 +8,18 @@ Text#2 Text (16, 56) 228x21 role=Text label="Delete 3 files permanently?"
 Rectangle#1 Rectangle (16, 93) 228x1
 HorizontalLayout#1 HorizontalLayout (16, 110) 228x30 layout=HorizontalLayout
 VerticalLayout#4 VerticalLayout (104, 110) 72x30 layout=VerticalLayout
-AppButton#1 AppButton (104, 110) 72x30 role=Button label="Cancel"
-AppButton::frame PressableFrame (104, 110) 72x30
+Button#1 Button (104, 110) 72x30 role=Button label="Cancel"
+Button::frame PressableFrame (104, 110) 72x30
 PressableFrame::press Pressable (104, 110) 72x30 focused
 Pressable::touch TouchArea (104, 110) 72x30 pressed
-AppButton::label Text (104, 110) 72x30 role=Text label="Cancel"
+Button::label Text (104, 110) 72x30 role=Text label="Cancel"
 #1  (104, 110) 0x0
 VerticalLayout#5 VerticalLayout (180, 110) 64x30 layout=VerticalLayout
-AppButton#2 AppButton (180, 110) 64x30 role=Button label="OK"
-AppButton::frame PressableFrame (180, 110) 64x30
+Button#2 Button (180, 110) 64x30 role=Button label="OK"
+Button::frame PressableFrame (180, 110) 64x30
 PressableFrame::press Pressable (180, 110) 64x30
 Pressable::touch TouchArea (180, 110) 64x30
-AppButton::label Text (180, 110) 64x30 role=Text label="OK"
+Button::label Text (180, 110) 64x30 role=Text label="OK"
 #2  (180, 110) 0x0
 Rectangle#2 Rectangle (16, 16) 288x220
 ConfirmDialogSpecimen::dialog ConfirmDialog (0, 0) 260x156

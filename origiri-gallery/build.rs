@@ -2,7 +2,7 @@ use std::path::PathBuf;
 
 /// Specimens also compiled ahead of time, so the hyohon parity test can
 /// check that the interpreter renders them exactly like generated code.
-const PARITY_SPECIMENS: &[&str] = &["action_button", "toggle_group", "app_text_field"];
+const PARITY_SPECIMENS: &[&str] = &["action_button", "toggle_group", "text_field"];
 
 fn main() {
     let config = origiri_build::configure(slint_build::CompilerConfiguration::new());
