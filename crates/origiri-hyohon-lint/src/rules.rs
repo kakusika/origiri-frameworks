@@ -2,6 +2,7 @@
 //! specifics (token hints, widget names) when configuring them.
 
 use std::collections::HashSet;
+use std::path::{Component, Path, PathBuf};
 
 use crate::lint::{Finding, Rule};
 use crate::syntax::{BindingNode, ElementNode, SourceFile, TokenKind};
@@ -441,5 +442,183 @@ impl Rule for ForbiddenGlyphs {
                 }
             }
         });
+    }
+}
+
+/// The layers of one library: a file may import only from its own layer or
+/// one below it. Every `.slint` file under the library's directory must be
+/// in a layer, or be one of its entries (e.g. a barrel, which may import
+/// anything). Imports from outside the library are not checked.
+pub struct LayerImports {
+    alias: String,
+    root: PathBuf,
+    layers: Vec<PathBuf>,
+    entries: Vec<PathBuf>,
+}
+
+impl LayerImports {
+    /// `alias` is the library's import prefix (`@name`), `root` its
+    /// directory (relative to the lint root), and `layers` the files and
+    /// directories under `root` that make up each layer, lowest first.
+    pub fn new(
+        alias: impl Into<String>,
+        root: impl Into<PathBuf>,
+        layers: impl IntoIterator<Item = impl Into<PathBuf>>,
+    ) -> Self {
+        Self {
+            alias: alias.into(),
+            root: root.into(),
+            layers: layers.into_iter().map(Into::into).collect(),
+            entries: Vec::new(),
+        }
+    }
+
+    /// Files under `root` outside every layer, whose imports are free.
+    pub fn entries(mut self, entries: impl IntoIterator<Item = impl Into<PathBuf>>) -> Self {
+        self.entries.extend(entries.into_iter().map(Into::into));
+        self
+    }
+
+    /// The layer of `path` (relative to `root`).
+    fn layer(&self, path: &Path) -> Option<usize> {
+        self.layers.iter().position(|layer| path.starts_with(layer))
+    }
+
+    /// The library file (relative to `root`) that `import` in `from`
+    /// names, if it is one of `files`.
+    fn resolve(&self, from: &Path, import: &str, files: &[SourceFile]) -> Option<PathBuf> {
+        let path = match import.strip_prefix(&format!("{}/", self.alias)) {
+            Some(rest) => self.root.join(rest),
+            None if import.starts_with('@') => return None,
+            None => from.parent()?.join(import),
+        };
+        let path = normalize(&path);
+        files.iter().any(|f| f.path == path).then_some(())?;
+        path.strip_prefix(&self.root).ok().map(Path::to_path_buf)
+    }
+
+    fn describe(&self, layer: usize) -> String {
+        format!("`{}`", self.layers[layer].display())
+    }
+}
+
+impl Rule for LayerImports {
+    fn name(&self) -> &str {
+        "layer-imports"
+    }
+
+    fn check(&self, file: &SourceFile, files: &[SourceFile], findings: &mut Vec<Finding>) {
+        let Ok(path) = file.path.strip_prefix(&self.root) else {
+            return;
+        };
+        if self.entries.iter().any(|entry| path == entry) {
+            return;
+        }
+        let Some(layer) = self.layer(path) else {
+            findings.push(Finding::new(
+                self,
+                file,
+                1,
+                format!(
+                    "`{}` is in no layer of `{}` (move it into one, or remove it)",
+                    path.display(),
+                    self.alias
+                ),
+            ));
+            return;
+        };
+        for import in &file.imports {
+            let Some(target) = self.resolve(&file.path, &import.path, files) else {
+                continue;
+            };
+            let message = match self.layer(&target) {
+                Some(to) if to <= layer => continue,
+                Some(to) => format!(
+                    "{} imports `{}` from the higher layer {} (a layer imports only from itself and the layers below)",
+                    self.describe(layer),
+                    target.display(),
+                    self.describe(to)
+                ),
+                None => format!(
+                    "{} imports `{}`, which is in no layer",
+                    self.describe(layer),
+                    target.display()
+                ),
+            };
+            findings.push(Finding::new(self, file, import.line, message));
+        }
+    }
+}
+
+/// `path` with `.` and `..` resolved lexically.
+fn normalize(path: &Path) -> PathBuf {
+    let mut out = PathBuf::new();
+    for component in path.components() {
+        match component {
+            Component::CurDir => {}
+            Component::ParentDir => {
+                out.pop();
+            }
+            other => out.push(other),
+        }
+    }
+    out
+}
+
+/// Properties of a global that must not be read or written directly
+/// (e.g. state that has one sanctioned accessor function).
+pub struct ForbiddenProperties {
+    name: String,
+    global: String,
+    properties: Vec<String>,
+    hint: String,
+}
+
+impl ForbiddenProperties {
+    pub fn new(
+        name: impl Into<String>,
+        global: impl Into<String>,
+        properties: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        Self {
+            name: name.into(),
+            global: global.into(),
+            properties: properties.into_iter().map(Into::into).collect(),
+            hint: String::new(),
+        }
+    }
+
+    /// What to use instead, appended to the message.
+    pub fn hint(mut self, hint: impl Into<String>) -> Self {
+        self.hint = hint.into();
+        self
+    }
+}
+
+impl Rule for ForbiddenProperties {
+    fn name(&self) -> &str {
+        &self.name
+    }
+
+    fn check(&self, file: &SourceFile, _: &[SourceFile], findings: &mut Vec<Finding>) {
+        for w in file.tokens.windows(3) {
+            if w[0].is_ident(&self.global)
+                && w[1].is_punct(".")
+                && w[2].kind == TokenKind::Ident
+                && self.properties.contains(&w[2].text)
+            {
+                let hint = if self.hint.is_empty() {
+                    String::new()
+                } else {
+                    format!(" ({})", self.hint)
+                };
+                findings.push(Finding::new(
+                    self,
+                    file,
+                    w[2].line,
+                    format!("`{}.{}` is used directly{hint}", self.global, w[2].text),
+                ));
+            }
+        }
     }
 }

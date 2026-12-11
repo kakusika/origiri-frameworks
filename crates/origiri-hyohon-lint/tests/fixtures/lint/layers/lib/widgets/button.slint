@@ -1,0 +1,11 @@
+import { Tokens } from "@lib/tokens.slint";
+import { Helper } from "@lib/impl/helper.slint";
+import { Frame } from "@lib/ground/frame.slint";
+import { Press } from "@lib/behavior/press.slint";
+
+export { Mark } from "../behavior/mark.slint";
+
+export component AppButton inherits Rectangle {
+    background: Tokens.on-surface; // expect: ground-colors
+    border-color: Tokens.on();
+}

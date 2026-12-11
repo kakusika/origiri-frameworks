@@ -11,6 +11,8 @@ pub struct SourceFile {
     /// Path relative to the lint root (as shown in findings).
     pub path: PathBuf,
     pub components: Vec<ComponentNode>,
+    /// `import ... from "path"` and `export ... from "path"`, in source order.
+    pub imports: Vec<Import>,
     /// Every token of the file outside comments, in source order.
     pub tokens: Vec<Token>,
     /// `// lint-allow: <reason>` comments by line (the reason may be empty,
@@ -38,6 +40,14 @@ impl SourceFile {
             go(&component.root, &mut Vec::new(), &mut f);
         }
     }
+}
+
+/// The path of an `import ... from "path";` or `export ... from "path";`,
+/// as written (unquoted, unresolved).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Import {
+    pub path: String,
+    pub line: usize,
 }
 
 /// `[export] component Name [inherits Base] { ... }`.

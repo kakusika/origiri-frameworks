@@ -51,6 +51,23 @@ fn slint_sources() {
         .rule(rules::ClippedTextElides)
         .rule(rules::CenteredTextHeight)
         .rule(rules::ForbiddenGlyphs::new(UI_CONTROL_GLYPHS))
+        // origiri's layers, lowest first (see ui/widgets.slint).
+        .rule(
+            rules::LayerImports::new(
+                "@origiri",
+                "crates/origiri/ui",
+                ["tokens.slint", "impl", "ground", "behavior", "widgets"],
+            )
+            .entries(["widgets.slint"]),
+        )
+        .rule(
+            rules::ForbiddenProperties::new(
+                "ground-colors",
+                "Tokens",
+                ["on-background", "on-surface", "on-raised"],
+            )
+            .hint("read a ground's colors through `Tokens.on(ground)`"),
+        )
         .run()
         .assert_clean();
 }

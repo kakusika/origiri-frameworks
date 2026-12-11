@@ -4,21 +4,28 @@
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
-use origiri_hyohon_lint::{Lint, rules};
+use origiri_hyohon_lint::{Lint, LintReport, rules};
 
 fn fixtures() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/lint")
 }
 
-/// `(path, line, rule)` for every `// expect: <rule>` comment.
+/// `(path, line, rule)` for every `// expect: <rule>` comment under `dir`.
 fn expected(dir: &str) -> BTreeSet<(PathBuf, usize, String)> {
+    fn collect(dir: &Path, out: &mut Vec<PathBuf>) {
+        for entry in std::fs::read_dir(dir).unwrap() {
+            let path = entry.unwrap().path();
+            if path.is_dir() {
+                collect(&path, out);
+            } else {
+                out.push(path);
+            }
+        }
+    }
+    let mut paths = Vec::new();
+    collect(&fixtures().join(dir), &mut paths);
     let mut out = BTreeSet::new();
-    let mut entries: Vec<_> = std::fs::read_dir(fixtures().join(dir))
-        .unwrap()
-        .map(|e| e.unwrap().path())
-        .collect();
-    entries.sort();
-    for path in entries {
+    for path in paths {
         let source = std::fs::read_to_string(&path).unwrap();
         for (i, line) in source.lines().enumerate() {
             if let Some((_, rule)) = line.split_once("// expect: ") {
@@ -28,6 +35,30 @@ fn expected(dir: &str) -> BTreeSet<(PathBuf, usize, String)> {
         }
     }
     out
+}
+
+/// Every finding of `report` is marked `// expect:` under `dir`, and every
+/// mark is found.
+#[track_caller]
+fn assert_reports_exactly_the_marked_lines(report: &LintReport, dir: &str) {
+    let found: BTreeSet<_> = report
+        .findings
+        .iter()
+        .map(|f| (f.path.clone(), f.line, f.rule.clone()))
+        .collect();
+    let expected = expected(dir);
+    let missing: Vec<_> = expected.difference(&found).collect();
+    let unexpected: Vec<_> = report
+        .findings
+        .iter()
+        .filter(|f| !expected.contains(&(f.path.clone(), f.line, f.rule.clone())))
+        .map(ToString::to_string)
+        .collect();
+    assert!(
+        missing.is_empty() && unexpected.is_empty(),
+        "missing: {missing:#?}\nunexpected:\n{}",
+        unexpected.join("\n")
+    );
 }
 
 #[test]
@@ -64,24 +95,29 @@ fn rules_report_exactly_the_marked_lines() {
         .run();
 
     assert_eq!(report.files, 3);
-    let found: BTreeSet<_> = report
-        .findings
-        .iter()
-        .map(|f| (f.path.clone(), f.line, f.rule.clone()))
-        .collect();
-    let expected = expected("rules");
-    let missing: Vec<_> = expected.difference(&found).collect();
-    let unexpected: Vec<_> = report
-        .findings
-        .iter()
-        .filter(|f| !expected.contains(&(f.path.clone(), f.line, f.rule.clone())))
-        .map(ToString::to_string)
-        .collect();
-    assert!(
-        missing.is_empty() && unexpected.is_empty(),
-        "missing: {missing:#?}\nunexpected:\n{}",
-        unexpected.join("\n")
-    );
+    assert_reports_exactly_the_marked_lines(&report, "rules");
+}
+
+#[test]
+fn layer_rules_report_exactly_the_marked_lines() {
+    let report = Lint::new(fixtures())
+        .sources(["layers"])
+        .rule(
+            rules::LayerImports::new(
+                "@lib",
+                "layers/lib",
+                ["tokens.slint", "impl", "ground", "behavior", "widgets"],
+            )
+            .entries(["barrel.slint"]),
+        )
+        .rule(
+            rules::ForbiddenProperties::new("ground-colors", "Tokens", ["on-surface"])
+                .hint("use `Tokens.on()`"),
+        )
+        .run();
+
+    assert_eq!(report.files, 8);
+    assert_reports_exactly_the_marked_lines(&report, "layers");
 }
 
 #[test]

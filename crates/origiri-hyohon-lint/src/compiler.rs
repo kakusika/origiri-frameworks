@@ -13,7 +13,7 @@ use i_slint_compiler::source_path::SourcePath;
 use i_slint_compiler::typeloader::TypeLoader;
 
 use crate::syntax::{
-    BindingNode, ComponentNode, ElementKind, ElementNode, SourceFile, Token, TokenKind,
+    BindingNode, ComponentNode, ElementKind, ElementNode, Import, SourceFile, Token, TokenKind,
 };
 
 /// Names of the components `file` exports (directly or re-exported),
@@ -121,9 +121,27 @@ pub(crate) fn parse_source(path: &Path, source: String) -> Result<SourceFile, St
         })
         .collect();
 
+    let imports = document
+        .descendants()
+        .filter(|node| {
+            matches!(
+                node.kind(),
+                SyntaxKind::ImportSpecifier | SyntaxKind::ExportModule
+            )
+        })
+        .filter_map(|node| {
+            let literal = node.child_token(SyntaxKind::StringLiteral)?;
+            Some(Import {
+                path: i_slint_compiler::literals::unescape_string(literal.text())?.to_string(),
+                line: lines.line(literal.text_range().start().into()),
+            })
+        })
+        .collect();
+
     Ok(SourceFile {
         path: path.to_path_buf(),
         components,
+        imports,
         tokens: tokens(&document, &lines),
         allows,
     })
