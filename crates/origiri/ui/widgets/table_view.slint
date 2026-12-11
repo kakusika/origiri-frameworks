@@ -2,7 +2,8 @@ import { ListView } from "std-widgets.slint";
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { Navigable } from "@origiri/behavior/navigable.slint";
-import { Pressable } from "@origiri/behavior/pressable.slint";
+import { FocusRing } from "@origiri/paint/focus_ring.slint";
+import { PressableFrame } from "@origiri/assembly/pressable_frame.slint";
 
 export struct TableRow {
     cells: [string],
@@ -46,7 +47,7 @@ export component TableView inherits Rectangle {
                 // Pressing a header sorts by it; the resize grip at its
                 // edge takes its own presses. Headers sit flush in the
                 // clipping header row.
-                for name[i] in root.columns: head := Pressable {
+                for name[i] in root.columns: head := PressableFrame {
                     accessible-label: "Sort by " + name;
                     focus-ring-inset: true;
                     clicked => { root.sort-requested(i); }
@@ -122,8 +123,6 @@ export component TableView inherits Rectangle {
             count: root.rows.length;
             current: root.selected-row;
             orientation: Orientation.vertical;
-            focus-ring-inset: true;
-            border-radius: Tokens.corner-radius;
             moved(index) => { root.row-clicked(index); }
             key-pressed(event) => {
                 if (event.text == Key.Return && root.selected-row >= 0) {
@@ -186,6 +185,14 @@ export component TableView inherits Rectangle {
                         }
                     }
                 }
+            }
+
+            FocusRing {
+                width: parent.width;
+                height: parent.height;
+                shown: rows-nav.focus-visible;
+                inset: true;
+                border-radius: Tokens.corner-radius;
             }
         }
     }

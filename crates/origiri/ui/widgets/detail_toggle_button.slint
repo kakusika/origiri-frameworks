@@ -2,11 +2,12 @@ import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { CornerBadge } from "@origiri/widgets/badge.slint";
 import { Pressable } from "@origiri/behavior/pressable.slint";
+import { FocusRing } from "@origiri/paint/focus_ring.slint";
 
 // Rich toggle button with title, subtitle/detail, selection checkmark, and optional corner badge.
-// No base type: outside a layout it takes its preferred size. The badge
-// hangs over the frame's corner, above it and its focus ring.
-export component DetailToggleButton {
+// It is its own frame (not a `PressableFrame`): the badge hangs over the
+// frame's corner, above its focus ring.
+export component DetailToggleButton inherits Rectangle {
     in property <string> title: "";
     in property <string> detail: "";
     in property <string> badge-text: "";
@@ -22,8 +23,8 @@ export component DetailToggleButton {
     accessible-checkable: true;
     accessible-checked: root.checked;
     accessible-enabled: root.enabled;
-    accessible-action-default => { frame.activate(); }
-    forward-focus: frame;
+    accessible-action-default => { control.activate(); }
+    forward-focus: control;
 
     function toggle() {
         root.checked = !root.checked;
@@ -33,28 +34,27 @@ export component DetailToggleButton {
     height: max(48px, layout.preferred-height);
     min-width: 180px;
 
-    frame := Pressable {
-        accessible-role: none;
+    border-radius: Tokens.corner-radius + 2px;
+    border-width: Tokens.border-width;
+    border-color: !root.enabled ? Tokens.on(Ground.surface).border :
+        root.checked ? Tokens.accent :
+        (control.has-hover ? Tokens.on(Ground.surface).accent-strong : Tokens.on(Ground.surface).border);
+    background: !root.enabled ? Tokens.surface :
+        root.checked ? Tokens.on(Ground.surface).selected :
+        (control.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface);
+
+    animate background {
+        duration: Tokens.anim-very-short * 1ms;
+        easing: ease-out;
+    }
+    animate border-color {
+        duration: Tokens.anim-very-short * 1ms;
+        easing: ease-out;
+    }
+
+    control := Pressable {
         enabled: root.enabled;
         clicked => { root.toggle(); }
-
-        border-radius: Tokens.corner-radius + 2px;
-        border-width: Tokens.border-width;
-        border-color: !root.enabled ? Tokens.on(Ground.surface).border :
-            root.checked ? Tokens.accent :
-            (frame.has-hover ? Tokens.on(Ground.surface).accent-strong : Tokens.on(Ground.surface).border);
-        background: !root.enabled ? Tokens.surface :
-            root.checked ? Tokens.on(Ground.surface).selected :
-            (frame.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface);
-
-        animate background {
-            duration: Tokens.anim-very-short * 1ms;
-            easing: ease-out;
-        }
-        animate border-color {
-            duration: Tokens.anim-very-short * 1ms;
-            easing: ease-out;
-        }
 
         layout := HorizontalLayout {
             padding: Tokens.spacing-medium;
@@ -120,6 +120,13 @@ export component DetailToggleButton {
                 }
             }
         }
+    }
+
+    FocusRing {
+        width: parent.width;
+        height: parent.height;
+        shown: control.focus-visible;
+        border-radius: root.border-radius;
     }
 
     if root.badge-text != "": CornerBadge {

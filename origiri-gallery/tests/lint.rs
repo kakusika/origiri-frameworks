@@ -51,14 +51,49 @@ fn slint_sources() {
         .rule(rules::ClippedTextElides)
         .rule(rules::CenteredTextHeight)
         .rule(rules::ForbiddenGlyphs::new(UI_CONTROL_GLYPHS))
-        // origiri's layers, lowest first (see ui/widgets.slint).
+        // origiri's layers, lowest first (see ui/widgets.slint). Views sit
+        // beside the templates, on top of the widgets.
         .rule(
-            rules::LayerImports::new(
-                "@origiri",
-                "crates/origiri/ui",
-                ["tokens.slint", "paint", "behavior", "widgets"],
+            rules::LayerImports::new("@origiri", "crates/origiri/ui")
+                .layer(["crates/origiri/ui/tokens.slint"])
+                .layer(["crates/origiri/ui/paint", "crates/origiri/ui/behavior"])
+                .layer(["crates/origiri/ui/assembly"])
+                .layer(["crates/origiri/ui/widgets"])
+                .layer(["crates/origiri/ui/templates", "views"])
+                .entries(["crates/origiri/ui/widgets.slint"]),
+        )
+        .rule(
+            rules::ForbiddenElements::new(
+                "behavior-draws-nothing",
+                ["crates/origiri/ui/behavior"],
+                ["Rectangle", "Text", "StyledText", "Image", "Path", "Icon"],
             )
-            .entries(["widgets.slint"]),
+            .hint("behavior turns input into state; paint draws it"),
+        )
+        .rule(
+            rules::ForbiddenElements::new(
+                "paint-takes-no-input",
+                ["crates/origiri/ui/paint"],
+                [
+                    "TouchArea",
+                    "FocusScope",
+                    "TextInput",
+                    "Flickable",
+                    "DropArea",
+                    "SwipeGestureHandler",
+                    "ScaleRotateGestureHandler",
+                    "ContextMenuArea",
+                ],
+            )
+            .hint("paint draws state; behavior takes input"),
+        )
+        .rule(
+            rules::ForbiddenBindings::new(
+                "a11y-in-assembly",
+                ["crates/origiri/ui/paint", "crates/origiri/ui/behavior"],
+                ["accessible-"],
+            )
+            .hint("the accessible role belongs to the assembly that joins paint and behavior"),
         )
         .rule(
             rules::ForbiddenProperties::new(

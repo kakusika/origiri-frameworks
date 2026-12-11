@@ -1,6 +1,6 @@
 VerticalLayout#1 VerticalLayout (0, 0) 200x176 layout=VerticalLayout
 SidebarCategoryList#1 SidebarCategoryList (16, 16) 168x144 role=List
-Navigable::fs KeyFocusScope (16, 16) 168x144
+NavigableFrame::nav Navigable (16, 16) 168x144
 SidebarCategoryList::pill Rectangle (21, 21) 158x32
 SidebarCategoryList::list-layout VerticalLayout (16, 16) 168x144 layout=VerticalLayout
 Wash#1 Wash (21, 21) 158x32 role=ListItem label="General"
@@ -16,4 +16,4 @@ Wash#4 Wash (21, 123) 158x32 role=ListItem label="Plugins"
 Text#4 Text (29, 123) 142x32 role=Text label="Plugins"
 SidebarCategoryList::itemArea TouchArea (21, 123) 158x32
 #1  (16, 16) 0x0
-focus order: Navigable::fs
+focus order: NavigableFrame::nav

@@ -1,9 +1,9 @@
 VerticalLayout#1 VerticalLayout (0, 0) 98x56 layout=VerticalLayout
 HorizontalLayout#1 HorizontalLayout (16, 16) 66x24 layout=HorizontalLayout
 Chip#1 Chip (16, 16) 66x24 role=Button label="Filter"
-Chip::frame Pressable (16, 16) 66x24
+Chip::frame PressableFrame (16, 16) 66x24
+PressableFrame::press Pressable (16, 16) 66x24 focused
 Pressable::touch TouchArea (16, 16) 66x24 pressed
-Pressable::fs KeyFocusScope (16, 16) 66x24 focused
 Chip::content HorizontalLayout (16, 16) 66x24 layout=HorizontalLayout
 Chip::label Text (32, 17) 34x22 role=Text label="Filter"
 #1  (16, 16) 0x0

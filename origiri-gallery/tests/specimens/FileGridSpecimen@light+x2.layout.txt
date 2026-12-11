@@ -1,7 +1,6 @@
 VerticalLayout#1 VerticalLayout (0, 0) 420x272 layout=VerticalLayout
 FileGrid#1 FileGrid (16, 16) 388x240
 FileGrid::nav Navigable (16, 16) 388x240
-Navigable::fs KeyFocusScope (16, 16) 388x240
 FileGrid::list ListView (16, 16) 388x240 role=List
 ScrollView::flickable Flickable (16, 16) 388x240
 #1  (16, 16) 388x0

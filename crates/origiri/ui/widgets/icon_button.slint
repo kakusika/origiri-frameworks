@@ -1,10 +1,10 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
-import { Pressable } from "@origiri/behavior/pressable.slint";
+import { PressableFrame } from "@origiri/assembly/pressable_frame.slint";
 
 // Slint port of origiri/qml/widgets/buttons/IconButton.qml.
 // Compact icon-only button commonly used in toolbars, headers, and floating panes.
-export component IconButton inherits Pressable {
+export component IconButton inherits PressableFrame {
     in property <image> icon;
     in property <bool> active: false;
     in property <length> icon-size: 16px;

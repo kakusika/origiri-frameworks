@@ -287,6 +287,23 @@ fn menu_keys() -> Vec<Only<Keys>> {
     ]
 }
 
+/// Keyboard use of the behaviors: Space presses, arrows move through a
+/// collection, Left folds a header.
+fn behavior_keys() -> Vec<Only<Keys>> {
+    use Key::{LeftArrow, RightArrow, Space, Tab};
+    vec![
+        Only::specimens(["CheckBoxSpecimen"], Keys::new("keys-space", [Tab, Space])),
+        Only::specimens(
+            ["TabBarSpecimen", "ToggleGroupSpecimen"],
+            Keys::new("keys-right", [Tab, RightArrow]),
+        ),
+        Only::specimens(
+            ["SectionCollapsible"],
+            Keys::new("keys-fold", [Tab, LeftArrow]),
+        ),
+    ]
+}
+
 /// Parts that must sit vertically centered in their container (and clear
 /// of its border, where an inset is given), in every frame.
 fn centering() -> observe::Centered {
@@ -384,6 +401,7 @@ fn specimens() {
         .probes(tall_heights())
         .probes(thick_borders())
         .probes(menu_keys())
+        .probes(behavior_keys())
         .observe_all(observe::Standard {
             accessibility: observe::Accessibility::default().pointer_only(POINTER_ONLY),
             hit_target: observe::HitTarget::default().exempt(THIN_BY_DESIGN.iter().copied()),

@@ -1,5 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { Pressable } from "@origiri/behavior/pressable.slint";
+import { PressableFrame } from "@origiri/assembly/pressable_frame.slint";
 import { Icon } from "@origiri-icons/icons.slint";
 
 // Slint port of origiri/qml/widgets/buttons/ToggleButton.qml.
@@ -33,7 +33,7 @@ export component ToggleButton {
     // narrower slots shrink it and elide.
     max-width: layout.preferred-width + Tokens.spacing-medium * 2;
 
-    frame := Pressable {
+    frame := PressableFrame {
         accessible-role: none;
         enabled: root.enabled;
         clicked => { root.toggle(); }

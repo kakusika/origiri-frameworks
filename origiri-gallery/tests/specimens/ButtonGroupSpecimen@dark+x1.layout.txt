@@ -4,26 +4,26 @@ ButtonGroup#1 ButtonGroup (16, 16) 152x32 role=List
 #1  (16, 16) 152x32
 ButtonGroup::layout HorizontalLayout (16, 16) 152x32 layout=HorizontalLayout
 HorizontalLayout#2 HorizontalLayout (17, 17) 41x30 layout=HorizontalLayout
-ButtonGroup::btn Pressable (17, 17) 41x30 role=Button label="Cut"
+ButtonGroup::btn PressableFrame (17, 17) 41x30 role=Button label="Cut"
+PressableFrame::press Pressable (17, 17) 41x30
 Pressable::touch TouchArea (17, 17) 41x30
-Pressable::fs KeyFocusScope (17, 17) 41x30
 HorizontalLayout#3 HorizontalLayout (17, 17) 41x30 layout=HorizontalLayout
 Text#1 Text (25, 17) 25x30 role=Text label="Cut"
 #2  (17, 17) 0x0
 HorizontalLayout#4 HorizontalLayout (58, 17) 54x30 layout=HorizontalLayout
 Rectangle#1 Rectangle (58, 17) 1x30
-ButtonGroup::btn Pressable (59, 17) 53x30 role=Button label="Copy"
+ButtonGroup::btn PressableFrame (59, 17) 53x30 role=Button label="Copy"
+PressableFrame::press Pressable (59, 17) 53x30
 Pressable::touch TouchArea (59, 17) 53x30
-Pressable::fs KeyFocusScope (59, 17) 53x30
 HorizontalLayout#5 HorizontalLayout (59, 17) 53x30 layout=HorizontalLayout
 Text#2 Text (67, 17) 37x30 role=Text label="Copy"
 #3  (59, 17) 0x0
 HorizontalLayout#6 HorizontalLayout (112, 17) 55x30 layout=HorizontalLayout
 Rectangle#2 Rectangle (112, 17) 1x30
-ButtonGroup::btn Pressable (113, 17) 54x30 role=Button label="Paste"
+ButtonGroup::btn PressableFrame (113, 17) 54x30 role=Button label="Paste"
+PressableFrame::press Pressable (113, 17) 54x30
 Pressable::touch TouchArea (113, 17) 54x30
-Pressable::fs KeyFocusScope (113, 17) 54x30
 HorizontalLayout#7 HorizontalLayout (113, 17) 54x30 layout=HorizontalLayout
 Text#3 Text (121, 17) 38x30 role=Text label="Paste"
 #4  (113, 17) 0x0
-focus order: Pressable::fs
+focus order: PressableFrame::press

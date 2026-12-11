@@ -5,6 +5,9 @@ import { Tokens, Ground } from "@origiri/tokens.slint";
 // over `highlighted` (under the pointer, or the keyboard cursor); otherwise
 // it is clear. Drawn in the washes of the `ground` it sits on.
 //
+// It switches at once: it follows the pointer and the keyboard cursor, and
+// a fade would trail behind them.
+//
 // Put it in place of the region's Rectangle: its children are the region's.
 export component Wash inherits Rectangle {
     in property <Ground> ground: Ground.surface;
@@ -15,6 +18,4 @@ export component Wash inherits Rectangle {
         : root.highlighted ? Tokens.on(root.ground).hover
         : transparent;
     border-radius: Tokens.corner-radius;
-
-    animate background { duration: Tokens.anim-very-short * 1ms; }
 }

@@ -1,0 +1,48 @@
+import { Pressable } from "@origiri/behavior/pressable.slint";
+
+// What pressing a header does (a `Pressable`):
+//
+// - Not selectable: a press folds or unfolds.
+// - Selectable: a press on an unselected header selects it (`select()`);
+//   on the selected header it folds or unfolds.
+//
+// Right / Left unfold / fold; other keys reject, so they bubble on (e.g. to
+// an enclosing `ReorderItem`). It keeps no state: folding or unfolding is
+// reported with `toggled` (only when `collapsible`), and the owner sets
+// `expanded` from it.
+export component Disclosure inherits Pressable {
+    in property <bool> collapsible: false;
+    in property <bool> selectable: false;
+    in property <bool> selected: false;
+    in property <bool> expanded: true;
+    callback select();
+    // Asks to unfold (true) or fold (false).
+    callback toggled(bool);
+
+    // Unfolds (true) or folds (false), if collapsible and not already so.
+    public function expand(value: bool) {
+        if (root.collapsible && value != root.expanded) {
+            root.toggled(value);
+        }
+    }
+
+    clicked => {
+        if (root.selectable && !root.selected) {
+            root.select();
+        } else {
+            root.expand(!root.expanded);
+        }
+    }
+
+    key-pressed(event) => {
+        if (event.text == Key.RightArrow && root.collapsible && !root.expanded) {
+            root.expand(true);
+            return accept;
+        }
+        if (event.text == Key.LeftArrow && root.collapsible && root.expanded) {
+            root.expand(false);
+            return accept;
+        }
+        reject
+    }
+}

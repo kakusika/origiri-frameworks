@@ -4,7 +4,7 @@ import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { MenuButton } from "menu_button.slint";
 import { TablerIcons } from "@origiri-icons/icons.slint";
 import { MenuItemEntry } from "themed_menu.slint";
-import { Navigable } from "@origiri/behavior/navigable.slint";
+import { NavigableFrame } from "@origiri/assembly/navigable_frame.slint";
 
 // One row of the pane structure viewer. Mirrors `origiri_panes::outline::
 // OutlineRow` (plus `active`, which is view state the app fills in).
@@ -40,7 +40,7 @@ export struct PaneOutlineRow {
 //
 // Not ported: the "panes open in separate windows" list, which needs a
 // window registry this library does not have yet.
-export component PaneManager inherits Navigable {
+export component PaneManager inherits NavigableFrame {
     in property <[PaneOutlineRow]> rows: [];
     callback action(int, int, string);
 

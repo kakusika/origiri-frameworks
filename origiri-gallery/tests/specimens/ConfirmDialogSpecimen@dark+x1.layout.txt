@@ -9,20 +9,20 @@ Rectangle#1 Rectangle (16, 93) 228x1
 HorizontalLayout#1 HorizontalLayout (16, 110) 228x30 layout=HorizontalLayout
 VerticalLayout#4 VerticalLayout (104, 110) 72x30 layout=VerticalLayout
 AppButton#1 AppButton (104, 110) 72x30 role=Button label="Cancel"
-AppButton::frame Pressable (104, 110) 72x30
+AppButton::frame PressableFrame (104, 110) 72x30
+PressableFrame::press Pressable (104, 110) 72x30
 Pressable::touch TouchArea (104, 110) 72x30
-Pressable::fs KeyFocusScope (104, 110) 72x30
 AppButton::label Text (104, 110) 72x30 role=Text label="Cancel"
 #1  (104, 110) 0x0
 VerticalLayout#5 VerticalLayout (180, 110) 64x30 layout=VerticalLayout
 AppButton#2 AppButton (180, 110) 64x30 role=Button label="OK"
-AppButton::frame Pressable (180, 110) 64x30
+AppButton::frame PressableFrame (180, 110) 64x30
+PressableFrame::press Pressable (180, 110) 64x30 focused
 Pressable::touch TouchArea (180, 110) 64x30
-Pressable::fs KeyFocusScope (180, 110) 64x30 focused
 AppButton::label Text (180, 110) 64x30 role=Text label="OK"
 #2  (180, 110) 0x0
 FocusRing#1 FocusRing (180, 110) 64x30
 Rectangle#2 Rectangle (178, 108) 68x34
 Rectangle#3 Rectangle (16, 16) 288x220
 ConfirmDialogSpecimen::dialog ConfirmDialog (0, 0) 260x156
-focus order: Pressable::fs
+focus order: PressableFrame::press

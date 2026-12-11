@@ -1,8 +1,8 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Wash } from "@origiri/paint/wash.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
-import { Navigable } from "@origiri/behavior/navigable.slint";
-import { Pressable } from "@origiri/behavior/pressable.slint";
+import { NavigableFrame } from "@origiri/assembly/navigable_frame.slint";
+import { PressableFrame } from "@origiri/assembly/pressable_frame.slint";
 
 // Blender-UIList-style container: a list area + a side action column
 // (+/-/up/down) -- ported from origiri/qml/views/EditableListView.qml.
@@ -21,7 +21,7 @@ export struct EditableListEntry {
 }
 
 // A square bordered icon button beside the list.
-component ListButton inherits Pressable {
+component ListButton inherits PressableFrame {
     in property <image> icon;
     // Removes something: hovered, it turns the destructive color.
     in property <bool> destructive: false;
@@ -64,7 +64,7 @@ export component EditableListView inherits Rectangle {
         spacing: Tokens.spacing-small;
 
         // One Tab stop: Up / Down select, Delete asks to remove the current item.
-        list-area := Navigable {
+        list-area := NavigableFrame {
             accessible-role: list;
             accessible-label: "Items";
             count: root.items.length;
@@ -96,21 +96,17 @@ export component EditableListView inherits Rectangle {
                     spacing: Tokens.spacing-small / 2;
 
                     for entry[i] in root.items: Wash {
-    ground: Ground.background;
-    selected: i == root.current-index;
-    highlighted: row-touch.has-hover;
-    accessible-role: list-item;
-    accessible-label: entry.label;
-    accessible-item-selectable: true;
-    accessible-item-selected: i == root.current-index;
-    accessible-item-index: i;
-    accessible-item-count: root.items.length;
-    accessible-action-default => { root.current-index = i; }
+                        ground: Ground.background;
+                        selected: i == root.current-index;
+                        highlighted: row-touch.has-hover;
+                        accessible-role: list-item;
+                        accessible-label: entry.label;
+                        accessible-item-selectable: true;
+                        accessible-item-selected: i == root.current-index;
+                        accessible-item-index: i;
+                        accessible-item-count: root.items.length;
+                        accessible-action-default => { root.current-index = i; }
                         height: 28px;
-                        background: i == root.current-index ? Tokens.on(Ground.background).selected : (row-touch.has-hover ? Tokens.on(Ground.background).hover : transparent);
-                        border-radius: Tokens.corner-radius;
-
-                        animate background { duration: 80ms; }
 
                         Text {
                             text: entry.label;

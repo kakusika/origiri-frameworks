@@ -1,7 +1,6 @@
 VerticalLayout#1 VerticalLayout (0, 0) 480x90 layout=VerticalLayout
 ColorSwatchRow#1 ColorSwatchRow (16, 16) 448x26 role=RadioGroup
 ColorSwatchRow::nav Navigable (16, 16) 448x26
-Navigable::fs KeyFocusScope (16, 16) 448x26
 ColorSwatchRow::swatch-flow FlexboxLayout (16, 16) 448x26 layout=FlexboxLayout
 Rectangle#1 Rectangle (16, 16) 26x26 role=RadioButton label="Color 1"
 ColorSwatchRow::swatch-touch TouchArea (16, 16) 26x26

@@ -1,7 +1,7 @@
 VerticalLayout#1 VerticalLayout (0, 0) 240x64 layout=VerticalLayout
 HorizontalLayout#1 HorizontalLayout (16, 16) 208x32 layout=HorizontalLayout
 ToggleGroup#1 ToggleGroup (16, 16) 208x32 role=TabList
-Navigable::fs KeyFocusScope (16, 16) 208x32
+NavigableFrame::nav Navigable (16, 16) 208x32
 ToggleGroup::pill Rectangle (153, 19) 67x26
 HorizontalLayout#2 HorizontalLayout (16, 16) 208x32 layout=HorizontalLayout
 ToggleGroup::item-btn Wash (19, 19) 67x26 role=Tab label="Alpha"

@@ -5,8 +5,8 @@ BottomPanel#1 BottomPanel (16, 149) 340x67
 #2  (16, 149) 0x0
 Rectangle#2 Rectangle (171, 149) 30x30
 IconButton#1 IconButton (171, 149) 30x30 role=Button label="Collapse panel"
+PressableFrame::press Pressable (171, 149) 30x30 focused
 Pressable::touch TouchArea (171, 149) 30x30
-Pressable::fs KeyFocusScope (171, 149) 30x30 focused
 Icon#1 Icon (178, 156) 16x16 role=Image
 #3  (171, 149) 0x0
 FocusRing#1 FocusRing (171, 149) 30x30

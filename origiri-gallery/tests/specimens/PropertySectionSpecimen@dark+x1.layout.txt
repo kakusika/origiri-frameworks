@@ -10,10 +10,9 @@ HorizontalLayout#1 HorizontalLayout (306, 74) 38x41 layout=HorizontalLayout
 ToggleSwitch#1 ToggleSwitch (306, 74) 38x24 role=Switch label="Visible"
 ToggleSwitch::control Pressable (306, 74) 38x24
 Pressable::touch TouchArea (306, 74) 38x24
-Pressable::fs KeyFocusScope (306, 74) 38x24
 ToggleSwitch::layout HorizontalLayout (306, 74) 38x24 layout=HorizontalLayout
 VerticalLayout#3 VerticalLayout (306, 74) 38x24 layout=VerticalLayout
 ToggleSwitch::track Rectangle (306, 75) 38x22
 ToggleSwitch::knob Rectangle (325, 78) 16x16
 #1  (306, 74) 0x0
-focus order: Pressable::fs
+focus order: ToggleSwitch::control

@@ -1,5 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { Pressable } from "@origiri/behavior/pressable.slint";
+import { PressableFrame } from "@origiri/assembly/pressable_frame.slint";
 
 // No base type: outside a layout it takes its preferred size, inside one it
 // can shrink (eliding its text) -- a Rectangle base would stretch to the
@@ -9,7 +9,7 @@ export component AppButton {
     in property <bool> destructive: false;
     in property <bool> primary: false;
     in property <bool> enabled: true;
-    callback clicked();
+    callback clicked <=> frame.clicked;
 
     accessible-role: button;
     accessible-label: root.text;
@@ -23,10 +23,9 @@ export component AppButton {
     // narrower slots shrink it and elide.
     max-width: max(64px, label.preferred-width + Tokens.spacing-large * 1.5);
 
-    frame := Pressable {
+    frame := PressableFrame {
         accessible-role: none;
         enabled: root.enabled;
-        clicked => { root.clicked(); }
 
         border-radius: Tokens.corner-radius;
         border-width: Tokens.border-width;

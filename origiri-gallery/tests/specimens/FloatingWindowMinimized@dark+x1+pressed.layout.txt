@@ -13,20 +13,20 @@ FloatingWindow::title-label Text (64, 36) 93.75x36 role=Text label="Inspector"
 FloatingWindow::buttons-row HorizontalLayout (161.75, 36) 150.25x36 layout=HorizontalLayout
 VerticalLayout#4 VerticalLayout (236, 36) 24x36 layout=VerticalLayout
 FloatingWindow::min-btn InlineIconButton (236, 42) 24x24 role=Button label="Restore"
+PressableFrame::press Pressable (236, 42) 24x24
 Pressable::touch TouchArea (236, 42) 24x24
-Pressable::fs KeyFocusScope (236, 42) 24x24
 InlineIconButton::glyph Icon (242, 48) 12x12 role=Image
 #3  (236, 42) 0x0
 VerticalLayout#5 VerticalLayout (262, 36) 24x36 layout=VerticalLayout
 FloatingWindow::max-btn InlineIconButton (262, 42) 24x24 role=Button label="Maximize"
+PressableFrame::press Pressable (262, 42) 24x24
 Pressable::touch TouchArea (262, 42) 24x24
-Pressable::fs KeyFocusScope (262, 42) 24x24
 InlineIconButton::glyph Icon (268, 48) 12x12 role=Image
 #4  (262, 42) 0x0
 VerticalLayout#6 VerticalLayout (288, 36) 24x36 layout=VerticalLayout
 FloatingWindow::close-btn InlineIconButton (288, 42) 24x24 role=Button label="Close window"
+PressableFrame::press Pressable (288, 42) 24x24
 Pressable::touch TouchArea (288, 42) 24x24
-Pressable::fs KeyFocusScope (288, 42) 24x24
 InlineIconButton::glyph Icon (294, 48) 12x12 role=Image
 #5  (288, 42) 0x0
 FloatingWindow::header-touch TouchArea (79, 36) 194x36 pressed

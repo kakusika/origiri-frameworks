@@ -1,6 +1,6 @@
 VerticalLayout#1 VerticalLayout (0, 0) 360x66 layout=VerticalLayout
 Breadcrumb#1 Breadcrumb (16, 16) 328x34 role=List
-Navigable::fs KeyFocusScope (16, 16) 328x34
+NavigableFrame::nav Navigable (16, 16) 328x34
 Flickable#1 Flickable (16, 16) 328x34
 #1  (16, 16) 328x34
 Breadcrumb::layout HorizontalLayout (16, 16) 328x34 layout=HorizontalLayout
@@ -25,4 +25,4 @@ Wash#3 Wash (164, 20) 62x26 role=Button label="cettila"
 Breadcrumb::seg-touch TouchArea (164, 20) 62x26
 Breadcrumb::label Text (164, 20) 62x26 role=Text label="cettila"
 #2  (16, 16) 0x0
-focus order: Navigable::fs
+focus order: NavigableFrame::nav

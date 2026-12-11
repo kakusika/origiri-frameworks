@@ -1,5 +1,6 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Pressable } from "@origiri/behavior/pressable.slint";
+import { FocusRing } from "@origiri/paint/focus_ring.slint";
 
 // No base type: outside a layout the widget takes its preferred size, inside
 // one it can shrink (eliding its label) -- a Rectangle base would instead
@@ -8,7 +9,7 @@ export component RadioButton {
     in property <string> text;
     in-out property <bool> checked: false;
     in property <bool> enabled: true;
-    callback clicked();
+    callback clicked <=> control.clicked;
 
     accessible-role: radio-button;
     accessible-label: root.text;
@@ -25,13 +26,9 @@ export component RadioButton {
     // narrower slots shrink it and elide.
     max-width: layout.preferred-width;
 
-    // The whole row is the control; it draws nothing itself (its radius
-    // shapes the focus ring).
+    // The whole row is the control: its content sits above its hit area.
     control := Pressable {
-        accessible-role: none;
         enabled: root.enabled;
-        border-radius: Tokens.corner-radius;
-        clicked => { root.clicked(); }
 
         layout := HorizontalLayout {
             spacing: Tokens.spacing-medium;
@@ -79,5 +76,12 @@ export component RadioButton {
                 overflow: elide;
             }
         }
+    }
+
+    FocusRing {
+        width: parent.width;
+        height: parent.height;
+        shown: control.focus-visible;
+        border-radius: Tokens.corner-radius;
     }
 }

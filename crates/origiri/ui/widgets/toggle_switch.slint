@@ -1,5 +1,6 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Pressable } from "@origiri/behavior/pressable.slint";
+import { FocusRing } from "@origiri/paint/focus_ring.slint";
 
 // No base type: outside a layout it takes its preferred size, inside one it
 // can shrink, eliding its label (a Rectangle base stretched to the parent,
@@ -27,11 +28,8 @@ export component ToggleSwitch {
     // narrower slots shrink it and elide.
     max-width: layout.preferred-width;
 
-    // The whole row is the control; it draws nothing itself (its radius
-    // shapes the focus ring).
+    // The whole row is the control: its content sits above its hit area.
     control := Pressable {
-        accessible-role: none;
-        border-radius: Tokens.corner-radius;
         clicked => { root.toggle(); }
 
         layout := HorizontalLayout {
@@ -79,5 +77,12 @@ export component ToggleSwitch {
                 }
             }
         }
+    }
+
+    FocusRing {
+        width: parent.width;
+        height: parent.height;
+        shown: control.focus-visible;
+        border-radius: Tokens.corner-radius;
     }
 }

@@ -1,7 +1,7 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
 import { CornerBadge } from "@origiri/widgets/badge.slint";
-import { Pressable } from "@origiri/behavior/pressable.slint";
+import { PressableFrame } from "@origiri/assembly/pressable_frame.slint";
 
 // Slint port of origiri/qml/widgets/buttons/ActionButton.qml.
 // Extended action button with icon, title label, keyboard shortcut hint, and badge support.
@@ -18,7 +18,7 @@ export component ActionButton {
     in property <bool> active: false;
     in property <bool> primary: false;
     in property <bool> destructive: false;
-    callback clicked();
+    callback clicked <=> frame.clicked;
 
     accessible-role: button;
     accessible-label: root.text;
@@ -31,10 +31,9 @@ export component ActionButton {
     // narrower slots shrink it and elide.
     max-width: layout.preferred-width;
 
-    frame := Pressable {
+    frame := PressableFrame {
         accessible-role: none;
         enabled: root.enabled;
-        clicked => { root.clicked(); }
 
         border-radius: Tokens.corner-radius;
         border-width: Tokens.border-width;

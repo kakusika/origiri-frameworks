@@ -5,8 +5,7 @@ VerticalLayout#2 VerticalLayout (0, 0) 220x388 layout=VerticalLayout
 Text#1 Text (8, 8) 204x21 role=Text label="Color Picker"
 Rectangle#1 Rectangle (8, 33) 204x32
 ColorSwatchRow#1 ColorSwatchRow (8, 69) 204x90 role=RadioGroup
-ColorSwatchRow::nav Navigable (8, 69) 204x90
-Navigable::fs KeyFocusScope (8, 69) 204x90 focused
+ColorSwatchRow::nav Navigable (8, 69) 204x90 focused
 ColorSwatchRow::swatch-flow FlexboxLayout (8, 69) 204x90 layout=FlexboxLayout
 Rectangle#2 Rectangle (8, 69) 26x26 role=RadioButton label="Color 1"
 ColorSwatchRow::swatch-touch TouchArea (8, 69) 26x26
@@ -86,16 +85,16 @@ ColorPickerPopup::hex-input TextInput (130.5, 318) -8x28 role=TextInput
 HorizontalLayout#5 HorizontalLayout (8, 350) 204x30 layout=HorizontalLayout
 VerticalLayout#7 VerticalLayout (72, 350) 72x30 layout=VerticalLayout
 AppButton#1 AppButton (72, 350) 72x30 role=Button label="Cancel"
-AppButton::frame Pressable (72, 350) 72x30
+AppButton::frame PressableFrame (72, 350) 72x30
+PressableFrame::press Pressable (72, 350) 72x30
 Pressable::touch TouchArea (72, 350) 72x30
-Pressable::fs KeyFocusScope (72, 350) 72x30
 AppButton::label Text (72, 350) 72x30 role=Text label="Cancel"
 #6  (72, 350) 0x0
 VerticalLayout#8 VerticalLayout (148, 350) 64x30 layout=VerticalLayout
 AppButton#2 AppButton (148, 350) 64x30 role=Button label="OK"
-AppButton::frame Pressable (148, 350) 64x30
+AppButton::frame PressableFrame (148, 350) 64x30
+PressableFrame::press Pressable (148, 350) 64x30
 Pressable::touch TouchArea (148, 350) 64x30
-Pressable::fs KeyFocusScope (148, 350) 64x30
 AppButton::label Text (148, 350) 64x30 role=Text label="OK"
 #7  (148, 350) 0x0
 Rectangle#26 Rectangle (16, 16) 288x360

@@ -4,7 +4,7 @@ import { Raised } from "@origiri/paint/raised.slint";
 import { Icon } from "@origiri-icons/icons.slint";
 import { ThemedMenu, MenuItemEntry } from "themed_menu.slint";
 import { VerticalSeparator } from "vertical_separator.slint";
-import { Navigable } from "@origiri/behavior/navigable.slint";
+import { NavigableFrame } from "@origiri/assembly/navigable_frame.slint";
 
 export struct SideMenuEntry {
     text: string,
@@ -28,7 +28,7 @@ export struct SideMenuEntry {
 // - The name labels overflow the bar's right edge, so they draw under any
 //   sibling placed after the bar; give the bar its own layout slot with
 //   room to the right, or place it last.
-export component SideTitleBar inherits Navigable {
+export component SideTitleBar inherits NavigableFrame {
     in property <[SideMenuEntry]> menus: [];
     // Fired with (entry index, item index) for a `kind == "item"` row.
     callback triggered(int, int);

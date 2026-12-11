@@ -5,17 +5,23 @@
 // its file.
 //
 // The library is layered by what makes a part change; a file imports only
-// from its own layer or below:
+// from layers below its own (paint and behavior sit side by side and do not
+// import each other):
 //
 //   tokens.slint  the design tokens (`Tokens`, `Ground`): the theme
-//   paint/        parts that only draw (no input, no meaning of their own):
-//                 origiri's look
-//   behavior/     how parts react to input: its interaction model
+//   paint/        parts that only draw state (no input, no meaning of their
+//                 own): origiri's look
+//   behavior/     parts that only turn input into state (they draw nothing):
+//                 its interaction model
+//   assembly/     paint joined with behavior: the state wired into the look,
+//                 the hit areas, the accessible role; shared skeletons
 //   widgets/      parts with a responsibility, composed from the layers below
+//   templates/    compositions of widgets (beside the apps' views)
 //
 // Whether a part is public is decided here, not by its directory: a part
-// not exported below (a mark only a behavior may draw, a global that
-// coordinates instances) is internal.
+// not exported below (a mark only one assembly draws, a global that
+// coordinates instances, the reorder logic the reorder assemblies complete)
+// is internal.
 
 // -- Paint --
 export { Card } from "paint/card.slint";
@@ -24,11 +30,16 @@ export { Raised } from "paint/raised.slint";
 export { Wash } from "paint/wash.slint";
 
 // -- Behaviors --
-export { DisclosureHeader } from "behavior/disclosure_header.slint";
+export { Disclosure } from "behavior/disclosure.slint";
 export { KeyFocusScope } from "behavior/key_focus_scope.slint";
 export { Navigable } from "behavior/navigable.slint";
 export { Pressable } from "behavior/pressable.slint";
-export { ReorderList, ReorderItem, ReorderHandle } from "behavior/reorder_list.slint";
+
+// -- Assemblies --
+export { DisclosureHeader } from "assembly/disclosure_header.slint";
+export { NavigableFrame } from "assembly/navigable_frame.slint";
+export { PressableFrame } from "assembly/pressable_frame.slint";
+export { ReorderList, ReorderItem, ReorderHandle } from "assembly/reorder.slint";
 
 // -- Widgets --
 export { ActionButton } from "widgets/action_button.slint";

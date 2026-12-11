@@ -1,9 +1,9 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
-import { Pressable } from "@origiri/behavior/pressable.slint";
+import { PressableFrame } from "@origiri/assembly/pressable_frame.slint";
 
 // Slint port of origiri/qml/widgets/buttons/RoundButton.qml.
-export component RoundButton inherits Pressable {
+export component RoundButton inherits PressableFrame {
     in property <image> icon;
     in property <bool> has-icon: root.icon.width > 0;
     in property <string> text: "";

@@ -1,0 +1,61 @@
+import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Grip } from "@origiri/paint/grip.slint";
+import { InsertionLine } from "@origiri/paint/insertion_line.slint";
+import { ReorderDropEnd, Reorderable, ReorderGrab } from "@origiri/behavior/reorder.slint";
+
+// A vertical list the user reorders: by dragging an item's `ReorderHandle`,
+// or with Alt+Up / Alt+Down while focus is inside an item. An item may also
+// be dropped into another list of the same `kind` (a tile into another group).
+//
+// The caller owns the data: one `ReorderItem` per element inside the list,
+// and `ReorderItem.moved` applied to its model. Lists are told apart by an
+// int `list` id of the caller's choosing; an item's `list` is the id of the
+// list it sits in.
+export component ReorderList inherits ReorderDropEnd {
+    in property <length> spacing: Tokens.spacing-small;
+
+    accessible-role: AccessibleRole.list;
+
+    VerticalLayout {
+        spacing: root.spacing;
+        @children
+    }
+
+    // The insertion line at the end of the list (an empty list's only one).
+    if root.insertion-at-end: InsertionLine {
+        y: root.count == 0 ? 0px : root.height - self.height;
+    }
+}
+
+// One element of a `ReorderList`. Its content is the children; put a
+// `ReorderHandle` among them (by `Card`'s header convention, first). Name it
+// with `accessible-label` (what the element is, e.g. its title). While it is
+// dragged it fades.
+export component ReorderItem inherits Reorderable {
+    accessible-role: AccessibleRole.list-item;
+
+    opacity: root.lifted ? 0.5 : 1.0;
+
+    VerticalLayout {
+        @children
+    }
+
+    // The insertion line before this item.
+    if root.insertion-before: InsertionLine {
+        y: 0px;
+    }
+}
+
+// The grip of a `ReorderItem`: the only place a drag starts. Place it inside
+// the item's content; it needs no wiring. The dots are small; the press
+// target is not.
+export component ReorderHandle inherits ReorderGrab {
+    width: Tokens.target-min;
+    min-height: Tokens.target-min;
+
+    Grip {
+        x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
+        color: root.has-hover || root.pressed ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary;
+    }
+}

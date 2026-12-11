@@ -1,8 +1,8 @@
 VerticalLayout#1 VerticalLayout (0, 0) 292x192 layout=VerticalLayout
 EditableListView#1 EditableListView (16, 16) 260x160
 HorizontalLayout#1 HorizontalLayout (16, 16) 260x160 layout=HorizontalLayout
-EditableListView::list-area Navigable (16, 16) 228x160 role=List label="Items"
-Navigable::fs KeyFocusScope (16, 16) 228x160 focused
+EditableListView::list-area NavigableFrame (16, 16) 228x160 role=List label="Items"
+NavigableFrame::nav Navigable (16, 16) 228x160 focused
 Flickable#1 Flickable (16, 16) 228x160
 #1  (16, 16) 228x160
 EditableListView::list-layout VerticalLayout (16, 16) 228x160 layout=VerticalLayout
@@ -18,23 +18,23 @@ EditableListView::row-touch TouchArea (20, 80) 220x28
 #2  (16, 16) 0x0
 VerticalLayout#2 VerticalLayout (248, 16) 28x160 layout=VerticalLayout
 EditableListView::add-btn ListButton (248, 16) 28x28 role=Button label="Add item"
+PressableFrame::press Pressable (248, 16) 28x28
 Pressable::touch TouchArea (248, 16) 28x28
-Pressable::fs KeyFocusScope (248, 16) 28x28
 Icon#1 Icon (255, 23) 14x14 role=Image
 #3  (248, 16) 0x0
 EditableListView::remove-btn ListButton (248, 46) 28x28 role=Button label="Remove item"
+PressableFrame::press Pressable (248, 46) 28x28
 Pressable::touch TouchArea (248, 46) 28x28
-Pressable::fs KeyFocusScope (248, 46) 28x28
 Icon#2 Icon (255, 53) 14x14 role=Image
 #4  (248, 46) 0x0
 Rectangle#1 Rectangle (248, 76) 28x1
 EditableListView::up-btn ListButton (248, 79) 28x28 role=Button label="Move item up"
+PressableFrame::press Pressable (248, 79) 28x28
 Pressable::touch TouchArea (248, 79) 28x28
-Pressable::fs KeyFocusScope (248, 79) 28x28
 Icon#3 Icon (255, 86) 14x14 role=Image
 #5  (248, 79) 0x0
 EditableListView::down-btn ListButton (248, 109) 28x28 role=Button label="Move item down"
+PressableFrame::press Pressable (248, 109) 28x28
 Pressable::touch TouchArea (248, 109) 28x28
-Pressable::fs KeyFocusScope (248, 109) 28x28
 Icon#4 Icon (255, 116) 14x14 role=Image
 #6  (248, 109) 0x0

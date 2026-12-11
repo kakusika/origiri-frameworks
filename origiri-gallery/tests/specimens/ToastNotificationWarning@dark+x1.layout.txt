@@ -7,8 +7,8 @@ ToastNotification::layout HorizontalLayout (16, 16) 200x40 layout=HorizontalLayo
 ToastNotification::label Text (32, 17) 144x38 role=Text label="Disk almost full"
 VerticalLayout#2 VerticalLayout (184, 17) 24x38 layout=VerticalLayout
 ToastNotification::close-btn InlineIconButton (184, 24) 24x24 role=Button label="Dismiss notification"
+PressableFrame::press Pressable (184, 24) 24x24
 Pressable::touch TouchArea (184, 24) 24x24
-Pressable::fs KeyFocusScope (184, 24) 24x24
 InlineIconButton::glyph Icon (190, 30) 12x12 role=Image
 #2  (184, 24) 0x0
-focus order: Pressable::fs
+focus order: PressableFrame::press

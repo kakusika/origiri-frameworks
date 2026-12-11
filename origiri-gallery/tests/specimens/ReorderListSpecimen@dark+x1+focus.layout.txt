@@ -10,7 +10,6 @@ ReorderList#1 ReorderList (24, 24) 73x80 role=List
 VerticalLayout#3 VerticalLayout (24, 24) 73x80 layout=VerticalLayout
 #3  (24, 24) 73x24
 ReorderItem#1 ReorderItem (24, 24) 73x24 role=ListItem label="Alpha"
-FocusScope#1 FocusScope (24, 24) 73x24
 VerticalLayout#4 VerticalLayout (24, 24) 73x24 layout=VerticalLayout
 HorizontalLayout#1 HorizontalLayout (24, 24) 73x24 layout=HorizontalLayout
 ReorderHandle#1 ReorderHandle (24, 24) 24x24
@@ -21,7 +20,6 @@ Rectangle#3 Rectangle (33, 35) 2x2
 Rectangle#4 Rectangle (37, 35) 2x2
 Rectangle#5 Rectangle (33, 39) 2x2
 Rectangle#6 Rectangle (37, 39) 2x2
-ReorderHandle::touch TouchArea (24, 24) 24x24
 #4  (0, 0) 0x0
 ScrollView::vertical-bar ScrollBar (36, 0) 14x36
 #5  (36, 0) 14x36

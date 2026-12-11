@@ -1,6 +1,6 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
-import { Pressable } from "@origiri/behavior/pressable.slint";
+import { PressableFrame } from "@origiri/assembly/pressable_frame.slint";
 
 export struct ButtonGroupItem {
     id: string,
@@ -48,7 +48,7 @@ export component ButtonGroup inherits Rectangle {
             }
 
             // Segments sit flush in the group's clipping frame.
-            btn := Pressable {
+            btn := PressableFrame {
                 enabled: root.enabled && !item.disabled;
                 focus-ring-inset: true;
                 accessible-label: item.text;

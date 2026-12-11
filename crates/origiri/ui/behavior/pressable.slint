@@ -1,40 +1,20 @@
 import { KeyFocusScope } from "@origiri/behavior/key_focus_scope.slint";
-import { FocusRing } from "@origiri/paint/focus_ring.slint";
 
-// Something the user presses to do one thing: a click, or Space / Return
-// while it has keyboard focus, fires `clicked` (only while `enabled`; the
-// name follows Slint's own Button, whose `clicked` the keyboard fires too). A
-// press focuses it without showing the focus ring; Tab focus shows the ring
-// around it (`border-radius` shapes it). Other keys go to `key-pressed`.
+// Turns a press into `clicked`: a click, or Space / Return while it has
+// keyboard focus (only while `enabled`; the name follows Slint's own
+// Button, whose `clicked` the keyboard fires too). A press focuses it
+// without making the focus visible; Tab focus makes it visible
+// (`focus-visible`).
 //
-// It is the pressable's own frame: style it with its Rectangle properties
-// (background, border) from `has-hover` / `pressed` / `has-focus`, and put
-// the content (label, icon) in its children. Controls among the children
-// take their own clicks; everything else falls through to it.
-//
-// For assistive technology it is a button with a default action; a part
-// that is something else overrides `accessible-role` (checkbox, switch, ...)
-// and sets the label and state. A part whose own root is the accessible
-// element (one that keeps no base type, to size to its content) sets
-// `accessible-role: none` on its Pressable and calls `activate()` from its
-// root's default action.
-export component Pressable inherits Rectangle {
-    in property <bool> enabled: true;
-    // The focus ring is drawn inside the frame instead of around it, for a
-    // pressable that sits flush in a clipping parent.
-    in property <bool> focus-ring-inset: false;
-    out property <bool> has-hover: touch.has-hover;
-    out property <bool> pressed: touch.pressed;
-    out property <bool> has-focus: fs.has-focus;
+// It draws nothing and fills its parent: place it under the content, so
+// controls among the content take their own presses. It takes Space and
+// Return before anyone else (`capture-key-pressed`); other keys reach the
+// standard `key-pressed`.
+export component Pressable inherits KeyFocusScope {
+    out property <bool> has-hover <=> touch.has-hover;
+    out property <bool> pressed <=> touch.pressed;
 
     callback clicked();
-    // Keys other than Space / Return while focused; unhandled keys reject.
-    callback key-pressed(KeyEvent) -> EventResult;
-
-    accessible-role: button;
-    accessible-enabled: root.enabled;
-    accessible-action-default => { root.activate(); }
-    forward-focus: fs;
 
     // Fires `clicked` unless disabled.
     public function activate() {
@@ -43,42 +23,22 @@ export component Pressable inherits Rectangle {
         }
     }
 
-    // Focuses it for a pointer press (no focus ring): for a control among
-    // the children that takes its own press but belongs to this pressable.
-    public function focus-by-pointer() {
-        fs.focus-by-pointer();
+    capture-key-pressed(event) => {
+        if (event.text == Key.Space || event.text == Key.Return) {
+            root.activate();
+            return accept;
+        }
+        reject
     }
 
-    // Under the children, so their own controls take their clicks.
     touch := TouchArea {
         enabled: root.enabled;
         mouse-cursor: root.enabled ? MouseCursor.pointer : MouseCursor.default;
         pointer-event(event) => {
             if (event.kind == PointerEventKind.down && root.enabled) {
-                fs.focus-by-pointer();
+                root.focus-by-pointer();
             }
         }
         clicked => { root.activate(); }
-    }
-
-    fs := KeyFocusScope {
-        enabled: root.enabled;
-        key-pressed(event) => {
-            if (event.text == Key.Space || event.text == Key.Return) {
-                root.activate();
-                return accept;
-            }
-            root.key-pressed(event)
-        }
-    }
-
-    @children
-
-    FocusRing {
-        width: parent.width;
-        height: parent.height;
-        shown: fs.focus-visible;
-        inset: root.focus-ring-inset;
-        border-radius: root.border-radius;
     }
 }

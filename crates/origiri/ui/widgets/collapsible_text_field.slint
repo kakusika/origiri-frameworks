@@ -1,7 +1,7 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Raised } from "@origiri/paint/raised.slint";
 import { Icon } from "@origiri-icons/icons.slint";
-import { Pressable } from "@origiri/behavior/pressable.slint";
+import { PressableFrame } from "@origiri/assembly/pressable_frame.slint";
 
 // Collapsible icon + text field (e.g. a search box or address entry) --
 // ported from origiri/qml/views/CollapsibleTextField.qml. Collapses to
@@ -77,7 +77,7 @@ export component CollapsibleTextField inherits Rectangle {
     }
 
     // Collapsed to an icon, the field is a button that opens it in a popup.
-    collapsed-button := Pressable {
+    collapsed-button := PressableFrame {
         visible: root.collapsed;
         enabled: root.collapsed;
         width: parent.width;

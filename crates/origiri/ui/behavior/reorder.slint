@@ -1,0 +1,210 @@
+// Reordering a list by dragging or with the keyboard: the logic only. The
+// parts that draw it (the insertion line, the grip) and name it for
+// assistive technology are `ReorderList`, `ReorderItem` and `ReorderHandle`
+// (assembly/reorder.slint).
+
+// The one drag in progress among `ReorderList`s / `ReorderItem`s, shared so
+// an item can be dropped into another list.
+global ReorderDrag {
+    // A `ReorderHandle` press: where (window coordinates), and a serial that
+    // makes every `ReorderItem` check whether it holds that point.
+    in-out property <length> press-x;
+    in-out property <length> press-y;
+    in-out property <int> press-serial;
+    // The item the press is in (the innermost: smallest area wins).
+    in-out property <bool> has-source;
+    in-out property <float> source-area;
+    in-out property <string> kind;
+    in-out property <int> source-list;
+    in-out property <int> source-index;
+    // Dragging (the press moved far enough), and where the pointer is.
+    in-out property <bool> active;
+    in-out property <length> pointer-x;
+    in-out property <length> pointer-y;
+    // Where the item would land: before `target-index` in `target-list`
+    // (`target-index` == the list's count: at its end; -1: nowhere).
+    in-out property <int> target-list;
+    in-out property <int> target-index: -1;
+    // Which item or list set the target ("<list>/<index>" or "<list>/list"),
+    // so only that one clears it again.
+    in-out property <string> claimant;
+    // Bumped on release: the source item resolves the drop.
+    in-out property <int> drop-serial;
+
+    public function clear() {
+        self.active = false;
+        self.has-source = false;
+        self.target-index = -1;
+        self.claimant = "";
+    }
+}
+// The end of a list as a drop target (and the whole of an empty list). It
+// needs no element of its own: the list inherits it, and its content is
+// the children.
+export component ReorderDropEnd {
+    in property <int> list;
+    in property <string> kind;
+    // How many items the list holds.
+    in property <int> count;
+    // A drop would land at the end of the list.
+    out property <bool> insertion-at-end: ReorderDrag.active && ReorderDrag.target-list == root.list
+        && ReorderDrag.target-index == root.count;
+
+    property <length> local-x: ReorderDrag.pointer-x - self.absolute-position.x;
+    property <length> local-y: ReorderDrag.pointer-y - self.absolute-position.y;
+    property <bool> claims: root.count == 0 && ReorderDrag.active && ReorderDrag.kind == root.kind
+        && root.local-x >= 0 && root.local-x < root.width
+        && root.local-y >= 0 && root.local-y < root.height;
+    property <string> me: root.list + "/list";
+
+    changed claims => {
+        if (root.claims) {
+            ReorderDrag.target-list = root.list;
+            ReorderDrag.target-index = 0;
+            ReorderDrag.claimant = root.me;
+        } else if (ReorderDrag.claimant == root.me) {
+            ReorderDrag.target-index = -1;
+            ReorderDrag.claimant = "";
+        }
+    }
+
+    @children
+}
+
+// One element of a list the user reorders: the source of a drag when a
+// `ReorderGrab` inside it is pressed, a drop target around itself, and
+// Alt+Up / Alt+Down while focus is inside it. The content sits inside it;
+// it is never focused itself, so those keys bubble up from the content.
+export component Reorderable inherits FocusScope {
+    in property <int> list;
+    in property <int> index;
+    in property <string> kind;
+    // A drop would land just before this item.
+    out property <bool> insertion-before: ReorderDrag.active && ReorderDrag.target-list == root.list
+        && ReorderDrag.target-index == root.index;
+    // It is the item being dragged.
+    out property <bool> lifted: root.is-source && ReorderDrag.active;
+    // The item moves to `to-index` in `to-list`: the index it ends up at
+    // once removed from its old place. Alt+Up / Alt+Down ask for `index`
+    // -/+ 1 in the same list; clamp at the ends.
+    callback moved(to-list: int, to-index: int);
+
+    focus-on-click: false;
+    focus-on-tab-navigation: false;
+
+    property <float> area: (root.width / 1px) * (root.height / 1px);
+    property <bool> holds-press: ReorderDrag.press-x >= self.absolute-position.x
+        && ReorderDrag.press-x < self.absolute-position.x + root.width
+        && ReorderDrag.press-y >= self.absolute-position.y
+        && ReorderDrag.press-y < self.absolute-position.y + root.height;
+    property <int> press-serial: ReorderDrag.press-serial;
+    property <int> drop-serial: ReorderDrag.drop-serial;
+    property <bool> is-source: ReorderDrag.has-source && ReorderDrag.kind == root.kind
+        && ReorderDrag.source-list == root.list && ReorderDrag.source-index == root.index;
+
+    property <length> local-x: ReorderDrag.pointer-x - self.absolute-position.x;
+    property <length> local-y: ReorderDrag.pointer-y - self.absolute-position.y;
+    property <bool> under-pointer: ReorderDrag.active && ReorderDrag.kind == root.kind
+        && root.local-x >= 0 && root.local-x < root.width
+        && root.local-y >= 0 && root.local-y < root.height;
+    property <int> claim: root.under-pointer ? (root.local-y < root.height / 2 ? root.index : root.index + 1) : -1;
+    property <string> me: root.list + "/" + root.index;
+
+    // A grab was pressed: the innermost item holding the press is the
+    // source.
+    changed press-serial => {
+        if (root.holds-press && (!ReorderDrag.has-source || root.area < ReorderDrag.source-area)) {
+            ReorderDrag.has-source = true;
+            ReorderDrag.source-area = root.area;
+            ReorderDrag.kind = root.kind;
+            ReorderDrag.source-list = root.list;
+            ReorderDrag.source-index = root.index;
+        }
+    }
+
+    changed claim => {
+        if (root.claim >= 0) {
+            ReorderDrag.target-list = root.list;
+            ReorderDrag.target-index = root.claim;
+            ReorderDrag.claimant = root.me;
+        } else if (ReorderDrag.claimant == root.me) {
+            ReorderDrag.target-index = -1;
+            ReorderDrag.claimant = "";
+        }
+    }
+
+    // The grab was released: the source resolves where it lands.
+    changed drop-serial => {
+        if (root.is-source) {
+            if (ReorderDrag.active && ReorderDrag.target-index >= 0) {
+                let to-list = ReorderDrag.target-list;
+                let target = ReorderDrag.target-index;
+                let to-index = to-list == root.list && target > root.index ? target - 1 : target;
+                if (to-list != root.list || to-index != root.index) {
+                    root.moved(to-list, to-index);
+                }
+            }
+            ReorderDrag.clear();
+        }
+    }
+
+    key-pressed(event) => {
+        if (event.modifiers.alt && event.text == Key.UpArrow) {
+            root.moved(root.list, root.index - 1);
+            return accept;
+        }
+        if (event.modifiers.alt && event.text == Key.DownArrow) {
+            root.moved(root.list, root.index + 1);
+            return accept;
+        }
+        reject
+    }
+}
+
+// The only place a drag starts: pressed inside a `Reorderable`, it makes
+// that item the source (found from where it is pressed, so it needs no
+// wiring), and moved far enough it starts the drag.
+export component ReorderGrab inherits TouchArea {
+    // The item it belongs to is being dragged.
+    out property <bool> dragging: self.pressed && ReorderDrag.active;
+
+    property <length> press-x;
+    property <length> press-y;
+
+    mouse-cursor: root.dragging ? MouseCursor.grabbing : MouseCursor.grab;
+
+    pointer-event(event) => {
+        if (event.kind == PointerEventKind.down && event.button == PointerEventButton.left) {
+            root.press-x = self.mouse-x;
+            root.press-y = self.mouse-y;
+            ReorderDrag.clear();
+            ReorderDrag.press-x = self.absolute-position.x + self.mouse-x;
+            ReorderDrag.press-y = self.absolute-position.y + self.mouse-y;
+            ReorderDrag.press-serial += 1;
+        } else if (event.kind == PointerEventKind.up && event.button == PointerEventButton.left) {
+            if (ReorderDrag.has-source) {
+                ReorderDrag.drop-serial += 1;
+            } else {
+                ReorderDrag.clear();
+            }
+        } else if (event.kind == PointerEventKind.cancel) {
+            ReorderDrag.clear();
+        }
+    }
+
+    moved => {
+        if (!self.pressed) {
+            return;
+        }
+        if (!ReorderDrag.active && ReorderDrag.has-source
+            && (abs(self.mouse-x - root.press-x) > 4px || abs(self.mouse-y - root.press-y) > 4px)) {
+            ReorderDrag.target-index = -1;
+            ReorderDrag.claimant = "";
+            ReorderDrag.active = true;
+        }
+        if (ReorderDrag.active) {
+            ReorderDrag.pointer-x = self.absolute-position.x + self.mouse-x;
+            ReorderDrag.pointer-y = self.absolute-position.y + self.mouse-y;
+        }
+    }
+}

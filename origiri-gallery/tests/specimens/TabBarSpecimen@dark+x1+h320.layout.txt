@@ -1,6 +1,6 @@
 VerticalLayout#1 VerticalLayout (0, 0) 360x320 layout=VerticalLayout
 TabBar#1 TabBar (16, 16) 328x36 role=TabList
-Navigable::fs KeyFocusScope (16, 16) 328x36
+NavigableFrame::nav Navigable (16, 16) 328x36
 TabBar::indicator Rectangle (19, 19) 107.333336x30
 HorizontalLayout#1 HorizontalLayout (16, 16) 328x36 layout=HorizontalLayout
 Wash#1 Wash (19, 19) 107.333336x30 role=Tab label="Files"

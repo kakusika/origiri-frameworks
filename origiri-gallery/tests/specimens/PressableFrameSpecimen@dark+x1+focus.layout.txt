@@ -1,0 +1,9 @@
+VerticalLayout#1 VerticalLayout (0, 0) 128x56 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 96x24 layout=HorizontalLayout
+PressableFrame#1 PressableFrame (16, 16) 96x24 role=Button label="Press"
+PressableFrame::press Pressable (16, 16) 96x24 focused
+Pressable::touch TouchArea (16, 16) 96x24
+Text#1 Text (45, 17.5) 38x21 role=Text label="Press"
+#1  (16, 16) 0x0
+FocusRing#1 FocusRing (16, 16) 96x24
+Rectangle#1 Rectangle (14, 14) 100x28

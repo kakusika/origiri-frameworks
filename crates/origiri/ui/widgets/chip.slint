@@ -1,5 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { Pressable } from "@origiri/behavior/pressable.slint";
+import { PressableFrame } from "@origiri/assembly/pressable_frame.slint";
 
 // Compact selectable capsule with label, optional icon, active highlight, hover, and click callback.
 // Used for filters, categories, mode switches, and inline tags.
@@ -11,7 +11,7 @@ export component Chip {
     in property <image> icon;
     in property <bool> active: false;
     in property <bool> enabled: true;
-    callback clicked();
+    callback clicked <=> frame.clicked;
 
     accessible-role: button;
     accessible-label: root.text;
@@ -29,10 +29,9 @@ export component Chip {
     max-width: max(56px, content.preferred-width + Tokens.spacing-medium * 2);
     min-width: 56px;
 
-    frame := Pressable {
+    frame := PressableFrame {
         accessible-role: none;
         enabled: root.enabled;
-        clicked => { root.clicked(); }
 
         border-radius: Tokens.corner-radius;
         border-width: Tokens.border-width;

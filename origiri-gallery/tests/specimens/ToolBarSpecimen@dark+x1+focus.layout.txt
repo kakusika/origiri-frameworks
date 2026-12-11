@@ -3,21 +3,21 @@ ToolBar#1 ToolBar (16, 16) 288x40
 #1  (16, 16) 288x40
 HorizontalLayout#1 HorizontalLayout (16, 16) 288x40 layout=HorizontalLayout
 IconButton#1 IconButton (24, 20) 30x30 role=Button label="New file"
+PressableFrame::press Pressable (24, 20) 30x30 focused
 Pressable::touch TouchArea (24, 20) 30x30
-Pressable::fs KeyFocusScope (24, 20) 30x30 focused
 Icon#1 Icon (31, 27) 16x16 role=Image
 #2  (24, 20) 0x0
 FocusRing#1 FocusRing (24, 20) 30x30
 Rectangle#1 Rectangle (22, 18) 34x34
 IconButton#2 IconButton (58, 20) 30x30 role=Button label="Open folder"
+PressableFrame::press Pressable (58, 20) 30x30
 Pressable::touch TouchArea (58, 20) 30x30
-Pressable::fs KeyFocusScope (58, 20) 30x30
 Icon#2 Icon (65, 27) 16x16 role=Image
 #3  (58, 20) 0x0
 ToolBarSeparator#1 ToolBarSeparator (92, 20) 1x32
 VerticalSeparator#1 VerticalSeparator (92, 27) 1x18
 IconButton#3 IconButton (97, 20) 30x30 role=Button label="Search"
+PressableFrame::press Pressable (97, 20) 30x30
 Pressable::touch TouchArea (97, 20) 30x30
-Pressable::fs KeyFocusScope (97, 20) 30x30
 Icon#3 Icon (104, 27) 16x16 role=Image
 #4  (97, 20) 0x0

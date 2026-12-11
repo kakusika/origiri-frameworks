@@ -9,18 +9,18 @@ Rectangle#1 Rectangle (32, 109) 228x1
 HorizontalLayout#1 HorizontalLayout (32, 126) 228x30 layout=HorizontalLayout
 VerticalLayout#4 VerticalLayout (120, 126) 72x30 layout=VerticalLayout
 AppButton#1 AppButton (120, 126) 72x30 role=Button label="Cancel"
-AppButton::frame Pressable (120, 126) 72x30
+AppButton::frame PressableFrame (120, 126) 72x30
+PressableFrame::press Pressable (120, 126) 72x30 focused
 Pressable::touch TouchArea (120, 126) 72x30
-Pressable::fs KeyFocusScope (120, 126) 72x30 focused
 AppButton::label Text (120, 126) 72x30 role=Text label="Cancel"
 #1  (120, 126) 0x0
 FocusRing#1 FocusRing (120, 126) 72x30
 Rectangle#2 Rectangle (118, 124) 76x34
 VerticalLayout#5 VerticalLayout (196, 126) 64x30 layout=VerticalLayout
 AppButton#2 AppButton (196, 126) 64x30 role=Button label="OK"
-AppButton::frame Pressable (196, 126) 64x30
+AppButton::frame PressableFrame (196, 126) 64x30
+PressableFrame::press Pressable (196, 126) 64x30
 Pressable::touch TouchArea (196, 126) 64x30
-Pressable::fs KeyFocusScope (196, 126) 64x30
 AppButton::label Text (196, 126) 64x30 role=Text label="OK"
 #2  (196, 126) 0x0
 Rectangle#3 Rectangle (16, 16) 288x220

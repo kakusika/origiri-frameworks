@@ -1,0 +1,12 @@
+import { Tokens } from "@origiri/tokens.slint";
+
+// Where a dragged item would land: an accent line across the whole width of
+// what it sits in (a list, an item); the part that draws it sets `y`. (The
+// relative width also makes Slint inline it, so it costs what a plain
+// Rectangle costs.)
+export component InsertionLine inherits Rectangle {
+    x: 0px;
+    width: 100%;
+    height: 2px;
+    background: Tokens.accent;
+}

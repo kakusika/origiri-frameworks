@@ -4,10 +4,9 @@ Section::card Card (16, 16) 288x73
 #1  (16, 16) 288x73
 Card::content VerticalLayout (16, 16) 288x73 layout=VerticalLayout
 Section::header DisclosureHeader (16, 16) 288x40
-DisclosureHeader::control Pressable (16, 16) 288x40 role=Button label="Audio"
+DisclosureHeader::band Wash (16, 16) 288x40 role=Button label="Audio"
+DisclosureHeader::disclosure Disclosure (16, 16) 288x40
 Pressable::touch TouchArea (16, 16) 288x40
-Pressable::fs KeyFocusScope (16, 16) 288x40
-Wash#1 Wash (16, 16) 288x40
 DisclosureHeader::chevron-touch TouchArea (268, 16) 24x40
 #2  (16, 16) 0x0
 HorizontalLayout#1 HorizontalLayout (16, 16) 288x40 layout=HorizontalLayout
@@ -20,7 +19,6 @@ VerticalLayout#3 VerticalLayout (226, 16) 38x40 layout=VerticalLayout
 ToggleSwitch#1 ToggleSwitch (226, 24) 38x24 role=Switch label="Enable Audio"
 ToggleSwitch::control Pressable (226, 24) 38x24
 Pressable::touch TouchArea (226, 24) 38x24
-Pressable::fs KeyFocusScope (226, 24) 38x24
 ToggleSwitch::layout HorizontalLayout (226, 24) 38x24 layout=HorizontalLayout
 VerticalLayout#4 VerticalLayout (226, 24) 38x24 layout=VerticalLayout
 ToggleSwitch::track Rectangle (226, 25) 38x22
@@ -31,4 +29,4 @@ Icon#1 Icon (273, 29) 14x14 role=Image
 #4  (16, 16) 0x0
 VerticalLayout#5 VerticalLayout (16, 56) 288x33 layout=VerticalLayout
 Text#2 Text (32, 56) 256x17 role=Text label="Section content"
-focus order: Pressable::fs
+focus order: DisclosureHeader::disclosure -> ToggleSwitch::control

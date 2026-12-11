@@ -3,6 +3,7 @@ import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { RubberBandArea } from "rubber_band_area.slint";
 import { Navigable } from "@origiri/behavior/navigable.slint";
+import { FocusRing } from "@origiri/paint/focus_ring.slint";
 
 // Slint port of origiri/qml/views/FileTile.qml and the catalogs grid view.
 //
@@ -186,7 +187,6 @@ export component FileGrid inherits Rectangle {
         count: root.external-selection ? 0 : root.cells.length;
         current: root.selected-index;
         columns: root.columns;
-        border-radius: Tokens.corner-radius;
         moved(index) => { root.selected-index = index; }
         key-pressed(event) => {
             if (event.text == Key.Return && root.selected-index >= 0) {
@@ -268,6 +268,13 @@ export component FileGrid inherits Rectangle {
                     }
                 }
             }
+        }
+
+        FocusRing {
+            width: parent.width;
+            height: parent.height;
+            shown: nav.focus-visible;
+            border-radius: Tokens.corner-radius;
         }
     }
 }

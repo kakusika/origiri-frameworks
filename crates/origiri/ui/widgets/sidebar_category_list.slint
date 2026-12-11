@@ -1,8 +1,8 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Wash } from "@origiri/paint/wash.slint";
-import { Navigable } from "@origiri/behavior/navigable.slint";
+import { NavigableFrame } from "@origiri/assembly/navigable_frame.slint";
 
-export component SidebarCategoryList inherits Navigable {
+export component SidebarCategoryList inherits NavigableFrame {
     in property <[string]> categories: [];
     in-out property <int> current-index: 0;
     callback selected(int);

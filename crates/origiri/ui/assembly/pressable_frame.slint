@@ -1,0 +1,61 @@
+import { Pressable } from "@origiri/behavior/pressable.slint";
+import { FocusRing } from "@origiri/paint/focus_ring.slint";
+
+// A frame the user presses to do one thing (`Pressable`): a click, or
+// Space / Return while focused, fires `clicked`. Tab focus draws the ring
+// around it (`border-radius` shapes it).
+//
+// Paint it with its Rectangle properties (background, border) from
+// `has-hover` / `pressed` / `has-focus`, and put the content (label, icon)
+// in its children. Controls among the children take their own presses;
+// everything else falls through to it. Keys other than Space / Return go
+// to `key-pressed`.
+//
+// For assistive technology it is a button with a default action; a part
+// that is something else overrides `accessible-role` (checkbox, combobox,
+// ...) and sets the label and state. A part whose own root is the
+// accessible element (one that keeps no base type, to size to its content)
+// sets `accessible-role: none` here and calls `activate()` from its root's
+// default action.
+export component PressableFrame inherits Rectangle {
+    in property <bool> enabled <=> press.enabled;
+    // The focus ring is drawn inside the frame instead of around it, for a
+    // frame that sits flush in a clipping parent.
+    in property <bool> focus-ring-inset: false;
+    out property <bool> has-hover <=> press.has-hover;
+    out property <bool> pressed <=> press.pressed;
+    out property <bool> has-focus <=> press.has-focus;
+
+    callback clicked <=> press.clicked;
+    // Keys other than Space / Return while focused; unhandled keys reject.
+    callback key-pressed <=> press.key-pressed;
+
+    accessible-role: button;
+    accessible-enabled: press.enabled;
+    accessible-action-default => { press.activate(); }
+    forward-focus: press;
+
+    // Fires `clicked` unless disabled.
+    public function activate() {
+        press.activate();
+    }
+
+    // Focuses it for a pointer press (no focus ring): for a control among
+    // the children that takes its own press but belongs to this frame.
+    public function focus-by-pointer() {
+        press.focus-by-pointer();
+    }
+
+    // Under the children, so their own controls take their presses.
+    press := Pressable { }
+
+    @children
+
+    FocusRing {
+        width: parent.width;
+        height: parent.height;
+        shown: press.focus-visible;
+        inset: root.focus-ring-inset;
+        border-radius: root.border-radius;
+    }
+}

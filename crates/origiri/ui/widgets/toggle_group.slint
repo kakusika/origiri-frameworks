@@ -1,7 +1,7 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Wash } from "@origiri/paint/wash.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
-import { Navigable } from "@origiri/behavior/navigable.slint";
+import { NavigableFrame } from "@origiri/assembly/navigable_frame.slint";
 
 export struct ToggleItem {
     id: string,
@@ -12,7 +12,7 @@ export struct ToggleItem {
 
 // Slint port of origiri/qml/widgets/buttons/ToggleGroup.qml.
 // Segmented group of toggle buttons for mutually-exclusive mode or view switching.
-export component ToggleGroup inherits Navigable {
+export component ToggleGroup inherits NavigableFrame {
     in property <[ToggleItem]> items: [];
     in-out property <int> selected-index: 0;
     callback selected(int, string);

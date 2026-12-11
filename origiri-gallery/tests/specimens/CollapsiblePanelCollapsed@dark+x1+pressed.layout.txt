@@ -4,8 +4,8 @@ CollapsiblePanel#1 CollapsiblePanel (314, 16) 30x30
 #1  (314, 16) 0x0
 Rectangle#2 Rectangle (314, 16) 30x30
 IconButton#1 IconButton (314, 16) 30x30 role=Button label="Expand panel"
+PressableFrame::press Pressable (314, 16) 30x30 focused
 Pressable::touch TouchArea (314, 16) 30x30 pressed
-Pressable::fs KeyFocusScope (314, 16) 30x30 focused
 Icon#1 Icon (321, 23) 16x16 role=Image
 #2  (314, 16) 0x0
 #3  (314, 16) 0x0

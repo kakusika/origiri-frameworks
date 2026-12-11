@@ -1,11 +1,11 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
-import { Pressable } from "@origiri/behavior/pressable.slint";
+import { PressableFrame } from "@origiri/assembly/pressable_frame.slint";
 
 // Small icon-only action living inside another surface (dismiss a toast or
 // banner, clear a search field): a minimum-size pointer target. The host
 // passes its own colors and an accessible label.
-export component InlineIconButton inherits Pressable {
+export component InlineIconButton inherits PressableFrame {
     in property <image> icon;
     in property <length> icon-size: 12px;
     in property <brush> icon-color: Tokens.on(Ground.surface).text-secondary;

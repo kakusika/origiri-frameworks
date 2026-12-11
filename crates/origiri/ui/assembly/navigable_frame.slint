@@ -1,0 +1,52 @@
+import { Navigable } from "@origiri/behavior/navigable.slint";
+import { FocusRing } from "@origiri/paint/focus_ring.slint";
+
+// The frame of a collection the keyboard moves through (`Navigable`): one
+// Tab stop for all its items, arrow keys report the item to move to with
+// `moved`, and the part sets `current` from it. Tab focus draws the ring
+// around the whole collection (`border-radius` shapes it); the part draws
+// the current item while `has-focus`. An item that handles its own press
+// calls `focus-by-pointer()`. Keys other than the arrows that move go to
+// `key-pressed`.
+export component NavigableFrame inherits Rectangle {
+    in property <int> count;
+    in property <int> current: -1;
+    in property <Orientation> orientation: Orientation.horizontal;
+    // Items per row of a grid; 0: a single row or column.
+    in property <int> columns: 0;
+    // The focus ring is drawn inside the frame instead of around it, for a
+    // collection that sits flush in a clipping parent.
+    in property <bool> focus-ring-inset: false;
+    out property <bool> has-focus <=> nav.has-focus;
+
+    // The keys moved to this item.
+    callback moved <=> nav.moved;
+    // Keys other than the arrows that move; unhandled keys reject.
+    callback key-pressed <=> nav.key-pressed;
+
+    forward-focus: nav;
+
+    // Focuses it for a pointer press (no focus ring).
+    public function focus-by-pointer() {
+        nav.focus-by-pointer();
+    }
+
+    // The items sit inside it: it comes first in the Tab order, and as their
+    // parent it is inlined here (its inputs cost nothing).
+    nav := Navigable {
+        count: root.count;
+        current: root.current;
+        orientation: root.orientation;
+        columns: root.columns;
+
+        @children
+    }
+
+    FocusRing {
+        width: parent.width;
+        height: parent.height;
+        shown: nav.focus-visible;
+        inset: root.focus-ring-inset;
+        border-radius: root.border-radius;
+    }
+}

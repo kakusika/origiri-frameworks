@@ -1,6 +1,6 @@
 VerticalLayout#1 VerticalLayout (0, 0) 200x178 layout=VerticalLayout
 SidebarCategoryList#1 SidebarCategoryList (16, 16) 168x146 role=List
-Navigable::fs KeyFocusScope (16, 16) 168x146
+NavigableFrame::nav Navigable (16, 16) 168x146
 SidebarCategoryList::pill Rectangle (22, 22) 156x32
 SidebarCategoryList::list-layout VerticalLayout (16, 16) 168x146 layout=VerticalLayout
 Wash#1 Wash (22, 22) 156x32 role=ListItem label="General"

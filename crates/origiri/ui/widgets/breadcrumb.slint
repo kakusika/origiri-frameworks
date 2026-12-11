@@ -1,6 +1,6 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Wash } from "@origiri/paint/wash.slint";
-import { Navigable } from "@origiri/behavior/navigable.slint";
+import { NavigableFrame } from "@origiri/assembly/navigable_frame.slint";
 
 // Clickable path breadcrumb -- ported from origiri/qml/views/
 // Breadcrumb.qml. The QML original computes its `segments` list from a
@@ -15,7 +15,7 @@ export struct BreadcrumbSegment {
     path: string,
 }
 
-export component Breadcrumb inherits Navigable {
+export component Breadcrumb inherits NavigableFrame {
     in property <[BreadcrumbSegment]> segments: [];
     in property <bool> enable-drop: false;
 

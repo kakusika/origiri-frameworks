@@ -1,9 +1,8 @@
 VerticalLayout#1 VerticalLayout (0, 0) 122x56 layout=VerticalLayout
 HorizontalLayout#1 HorizontalLayout (16, 16) 90x24 layout=HorizontalLayout
 RadioButton#1 RadioButton (16, 16) 90x24 role=RadioButton label="Compact"
-RadioButton::control Pressable (16, 16) 90x24
+RadioButton::control Pressable (16, 16) 90x24 focused
 Pressable::touch TouchArea (16, 16) 90x24 pressed
-Pressable::fs KeyFocusScope (16, 16) 90x24 focused
 RadioButton::layout HorizontalLayout (16, 16) 90x24 layout=HorizontalLayout
 VerticalLayout#2 VerticalLayout (16, 16) 18x24 layout=VerticalLayout
 RadioButton::circle Rectangle (16, 19) 18x18

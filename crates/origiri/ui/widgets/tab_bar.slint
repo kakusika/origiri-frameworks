@@ -1,7 +1,7 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Wash } from "@origiri/paint/wash.slint";
 import { Icon } from "@origiri-icons/icons.slint";
-import { Navigable } from "@origiri/behavior/navigable.slint";
+import { NavigableFrame } from "@origiri/assembly/navigable_frame.slint";
 
 export struct TabItem {
     id: string,
@@ -11,7 +11,7 @@ export struct TabItem {
     badge: string,
 }
 
-export component TabBar inherits Navigable {
+export component TabBar inherits NavigableFrame {
     in property <[TabItem]> tabs: [];
     in-out property <int> current-index: 0;
     in property <bool> pill-style: true;

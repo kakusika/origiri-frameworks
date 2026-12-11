@@ -3,32 +3,32 @@ ToolBar#1 ToolBar (0, 0) 820x40
 #1  (0, 0) 820x40
 HorizontalLayout#1 HorizontalLayout (0, 0) 820x40 layout=HorizontalLayout
 ActionButton#1 ActionButton (8, 4) 112x32 role=Button label="New Window"
-ActionButton::frame Pressable (8, 4) 112x32
+ActionButton::frame PressableFrame (8, 4) 112x32
+PressableFrame::press Pressable (8, 4) 112x32 focused
 Pressable::touch TouchArea (8, 4) 112x32 pressed
-Pressable::fs KeyFocusScope (8, 4) 112x32 focused
 ActionButton::layout HorizontalLayout (8, 4) 112x32 layout=HorizontalLayout
 Text#1 Text (16, 4) 96x32 role=Text label="New Window"
 #2  (8, 4) 0x0
 ToolBarSeparator#1 ToolBarSeparator (124, 4) 1x32
 VerticalSeparator#1 VerticalSeparator (124, 11) 1x18
 ActionButton#2 ActionButton (129, 4) 117x32 role=Button label="Normal Status"
-ActionButton::frame Pressable (129, 4) 117x32
+ActionButton::frame PressableFrame (129, 4) 117x32
+PressableFrame::press Pressable (129, 4) 117x32
 Pressable::touch TouchArea (129, 4) 117x32
-Pressable::fs KeyFocusScope (129, 4) 117x32
 ActionButton::layout HorizontalLayout (129, 4) 117x32 layout=HorizontalLayout
 Text#2 Text (137, 4) 101x32 role=Text label="Normal Status"
 #3  (129, 4) 0x0
 ActionButton#3 ActionButton (250, 4) 98x32 role=Button label="Busy Status"
-ActionButton::frame Pressable (250, 4) 98x32
+ActionButton::frame PressableFrame (250, 4) 98x32
+PressableFrame::press Pressable (250, 4) 98x32
 Pressable::touch TouchArea (250, 4) 98x32
-Pressable::fs KeyFocusScope (250, 4) 98x32
 ActionButton::layout HorizontalLayout (250, 4) 98x32 layout=HorizontalLayout
 Text#3 Text (258, 4) 82x32 role=Text label="Busy Status"
 #4  (250, 4) 0x0
 ActionButton#4 ActionButton (352, 4) 99x32 role=Button label="Error Status"
-ActionButton::frame Pressable (352, 4) 99x32
+ActionButton::frame PressableFrame (352, 4) 99x32
+PressableFrame::press Pressable (352, 4) 99x32
 Pressable::touch TouchArea (352, 4) 99x32
-Pressable::fs KeyFocusScope (352, 4) 99x32
 ActionButton::layout HorizontalLayout (352, 4) 99x32 layout=HorizontalLayout
 Text#4 Text (360, 4) 83x32 role=Text label="Error Status"
 #5  (352, 4) 0x0

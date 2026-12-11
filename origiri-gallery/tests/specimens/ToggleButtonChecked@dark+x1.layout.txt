@@ -1,10 +1,10 @@
 VerticalLayout#1 VerticalLayout (0, 0) 102x64 layout=VerticalLayout
 HorizontalLayout#1 HorizontalLayout (16, 16) 70x32 layout=HorizontalLayout
 ToggleButton#1 ToggleButton (16, 16) 70x32 role=Button label="Wrap"
-ToggleButton::frame Pressable (16, 16) 70x32
+ToggleButton::frame PressableFrame (16, 16) 70x32
+PressableFrame::press Pressable (16, 16) 70x32
 Pressable::touch TouchArea (16, 16) 70x32
-Pressable::fs KeyFocusScope (16, 16) 70x32
 ToggleButton::layout HorizontalLayout (16, 16) 70x32 layout=HorizontalLayout
 Text#1 Text (32, 16) 38x32 role=Text label="Wrap"
 #1  (16, 16) 0x0
-focus order: Pressable::fs
+focus order: PressableFrame::press

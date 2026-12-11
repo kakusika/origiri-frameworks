@@ -1,5 +1,6 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Navigable } from "@origiri/behavior/navigable.slint";
+import { FocusRing } from "@origiri/paint/focus_ring.slint";
 
 // A row of clickable color swatches (theme accent-color picker) -- plain
 // `TouchArea`-on-`Rectangle` idiom, same as every other control in this
@@ -46,7 +47,6 @@ export component ColorSwatchRow {
         count: root.swatches.length;
         current: root.selected-index;
         columns: root.effective-columns;
-        border-radius: Tokens.corner-radius;
         moved(index) => { root.picked(index); }
 
         swatch-flow := FlexboxLayout {
@@ -80,6 +80,13 @@ export component ColorSwatchRow {
                     clicked => { root.picked(i); }
                 }
             }
+        }
+
+        FocusRing {
+            width: parent.width;
+            height: parent.height;
+            shown: nav.focus-visible;
+            border-radius: Tokens.corner-radius;
         }
     }
 }
