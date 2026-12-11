@@ -1,8 +1,16 @@
 VerticalLayout#1 VerticalLayout (0, 0) 432x192 layout=VerticalLayout
+Rectangle#1 Rectangle (16, 16) 400x160
+PaneGrounds#1 PaneGrounds (16, 16) 400x160
+Rectangle#2 Rectangle (16, 16) 400x160
+Rectangle#3 Rectangle (16, 16) 400x160
+Rectangle#4 Rectangle (16, 16) 400x32
+Rectangle#5 Rectangle (16, 48) 400x128
 PaneHost#1 PaneHost (16, 16) 400x160
-Rectangle#1 Rectangle (16, 48) 400x128
-Rectangle#2 Rectangle (16, 16) 400x32
-Rectangle#3 Rectangle (16, 16) 400x32
+Rectangle#6 Rectangle (16, 16) 400x160
+Rectangle#7 Rectangle (16, 16) 400x160
+Rectangle#8 Rectangle (16, 48) 400x128
+Rectangle#9 Rectangle (16, 16) 400x32
+Rectangle#10 Rectangle (16, 16) 400x32
 Separator#1 Separator (16, 47) 400x1
 PaneHost::header-click TouchArea (16, 16) 400x32
 Bar#1 Bar (16, 16) 400x32
@@ -19,10 +27,10 @@ MenuBar::row HorizontalLayout (48, 20) 227x24 layout=HorizontalLayout
 #3  (48, 20) 0x0
 MenuBar::btn Rectangle (48, 20) 81x24 role=Button label="Board"
 MenuButtonFace#1 MenuButtonFace (48, 20) 81x24
-Rectangle#4 Rectangle (54, 20) 13x24
+Rectangle#11 Rectangle (54, 20) 13x24
 Icon#2 Icon (54, 26) 13x13 role=Image
 Text#1 Text (71, 20) 38x24 role=Text label="Board"
-Rectangle#5 Rectangle (113, 20) 10x24
+Rectangle#12 Rectangle (113, 20) 10x24
 Icon#3 Icon (113, 27) 10x10 role=Image
 MenuBar::touch TouchArea (48, 20) 81x24
 #4  (131, 20) 0x0
@@ -45,22 +53,22 @@ MenuBar::fs KeyFocusScope (48, 20) 227x24
 BarEnd#1 BarEnd (16, 16) 400x32
 HorizontalLayout#2 HorizontalLayout (16, 16) 400x32 layout=HorizontalLayout
 PaneHost::maximize-btn InlineIconButton (332, 16) 24x24 role=Button label="Maximize pane"
-Rectangle#6 Rectangle (332, 16) 24x24
+Rectangle#13 Rectangle (332, 16) 24x24
 InlineIconButton::glyph Icon (337, 21) 14x14 role=Image
 InlineIconButton::fs KeyFocusScope (332, 16) 24x24
 InlineIconButton::touch TouchArea (332, 16) 24x24
 #8  (332, 16) 0x0
 PaneHost::detach-btn InlineIconButton (360, 16) 24x24 role=Button label="Detach pane"
-Rectangle#7 Rectangle (360, 16) 24x24
+Rectangle#14 Rectangle (360, 16) 24x24
 InlineIconButton::glyph Icon (365, 21) 14x14 role=Image
 InlineIconButton::fs KeyFocusScope (360, 16) 24x24
 InlineIconButton::touch TouchArea (360, 16) 24x24
 #9  (360, 16) 0x0
 PaneHost::close-leaf-btn InlineIconButton (388, 16) 24x24 role=Button label="Close pane"
-Rectangle#8 Rectangle (388, 16) 24x24
+Rectangle#15 Rectangle (388, 16) 24x24
 InlineIconButton::glyph Icon (393, 21) 14x14 role=Image
 InlineIconButton::fs KeyFocusScope (388, 16) 24x24
 InlineIconButton::touch TouchArea (388, 16) 24x24
 #10  (388, 16) 0x0
-Rectangle#9 Rectangle (16, 46) 400x2
+Rectangle#16 Rectangle (16, 46) 400x2
 focus order: MenuBar::fs -> InlineIconButton::fs

@@ -26,11 +26,35 @@ export struct PaneCell {
     menus: [MenuBarMenu],
 }
 
+// The ground of every framed pane, painted once per pane: a `group-frame` cell (the body inside the
+// pane's frame, holding its header and its content). `PaneHost` draws its chrome above the app's own
+// content cells, so the ground cannot come from it; the app puts this under its content cells, and
+// neither the header nor the content paints a ground of its own -- a second translucent layer would
+// show over a system backdrop. A pane is an in-window layer (`Tokens.layer`); over a background
+// picture it is the surface faded by `background-pane-opacity` instead.
+export component PaneGrounds inherits Rectangle {
+    in property <[PaneCell]> cells: [];
+    in property <bool> over-picture: false;
+    in property <float> background-pane-opacity: 1.0;
+
+    for cell in root.cells: Rectangle {
+        x: cell.x;
+        y: cell.y;
+        width: cell.width;
+        height: cell.height;
+
+        if cell.kind == "group-frame": Rectangle {
+            border-radius: Tokens.corner-radius;
+            background: root.over-picture ? Tokens.surface.with-alpha(root.background-pane-opacity) : Tokens.layer;
+        }
+    }
+}
+
+// The panes' chrome (frames, headers, tab strips, dividers, drawer rails) over the app's content cells.
+// The panes' grounds are `PaneGrounds`, under the content.
 export component PaneHost inherits Rectangle {
     in property <[PaneCell]> cells: [];
     in property <int> maximized-leaf-id: -1;
-    in property <string> background-image-path: "";
-    in property <float> background-pane-opacity: 1.0;
     out property <bool> menu-open: MenuState.index >= 0;
     in property <string> editor-mode: "source";
 
@@ -268,12 +292,8 @@ export component PaneHost inherits Rectangle {
         }
 
         // QML-Faithful PaneHeader Row
+        // The header sits on its pane's ground (`PaneGrounds`) and paints none of its own.
         if cell.kind == "header": Rectangle {
-            // The header sits inside its group's frame, so its top corners follow the frame's inner curve (the
-            // frame's radius less its border); square ones would poke out over the frame's rounded corners.
-            border-top-left-radius: max(0px, Tokens.corner-radius - Tokens.border-width);
-            border-top-right-radius: max(0px, Tokens.corner-radius - Tokens.border-width);
-            background: root.background-image-path != "" ? Tokens.surface.with-alpha(root.background-pane-opacity) : Tokens.layer;
 
             // Bottom divider
             Separator {
