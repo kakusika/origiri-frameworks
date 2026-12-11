@@ -68,6 +68,10 @@ pub struct ThemeSettings {
     /// translucent, so they adapt to the backdrop while looking exactly as they
     /// would on the solid `background`. Set it only while a backdrop is really
     /// shown: elsewhere the window would show whatever is behind it.
+    ///
+    /// The transform is [`ColorTokens::over_backdrop`](crate::ColorTokens::over_backdrop),
+    /// which an app that adjusts the solid tokens itself calls after its
+    /// adjustments instead of setting this.
     pub backdrop: bool,
 }
 

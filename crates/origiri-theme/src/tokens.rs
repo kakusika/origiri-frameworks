@@ -529,24 +529,34 @@ fn translucent_washes(g: &mut GroundTokens, ground: RgbColor) {
     g.success_border = t(g.success_border);
 }
 
-/// [`ThemeSettings::backdrop`]: the window's ground becomes transparent, the
-/// in-window `layer` becomes translucent, and the washes drawn on the
-/// background and surface grounds become their translucent equivalents over
-/// the solid ground they were blended against -- so they look the same on an
-/// opaque `surface` (floating widgets) and adapt on the translucent `layer`.
-/// Text stays opaque: it is read, not layered, and its contrast was checked
-/// against the solid ground.
-fn over_backdrop(mut colors: ColorTokens) -> ColorTokens {
-    let rgb = |c: Rgba| RgbColor::new(c.r, c.g, c.b);
-    let (background, surface) = (rgb(colors.background), rgb(colors.surface));
-    colors.window_background = Rgba {
-        a: 0,
-        ..colors.background
-    };
-    colors.layer = translucent_equivalent(colors.surface, background);
-    translucent_washes(&mut colors.on_background, background);
-    translucent_washes(&mut colors.on_surface, surface);
-    colors
+impl ColorTokens {
+    /// These solid tokens over a system backdrop ([`ThemeSettings::backdrop`]):
+    /// the window's ground becomes transparent, the in-window `layer` becomes
+    /// the translucent equivalent of `surface` over `background`, and the
+    /// washes drawn on the background and surface grounds become their
+    /// translucent equivalents over the solid ground they were blended
+    /// against -- so they look the same on an opaque `surface` (floating
+    /// widgets) and adapt on the translucent `layer`. Text stays opaque: it is
+    /// read, not layered, and its contrast was checked against the solid
+    /// ground.
+    ///
+    /// [`resolve`] applies this when [`ThemeSettings::backdrop`] is set. An app
+    /// that adjusts the solid tokens itself (its own `background` / `surface` /
+    /// ground washes) resolves without the backdrop, makes its adjustments,
+    /// and calls this last, so the translucent tokens are derived from the
+    /// colors it actually shows.
+    pub fn over_backdrop(mut self) -> Self {
+        let rgb = |c: Rgba| RgbColor::new(c.r, c.g, c.b);
+        let (background, surface) = (rgb(self.background), rgb(self.surface));
+        self.window_background = Rgba {
+            a: 0,
+            ..self.background
+        };
+        self.layer = translucent_equivalent(self.surface, background);
+        translucent_washes(&mut self.on_background, background);
+        translucent_washes(&mut self.on_surface, surface);
+        self
+    }
 }
 
 /// Resolves `settings` into concrete token values. Pure arithmetic --
@@ -568,7 +578,7 @@ pub fn resolve(settings: &ThemeSettings) -> ResolvedTheme {
         }
     };
     let colors = if settings.backdrop {
-        over_backdrop(solid)
+        solid.over_backdrop()
     } else {
         solid
     };
