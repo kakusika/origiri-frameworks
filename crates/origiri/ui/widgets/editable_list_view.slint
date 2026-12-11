@@ -3,6 +3,7 @@ import { Wash } from "@origiri/paint/wash.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { NavigableFrame } from "@origiri/assembly/navigable_frame.slint";
 import { PressableFace } from "@origiri/assembly/pressable_face.slint";
+import { Separator } from "separator.slint";
 
 // Blender-UIList-style container: a list area + a side action column
 // (+/-/up/down) -- ported from origiri/qml/views/EditableListView.qml.
@@ -142,9 +143,8 @@ export component EditableListView inherits Rectangle {
                 clicked => { root.remove-requested(root.current-index); }
             }
 
-            Rectangle {
-                height: 1px;
-                background: Tokens.on(Ground.background).divider;
+            Separator {
+                ground: Ground.background;
             }
 
             up-btn := ListButton {

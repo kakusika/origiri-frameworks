@@ -1,17 +1,17 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { TablerIcons } from "@origiri-icons/icons.slint";
 import { IconButton } from "icon_button.slint";
+import { Raised } from "@origiri/paint/raised.slint";
 
 // Slint port of origiri/qml/regions/panel/BottomPanel.qml.
 //
-// Panel docked to the bottom of its parent: the toggle button sits outside
-// the body, above its left corner; collapsed, only a handle remains at the
+// Panel docked to the bottom of its parent, floating over its content (so
+// it is `Raised`, as are its handles): the toggle button sits outside the
+// body, above its left corner; collapsed, only a handle remains at the
 // bottom left.
 export component BottomPanel inherits Rectangle {
     in-out property <bool> expanded: true;
     in property <length> panel-width: 340px;
-    in property <brush> panel-color: Tokens.background;
-    in property <brush> handle-color: root.panel-color;
 
     width: root.expanded ? root.panel-width : 30px;
     height: root.expanded ? body.preferred-height + 30px + 4px : 30px;
@@ -22,15 +22,14 @@ export component BottomPanel inherits Rectangle {
     }
 
     // Collapsed handle, bottom left.
-    Rectangle {
+    Raised {
         visible: !root.expanded;
         y: parent.height - self.height;
         width: 30px;
         height: 30px;
-        border-radius: Tokens.corner-radius;
-        background: root.handle-color;
 
         IconButton {
+            ground: Ground.raised;
             icon: TablerIcons.chevron-up;
             accessible-label: "Expand panel";
             clicked => { root.expanded = true; }
@@ -38,29 +37,24 @@ export component BottomPanel inherits Rectangle {
     }
 
     // Expanded: toggle chip above the body's left corner.
-    Rectangle {
+    Raised {
         visible: root.expanded;
         y: 0px;
         width: 30px;
         height: 30px;
-        border-radius: Tokens.corner-radius;
-        background: root.handle-color;
 
         IconButton {
+            ground: Ground.raised;
             icon: TablerIcons.chevron-down;
             accessible-label: "Collapse panel";
             clicked => { root.expanded = false; }
         }
     }
 
-    Rectangle {
+    Raised {
         visible: root.expanded;
         y: 30px + 4px;
         height: parent.height - self.y;
-        background: root.panel-color;
-        border-radius: Tokens.corner-radius;
-        border-width: Tokens.border-width;
-        border-color: Tokens.on(Ground.background).border;
 
         body := VerticalLayout {
             padding-left: Tokens.spacing-large;

@@ -3,7 +3,7 @@ Rectangle#1 Rectangle (16, 16) 328x160
 CollapsiblePanel#1 CollapsiblePanel (16, 16) 220x69
 #1  (16, 16) 0x0
 #2  (16, 16) 0x0
-Rectangle#2 Rectangle (16, 16) 220x69
+Raised#1 Raised (16, 16) 220x69
 CollapsiblePanel::body VerticalLayout (16, 16) 220x69 layout=VerticalLayout
 HorizontalLayout#1 HorizontalLayout (24, 24) 204x32 layout=HorizontalLayout
 VerticalLayout#2 VerticalLayout (24, 24) 32x32 layout=VerticalLayout
@@ -13,5 +13,5 @@ Pressable::touch TouchArea (24, 24) 32x32
 IconButton::glyph Icon (32, 32) 16x16 role=Image
 #3  (24, 24) 0x0
 FocusRing#1 FocusRing (24, 24) 32x32
-Rectangle#3 Rectangle (22, 22) 36x36
+Rectangle#2 Rectangle (22, 22) 36x36
 Text#1 Text (24, 60) 204x17 role=Text label="Panel content"

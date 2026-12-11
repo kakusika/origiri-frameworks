@@ -1,8 +1,8 @@
-VerticalLayout#1 VerticalLayout (0, 0) 186x64 layout=VerticalLayout
-HorizontalLayout#1 HorizontalLayout (16, 16) 154x32 layout=HorizontalLayout
-ButtonGroup#1 ButtonGroup (16, 16) 154x32 role=List
-#1  (16, 16) 154x32
-ButtonGroup::layout HorizontalLayout (16, 16) 154x32 layout=HorizontalLayout
+VerticalLayout#1 VerticalLayout (0, 0) 188x64 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 16) 156x32 layout=HorizontalLayout
+ButtonGroup#1 ButtonGroup (16, 16) 156x32 role=List
+#1  (16, 16) 156x32
+ButtonGroup::layout HorizontalLayout (16, 16) 156x32 layout=HorizontalLayout
 HorizontalLayout#2 HorizontalLayout (18, 18) 41x28 layout=HorizontalLayout
 ButtonGroup::btn PressableWash (18, 18) 41x28 role=Button label="Cut"
 PressableWash::press Pressable (18, 18) 41x28
@@ -10,19 +10,19 @@ Pressable::touch TouchArea (18, 18) 41x28
 HorizontalLayout#3 HorizontalLayout (18, 18) 41x28 layout=HorizontalLayout
 Text#1 Text (26, 18) 25x28 role=Text label="Cut"
 #2  (18, 18) 0x0
-HorizontalLayout#4 HorizontalLayout (59, 18) 54x28 layout=HorizontalLayout
-Rectangle#1 Rectangle (59, 18) 1x28
-ButtonGroup::btn PressableWash (60, 18) 53x28 role=Button label="Copy"
-PressableWash::press Pressable (60, 18) 53x28
-Pressable::touch TouchArea (60, 18) 53x28
-HorizontalLayout#5 HorizontalLayout (60, 18) 53x28 layout=HorizontalLayout
-Text#2 Text (68, 18) 37x28 role=Text label="Copy"
-#3  (60, 18) 0x0
-HorizontalLayout#6 HorizontalLayout (113, 18) 55x28 layout=HorizontalLayout
-Rectangle#2 Rectangle (113, 18) 1x28
-ButtonGroup::btn PressableWash (114, 18) 54x28 role=Button label="Paste"
-PressableWash::press Pressable (114, 18) 54x28
-Pressable::touch TouchArea (114, 18) 54x28
-HorizontalLayout#7 HorizontalLayout (114, 18) 54x28 layout=HorizontalLayout
-Text#3 Text (122, 18) 38x28 role=Text label="Paste"
-#4  (114, 18) 0x0
+HorizontalLayout#4 HorizontalLayout (59, 18) 55x28 layout=HorizontalLayout
+Rectangle#1 Rectangle (59, 18) 2x28
+ButtonGroup::btn PressableWash (61, 18) 53x28 role=Button label="Copy"
+PressableWash::press Pressable (61, 18) 53x28
+Pressable::touch TouchArea (61, 18) 53x28
+HorizontalLayout#5 HorizontalLayout (61, 18) 53x28 layout=HorizontalLayout
+Text#2 Text (69, 18) 37x28 role=Text label="Copy"
+#3  (61, 18) 0x0
+HorizontalLayout#6 HorizontalLayout (114, 18) 56x28 layout=HorizontalLayout
+Rectangle#2 Rectangle (114, 18) 2x28
+ButtonGroup::btn PressableWash (116, 18) 54x28 role=Button label="Paste"
+PressableWash::press Pressable (116, 18) 54x28
+Pressable::touch TouchArea (116, 18) 54x28
+HorizontalLayout#7 HorizontalLayout (116, 18) 54x28 layout=HorizontalLayout
+Text#3 Text (124, 18) 38x28 role=Text label="Paste"
+#4  (116, 18) 0x0

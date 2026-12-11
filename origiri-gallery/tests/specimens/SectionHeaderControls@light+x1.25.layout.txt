@@ -1,6 +1,6 @@
 VerticalLayout#1 VerticalLayout (0, 0) 320x105.6 layout=VerticalLayout
 Section#1 Section (16, 16) 288x73 role=Groupbox label="Audio"
-Section::card Card (16, 16) 288x73
+Section::card CollapsibleCard (16, 16) 288x73
 #1  (16, 16) 288x73
 Card::content VerticalLayout (16, 16) 288x73 layout=VerticalLayout
 Section::header DisclosureHeader (16, 16) 288x40

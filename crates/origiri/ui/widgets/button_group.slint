@@ -26,7 +26,7 @@ export component ButtonGroup inherits Rectangle {
 
     height: Tokens.control-height;
     preferred-width: layout.preferred-width;
-    min-width: root.items.length * Tokens.target-min + max(0, root.items.length - 1) * 1px + 2px;
+    min-width: root.items.length * Tokens.target-min + (root.items.length + 1) * Tokens.border-width;
     max-width: self.preferred-width;
     background: Tokens.surface;
     border-radius: Tokens.corner-radius;
@@ -42,8 +42,9 @@ export component ButtonGroup inherits Rectangle {
             spacing: 0px;
             horizontal-stretch: 1;
 
+            // Between segments, the group's own frame line.
             if i > 0: Rectangle {
-                width: 1px;
+                width: Tokens.border-width;
                 background: Tokens.on(Ground.surface).border;
             }
 

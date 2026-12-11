@@ -22,3 +22,4 @@ Icon#1 Icon (171, 24) 14x14 role=Image
 HeaderMenuBar::more-touch TouchArea (164, 18) 28x26
 HeaderMenuBar::fs KeyFocusScope (16, 16) 200x30
 #6  (16, 16) 0x0
+Separator#1 Separator (16, 45) 200x1

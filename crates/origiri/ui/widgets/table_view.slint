@@ -4,6 +4,8 @@ import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { Navigable } from "@origiri/behavior/navigable.slint";
 import { FocusRing } from "@origiri/paint/focus_ring.slint";
 import { PressableWash } from "@origiri/assembly/pressable_wash.slint";
+import { Wash } from "@origiri/paint/wash.slint";
+import { Separator } from "separator.slint";
 
 export struct TableRow {
     cells: [string],
@@ -37,7 +39,6 @@ export component TableView inherits Rectangle {
         // pointer down immediately without Flickable delaying/stealing drags.
         Rectangle {
             height: root.header-height;
-            background: Tokens.surface-raised;
             clip: true;
 
             HorizontalLayout {
@@ -50,17 +51,15 @@ export component TableView inherits Rectangle {
                 // clipping header row.
                 for name[i] in root.columns: head := PressableWash {
                     accessible-label: "Sort by " + name;
-                    ground: Ground.raised;
+                    ground: Ground.surface;
                     border-radius: 0px;
                     focus-ring-inset: true;
                     clicked => { root.sort-requested(i); }
                     width: root.widths[i];
 
-                    // Bottom divider line
-                    Rectangle {
-                        y: parent.height - 1px;
-                        height: 1px;
-                        background: Tokens.on(Ground.surface).border;
+                    Separator {
+                        ground: Ground.surface;
+                        y: parent.height - self.height;
                     }
 
                     HorizontalLayout {
@@ -145,7 +144,7 @@ export component TableView inherits Rectangle {
                     width: max(root.total-width, parent.content-width);
                     height: parent.content-height;
 
-                    for row[r] in root.rows: Rectangle {
+                    for row[r] in root.rows: Wash {
         accessible-role: list-item;
         accessible-label: row.cells.length > 0 ? row.cells[0] : "";
         accessible-item-selectable: true;
@@ -154,7 +153,11 @@ export component TableView inherits Rectangle {
         accessible-item-count: root.rows.length;
         accessible-action-default => { root.row-clicked(r); }
                         height: root.row-height;
-                        background: r == root.selected-row ? Tokens.on(Ground.background).selected : (row-touch.has-hover ? Tokens.on(Ground.surface).hover : (mod(r, 2) == 1 ? Tokens.surface-raised : transparent));
+                        // On the table's own surface, flush edge to edge.
+                        ground: Ground.surface;
+                        selected: r == root.selected-row;
+                        highlighted: row-touch.has-hover;
+                        border-radius: 0px;
 
                         row-touch := TouchArea {
                             mouse-cursor: root.resizing ? col-resize : default;
@@ -189,10 +192,10 @@ export component TableView inherits Rectangle {
                 }
             }
 
+            // Inside the table's square edges.
             FocusRing {
                 shown: rows-nav.focus-visible;
                 inset: true;
-                border-radius: Tokens.corner-radius;
             }
         }
     }

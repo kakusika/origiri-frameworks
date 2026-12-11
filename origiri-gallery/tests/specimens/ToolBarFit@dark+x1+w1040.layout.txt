@@ -29,3 +29,4 @@ Pressable::touch TouchArea (352, 4) 104x32
 ActionButton::label Text (360, 4) 88x32 role=Text label="Error Status"
 #5  (352, 4) 0x0
 Text#1 Text (460, 4) 199x32 role=Text label="Interactive Desktop Shell Canvas"
+Separator#1 Separator (0, 39) 1040x1

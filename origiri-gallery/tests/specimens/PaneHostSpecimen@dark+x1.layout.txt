@@ -17,7 +17,13 @@ Bar#1 Bar (16, 16) 400x32
 BarStart#1 BarStart (16, 16) 400x32
 HorizontalLayout#1 HorizontalLayout (16, 16) 400x32 layout=HorizontalLayout
 PaneHost::grip TouchArea (20, 16) 24x32
-Icon#1 Icon (24, 24) 16x16 role=Image
+Grip#1 Grip (29, 27) 6x10
+Rectangle#11 Rectangle (29, 27) 2x2
+Rectangle#12 Rectangle (33, 27) 2x2
+Rectangle#13 Rectangle (29, 31) 2x2
+Rectangle#14 Rectangle (33, 31) 2x2
+Rectangle#15 Rectangle (29, 35) 2x2
+Rectangle#16 Rectangle (33, 35) 2x2
 VerticalLayout#2 VerticalLayout (48, 16) 227x32 layout=VerticalLayout
 MenuBar#1 MenuBar (48, 20) 227x24 role=TabList
 MenuBar::strip Rectangle (48, 20) 227x24
@@ -27,11 +33,11 @@ MenuBar::row HorizontalLayout (48, 20) 227x24 layout=HorizontalLayout
 #3  (48, 20) 0x0
 MenuBar::btn Wash (48, 20) 81x24 role=Button label="Board"
 MenuButtonFace#1 MenuButtonFace (48, 20) 81x24
-Rectangle#11 Rectangle (54, 20) 13x24
-Icon#2 Icon (54, 26) 13x13 role=Image
+Rectangle#17 Rectangle (54, 20) 13x24
+Icon#1 Icon (54, 26) 13x13 role=Image
 Text#1 Text (71, 20) 38x24 role=Text label="Board"
-Rectangle#12 Rectangle (113, 20) 10x24
-Icon#3 Icon (112, 26) 12x12 role=Image
+Rectangle#18 Rectangle (113, 20) 10x24
+Icon#2 Icon (112, 26) 12x12 role=Image
 MenuBar::touch TouchArea (48, 20) 81x24
 #4  (131, 20) 0x0
 MenuBar::btn Wash (131, 20) 64x24 role=Button label="ファイル"
@@ -67,5 +73,5 @@ PressableWash::press Pressable (388, 16) 24x24
 Pressable::touch TouchArea (388, 16) 24x24
 IconButton::glyph Icon (393, 21) 14x14 role=Image
 #10  (388, 16) 0x0
-Rectangle#13 Rectangle (16, 46) 400x2
+Rectangle#19 Rectangle (16, 46) 400x2
 focus order: MenuBar::fs -> PressableWash::press

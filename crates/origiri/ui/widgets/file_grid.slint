@@ -270,9 +270,11 @@ export component FileGrid inherits Rectangle {
             }
         }
 
+        // Inside the grid's square edges: the grid fills its region, so a
+        // ring outside it would fall under its neighbours.
         FocusRing {
             shown: nav.focus-visible;
-            border-radius: Tokens.corner-radius;
+            inset: true;
         }
     }
 }

@@ -2,6 +2,7 @@ import { Tokens, Ground } from "@origiri/tokens.slint";
 import { ActionButton } from "@origiri/widgets/action_button.slint";
 import { ModalDialog } from "modal_dialog.slint";
 import { TextField } from "text_field.slint";
+import { Separator } from "separator.slint";
 
 // PromptDialog: single-line text input modal dialog for rename, new item, or value prompts.
 export component PromptDialog inherits ModalDialog {
@@ -37,9 +38,8 @@ export component PromptDialog inherits ModalDialog {
         }
     }
 
-    Rectangle {
-        height: 1px;
-        background: Tokens.on(Ground.background).divider;
+    Separator {
+        ground: Ground.raised;
     }
 
     HorizontalLayout {

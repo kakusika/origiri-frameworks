@@ -1,8 +1,12 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
+import { Separator } from "separator.slint";
 
 // Slint port of origiri/qml/regions/statusbar/StatusBar.qml.
 // Window bottom bar displaying runtime status, active state, indicators, and info text.
+// It is part of the window, not floating over it: the in-window `layer`, like
+// the other bars, with one line on its top edge (its sides and bottom meet
+// the window's edges).
 export component StatusBar inherits Rectangle {
     in property <string> status-text: "Ready";
     in property <string> status-type: "normal"; // "normal" | "busy" | "error" | "success"
@@ -10,9 +14,7 @@ export component StatusBar inherits Rectangle {
     in property <string> center-text: "";
 
     height: 28px;
-    background: Tokens.surface-raised;
-    border-width: Tokens.border-width;
-    border-color: Tokens.on(Ground.raised).border;
+    background: Tokens.layer;
 
     HorizontalLayout {
         padding-left: Tokens.spacing-medium;
@@ -57,7 +59,7 @@ export component StatusBar inherits Rectangle {
                 width: 100%;
                 height: 100%;
                 text: root.center-text;
-                color: Tokens.on(Ground.raised).text-secondary;
+                color: Tokens.on(Ground.surface).text-secondary;
                 font-size: Tokens.font-size-small;
                 horizontal-alignment: center;
                 vertical-alignment: center;
@@ -69,7 +71,7 @@ export component StatusBar inherits Rectangle {
         if root.right-info-text != "": Text {
             horizontal-stretch: 0;
             text: root.right-info-text;
-            color: Tokens.on(Ground.raised).text-secondary;
+            color: Tokens.on(Ground.surface).text-secondary;
             font-size: Tokens.font-size-small;
             vertical-alignment: center;
             overflow: elide;
@@ -77,5 +79,9 @@ export component StatusBar inherits Rectangle {
 
         // Slot for custom right-side elements
         @children
+    }
+
+    Separator {
+        y: 0px;
     }
 }

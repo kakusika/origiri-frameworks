@@ -169,12 +169,15 @@ export component ThemedMenu inherits PopupWindow {
                     }
 
                     if row.kind == "separator": Separator {
+                        ground: Ground.raised;
                         y: round(((parent.height - self.height) / 2) / 1px) * 1px;
                     }
 
                     if row.kind != "separator": Wash {
                         ground: Ground.raised;
-                        highlighted: row-touch.has-hover || i == root.cursor || i == root.open-submenu-index || row.selected;
+                        // The fill marks the cursor; a selected entry is marked by its
+                        // label (as in `MenuBar`), or it would read as a second cursor.
+                        highlighted: row-touch.has-hover || i == root.cursor || i == root.open-submenu-index;
                         height: 28px;
                         accessible-role: list-item;
                         accessible-label: row.label;
@@ -205,6 +208,7 @@ export component ThemedMenu inherits PopupWindow {
                                 text: row.label;
                                 color: !row.enabled ? Tokens.on(Ground.raised).text-disabled : row.selected ? Tokens.accent : Tokens.text-primary;
                                 font-size: Tokens.font-size-normal;
+                                font-weight: row.selected ? 600 : 400;
                                 vertical-alignment: center;
                                 horizontal-stretch: 1;
                             }
@@ -326,7 +330,7 @@ export component ThemedMenu inherits PopupWindow {
 
             for sub[j] in root.open-submenu-items: Wash {
                 ground: Ground.raised;
-                highlighted: sub-touch.has-hover || j == root.sub-cursor || sub.selected;
+                highlighted: sub-touch.has-hover || j == root.sub-cursor;
                 height: 28px;
 
 
@@ -349,6 +353,7 @@ export component ThemedMenu inherits PopupWindow {
                         text: sub.label;
                         color: !sub.enabled ? Tokens.on(Ground.raised).text-disabled : sub.selected ? Tokens.accent : Tokens.text-primary;
                         font-size: Tokens.font-size-normal;
+                        font-weight: sub.selected ? 600 : 400;
                         vertical-alignment: center;
                         horizontal-stretch: 1;
                     }

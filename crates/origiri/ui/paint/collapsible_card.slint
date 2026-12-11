@@ -1,0 +1,19 @@
+import { Tokens } from "@origiri/tokens.slint";
+import { Card } from "@origiri/paint/card.slint";
+
+// A `Card` that folds: while not `expanded`, it shows only its top
+// `collapsed-height` (where its header sits), animating between the two
+// heights. What opens and closes it, and the header itself, are the
+// composer's (a `Section`); so is hiding what is folded away from the
+// keyboard (`visible: false` on the body).
+export component CollapsibleCard inherits Card {
+    in property <bool> expanded: true;
+    in property <length> collapsed-height: 0px;
+
+    height: root.expanded ? root.content-height : root.collapsed-height;
+
+    animate height {
+        duration: Tokens.anim-short * 1ms;
+        easing: cubic-bezier(0.2, 0.9, 0.3, 1.0);
+    }
+}

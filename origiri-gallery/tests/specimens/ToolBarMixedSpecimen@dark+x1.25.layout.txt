@@ -20,3 +20,4 @@ Pressable::touch TouchArea (145, 20) 117x32
 ActionButton::label Text (153, 20) 101x32 role=Text label="Normal Status"
 #3  (145, 20) 0x0
 Text#1 Text (266, 20) 38x32 role=Text label="Status"
+Separator#1 Separator (16, 55) 448x1

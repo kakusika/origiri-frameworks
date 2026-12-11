@@ -4,6 +4,7 @@ import { ActionButton } from "@origiri/widgets/action_button.slint";
 import { TextField } from "@origiri/widgets/text_field.slint";
 import { ColorSwatchRow } from "@origiri/widgets/color_swatch_row.slint";
 import { Slider } from "@origiri/widgets/slider.slint";
+import { Separator } from "@origiri/widgets/separator.slint";
 
 // Full color picker popup: preset swatch palette, HSV sliders, hex field,
 // and a live preview -- ported from origiri/qml/widgets/popups/
@@ -175,9 +176,8 @@ export component ColorPickerPopup inherits PopupWindow {
                 }
             }
 
-            Rectangle {
-                height: 1px;
-                background: Tokens.on(Ground.raised).divider;
+            Separator {
+                ground: Ground.raised;
             }
 
             Slider {

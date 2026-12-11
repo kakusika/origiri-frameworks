@@ -1,12 +1,14 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 
 // A horizontal dividing line across its container, as thick as the theme's
-// border width (none when borders are disabled). The vertical one is its own
-// component (`VerticalSeparator`), not an orientation property: the two
-// size different axes. (The relative width also makes Slint inline it, so
-// it costs what a plain Rectangle costs.)
+// border width (none when borders are disabled), in the divider color of the
+// `ground` it sits on. The vertical one is its own component
+// (`VerticalSeparator`), not an orientation property: the two size different
+// axes. (The relative width also makes Slint inline it, so it costs what a
+// plain Rectangle costs.)
 export component Separator inherits Rectangle {
+    in property <Ground> ground: Ground.surface;
     width: 100%;
     height: Tokens.border-width;
-    background: Tokens.on(Ground.background).divider;
+    background: Tokens.on(root.ground).divider;
 }

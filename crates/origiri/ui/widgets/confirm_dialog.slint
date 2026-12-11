@@ -2,6 +2,7 @@ import { Tokens, Ground } from "@origiri/tokens.slint";
 import { ActionButton } from "@origiri/widgets/action_button.slint";
 import { ButtonEmphasis } from "@origiri/paint/button_face.slint";
 import { ModalDialog } from "modal_dialog.slint";
+import { Separator } from "separator.slint";
 
 // A generic confirmation/message dialog popup: standard title, message,
 // confirm/cancel buttons, and destructive-action styling. Ported from
@@ -42,9 +43,8 @@ export component ConfirmDialog inherits ModalDialog {
         wrap: word-wrap;
     }
 
-    Rectangle {
-        height: 1px;
-        background: Tokens.on(Ground.background).divider;
+    Separator {
+        ground: Ground.raised;
     }
 
     HorizontalLayout {

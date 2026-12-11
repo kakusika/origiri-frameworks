@@ -8,35 +8,35 @@ HorizontalLayout#1 HorizontalLayout (16, 16) 368x30 layout=HorizontalLayout
 TableView::head PressableWash (16, 16) 160x30 role=Button label="Sort by Name"
 PressableWash::press Pressable (16, 16) 160x30 focused
 Pressable::touch TouchArea (16, 16) 160x30
-Rectangle#2 Rectangle (16, 45) 160x1
+Separator#1 Separator (16, 45) 160x1
 HorizontalLayout#2 HorizontalLayout (16, 16) 160x30 layout=HorizontalLayout
 Text#1 Text (20, 16) 138x30 role=Text label="Name"
 VerticalLayout#3 VerticalLayout (160, 16) 12x30 layout=VerticalLayout
 Icon#1 Icon (160, 25) 12x12 role=Image
-Rectangle#3 Rectangle (164, 16) 12x30
-Rectangle#4 Rectangle (173, 16) 3x30
+Rectangle#2 Rectangle (164, 16) 12x30
+Rectangle#3 Rectangle (173, 16) 3x30
 TableView::grip TouchArea (164, 16) 12x30
 #3  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 160x30
-Rectangle#5 Rectangle (16, 16) 160x30
+Rectangle#4 Rectangle (16, 16) 160x30
 TableView::head PressableWash (176, 16) 80x30 role=Button label="Sort by Size"
 PressableWash::press Pressable (176, 16) 80x30
 Pressable::touch TouchArea (176, 16) 80x30
-Rectangle#6 Rectangle (176, 45) 80x1
+Separator#2 Separator (176, 45) 80x1
 HorizontalLayout#3 HorizontalLayout (176, 16) 80x30 layout=HorizontalLayout
 Text#2 Text (180, 16) 72x30 role=Text label="Size"
-Rectangle#7 Rectangle (244, 16) 12x30
-Rectangle#8 Rectangle (253, 16) 3x30
+Rectangle#5 Rectangle (244, 16) 12x30
+Rectangle#6 Rectangle (253, 16) 3x30
 TableView::grip TouchArea (244, 16) 12x30
 #4  (176, 16) 0x0
 TableView::head PressableWash (256, 16) 120x30 role=Button label="Sort by Modified"
 PressableWash::press Pressable (256, 16) 120x30
 Pressable::touch TouchArea (256, 16) 120x30
-Rectangle#9 Rectangle (256, 45) 120x1
+Separator#3 Separator (256, 45) 120x1
 HorizontalLayout#4 HorizontalLayout (256, 16) 120x30 layout=HorizontalLayout
 Text#3 Text (260, 16) 112x30 role=Text label="Modified"
-Rectangle#10 Rectangle (364, 16) 12x30
-Rectangle#11 Rectangle (373, 16) 3x30
+Rectangle#7 Rectangle (364, 16) 12x30
+Rectangle#8 Rectangle (373, 16) 3x30
 TableView::grip TouchArea (364, 16) 12x30
 #5  (256, 16) 0x0
 TableView::rows-nav Navigable (16, 46) 368x130
@@ -45,40 +45,40 @@ TableView::body-flick Flickable (16, 46) 368x130
 ListView#1 ListView (16, 46) 368x130 role=List
 ScrollView::flickable Flickable (16, 46) 368x130
 #7  (16, 46) 368x0
-Rectangle#12 Rectangle (16, 46) 368x28 role=ListItem label="notes.md"
+Wash#1 Wash (16, 46) 368x28 role=ListItem label="notes.md"
 TableView::row-touch TouchArea (16, 46) 368x28
 HorizontalLayout#5 HorizontalLayout (16, 46) 368x28 layout=HorizontalLayout
-Rectangle#13 Rectangle (16, 46) 160x28
+Rectangle#9 Rectangle (16, 46) 160x28
 #8  (16, 46) 160x28
 Text#4 Text (20, 46) 152x28 role=Text label="notes.md"
-Rectangle#14 Rectangle (176, 46) 80x28
+Rectangle#10 Rectangle (176, 46) 80x28
 #9  (176, 46) 80x28
 Text#5 Text (180, 46) 72x28 role=Text label="4 KB"
-Rectangle#15 Rectangle (256, 46) 120x28
+Rectangle#11 Rectangle (256, 46) 120x28
 #10  (256, 46) 120x28
 Text#6 Text (260, 46) 112x28 role=Text label="Today"
-Rectangle#16 Rectangle (16, 74) 368x28 role=ListItem label="photo.png"
+Wash#2 Wash (16, 74) 368x28 role=ListItem label="photo.png"
 TableView::row-touch TouchArea (16, 74) 368x28
 HorizontalLayout#6 HorizontalLayout (16, 74) 368x28 layout=HorizontalLayout
-Rectangle#17 Rectangle (16, 74) 160x28
+Rectangle#12 Rectangle (16, 74) 160x28
 #11  (16, 74) 160x28
 Text#7 Text (20, 74) 152x28 role=Text label="photo.png"
-Rectangle#18 Rectangle (176, 74) 80x28
+Rectangle#13 Rectangle (176, 74) 80x28
 #12  (176, 74) 80x28
 Text#8 Text (180, 74) 72x28 role=Text label="1.2 MB"
-Rectangle#19 Rectangle (256, 74) 120x28
+Rectangle#14 Rectangle (256, 74) 120x28
 #13  (256, 74) 120x28
 Text#9 Text (260, 74) 112x28 role=Text label="Yesterday"
-Rectangle#20 Rectangle (16, 102) 368x28 role=ListItem label="todo.txt"
+Wash#3 Wash (16, 102) 368x28 role=ListItem label="todo.txt"
 TableView::row-touch TouchArea (16, 102) 368x28
 HorizontalLayout#7 HorizontalLayout (16, 102) 368x28 layout=HorizontalLayout
-Rectangle#21 Rectangle (16, 102) 160x28
+Rectangle#15 Rectangle (16, 102) 160x28
 #14  (16, 102) 160x28
 Text#10 Text (20, 102) 152x28 role=Text label="todo.txt"
-Rectangle#22 Rectangle (176, 102) 80x28
+Rectangle#16 Rectangle (176, 102) 80x28
 #15  (176, 102) 80x28
 Text#11 Text (180, 102) 72x28 role=Text label="1 KB"
-Rectangle#23 Rectangle (256, 102) 120x28
+Rectangle#17 Rectangle (256, 102) 120x28
 #16  (256, 102) 120x28
 Text#12 Text (260, 102) 112x28 role=Text label="Mon"
 #17  (16, 46) 0x0

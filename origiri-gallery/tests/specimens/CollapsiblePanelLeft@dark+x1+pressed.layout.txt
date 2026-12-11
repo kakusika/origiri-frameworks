@@ -3,7 +3,7 @@ Rectangle#1 Rectangle (16, 16) 328x160
 CollapsiblePanel#1 CollapsiblePanel (16, 16) 220x69
 #1  (16, 16) 0x0
 #2  (16, 16) 0x0
-Rectangle#2 Rectangle (16, 16) 220x69
+Raised#1 Raised (16, 16) 220x69
 CollapsiblePanel::body VerticalLayout (16, 16) 220x69 layout=VerticalLayout
 HorizontalLayout#1 HorizontalLayout (24, 24) 204x32 layout=HorizontalLayout
 VerticalLayout#2 VerticalLayout (24, 24) 32x32 layout=VerticalLayout

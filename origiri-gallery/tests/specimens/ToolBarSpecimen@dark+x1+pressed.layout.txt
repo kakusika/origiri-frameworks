@@ -19,3 +19,4 @@ PressableWash::press Pressable (101, 20) 32x32
 Pressable::touch TouchArea (101, 20) 32x32
 IconButton::glyph Icon (109, 28) 16x16 role=Image
 #4  (101, 20) 0x0
+Separator#1 Separator (16, 55) 288x1

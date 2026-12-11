@@ -2,13 +2,13 @@ VerticalLayout#1 VerticalLayout (0, 0) 400x232 layout=VerticalLayout
 Rectangle#1 Rectangle (16, 16) 368x200
 BottomPanel#1 BottomPanel (16, 186) 30x30
 #1  (16, 186) 0x0
-Rectangle#2 Rectangle (16, 186) 30x30
+Raised#1 Raised (16, 186) 30x30
 IconButton#1 IconButton (15, 185) 32x32 role=Button label="Expand panel"
 PressableWash::press Pressable (15, 185) 32x32 focused
 Pressable::touch TouchArea (15, 185) 32x32
 IconButton::glyph Icon (23, 193) 16x16 role=Image
 #2  (15, 185) 0x0
 FocusRing#1 FocusRing (15, 185) 32x32
-Rectangle#3 Rectangle (13, 183) 36x36
+Rectangle#2 Rectangle (13, 183) 36x36
 #3  (16, 186) 0x0
 #4  (16, 186) 0x0

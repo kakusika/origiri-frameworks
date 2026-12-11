@@ -1,12 +1,12 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 
-// A thin vertical divider line down its container, for the heavier look
-// used between structural regions (toolbars, side rails) rather than inside
-// a menu/list -- unlike the QML version's alpha-based color, this is opaque.
+// A vertical dividing line down its container: `Separator` turned on its
+// side, the same width and divider color of the `ground` it sits on.
 // (The relative height also makes Slint inline it, so it costs what a plain
 // Rectangle costs.)
 export component VerticalSeparator inherits Rectangle {
+    in property <Ground> ground: Ground.surface;
     width: Tokens.border-width;
     height: 100%;
-    background: Tokens.on(Ground.background).border;
+    background: Tokens.on(root.ground).divider;
 }

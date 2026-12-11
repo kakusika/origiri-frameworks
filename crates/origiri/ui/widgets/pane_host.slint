@@ -6,6 +6,7 @@ import { MenuBar, MenuBarMenu, MenuEntry } from "menu_bar.slint";
 import { MenuState } from "menu_state.slint";
 import { Separator } from "separator.slint";
 import { IconButton } from "icon_button.slint";
+import { Grip } from "@origiri/paint/grip.slint";
 
 export struct PaneCell {
     x: length,
@@ -335,8 +336,7 @@ export component PaneHost inherits Rectangle {
                             }
                         }
 
-                        Icon {
-                            source: TablerIcons.grip-vertical;
+                        Grip {
                             color: Tokens.on(Ground.surface).text-secondary;
                             x: round(((parent.width - self.width) / 2) / 1px) * 1px;
                             y: round(((parent.height - self.height) / 2) / 1px) * 1px;

@@ -4,6 +4,7 @@ import { Raised } from "@origiri/paint/raised.slint";
 import { KeyFocusScope } from "@origiri/behavior/key_focus_scope.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { FocusRing } from "@origiri/paint/focus_ring.slint";
+import { Separator } from "separator.slint";
 
 export struct HeaderMenuItem {
     id: string,
@@ -34,8 +35,6 @@ export component HeaderMenuBar inherits Rectangle {
 
     height: 30px;
     background: Tokens.layer;
-    border-width: Tokens.border-width;
-    border-color: Tokens.on(Ground.surface).border;
     // Fits as many titles as there is room for; the rest go to "...".
     min-width: root.pad * 2 + root.more-width;
     preferred-width: row.preferred-width;
@@ -309,5 +308,11 @@ export component HeaderMenuBar inherits Rectangle {
     FocusRing {
         shown: fs.focus-visible;
         border-radius: Tokens.corner-radius;
+    }
+
+    // A bar along the top of what it serves: the only line it draws is the
+    // one under it.
+    Separator {
+        y: parent.height - self.height;
     }
 }

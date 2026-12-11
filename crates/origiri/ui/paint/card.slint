@@ -12,10 +12,9 @@ import { Tokens, Ground } from "@origiri/tokens.slint";
 // to fill a layout (a region that fills the available height is a pane).
 // Its width follows the layout, down to its content's minimum.
 //
-// Folding: while not `expanded`, the card shows only its top
-// `collapsed-height` (its header), animating between the two heights. The
-// content keeps its layout; hiding what is folded away from the keyboard
-// (`visible: false` on the body) is the composer's.
+// The content is laid out at its own height and clipped by the frame, so a
+// card shorter than its content (a `CollapsibleCard` folded) shows its top
+// rather than squeezing it.
 //
 // Header convention. A header composed inside a card (`Section` is one) lays
 // out, from leading to trailing edge:
@@ -33,8 +32,8 @@ export component Card inherits Rectangle {
     // A selected card (in a list the user picks items from) is tinted as a
     // whole and framed in the accent color (as wide as the theme's border).
     in property <bool> selected: false;
-    in property <bool> expanded: true;
-    in property <length> collapsed-height: 0px;
+    // The height of the content, laid out at its own size.
+    out property <length> content-height: content.preferred-height;
 
     background: root.selected ? Tokens.on(Ground.surface).selected : Tokens.layer;
     border-radius: Tokens.corner-radius;
@@ -46,12 +45,7 @@ export component Card inherits Rectangle {
     // width constraints are passed up by hand.
     min-width: content.min-width;
     preferred-width: content.preferred-width;
-    height: root.expanded ? content.preferred-height : root.collapsed-height;
-
-    animate height {
-        duration: Tokens.anim-short * 1ms;
-        easing: cubic-bezier(0.2, 0.9, 0.3, 1.0);
-    }
+    height: root.content-height;
 
     content := VerticalLayout {
         x: 0px;

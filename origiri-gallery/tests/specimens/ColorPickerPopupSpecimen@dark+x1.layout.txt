@@ -40,7 +40,7 @@ ColorSwatchRow::swatch-touch TouchArea (129, 133) 26x26
 Rectangle#17 Rectangle (161, 133) 26x26 role=RadioButton label="Color 15"
 ColorSwatchRow::swatch-touch TouchArea (161, 133) 26x26
 #2  (33, 69) 0x0
-Rectangle#18 Rectangle (8, 163) 204x1
+Separator#1 Separator (8, 163) 204x1
 Slider#1 Slider (8, 168) 204x46 role=Slider label="H"
 Slider::fs KeyFocusScope (8, 168) 204x46
 VerticalLayout#3 VerticalLayout (8, 168) 204x46 layout=VerticalLayout
@@ -49,7 +49,7 @@ Text#2 Text (8, 168) 185x18 role=Text label="H"
 Text#3 Text (193, 168) 19x18 role=Text label="0.6"
 Slider::track Rectangle (8, 190) 204x24
 Track#1 Track (8, 199) 204x6
-Rectangle#19 Rectangle (8, 199) 121x6
+Rectangle#18 Rectangle (8, 199) 121x6
 Slider::handle Rectangle (121, 194) 16x16
 Slider::slider-touch TouchArea (8, 190) 204x24
 #3  (8, 168) 0x0
@@ -61,7 +61,7 @@ Text#4 Text (8, 218) 185x18 role=Text label="S"
 Text#5 Text (193, 218) 19x18 role=Text label="0.8"
 Slider::track Rectangle (8, 240) 204x24
 Track#2 Track (8, 249) 204x6
-Rectangle#20 Rectangle (8, 249) 158x6
+Rectangle#19 Rectangle (8, 249) 158x6
 Slider::handle Rectangle (158, 244) 16x16
 Slider::slider-touch TouchArea (8, 240) 204x24
 #4  (8, 218) 0x0
@@ -73,7 +73,7 @@ Text#6 Text (8, 268) 185x18 role=Text label="V"
 Text#7 Text (193, 268) 19x18 role=Text label="0.9"
 Slider::track Rectangle (8, 290) 204x24
 Track#3 Track (8, 299) 204x6
-Rectangle#21 Rectangle (8, 299) 177x6
+Rectangle#20 Rectangle (8, 299) 177x6
 Slider::handle Rectangle (177, 294) 16x16
 Slider::slider-touch TouchArea (8, 290) 204x24
 #5  (8, 268) 0x0
@@ -100,6 +100,6 @@ PressableFace::press Pressable (148, 354) 64x32
 Pressable::touch TouchArea (148, 354) 64x32
 ActionButton::label Text (156, 354) 48x32 role=Text label="OK"
 #8  (148, 354) 0x0
-Rectangle#22 Rectangle (16, 16) 288x400
+Rectangle#21 Rectangle (16, 16) 288x400
 ColorPickerPopupSpecimen::popup ColorPickerPopup (0, 0) 220x394
 focus order: ColorSwatchRow::nav -> Slider::fs

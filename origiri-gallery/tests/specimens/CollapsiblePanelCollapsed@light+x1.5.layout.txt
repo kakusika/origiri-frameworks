@@ -2,7 +2,7 @@ VerticalLayout#1 VerticalLayout (0, 0) 360x192 layout=VerticalLayout
 Rectangle#1 Rectangle (16, 16) 328x160
 CollapsiblePanel#1 CollapsiblePanel (314, 16) 30x30
 #1  (314, 16) 0x0
-Rectangle#2 Rectangle (314, 16) 30x30
+Raised#1 Raised (314, 16) 30x30
 IconButton#1 IconButton (313, 15) 32x32 role=Button label="Expand panel"
 PressableWash::press Pressable (313, 15) 32x32
 Pressable::touch TouchArea (313, 15) 32x32
