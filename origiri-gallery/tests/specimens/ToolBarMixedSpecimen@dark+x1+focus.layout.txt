@@ -14,7 +14,7 @@ FocusRing#1 FocusRing (24, 20) 112x32
 Rectangle#1 Rectangle (22, 18) 116x36
 VerticalLayout#3 VerticalLayout (140, 20) 1x32 layout=VerticalLayout
 ToolBarSeparator#1 ToolBarSeparator (140, 27) 1x18
-ToolBarSeparator::line Rectangle (140, 27) 1x18
+VerticalSeparator#1 VerticalSeparator (140, 27) 1x18
 VerticalLayout#4 VerticalLayout (145, 20) 117x32 layout=VerticalLayout
 ActionButton#2 ActionButton (145, 20) 117x32 role=Button label="Normal Status"
 ActionButton::frame Rectangle (145, 20) 117x32

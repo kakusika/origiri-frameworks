@@ -1,6 +1,6 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { ReorderDrag } from "@origiri/impl/reorder_drag.slint";
-import { DragHandle } from "drag_handle.slint";
+import { Grip } from "@origiri/impl/grip.slint";
 
 // A vertical list the user reorders: by dragging an item's `ReorderHandle`,
 // or with Alt+Up / Alt+Down while focus is inside an item. An item may also
@@ -172,10 +172,10 @@ export component ReorderHandle inherits Rectangle {
     width: Tokens.target-min;
     min-height: Tokens.target-min;
 
-    DragHandle {
+    Grip {
         x: round(((parent.width - self.width) / 2) / 1px) * 1px;
         y: round(((parent.height - self.height) / 2) / 1px) * 1px;
-        dot-color: touch.has-hover || root.pressed ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary;
+        color: touch.has-hover || root.pressed ? Tokens.text-primary : Tokens.on(Ground.surface).text-secondary;
     }
 
     touch := TouchArea {

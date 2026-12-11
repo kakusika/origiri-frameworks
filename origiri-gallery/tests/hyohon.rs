@@ -294,7 +294,7 @@ fn centering() -> observe::Centered {
         // Bars: mixed-height controls share one centre line.
         .within(
             "Bar",
-            ["MenuButton", "DragHandle", "IconStack", "Text"],
+            ["MenuButton", "IconStack", "Text"],
         )
         .within_inset(
             "ToolBar",

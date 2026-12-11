@@ -45,7 +45,7 @@ fn slint_sources() {
         .rule(
             rules::HorizontalLayoutCentering::default().fixed_widgets_in(
                 ["BarStart", "BarCenter", "BarEnd", "ToolBar"],
-                ["DragHandle", "ActionButton"],
+                ["ActionButton"],
             ),
         )
         .rule(rules::ClippedTextElides)

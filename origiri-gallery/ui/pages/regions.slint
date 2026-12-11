@@ -8,7 +8,6 @@ import {
     BarStart,
     BarCenter,
     BarEnd,
-    DragHandle,
     IconStack,
     MenuButton,
     SideTitleBar,
@@ -238,18 +237,6 @@ export component RegionsPage inherits Rectangle {
                                 },
                             ];
                             triggered(i) => { root.status = "Hamburger: item " + i; }
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        DragHandle { }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-                        DragHandle {
-                            horizontal: true;
                         }
                     }
 

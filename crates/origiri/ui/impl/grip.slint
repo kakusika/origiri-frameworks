@@ -1,0 +1,24 @@
+import { Tokens, Ground } from "@origiri/tokens.slint";
+
+// The "grab here" mark: six dots, two columns of three. Only a mark: what
+// can be grabbed and what dragging does belong to the part that draws it
+// (`ReorderHandle`). Drawn with plain Rectangles rather than an icon so it
+// renders the same regardless of the icon set.
+export component Grip {
+    in property <color> color: Tokens.on(Ground.background).text-secondary;
+
+    property <length> dot: 2px;
+    property <length> gap: 2px;
+
+    width: 2 * root.dot + root.gap;
+    height: 3 * root.dot + 2 * root.gap;
+
+    for i in 6: Rectangle {
+        x: mod(i, 2) * (root.dot + root.gap);
+        y: floor(i / 2) * (root.dot + root.gap);
+        width: root.dot;
+        height: root.dot;
+        border-radius: root.dot / 2;
+        background: root.color;
+    }
+}

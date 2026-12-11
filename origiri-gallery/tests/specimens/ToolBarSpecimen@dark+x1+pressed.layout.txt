@@ -13,7 +13,7 @@ IconButton::touch TouchArea (58, 20) 30x30
 IconButton::fs KeyFocusScope (58, 20) 30x30
 #3  (58, 20) 0x0
 ToolBarSeparator#1 ToolBarSeparator (92, 20) 1x32
-ToolBarSeparator::line Rectangle (92, 27) 1x18
+VerticalSeparator#1 VerticalSeparator (92, 27) 1x18
 IconButton#3 IconButton (97, 20) 30x30 role=Button label="Search"
 Icon#3 Icon (104, 27) 16x16 role=Image
 IconButton::touch TouchArea (97, 20) 30x30

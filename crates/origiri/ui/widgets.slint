@@ -1,12 +1,27 @@
-// Public widget barrel: every component this library exports for consumers to use,
-// re-exported from its own file under widgets/. Mirrors Slint's own
-// std-widgets.slint pattern -- consumers can import everything from this one
-// path, or import a single component directly from widgets/<name>.slint.
+// Public barrel: every component this library exports for consumers to use,
+// re-exported from its own file (the tokens are imported from tokens.slint). Mirrors Slint's own std-widgets.slint
+// pattern -- consumers can import everything from this one path, or import a
+// single component directly from its file.
+//
+// The library is layered; a file imports only from its own layer or below:
+//
+//   tokens.slint  the design tokens (`Tokens`, `Ground`)
+//   ground/       parts that are a ground for their content
+//   behavior/     how parts react to input
+//   widgets/      parts with a responsibility, composed from the layers below
 //
 // Internal cross-file helpers (exported only because Slint requires it to
 // share them across files, not meant to be picked by consumers) live under
-// impl/ and are deliberately NOT re-exported here.
+// impl/, usable from every layer, and are deliberately NOT re-exported here.
 
+// -- Grounds --
+export { Card } from "ground/card.slint";
+
+// -- Behaviors --
+export { DisclosureHeader } from "behavior/disclosure_header.slint";
+export { ReorderList, ReorderItem, ReorderHandle } from "behavior/reorder_list.slint";
+
+// -- Widgets --
 export { ActionButton } from "widgets/action_button.slint";
 export { AppButton } from "widgets/app_button.slint";
 export { AppTextArea } from "widgets/app_text_area.slint";
@@ -16,7 +31,6 @@ export { Bar, BarStart, BarCenter, BarEnd } from "widgets/bar.slint";
 export { BottomPanel } from "widgets/bottom_panel.slint";
 export { BreadcrumbSegment, Breadcrumb } from "widgets/breadcrumb.slint";
 export { ButtonGroupItem, ButtonGroup } from "widgets/button_group.slint";
-export { Card } from "widgets/card.slint";
 export { CheckBox } from "widgets/check_box.slint";
 export { Chip } from "widgets/chip.slint";
 export { CollapsiblePanel } from "widgets/collapsible_panel.slint";
@@ -25,9 +39,6 @@ export { ColorPickerPopup } from "widgets/color_picker_popup.slint";
 export { ColorSwatchRow } from "widgets/color_swatch_row.slint";
 export { ConfirmDialog } from "widgets/confirm_dialog.slint";
 export { DetailToggleButton } from "widgets/detail_toggle_button.slint";
-export { DisclosureHeader } from "widgets/disclosure_header.slint";
-export { Divider } from "widgets/divider.slint";
-export { DragHandle } from "widgets/drag_handle.slint";
 export { DropdownButton } from "widgets/dropdown_button.slint";
 export {
     EditableListEntry,
@@ -52,7 +63,6 @@ export { ProgressBar } from "widgets/progress_bar.slint";
 export { PromptDialog } from "widgets/prompt_dialog.slint";
 export { PropertyRow, PropertySection } from "widgets/property_row.slint";
 export { RadioButton } from "widgets/radio_button.slint";
-export { ReorderList, ReorderItem, ReorderHandle } from "widgets/reorder_list.slint";
 export { ResizeEdges } from "widgets/resize_edges.slint";
 export { RoundButton } from "widgets/round_button.slint";
 export { RubberBandArea } from "widgets/rubber_band_area.slint";
