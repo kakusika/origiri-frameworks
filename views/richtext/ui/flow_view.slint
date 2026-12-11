@@ -83,15 +83,20 @@ export component FlowView {
                     }
 
                     if frag.strikeout: Rectangle {
-                        y: parent.height / 2;
+                        y: round((parent.height / 2) / 1px) * 1px;
                         width: text-item.preferred-width;
                         height: 1px;
                         background: root.text-color;
                     }
                 }
 
-                if frag.is-element: ComponentContainer {
-                    component-factory: frag.factory;
+                // Centered on the line when it is shorter than the text.
+                if frag.is-element: VerticalLayout {
+                    alignment: center;
+
+                    ComponentContainer {
+                        component-factory: frag.factory;
+                    }
                 }
             }
         }

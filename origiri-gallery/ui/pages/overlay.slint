@@ -38,6 +38,7 @@ export component OverlayPage inherits Rectangle {
 
     // RadialMenu state
     in property <[RadialItemData]> items: [];
+    in property <int> current: -1;
     in property <string> center-title: "OVERLAY";
     in property <string> center-hint: "Hover or click";
     in property <string> hovered-label: "";
@@ -60,6 +61,7 @@ export component OverlayPage inherits Rectangle {
 
     // PieMenu state
     in property <[PieItemData]> pie-items: [];
+    in property <int> pie-current: -1;
     in property <bool> pie-has-selection: false;
     in property <length> pie-center-radius: 28px;
     in property <length> pie-item-width: 128px;
@@ -76,6 +78,7 @@ export component OverlayPage inherits Rectangle {
 
     // RadialPalette state
     in property <[PaletteSlotData]> palette-slots: [];
+    in property <int> palette-current: -1;
     in property <length> palette-inner-radius: 96px;
     in property <length> palette-outer-radius: 194px;
     in property <length> palette-slot-radius: 20px;
@@ -103,6 +106,8 @@ export component OverlayPage inherits Rectangle {
     callback set-compact-threshold(float);
     callback pointer-moved(length, length);
     callback pointer-clicked(length, length);
+    callback moved(int);
+    callback activated(int);
 
     callback pie-set-sector-count(int);
     callback pie-set-show-icons(bool);
@@ -112,6 +117,9 @@ export component OverlayPage inherits Rectangle {
     callback pie-set-item-gap(float);
     callback pie-pointer-moved(length, length);
     callback pie-pointer-clicked(length, length);
+    callback pie-moved(int);
+    callback pie-activated(int);
+    callback pie-shortcut(string) -> bool;
 
     callback palette-set-slot-count(int);
     callback palette-set-inner-radius(float);
@@ -247,6 +255,9 @@ export component OverlayPage inherits Rectangle {
 
                                             pointer-moved(dx, dy) => { root.pointer-moved(dx, dy); }
                                             pointer-clicked(dx, dy) => { root.pointer-clicked(dx, dy); }
+                                            current: root.current;
+                                            moved(index) => { root.moved(index); }
+                                            activated(index) => { root.activated(index); }
                                         }
                                     }
 
@@ -264,6 +275,10 @@ export component OverlayPage inherits Rectangle {
 
                                             pointer-moved(dx, dy) => { root.pie-pointer-moved(dx, dy); }
                                             pointer-clicked(dx, dy) => { root.pie-pointer-clicked(dx, dy); }
+                                            current: root.pie-current;
+                                            moved(index) => { root.pie-moved(index); }
+                                            activated(index) => { root.pie-activated(index); }
+                                            shortcut(text) => { root.pie-shortcut(text) }
                                         }
                                     }
 
@@ -278,6 +293,7 @@ export component OverlayPage inherits Rectangle {
 
                                             slot-clicked(idx) => { root.palette-slot-clicked(idx); }
                                             slot-hovered(idx) => { root.palette-slot-hovered(idx); }
+                                            current: root.palette-current;
 
                                             VerticalLayout {
                                                 alignment: center;

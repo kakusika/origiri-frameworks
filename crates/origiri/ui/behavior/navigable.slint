@@ -8,8 +8,10 @@ import { KeyFocusScope } from "@origiri/behavior/key_focus_scope.slint";
 //
 // Arrows follow `orientation` (Left / Right in a row, Up / Down in a
 // column); with `columns` the items form a grid (Left / Right by one,
-// Up / Down by a row). With no current item an arrow moves to the first;
-// a move stops at the ends, and an arrow that cannot move is not taken.
+// Up / Down by a row); in a `ring` (a radial menu) every arrow steps
+// around it, Right / Down forward and Left / Up back, wrapping past the
+// ends. With no current item an arrow moves to the first; otherwise a move
+// stops at the ends, and an arrow that cannot move is not taken.
 // It takes the arrows before anyone else (`capture-key-pressed`); other
 // keys (what Return or Space does to the current item, if anything) reach
 // the standard `key-pressed`.
@@ -22,6 +24,9 @@ export component Navigable inherits KeyFocusScope {
     in property <Orientation> orientation: Orientation.horizontal;
     // Items per row of a grid; 0: a single row or column.
     in property <int> columns: 0;
+    // The items form a ring (see above); `orientation` and `columns` do not
+    // apply.
+    in property <bool> ring: false;
 
     // The keys moved to this item.
     callback moved(int);
@@ -31,7 +36,9 @@ export component Navigable inherits KeyFocusScope {
         if (root.count <= 0) {
             return false;
         }
-        let target = root.current < 0 ? 0 : max(0, min(root.count - 1, root.current + delta));
+        let target = root.current < 0 ? 0
+            : root.ring ? mod(root.current + delta + root.count, root.count)
+            : max(0, min(root.count - 1, root.current + delta));
         if (target == root.current) {
             return false;
         }
@@ -41,6 +48,11 @@ export component Navigable inherits KeyFocusScope {
 
     // The step of an arrow key, or 0 if it does not move here.
     function step(key: string) -> int {
+        if (root.ring) {
+            return key == Key.RightArrow || key == Key.DownArrow ? 1
+                : key == Key.LeftArrow || key == Key.UpArrow ? -1
+                : 0;
+        }
         let grid = root.columns > 0;
         let row = grid || root.orientation == Orientation.horizontal;
         let column = grid || root.orientation == Orientation.vertical;

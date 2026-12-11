@@ -5,6 +5,11 @@
 # 2026-12-12 reviewed: layered widgets (paint / behavior / assembly). Against
 #   5fd2586e: items -19, properties -253, bindings +77 (DisclosureHeader's
 #   behavior split: +5 per Section header), animations -29 (Wash).
-AppWindow: items=3537 properties=6090 bindings=18566 two_way_bindings=12 change_callbacks=95 animations=353
+# 2026-12-12 +1 binding: RadialMenu's item icon is centered by hand (a
+#   rounded x) instead of in a HorizontalLayout (lint hl-centering).
+# 2026-12-12 items +12, properties +11, bindings +70: the overlays (radial
+#   menu, pie menu, radial palette) became keyboard-operable and accessible
+#   (a Navigable ring, a focus ring, list / radio roles on every item).
+AppWindow: items=3549 properties=6101 bindings=18637 two_way_bindings=12 change_callbacks=95 animations=353
 MenuBarClearanceHarness: items=366 properties=832 bindings=1990 two_way_bindings=0 change_callbacks=43 animations=5
 SliderFocusHarness: items=28 properties=53 bindings=158 two_way_bindings=0 change_callbacks=1 animations=3

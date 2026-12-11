@@ -1079,6 +1079,7 @@ fn sync_overlay_view(state: &OverlayDemoState, app: &AppWindow) {
     app.set_overlay_hovered_label(SharedString::from(hovered_label));
     app.set_overlay_hovered_subtitle(SharedString::from(hovered_subtitle));
     app.set_overlay_has_selection(state.hovered_index.is_some());
+    app.set_overlay_current(state.hovered_index.map_or(-1, |i| i as i32));
     app.set_overlay_indicator_arc_path(SharedString::from(radial_arc));
     app.set_overlay_center_radius(geom.center_radius);
     app.set_overlay_outer_radius(geom.outer_wedge_radius);
@@ -1122,6 +1123,7 @@ fn sync_overlay_view(state: &OverlayDemoState, app: &AppWindow) {
 
     app.set_overlay_pie_items(ModelRc::from(Rc::new(VecModel::from(pie_items))));
     app.set_overlay_pie_has_selection(state.pie_hovered_index.is_some());
+    app.set_overlay_pie_current(state.pie_hovered_index.map_or(-1, |i| i as i32));
     app.set_overlay_pie_center_radius(pie_geom.center_radius);
     app.set_overlay_pie_item_width(pie_geom.item_width);
     app.set_overlay_pie_item_height(pie_geom.item_height);
@@ -1172,6 +1174,7 @@ fn sync_overlay_view(state: &OverlayDemoState, app: &AppWindow) {
     app.set_overlay_palette_slot_radius(pal_geom.slot_radius);
     app.set_overlay_palette_canvas_size(pal_canvas);
     app.set_overlay_palette_slot_count(pal_count as i32);
+    app.set_overlay_palette_current(pal_active as i32);
     app.set_overlay_palette_ring_count(pal_rings as i32);
     app.set_overlay_palette_inner_radius_val(state.palette_inner_radius);
     app.set_overlay_palette_slot_gap_val(state.palette_slot_gap);
@@ -1442,6 +1445,35 @@ fn setup_overlay(app: &AppWindow) {
         });
     }
 
+    // Keyboard: the arrows move the selection (no pointer, so no aiming
+    // arc), Return / Space confirm it.
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_moved(move |index| {
+            let mut st = state.borrow_mut();
+            st.hovered_index = Some(index as usize);
+            st.radial_pointer = None;
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_activated(move |index| {
+            let mut st = state.borrow_mut();
+            let index = index as usize;
+            st.hovered_index = Some(index);
+            st.last_clicked = Some(OVERLAY_DEMO_ITEMS[index].0.to_string());
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
     // --- PieMenu callbacks ---
     {
         let state = state.clone();
@@ -1556,6 +1588,58 @@ fn setup_overlay(app: &AppWindow) {
             if let Some(app) = app_weak.upgrade() {
                 sync_overlay_view(&st, &app);
             }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_pie_moved(move |index| {
+            let mut st = state.borrow_mut();
+            st.pie_hovered_index = Some(index as usize);
+            st.pie_pointer = None;
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    // Confirms the pie item at `index` (Return / Space, or its shortcut).
+    fn pie_activate(st: &mut OverlayDemoState, index: usize) {
+        st.pie_hovered_index = Some(index);
+        st.pie_pointer = None;
+        st.pie_last_clicked = Some(OVERLAY_DEMO_ITEMS[index].0.to_string());
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_pie_activated(move |index| {
+            let mut st = state.borrow_mut();
+            pie_activate(&mut st, index as usize);
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+        });
+    }
+
+    {
+        let state = state.clone();
+        let app_weak = app.as_weak();
+        app.on_overlay_pie_shortcut(move |text| {
+            let mut st = state.borrow_mut();
+            let count = st.pie_sector_count.min(PIE_DEMO_SHORTCUTS.len());
+            let Some(index) = PIE_DEMO_SHORTCUTS[..count]
+                .iter()
+                .position(|shortcut| *shortcut == text.as_str())
+            else {
+                return false;
+            };
+            pie_activate(&mut st, index);
+            if let Some(app) = app_weak.upgrade() {
+                sync_overlay_view(&st, &app);
+            }
+            true
         });
     }
 

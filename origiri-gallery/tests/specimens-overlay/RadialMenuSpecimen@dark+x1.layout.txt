@@ -1,0 +1,39 @@
+VerticalLayout#1 VerticalLayout (0, 0) 400x400 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 20) 368x360 layout=HorizontalLayout
+RadialMenu#1 RadialMenu (20, 20) 360x360 role=List label="MENU"
+RadialMenu::nav Navigable (20, 20) 360x360
+#1  (26, 26) 348x348 opacity=0.45
+Rectangle#1 Rectangle (26, 26) 348x348 opacity=0.45
+Path#1 Path (20, 20) 360x360
+Path#2 Path (20, 20) 360x360
+Path#3 Path (20, 20) 360x360
+Path#4 Path (20, 20) 360x360
+Rectangle#2 Rectangle (154, 62) 92x52 role=ListItem label="Home"
+VerticalLayout#2 VerticalLayout (154, 62) 92x52 layout=VerticalLayout
+Rectangle#3 Rectangle (154, 69) 92x18
+Icon#1 Icon (191, 69) 18x18 role=Image
+Text#1 Text (154, 89) 92x18 role=Text label="Home"
+Rectangle#4 Rectangle (266, 174) 92x52 role=ListItem label="Peers"
+VerticalLayout#3 VerticalLayout (266, 174) 92x52 layout=VerticalLayout
+Rectangle#5 Rectangle (266, 181) 92x18
+Icon#2 Icon (303, 181) 18x18 role=Image
+Text#2 Text (266, 201) 92x18 role=Text label="Peers"
+Rectangle#6 Rectangle (154, 286) 92x52 role=ListItem label="Shortcuts"
+VerticalLayout#4 VerticalLayout (154, 286) 92x52 layout=VerticalLayout
+Rectangle#7 Rectangle (154, 293) 92x18
+Icon#3 Icon (191, 293) 18x18 role=Image
+Text#3 Text (154, 313) 92x18 role=Text label="Shortcuts"
+Rectangle#8 Rectangle (42, 174) 92x52 role=ListItem label="Remap"
+VerticalLayout#5 VerticalLayout (42, 174) 92x52 layout=VerticalLayout
+Rectangle#9 Rectangle (42, 181) 92x18
+Icon#4 Icon (79, 181) 18x18 role=Image
+Text#4 Text (42, 201) 92x18 role=Text label="Remap"
+Rectangle#10 Rectangle (156, 156) 88x88
+VerticalLayout#6 VerticalLayout (156, 156) 88x88 layout=VerticalLayout
+Text#5 Text (160, 183) 80x18 role=Text label="Home"
+Text#6 Text (160, 203) 80x14 role=Text label="Local"
+Rectangle#11 Rectangle (155, 155) 90x90
+Rectangle#12 Rectangle (160, 160) 80x80
+TouchArea#1 TouchArea (20, 20) 360x360
+#2  (20, 20) 0x0
+focus order: RadialMenu::nav

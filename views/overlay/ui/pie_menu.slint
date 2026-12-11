@@ -1,5 +1,7 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
+import { Navigable } from "@origiri/behavior/navigable.slint";
+import { FocusRing } from "@origiri/paint/focus_ring.slint";
 
 export struct PieItemData {
     label: string,
@@ -23,8 +25,17 @@ export component PieMenu inherits Rectangle {
     in property <length> canvas-height: 268px;
     in property <length> icon-size: 16px;
 
+    // The item the keyboard is on (usually the selected one); -1: none.
+    in property <int> current: -1;
+
     callback pointer-moved(length, length);
     callback pointer-clicked(length, length);
+    // The arrow keys moved to this item (they step around the ring).
+    callback moved(int);
+    // Return or Space on the current item.
+    callback activated(int);
+    // Another key, e.g. an item's `shortcut`: true if the owner took it.
+    callback shortcut(string) -> bool;
 
     private property <length> half-width: root.canvas-width / 2;
     private property <length> half-height: root.canvas-height / 2;
@@ -35,117 +46,159 @@ export component PieMenu inherits Rectangle {
     height: root.canvas-height;
     background: transparent;
 
-    // Central hub circle.
-    Rectangle {
-        x: root.half-width - root.center-radius;
-        y: root.half-height - root.center-radius;
-        width: root.center-radius * 2;
-        height: root.center-radius * 2;
-        border-radius: root.center-radius;
-        background: Tokens.surface;
-        border-width: root.rim-width;
-        border-color: (root.has-selection && root.indicator-arc-path == "") ? Tokens.accent : Tokens.surface-raised;
-    }
+    accessible-role: list;
+    forward-focus: nav;
 
-    // Continuous pointer-tracking directional arc along the hub rim.
-    if root.has-selection && root.indicator-arc-path != "": Path {
-        x: 0px;
-        y: 0px;
-        width: root.canvas-width;
-        height: root.canvas-height;
-        viewbox-x: 0;
-        viewbox-y: 0;
-        viewbox-width: root.viewbox-width-val;
-        viewbox-height: root.viewbox-height-val;
-        commands: root.indicator-arc-path;
-        fill: transparent;
-        stroke: Tokens.accent;
-        // Extend slightly underneath the outer/inner borders so anti-aliased edges leave no seam.
-        stroke-width: root.rim-width + Tokens.border-width;
-    }
+    // The items sit inside it: one Tab stop, arrows step around the ring.
+    nav := Navigable {
+        count: root.items.length;
+        current: root.current;
+        ring: true;
+        moved(index) => { root.moved(index); }
+        key-pressed(event) => {
+            if ((event.text == Key.Return || event.text == Key.Space) && root.current >= 0) {
+                root.activated(root.current);
+                return accept;
+            }
+            root.shortcut(event.text) ? EventResult.accept : EventResult.reject
+        }
 
-    // Crisp outer and inner borders framing the hub rim track, matching standard button/card border width.
-    Rectangle {
-        x: root.half-width - (root.center-radius + Tokens.border-width);
-        y: root.half-height - (root.center-radius + Tokens.border-width);
-        width: (root.center-radius + Tokens.border-width) * 2;
-        height: (root.center-radius + Tokens.border-width) * 2;
-        border-radius: root.center-radius + Tokens.border-width;
-        background: transparent;
-        border-width: Tokens.border-width;
-        border-color: Tokens.on(Ground.raised).border;
-    }
+        // Central hub circle.
+        Rectangle {
+            x: root.half-width - root.center-radius;
+            y: root.half-height - root.center-radius;
+            width: root.center-radius * 2;
+            height: root.center-radius * 2;
+            border-radius: root.center-radius;
+            background: Tokens.surface;
+            border-width: root.rim-width;
+            border-color: (root.has-selection && root.indicator-arc-path == "") ? Tokens.accent : Tokens.surface-raised;
+        }
 
-    Rectangle {
-        private property <length> inner-border-radius: max(0px, root.center-radius - root.rim-width);
-        x: root.half-width - self.inner-border-radius;
-        y: root.half-height - self.inner-border-radius;
-        width: self.inner-border-radius * 2;
-        height: self.inner-border-radius * 2;
-        border-radius: self.inner-border-radius;
-        background: transparent;
-        border-width: Tokens.border-width;
-        border-color: Tokens.on(Ground.raised).border;
-    }
+        // Continuous pointer-tracking directional arc along the hub rim.
+        if root.has-selection && root.indicator-arc-path != "": Path {
+            x: 0px;
+            y: 0px;
+            width: root.canvas-width;
+            height: root.canvas-height;
+            viewbox-x: 0;
+            viewbox-y: 0;
+            viewbox-width: root.viewbox-width-val;
+            viewbox-height: root.viewbox-height-val;
+            commands: root.indicator-arc-path;
+            fill: transparent;
+            stroke: Tokens.accent;
+            // Extend slightly underneath the outer/inner borders so anti-aliased edges leave no seam.
+            stroke-width: root.rim-width + Tokens.border-width;
+        }
 
-    // Independent pill cards positioned radially around the hub.
-    for item in root.items: Rectangle {
-        x: item.cx - root.item-width / 2;
-        y: item.cy - root.item-height / 2;
-        width: root.item-width;
-        height: root.item-height;
-        border-radius: Tokens.corner-radius;
-        background: item.selected ? Tokens.on(Ground.surface).selected : Tokens.surface;
-        border-color: item.selected ? Tokens.accent : Tokens.on(Ground.surface).border;
-        border-width: item.selected ? 2px : Tokens.border-width;
+        // Crisp outer and inner borders framing the hub rim track, matching standard button/card border width.
+        Rectangle {
+            x: root.half-width - (root.center-radius + Tokens.border-width);
+            y: root.half-height - (root.center-radius + Tokens.border-width);
+            width: (root.center-radius + Tokens.border-width) * 2;
+            height: (root.center-radius + Tokens.border-width) * 2;
+            border-radius: root.center-radius + Tokens.border-width;
+            background: transparent;
+            border-width: Tokens.border-width;
+            border-color: Tokens.on(Ground.raised).border;
+        }
 
-        HorizontalLayout {
-            padding-left: Tokens.spacing-medium;
-            padding-right: Tokens.spacing-medium;
-            spacing: Tokens.spacing-small;
+        Rectangle {
+            private property <length> inner-border-radius: max(0px, root.center-radius - root.rim-width);
+            x: root.half-width - self.inner-border-radius;
+            y: root.half-height - self.inner-border-radius;
+            width: self.inner-border-radius * 2;
+            height: self.inner-border-radius * 2;
+            border-radius: self.inner-border-radius;
+            background: transparent;
+            border-width: Tokens.border-width;
+            border-color: Tokens.on(Ground.raised).border;
+        }
 
-            if item.has-icon: VerticalLayout {
-                alignment: center;
-                horizontal-stretch: 0;
+        // Independent pill cards positioned radially around the hub.
+        for item[index] in root.items: Rectangle {
+            accessible-role: list-item;
+            accessible-label: item.label;
+            accessible-item-selectable: true;
+            accessible-item-selected: item.selected;
+            accessible-item-index: index;
+            accessible-item-count: root.items.length;
+            accessible-action-default => { root.activated(index); }
 
-                Icon {
-                    source: item.icon;
-                    width: root.icon-size;
-                    height: root.icon-size;
-                    color: item.selected ? Tokens.accent : Tokens.on(Ground.surface).text-secondary;
+            x: round((item.cx - root.item-width / 2) / 1px) * 1px;
+            y: round((item.cy - root.item-height / 2) / 1px) * 1px;
+            width: root.item-width;
+            height: root.item-height;
+            border-radius: Tokens.corner-radius;
+            background: item.selected ? Tokens.on(Ground.surface).selected : Tokens.surface;
+            border-color: item.selected ? Tokens.accent : Tokens.on(Ground.surface).border;
+            border-width: Tokens.border-width;
+
+            HorizontalLayout {
+                padding-left: Tokens.spacing-medium;
+                padding-right: Tokens.spacing-medium;
+                spacing: Tokens.spacing-small;
+
+                if item.has-icon: VerticalLayout {
+                    alignment: center;
+                    horizontal-stretch: 0;
+
+                    Icon {
+                        source: item.icon;
+                        width: root.icon-size;
+                        height: root.icon-size;
+                        color: item.selected ? Tokens.accent : Tokens.on(Ground.surface).text-secondary;
+                    }
+                }
+
+                Text {
+                    text: item.label;
+                    horizontal-stretch: 1;
+                    overflow: elide;
+                    vertical-alignment: center;
+                    color: item.selected ? Tokens.accent : Tokens.text-primary;
+                    font-size: Tokens.font-size-small;
+                    font-weight: item.selected ? 700 : 500;
+                }
+
+                if item.shortcut != "": Text {
+                    text: item.shortcut;
+                    horizontal-stretch: 0;
+                    font-size: 11px;
+                    color: Tokens.on(Ground.surface).text-secondary;
+                    vertical-alignment: center;
+                }
+            }
+        }
+
+        TouchArea {
+            width: 100%;
+            height: 100%;
+
+            pointer-event(event) => {
+                if (event.kind == PointerEventKind.down) {
+                    nav.focus-by-pointer();
                 }
             }
 
-            Text {
-                text: item.label;
-                horizontal-stretch: 1;
-                overflow: elide;
-                vertical-alignment: center;
-                color: item.selected ? Tokens.accent : Tokens.text-primary;
-                font-size: Tokens.font-size-small;
-                font-weight: item.selected ? 700 : 500;
+            moved => {
+                root.pointer-moved(self.mouse-x - root.half-width, self.mouse-y - root.half-height);
             }
 
-            if item.shortcut != "": Text {
-                text: item.shortcut;
-                horizontal-stretch: 0;
-                font-size: 11px;
-                color: Tokens.on(Ground.surface).text-secondary;
-                vertical-alignment: center;
+            clicked => {
+                root.pointer-clicked(self.mouse-x - root.half-width, self.mouse-y - root.half-height);
             }
         }
-    }
 
-    TouchArea {
-        width: 100%;
-        height: 100%;
-
-        moved => {
-            root.pointer-moved(self.mouse-x - root.half-width, self.mouse-y - root.half-height);
-        }
-
-        clicked => {
-            root.pointer-clicked(self.mouse-x - root.half-width, self.mouse-y - root.half-height);
+        // Around the hub.
+        FocusRing {
+            x: root.half-width - (root.center-radius + Tokens.border-width);
+            y: root.half-height - (root.center-radius + Tokens.border-width);
+            width: (root.center-radius + Tokens.border-width) * 2;
+            height: (root.center-radius + Tokens.border-width) * 2;
+            border-radius: root.center-radius + Tokens.border-width;
+            shown: nav.focus-visible;
         }
     }
 }

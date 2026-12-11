@@ -19,6 +19,8 @@ fn slint_sources() {
             "origiri-gallery/ui",
             "crates/origiri/ui",
             "views/keyboard/ui",
+            "views/overlay/ui",
+            "views/richtext/ui",
         ])
         .rule(
             rules::LengthLiterals::new(

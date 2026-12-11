@@ -522,3 +522,58 @@ fn keyboard_specimens() {
         .run()
         .assert_clean();
 }
+
+/// Keyboard use of the overlays: the arrows step around the ring, wrapping
+/// past the ends.
+fn overlay_keys() -> Vec<Only<Keys>> {
+    use Key::{LeftArrow, RightArrow, Tab};
+    vec![
+        Only::specimens(
+            ["PieMenuSpecimen"],
+            Keys::new("keys-right", [Tab, RightArrow]),
+        ),
+        Only::specimens(
+            ["RadialMenuSpecimen", "RadialPaletteSpecimen"],
+            Keys::new("keys-left-wraps", [Tab, LeftArrow]),
+        ),
+    ]
+}
+
+/// The origiri-overlay suite: the radial menu, pie menu and radial palette
+/// specimens under origiri's dark and light themes across desktop scale
+/// factors.
+#[test]
+fn overlay_specimens() {
+    let workspace_root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..");
+    let library_paths = origiri_build::library_paths();
+    let mut widgets = Vec::new();
+    for file in ["pie_menu", "radial_menu", "radial_palette"] {
+        widgets.extend(
+            origiri_hyohon_lint::exported_components(
+                &workspace_root.join(format!("views/overlay/ui/{file}.slint")),
+                &library_paths,
+            )
+            .unwrap_or_else(|e| panic!("{e}")),
+        );
+    }
+
+    Hyohon::new(workspace_root)
+        .library_paths(library_paths)
+        .specimens("views/overlay/specimens")
+        .conditions(
+            Matrix::new()
+                .axis(OrigiriTheme::light_and_dark())
+                .axis(Scale::of([1.0, 1.25, 1.5, 2.0])),
+        )
+        .probes(Interaction::all())
+        .probes(overlay_keys())
+        .observe_all(observe::Standard::default())
+        .observe(observe::Coverage::new(widgets))
+        .golden(
+            "origiri-gallery/tests/specimens-overlay",
+            env!("CARGO_TARGET_TMPDIR"),
+        )
+        .baseline("origiri-gallery/tests/hyohon-overlay.baseline")
+        .run()
+        .assert_clean();
+}

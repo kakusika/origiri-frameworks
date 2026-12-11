@@ -7,6 +7,8 @@ import { PieMenu, PieItemData } from "@origiri-overlay/pie_menu.slint";
 export { Tokens }
 
 export component PieMenuSpecimen inherits Window {
+    // The keyboard cursor: the arrows move it, as an owner would.
+    in-out property <int> cursor: 0;
     in property <[PieItemData]> items: [
         {
             label: "Home",
@@ -15,7 +17,7 @@ export component PieMenuSpecimen inherits Window {
             has-icon: true,
             cx: 228px,
             cy: 33px,
-            selected: true,
+            selected: root.cursor == 0,
         },
         {
             label: "Display",
@@ -24,7 +26,7 @@ export component PieMenuSpecimen inherits Window {
             has-icon: true,
             cx: 376px,
             cy: 134px,
-            selected: false,
+            selected: root.cursor == 1,
         },
         {
             label: "Settings",
@@ -33,7 +35,7 @@ export component PieMenuSpecimen inherits Window {
             has-icon: true,
             cx: 228px,
             cy: 235px,
-            selected: false,
+            selected: root.cursor == 2,
         },
         {
             label: "Metrics",
@@ -42,7 +44,7 @@ export component PieMenuSpecimen inherits Window {
             has-icon: true,
             cx: 80px,
             cy: 134px,
-            selected: false,
+            selected: root.cursor == 3,
         },
     ];
     in property <bool> has-selection: true;
@@ -62,7 +64,10 @@ export component PieMenuSpecimen inherits Window {
             PieMenu {
                 items: root.items;
                 has-selection: root.has-selection;
-                indicator-arc-path: root.indicator-arc-path;
+                current: root.cursor;
+                moved(index) => { root.cursor = index; }
+                // The aiming arc follows the pointer; a keyboard move clears it.
+                indicator-arc-path: root.cursor == 0 ? root.indicator-arc-path : "";
                 canvas-width: 456px;
                 canvas-height: 268px;
             }

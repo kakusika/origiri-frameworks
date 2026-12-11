@@ -1,0 +1,36 @@
+VerticalLayout#1 VerticalLayout (0, 0) 360x360 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 20) 328x320 layout=HorizontalLayout
+RadialPalette#1 RadialPalette (20, 20) 320x320 role=RadioGroup
+RadialPalette::nav Navigable (20, 20) 320x320 focused
+#1  (32, 32) 296x296 opacity=0.92
+Rectangle#1 Rectangle (32, 32) 296x296 opacity=0.92
+Rectangle#2 Rectangle (84, 84) 192x192
+#2  (84, 84) 192x192
+VerticalLayout#2 VerticalLayout (84, 84) 192x192 layout=VerticalLayout
+Text#1 Text (92, 158.5) 176x21 role=Text label="Preset 1"
+Text#2 Text (92, 183.5) 176x18 role=Text label="Center @children"
+Rectangle#3 Rectangle (160, 38) 40x40 role=RadioButton label="1"
+RadialPalette::slot-ta TouchArea (160, 38) 40x40 pressed
+Icon#1 Icon (171, 49) 18x18 role=Image
+Rectangle#4 Rectangle (246, 74) 40x40 role=RadioButton label="2"
+RadialPalette::slot-ta TouchArea (246, 74) 40x40
+Icon#2 Icon (257, 85) 18x18 role=Image
+Rectangle#5 Rectangle (282, 160) 40x40 role=RadioButton label="3"
+RadialPalette::slot-ta TouchArea (282, 160) 40x40
+Icon#3 Icon (293, 171) 18x18 role=Image
+Rectangle#6 Rectangle (246, 246) 40x40 role=RadioButton label="4"
+RadialPalette::slot-ta TouchArea (246, 246) 40x40
+Icon#4 Icon (257, 257) 18x18 role=Image
+Rectangle#7 Rectangle (160, 282) 40x40 role=RadioButton label="5"
+RadialPalette::slot-ta TouchArea (160, 282) 40x40
+Icon#5 Icon (171, 293) 18x18 role=Image
+Rectangle#8 Rectangle (74, 246) 40x40 role=RadioButton label="6"
+RadialPalette::slot-ta TouchArea (74, 246) 40x40
+Icon#6 Icon (85, 257) 18x18 role=Image
+Rectangle#9 Rectangle (38, 160) 40x40 role=RadioButton label="7"
+RadialPalette::slot-ta TouchArea (38, 160) 40x40
+Icon#7 Icon (49, 171) 18x18 role=Image
+Rectangle#10 Rectangle (74, 74) 40x40 role=RadioButton label="8"
+RadialPalette::slot-ta TouchArea (74, 74) 40x40
+Icon#8 Icon (85, 85) 18x18 role=Image
+#3  (20, 20) 0x0

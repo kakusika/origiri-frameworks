@@ -1,0 +1,26 @@
+VerticalLayout#1 VerticalLayout (0, 0) 400x400 layout=VerticalLayout
+HorizontalLayout#1 HorizontalLayout (16, 20) 368x360 layout=HorizontalLayout
+RadialMenu#1 RadialMenu (20, 20) 360x360 role=List label="MENU"
+RadialMenu::nav Navigable (20, 20) 360x360
+#1  (26, 26) 348x348 opacity=0.45
+Rectangle#1 Rectangle (26, 26) 348x348 opacity=0.45
+Path#1 Path (20, 20) 360x360
+Path#2 Path (20, 20) 360x360
+Path#3 Path (20, 20) 360x360
+Path#4 Path (20, 20) 360x360
+Rectangle#2 Rectangle (174, 77) 52x22 role=ListItem label="Home"
+Icon#1 Icon (191, 79) 18x18 role=Image
+Rectangle#3 Rectangle (286, 189) 52x22 role=ListItem label="Peers"
+Icon#2 Icon (303, 191) 18x18 role=Image
+Rectangle#4 Rectangle (174, 301) 52x22 role=ListItem label="Shortcuts"
+Icon#3 Icon (191, 303) 18x18 role=Image
+Rectangle#5 Rectangle (62, 189) 52x22 role=ListItem label="Remap"
+Icon#4 Icon (79, 191) 18x18 role=Image
+Rectangle#6 Rectangle (156, 156) 88x88
+VerticalLayout#2 VerticalLayout (156, 156) 88x88 layout=VerticalLayout
+Text#1 Text (160, 183) 80x18 role=Text label="Home"
+Text#2 Text (160, 203) 80x14 role=Text label="Local PC"
+Rectangle#7 Rectangle (155, 155) 90x90
+Rectangle#8 Rectangle (160, 160) 80x80
+TouchArea#1 TouchArea (20, 20) 360x360
+#2  (20, 20) 0x0

@@ -1,5 +1,7 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon } from "@origiri-icons/icons.slint";
+import { Navigable } from "@origiri/behavior/navigable.slint";
+import { FocusRing } from "@origiri/paint/focus_ring.slint";
 
 export struct PaletteSlotData {
     label: string,
@@ -18,6 +20,11 @@ export component RadialPalette inherits Rectangle {
     in property <length> canvas-size: 348px;
     in property <length> icon-size: 18px;
 
+    // The active slot; -1: none.
+    in property <int> current: -1;
+
+    // A slot was picked: clicked, or reached with the arrow keys (they step
+    // around the rings, like a radio group).
     callback slot-clicked(int);
     callback slot-hovered(int);
 
@@ -27,78 +34,112 @@ export component RadialPalette inherits Rectangle {
     height: root.canvas-size;
     background: transparent;
 
-    // Outer backing circle enclosing all concentric slot rings.
-    Rectangle {
-        x: root.half-canvas - root.outer-radius;
-        y: root.half-canvas - root.outer-radius;
-        width: root.outer-radius * 2;
-        height: root.outer-radius * 2;
-        border-radius: root.outer-radius;
-        background: Tokens.surface;
-        border-width: Tokens.border-width;
-        border-color: Tokens.on(Ground.surface).border;
-        opacity: 0.92;
-    }
+    accessible-role: radio-group;
+    forward-focus: nav;
 
-    // Circular center stage hosting arbitrary interactive @children.
-    Rectangle {
-        x: root.half-canvas - root.inner-radius;
-        y: root.half-canvas - root.inner-radius;
-        width: root.inner-radius * 2;
-        height: root.inner-radius * 2;
-        border-radius: root.inner-radius;
-        background: Tokens.background;
-        border-width: Tokens.border-width;
-        border-color: Tokens.on(Ground.surface).border;
-        clip: true;
+    // Everything sits inside it: one Tab stop for the slots (arrows step
+    // around them), then the controls on the center stage.
+    nav := Navigable {
+        count: root.slots.length;
+        current: root.current;
+        ring: true;
+        moved(index) => { root.slot-clicked(index); }
 
-        @children
-    }
+        // Outer backing circle enclosing all concentric slot rings.
+        Rectangle {
+            x: root.half-canvas - root.outer-radius;
+            y: root.half-canvas - root.outer-radius;
+            width: root.outer-radius * 2;
+            height: root.outer-radius * 2;
+            border-radius: root.outer-radius;
+            background: Tokens.surface;
+            border-width: Tokens.border-width;
+            border-color: Tokens.on(Ground.surface).border;
+            opacity: 0.92;
+        }
 
-    // Outer ring of circular slot buttons.
-    for slot[idx] in root.slots: Rectangle {
-        x: slot.cx - root.slot-radius;
-        y: slot.cy - root.slot-radius;
-        width: root.slot-radius * 2;
-        height: root.slot-radius * 2;
-        border-radius: root.slot-radius;
-        background: slot.active ? Tokens.on(Ground.surface).selected : (slot-ta.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface);
-        border-width: slot.active ? 2px : Tokens.border-width;
-        border-color: slot.active ? Tokens.accent : Tokens.on(Ground.surface).border;
+        // Circular center stage hosting arbitrary interactive @children.
+        Rectangle {
+            x: root.half-canvas - root.inner-radius;
+            y: root.half-canvas - root.inner-radius;
+            width: root.inner-radius * 2;
+            height: root.inner-radius * 2;
+            border-radius: root.inner-radius;
+            background: Tokens.background;
+            border-width: Tokens.border-width;
+            border-color: Tokens.on(Ground.surface).border;
+            clip: true;
 
-        slot-ta := TouchArea {
-            width: 100%;
-            height: 100%;
-            mouse-cursor: pointer;
+            @children
+        }
 
-            clicked => {
-                root.slot-clicked(idx);
+        // Outer ring of circular slot buttons.
+        for slot[idx] in root.slots: Rectangle {
+            accessible-role: radio-button;
+            accessible-label: slot.label;
+            accessible-checkable: true;
+            accessible-checked: slot.active;
+            accessible-action-default => { root.slot-clicked(idx); }
+
+            x: round((slot.cx - root.slot-radius) / 1px) * 1px;
+            y: round((slot.cy - root.slot-radius) / 1px) * 1px;
+            width: root.slot-radius * 2;
+            height: root.slot-radius * 2;
+            border-radius: root.slot-radius;
+            background: slot.active ? Tokens.on(Ground.surface).selected : (slot-ta.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface);
+            border-width: Tokens.border-width;
+            border-color: slot.active ? Tokens.accent : Tokens.on(Ground.surface).border;
+
+            slot-ta := TouchArea {
+                width: 100%;
+                height: 100%;
+                mouse-cursor: pointer;
+
+                pointer-event(event) => {
+                    if (event.kind == PointerEventKind.down) {
+                        nav.focus-by-pointer();
+                    }
+                }
+
+                clicked => {
+                    root.slot-clicked(idx);
+                }
+
+                moved => {
+                    root.slot-hovered(idx);
+                }
             }
 
-            moved => {
-                root.slot-hovered(idx);
+            if slot.has-icon: Icon {
+                source: slot.icon;
+                width: root.icon-size;
+                height: root.icon-size;
+                color: slot.active ? Tokens.accent : Tokens.text-primary;
+                x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+                y: round(((parent.height - self.height) / 2) / 1px) * 1px;
+            }
+
+            if !slot.has-icon: Text {
+                width: 100%;
+                height: 100%;
+                text: slot.label;
+                color: slot.active ? Tokens.accent : Tokens.text-primary;
+                font-size: Tokens.font-size-small;
+                font-weight: slot.active ? 700 : 500;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+                overflow: elide;
             }
         }
 
-        if slot.has-icon: Icon {
-            source: slot.icon;
-            width: root.icon-size;
-            height: root.icon-size;
-            color: slot.active ? Tokens.accent : Tokens.text-primary;
-            x: (parent.width - self.width) / 2;
-            y: (parent.height - self.height) / 2;
-        }
-
-        if !slot.has-icon: Text {
-            width: 100%;
-            height: 100%;
-            text: slot.label;
-            color: slot.active ? Tokens.accent : Tokens.text-primary;
-            font-size: Tokens.font-size-small;
-            font-weight: slot.active ? 700 : 500;
-            horizontal-alignment: center;
-            vertical-alignment: center;
-            overflow: elide;
+        // Around the outer backing circle.
+        FocusRing {
+            x: root.half-canvas - root.outer-radius;
+            y: root.half-canvas - root.outer-radius;
+            width: root.outer-radius * 2;
+            height: root.outer-radius * 2;
+            border-radius: root.outer-radius;
+            shown: nav.focus-visible;
         }
     }
 }
