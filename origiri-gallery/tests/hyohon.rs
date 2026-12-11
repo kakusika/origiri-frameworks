@@ -290,7 +290,7 @@ fn menu_keys() -> Vec<Only<Keys>> {
 /// Keyboard use of the behaviors: Space presses, arrows move through a
 /// collection, Left folds a header.
 fn behavior_keys() -> Vec<Only<Keys>> {
-    use Key::{LeftArrow, RightArrow, Space, Tab};
+    use Key::{DownArrow, LeftArrow, RightArrow, Space, Tab};
     vec![
         Only::specimens(["CheckBoxSpecimen"], Keys::new("keys-space", [Tab, Space])),
         Only::specimens(
@@ -300,6 +300,11 @@ fn behavior_keys() -> Vec<Only<Keys>> {
         Only::specimens(
             ["SectionCollapsible"],
             Keys::new("keys-fold", [Tab, LeftArrow]),
+        ),
+        // Down moves a whole laid-out row (seven swatches here).
+        Only::specimens(
+            ["ColorSwatchRowSpecimen"],
+            Keys::new("keys-down", [Tab, DownArrow]),
         ),
     ]
 }

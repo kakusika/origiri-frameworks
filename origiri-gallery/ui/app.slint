@@ -107,6 +107,7 @@ export component AppWindow inherits Window {
     in-out property <string> settings-scheme: "origiri";
     in-out property <string> settings-variant: "dark";
     in-out property <string> settings-accent: "";
+    in-out property <color> settings-accent-color;
     in-out property <bool> settings-accent-is-system: false;
     in-out property <string> settings-corner-radius: "small";
     in-out property <string> settings-border-width: "default";
@@ -398,6 +399,7 @@ export component AppWindow inherits Window {
             current-scheme: root.settings-scheme;
             current-variant: root.settings-variant;
             current-accent: root.settings-accent;
+            current-accent-color: root.settings-accent-color;
             current-accent-is-system: root.settings-accent-is-system;
             current-corner-radius: root.settings-corner-radius;
             current-border-width: root.settings-border-width;

@@ -10,7 +10,7 @@ export component ColorSwatchRowSpecimen inherits Window {
         #ef4444, #f97316, #f59e0b, #10b981, #06b6d4,
         #3b82f6, #6366f1, #8b5cf6, #ec4899, #f43f5e,
     ];
-    in property <int> selected-index: 0;
+    in-out property <color> selected-color: #ef4444;
 
     preferred-width: 280px;
     background: Tokens.background;
@@ -21,7 +21,9 @@ export component ColorSwatchRowSpecimen inherits Window {
 
         ColorSwatchRow {
             swatches: root.swatches;
-            selected-index: root.selected-index;
+            selected-color: root.selected-color;
+            // Picks take, as an owner would.
+            picked(i) => { root.selected-color = root.swatches[i]; }
         }
     }
 }

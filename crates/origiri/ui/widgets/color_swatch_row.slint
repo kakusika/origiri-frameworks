@@ -2,25 +2,26 @@ import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Navigable } from "@origiri/behavior/navigable.slint";
 import { FocusRing } from "@origiri/paint/focus_ring.slint";
 
-// A row of clickable color swatches (theme accent-color picker) -- plain
-// `TouchArea`-on-`Rectangle` idiom, same as every other control in this
-// file. Index-based selection (`picked(int)`), not a `color`-typed
-// callback, so the Rust side doesn't need a Slint-color-to-hex round trip:
-// it already knows which `Rgba` each index corresponds to (the same list
-// it built `swatches` from).
+// A row of clickable color swatches (a theme's accent, a color picker's
+// presets). The selection is a color: the swatch of `selected-color` shows
+// as chosen (none does if no swatch has it), so an owner passes the color
+// it holds. A pick is reported by position (`picked(int)`): the owner maps
+// it to its own data (e.g. the hex it built `swatches` from) and sets
+// `selected-color`.
 //
 // Keyboard: one Tab stop (a radio group); arrow keys pick the neighbouring
-// swatch (Left/Right by one, Up/Down by a row) through `picked`, so the
-// consumer stays the owner of `selected-index`.
+// swatch (Left/Right by one, Up/Down by a row) through `picked`, starting
+// from the chosen one.
 //
 // Wrapping is a FlexboxLayout: Slint resolves its height for the width it
 // actually gets. (Computing rows from `root.width` by hand reported a
 // one-column height before the width was known, so windows opened far too
-// tall.)
+// tall.) `columns` caps the width at that many swatches; the keyboard's
+// rows are always the ones laid out.
 export component ColorSwatchRow {
     in property <[color]> swatches: [];
-    in property <int> selected-index: -1;
-    // Optional fixed column count; 0 auto-computes columns from available width.
+    in property <color> selected-color: transparent;
+    // At most this many swatches per row; 0: as many as the width holds.
     in property <int> columns: 0;
     callback picked(int);
 
@@ -28,47 +29,60 @@ export component ColorSwatchRow {
 
     forward-focus: nav;
 
+    function pick(index: int) {
+        root.chosen = index;
+        root.picked(index);
+    }
+
     property <length> swatch-size: 26px;
     property <length> swatch-gap: 6px;
     // Swatches per row as laid out; only keyboard navigation reads it.
-    property <int> effective-columns: root.columns > 0 ? root.columns : max(1, floor((max(root.width, root.swatch-size) + root.swatch-gap) / (root.swatch-size + root.swatch-gap)));
-    // Slint cannot leave a constraint unset conditionally; this stands in
-    // for "no maximum".
-    property <length> no-limit: 100000px;
+    property <int> effective-columns: max(1, floor((max(root.width, root.swatch-size) + root.swatch-gap) / (root.swatch-size + root.swatch-gap)));
+    // Where the arrows start: the swatch chosen when the row was built, then
+    // the last one picked here (a model cannot be searched for a color, and
+    // following every change would cost a change callback per swatch).
+    property <int> chosen: -1;
     property <length> row-width: root.columns > 0
         ? root.columns * root.swatch-size + max(0, root.columns - 1) * root.swatch-gap
         : root.swatches.length * root.swatch-size + max(0, root.swatches.length - 1) * root.swatch-gap;
 
-    // One row is the natural width; narrower slots wrap.
+    // One row (or `columns`) is the natural width, and the most it takes;
+    // narrower slots wrap.
     preferred-width: root.row-width;
+    max-width: root.row-width;
     min-width: root.swatch-size;
 
     nav := Navigable {
         count: root.swatches.length;
-        current: root.selected-index;
+        current: root.chosen;
         columns: root.effective-columns;
-        moved(index) => { root.picked(index); }
+        moved(index) => { root.pick(index); }
 
         swatch-flow := FlexboxLayout {
             spacing: root.swatch-gap;
-            // A fixed column count caps the row; otherwise wrap at the width given.
-            max-width: root.columns > 0 ? root.row-width : root.no-limit;
 
             for c[i] in root.swatches: Rectangle {
+                property <bool> is-chosen: c == root.selected-color;
+                init => {
+                    if (self.is-chosen) {
+                        root.chosen = i;
+                    }
+                }
+
                 width: root.swatch-size;
                 height: root.swatch-size;
                 border-radius: self.height / 2;
                 background: c;
                 border-width: Tokens.border-width;
-                border-color: i == root.selected-index ? Tokens.text-primary : (swatch-touch.has-hover ? Tokens.on(Ground.background).text-secondary : Tokens.on(Ground.background).border);
+                border-color: self.is-chosen ? Tokens.text-primary : (swatch-touch.has-hover ? Tokens.on(Ground.background).text-secondary : Tokens.on(Ground.background).border);
 
                 animate border-color { duration: 100ms; }
 
                 accessible-role: radio-button;
                 accessible-label: "Color " + (i + 1);
                 accessible-checkable: true;
-                accessible-checked: i == root.selected-index;
-                accessible-action-default => { root.picked(i); }
+                accessible-checked: self.is-chosen;
+                accessible-action-default => { root.pick(i); }
 
                 swatch-touch := TouchArea {
                     mouse-cursor: pointer;
@@ -77,7 +91,7 @@ export component ColorSwatchRow {
                             nav.focus-by-pointer();
                         }
                     }
-                    clicked => { root.picked(i); }
+                    clicked => { root.pick(i); }
                 }
             }
         }

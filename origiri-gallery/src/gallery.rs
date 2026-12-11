@@ -590,8 +590,7 @@ fn setup_settings(app: &AppWindow) {
                     "light".into()
                 });
                 if let Some(accent) = os_accent {
-                    app.set_settings_accent(accent.to_hex().into());
-                    app.set_settings_accent_is_system(true);
+                    show_accent(&app, Some(accent), true);
                 }
             }
             apply_fn();
@@ -634,8 +633,7 @@ fn setup_settings(app: &AppWindow) {
             };
             theme_settings.borrow_mut().accent = accent;
             if let Some(app) = app_weak.upgrade() {
-                app.set_settings_accent(hex);
-                app.set_settings_accent_is_system(false);
+                show_accent(&app, accent, false);
             }
             apply_fn();
         });
@@ -652,8 +650,7 @@ fn setup_settings(app: &AppWindow) {
             if let Some(accent) = origiri_theme::os::detect().accent {
                 theme_settings.borrow_mut().accent = Some(accent);
                 if let Some(app) = app_weak.upgrade() {
-                    app.set_settings_accent(accent.to_hex().into());
-                    app.set_settings_accent_is_system(true);
+                    show_accent(&app, Some(accent), true);
                 }
                 apply_fn();
             }
@@ -751,8 +748,7 @@ fn setup_settings(app: &AppWindow) {
             if let Some(app) = app_weak.upgrade() {
                 app.set_settings_scheme("origiri".into());
                 app.set_settings_variant("dark".into());
-                app.set_settings_accent("".into());
-                app.set_settings_accent_is_system(false);
+                show_accent(&app, None, false);
                 app.set_settings_corner_radius("small".into());
                 app.set_settings_border_width("default".into());
                 app.set_settings_ui_scale(1.0);
@@ -1238,6 +1234,16 @@ fn sync_overlay_view(state: &OverlayDemoState, app: &AppWindow) {
         },
     };
     app.set_overlay_status_text(SharedString::from(status));
+}
+
+/// Shows the accent in effect on the settings page: its hex (empty: the
+/// theme's own), its color (for the swatches), and whether it is the OS's.
+fn show_accent(app: &AppWindow, accent: Option<RgbColor>, is_system: bool) {
+    app.set_settings_accent(accent.map(|a| a.to_hex()).unwrap_or_default().into());
+    app.set_settings_accent_color(accent.map_or(slint::Color::default(), |a| {
+        slint::Color::from_rgb_u8(a.r, a.g, a.b)
+    }));
+    app.set_settings_accent_is_system(is_system);
 }
 
 fn setup_overlay(app: &AppWindow) {

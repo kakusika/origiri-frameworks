@@ -161,11 +161,16 @@ export component ColorPickerPopup inherits PopupWindow {
                 border-color: Tokens.on(Ground.background).border;
             }
 
-            ColorSwatchRow {
-                swatches: root.preset-colors;
-                columns: 5;
-                selected-index: -1;
-                picked(i) => { root.selected-color = root.preset-colors[i]; }
+            // Five to a row, centered: the fifteen presets fill three rows.
+            HorizontalLayout {
+                alignment: center;
+
+                ColorSwatchRow { // lint-allow: the only child: the row is exactly its height
+                    swatches: root.preset-colors;
+                    columns: 5;
+                    selected-color: root.selected-color;
+                    picked(i) => { root.selected-color = root.preset-colors[i]; }
+                }
             }
 
             Rectangle {

@@ -13,6 +13,8 @@ export component SettingsPage inherits Rectangle {
     in-out property <string> current-scheme: "origiri";
     in-out property <string> current-variant: "dark";
     in-out property <string> current-accent: "";
+    // The accent in effect as a color (transparent: the theme's own).
+    in property <color> current-accent-color;
     in-out property <bool> current-accent-is-system: false;
     in-out property <string> current-corner-radius: "small";
     in-out property <string> current-border-width: "default";
@@ -290,12 +292,7 @@ export component SettingsPage inherits Rectangle {
                         alignment: center;
                         ColorSwatchRow {
                             swatches: root.accent-colors;
-                            selected-index: root.current-accent-is-system ? -1
-                                : root.accent-hexes[0] == root.current-accent ? 0
-                                : root.accent-hexes[1] == root.current-accent ? 1
-                                : root.accent-hexes[2] == root.current-accent ? 2
-                                : root.accent-hexes[3] == root.current-accent ? 3
-                                : -1;
+                            selected-color: root.current-accent-is-system ? transparent : root.current-accent-color;
                             picked(i) => {
                                 root.set-accent(root.accent-hexes[i]);
                                 root.status = "Accent: " + root.accent-hexes[i];
