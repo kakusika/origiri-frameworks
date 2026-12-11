@@ -1,5 +1,6 @@
 VerticalLayout#1 VerticalLayout (0, 0) 280x232 layout=VerticalLayout
 PaneManager#1 PaneManager (16, 16) 248x200 role=List
+Navigable::fs KeyFocusScope (16, 16) 248x200 focused
 Flickable#1 Flickable (16, 16) 248x200
 #1  (16, 16) 248x123
 PaneManager::list VerticalLayout (16, 16) 248x123 layout=VerticalLayout
@@ -55,5 +56,4 @@ Pressable::touch TouchArea (232, 109) 24x24
 Pressable::fs KeyFocusScope (232, 109) 24x24
 Icon#8 Icon (236, 113) 16x16 role=Image
 #5  (232, 109) 0x0
-PaneManager::fs KeyFocusScope (16, 16) 248x200 focused
 #6  (16, 16) 0x0

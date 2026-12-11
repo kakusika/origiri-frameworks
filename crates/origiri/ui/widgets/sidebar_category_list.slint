@@ -1,8 +1,7 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
-import { FocusRing } from "@origiri/impl/focus_ring.slint";
+import { Navigable } from "@origiri/behavior/navigable.slint";
 
-export component SidebarCategoryList inherits Rectangle {
+export component SidebarCategoryList inherits Navigable {
     in property <[string]> categories: [];
     in-out property <int> current-index: 0;
     callback selected(int);
@@ -10,14 +9,16 @@ export component SidebarCategoryList inherits Rectangle {
 
     accessible-role: list;
 
-    function select(index: int) {
-        if (true && index >= 0 && index < root.categories.length) {
-            root.current-index = index;
-            root.selected(index);
-            root.category-selected(index, root.categories[index]);
-        }
-    }
+    count: root.categories.length;
+    current: root.current-index;
+    orientation: Orientation.vertical;
+    moved(index) => { root.select(index); }
 
+    function select(index: int) {
+        root.current-index = index;
+        root.selected(index);
+        root.category-selected(index, root.categories[index]);
+    }
 
     property <length> pad: Tokens.spacing-small + Tokens.border-width;
     preferred-width: 160px;
@@ -77,31 +78,11 @@ export component SidebarCategoryList inherits Rectangle {
                 mouse-cursor: pointer;
                 pointer-event(event) => {
                     if (event.kind == PointerEventKind.down) {
-                        fs.focus-by-pointer();
+                        root.focus-by-pointer();
                     }
                 }
                 clicked => { root.select(i); }
             }
         }
-    }
-
-    fs := KeyFocusScope {
-        enabled: true;
-        key-pressed(event) => {
-            if (event.text == Key.UpArrow) {
-                root.select(root.current-index - 1);
-                return accept;
-            }
-            if (event.text == Key.DownArrow) {
-                root.select(root.current-index + 1);
-                return accept;
-            }
-            reject
-        }
-    }
-
-    FocusRing {
-        shown: fs.has-focus;
-        border-radius: root.border-radius;
     }
 }

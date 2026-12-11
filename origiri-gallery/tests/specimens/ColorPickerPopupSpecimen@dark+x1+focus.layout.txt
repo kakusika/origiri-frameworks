@@ -5,6 +5,8 @@ VerticalLayout#2 VerticalLayout (0, 0) 220x388 layout=VerticalLayout
 Text#1 Text (8, 8) 204x21 role=Text label="Color Picker"
 Rectangle#1 Rectangle (8, 33) 204x32
 ColorSwatchRow#1 ColorSwatchRow (8, 69) 204x90 role=RadioGroup
+ColorSwatchRow::nav Navigable (8, 69) 204x90
+Navigable::fs KeyFocusScope (8, 69) 204x90 focused
 ColorSwatchRow::swatch-flow FlexboxLayout (8, 69) 204x90 layout=FlexboxLayout
 Rectangle#2 Rectangle (8, 69) 26x26 role=RadioButton label="Color 1"
 ColorSwatchRow::swatch-touch TouchArea (8, 69) 26x26
@@ -36,7 +38,6 @@ Rectangle#15 Rectangle (40, 133) 26x26 role=RadioButton label="Color 14"
 ColorSwatchRow::swatch-touch TouchArea (40, 133) 26x26
 Rectangle#16 Rectangle (72, 133) 26x26 role=RadioButton label="Color 15"
 ColorSwatchRow::swatch-touch TouchArea (72, 133) 26x26
-ColorSwatchRow::fs KeyFocusScope (8, 69) 204x90 focused
 #2  (8, 69) 0x0
 FocusRing#1 FocusRing (8, 69) 204x90
 Rectangle#17 Rectangle (6, 67) 208x94

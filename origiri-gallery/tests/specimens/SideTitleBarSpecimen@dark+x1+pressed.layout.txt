@@ -1,6 +1,7 @@
 VerticalLayout#1 VerticalLayout (0, 0) 240x104 layout=VerticalLayout
 HorizontalLayout#1 HorizontalLayout (16, 16) 208x72 layout=HorizontalLayout
 SideTitleBar#1 SideTitleBar (16, 16) 38x72
+Navigable::fs KeyFocusScope (16, 16) 38x72 focused
 VerticalSeparator#1 VerticalSeparator (53, 16) 1x72
 Rectangle#1 Rectangle (20, 20) 30x30 role=Button label="File"
 Icon#1 Icon (25, 25) 20x20 role=Image
@@ -13,6 +14,5 @@ SideTitleBar::label Text (74, 26) 22x18 role=Text label="File"
 #2  (58, 56) 0x0
 Raised#2 Raised (58, 56) 74x26
 SideTitleBar::label Text (74, 60) 42x18 role=Text label="Search"
-SideTitleBar::fs KeyFocusScope (16, 16) 38x72 focused
 #3  (16, 16) 0x0
 Rectangle#3 Rectangle (54, 16) 170x72

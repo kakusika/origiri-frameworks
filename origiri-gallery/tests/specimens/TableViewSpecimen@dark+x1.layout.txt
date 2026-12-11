@@ -5,81 +5,82 @@ VerticalLayout#2 VerticalLayout (16, 16) 368x160 layout=VerticalLayout
 Rectangle#1 Rectangle (16, 16) 368x30
 #2  (16, 16) 368x30
 HorizontalLayout#1 HorizontalLayout (16, 16) 368x30 layout=HorizontalLayout
-Rectangle#2 Rectangle (16, 16) 160x30 role=Button label="Sort by Name"
-Rectangle#3 Rectangle (16, 45) 160x1
-TableView::head-touch TouchArea (16, 16) 160x30
-TableView::head-fs KeyFocusScope (16, 16) 160x30
-#3  (16, 16) 0x0
+TableView::head Pressable (16, 16) 160x30 role=Button label="Sort by Name"
+Pressable::touch TouchArea (16, 16) 160x30
+Pressable::fs KeyFocusScope (16, 16) 160x30
+Rectangle#2 Rectangle (16, 45) 160x1
 HorizontalLayout#2 HorizontalLayout (16, 16) 160x30 layout=HorizontalLayout
 Text#1 Text (20, 16) 138x30 role=Text label="Name"
 VerticalLayout#3 VerticalLayout (160, 16) 12x30 layout=VerticalLayout
 Icon#1 Icon (160, 25) 12x12 role=Image
-Rectangle#4 Rectangle (164, 16) 12x30
-Rectangle#5 Rectangle (173, 16) 3x30
+Rectangle#3 Rectangle (164, 16) 12x30
+Rectangle#4 Rectangle (173, 16) 3x30
 TableView::grip TouchArea (164, 16) 12x30
-Rectangle#6 Rectangle (176, 16) 80x30 role=Button label="Sort by Size"
-Rectangle#7 Rectangle (176, 45) 80x1
-TableView::head-touch TouchArea (176, 16) 80x30
-TableView::head-fs KeyFocusScope (176, 16) 80x30
-#4  (176, 16) 0x0
+#3  (16, 16) 0x0
+TableView::head Pressable (176, 16) 80x30 role=Button label="Sort by Size"
+Pressable::touch TouchArea (176, 16) 80x30
+Pressable::fs KeyFocusScope (176, 16) 80x30
+Rectangle#5 Rectangle (176, 45) 80x1
 HorizontalLayout#3 HorizontalLayout (176, 16) 80x30 layout=HorizontalLayout
 Text#2 Text (180, 16) 72x30 role=Text label="Size"
-Rectangle#8 Rectangle (244, 16) 12x30
-Rectangle#9 Rectangle (253, 16) 3x30
+Rectangle#6 Rectangle (244, 16) 12x30
+Rectangle#7 Rectangle (253, 16) 3x30
 TableView::grip TouchArea (244, 16) 12x30
-Rectangle#10 Rectangle (256, 16) 120x30 role=Button label="Sort by Modified"
-Rectangle#11 Rectangle (256, 45) 120x1
-TableView::head-touch TouchArea (256, 16) 120x30
-TableView::head-fs KeyFocusScope (256, 16) 120x30
-#5  (256, 16) 0x0
+#4  (176, 16) 0x0
+TableView::head Pressable (256, 16) 120x30 role=Button label="Sort by Modified"
+Pressable::touch TouchArea (256, 16) 120x30
+Pressable::fs KeyFocusScope (256, 16) 120x30
+Rectangle#8 Rectangle (256, 45) 120x1
 HorizontalLayout#4 HorizontalLayout (256, 16) 120x30 layout=HorizontalLayout
 Text#3 Text (260, 16) 112x30 role=Text label="Modified"
-Rectangle#12 Rectangle (364, 16) 12x30
-Rectangle#13 Rectangle (373, 16) 3x30
+Rectangle#9 Rectangle (364, 16) 12x30
+Rectangle#10 Rectangle (373, 16) 3x30
 TableView::grip TouchArea (364, 16) 12x30
+#5  (256, 16) 0x0
+TableView::rows-nav Navigable (16, 46) 368x130
+Navigable::fs KeyFocusScope (16, 46) 368x130
 TableView::body-flick Flickable (16, 46) 368x130
 #6  (16, 46) 368x130
 ListView#1 ListView (16, 46) 368x130 role=List
 ScrollView::flickable Flickable (16, 46) 368x130
 #7  (16, 46) 368x0
-Rectangle#14 Rectangle (16, 46) 368x28 role=ListItem label="notes.md"
+Rectangle#11 Rectangle (16, 46) 368x28 role=ListItem label="notes.md"
 TableView::row-touch TouchArea (16, 46) 368x28
 HorizontalLayout#5 HorizontalLayout (16, 46) 368x28 layout=HorizontalLayout
-Rectangle#15 Rectangle (16, 46) 160x28
+Rectangle#12 Rectangle (16, 46) 160x28
 #8  (16, 46) 160x28
 Text#4 Text (20, 46) 152x28 role=Text label="notes.md"
-Rectangle#16 Rectangle (176, 46) 80x28
+Rectangle#13 Rectangle (176, 46) 80x28
 #9  (176, 46) 80x28
 Text#5 Text (180, 46) 72x28 role=Text label="4 KB"
-Rectangle#17 Rectangle (256, 46) 120x28
+Rectangle#14 Rectangle (256, 46) 120x28
 #10  (256, 46) 120x28
 Text#6 Text (260, 46) 112x28 role=Text label="Today"
-Rectangle#18 Rectangle (16, 74) 368x28 role=ListItem label="photo.png"
+Rectangle#15 Rectangle (16, 74) 368x28 role=ListItem label="photo.png"
 TableView::row-touch TouchArea (16, 74) 368x28
 HorizontalLayout#6 HorizontalLayout (16, 74) 368x28 layout=HorizontalLayout
-Rectangle#19 Rectangle (16, 74) 160x28
+Rectangle#16 Rectangle (16, 74) 160x28
 #11  (16, 74) 160x28
 Text#7 Text (20, 74) 152x28 role=Text label="photo.png"
-Rectangle#20 Rectangle (176, 74) 80x28
+Rectangle#17 Rectangle (176, 74) 80x28
 #12  (176, 74) 80x28
 Text#8 Text (180, 74) 72x28 role=Text label="1.2 MB"
-Rectangle#21 Rectangle (256, 74) 120x28
+Rectangle#18 Rectangle (256, 74) 120x28
 #13  (256, 74) 120x28
 Text#9 Text (260, 74) 112x28 role=Text label="Yesterday"
-Rectangle#22 Rectangle (16, 102) 368x28 role=ListItem label="todo.txt"
+Rectangle#19 Rectangle (16, 102) 368x28 role=ListItem label="todo.txt"
 TableView::row-touch TouchArea (16, 102) 368x28
 HorizontalLayout#7 HorizontalLayout (16, 102) 368x28 layout=HorizontalLayout
-Rectangle#23 Rectangle (16, 102) 160x28
+Rectangle#20 Rectangle (16, 102) 160x28
 #14  (16, 102) 160x28
 Text#10 Text (20, 102) 152x28 role=Text label="todo.txt"
-Rectangle#24 Rectangle (176, 102) 80x28
+Rectangle#21 Rectangle (176, 102) 80x28
 #15  (176, 102) 80x28
 Text#11 Text (180, 102) 72x28 role=Text label="1 KB"
-Rectangle#25 Rectangle (256, 102) 120x28
+Rectangle#22 Rectangle (256, 102) 120x28
 #16  (256, 102) 120x28
 Text#12 Text (260, 102) 112x28 role=Text label="Mon"
 #17  (16, 46) 0x0
 #18  (16, 46) 0x0
-TableView::rows-fs KeyFocusScope (16, 16) 368x160
-#19  (16, 16) 0x0
-focus order: TableView::head-fs
+#19  (16, 46) 0x0
+focus order: Pressable::fs

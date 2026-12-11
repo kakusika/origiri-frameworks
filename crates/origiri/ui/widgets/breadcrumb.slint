@@ -1,6 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
-import { FocusRing } from "@origiri/impl/focus_ring.slint";
+import { Navigable } from "@origiri/behavior/navigable.slint";
 
 // Clickable path breadcrumb -- ported from origiri/qml/views/
 // Breadcrumb.qml. The QML original computes its `segments` list from a
@@ -15,7 +14,7 @@ export struct BreadcrumbSegment {
     path: string,
 }
 
-export component Breadcrumb inherits Rectangle {
+export component Breadcrumb inherits Navigable {
     in property <[BreadcrumbSegment]> segments: [];
     in property <bool> enable-drop: false;
 
@@ -25,19 +24,24 @@ export component Breadcrumb inherits Rectangle {
 
     accessible-role: list;
 
-    // Keyboard cursor over the items (arrow keys), drawn like hover.
+    // Keyboard cursor over the items (arrow keys), drawn like hover;
+    // Return / Space open the item under it.
     property <int> cursor: 0;
 
-    function move-cursor(index: int) {
-        if (index >= 0 && index < root.segments.length) {
-            root.cursor = index;
+    count: root.segments.length;
+    current: root.cursor;
+    border-radius: Tokens.corner-radius;
+    moved(index) => { root.cursor = index; }
+    key-pressed(event) => {
+        if ((event.text == Key.Return || event.text == Key.Space) && root.cursor < root.segments.length) {
+            root.activate(root.cursor);
+            return accept;
         }
+        reject
     }
 
     function activate(index: int) {
-        if (true && index >= 0 && index < root.segments.length) {
-            root.navigated(root.segments[index].path);
-        }
+        root.navigated(root.segments[index].path);
     }
 
 
@@ -78,7 +82,7 @@ export component Breadcrumb inherits Rectangle {
                             accessible-item-index: i;
                             accessible-item-count: root.segments.length;
                             accessible-action-default => { root.activate(i); }
-                            background: ((seg-touch.has-hover || (fs.has-focus && i == root.cursor)) || (root.enable-drop && crumb-drop.has-drag)) ? Tokens.on(Ground.background).hover : transparent;
+                            background: ((seg-touch.has-hover || (root.has-focus && i == root.cursor)) || (root.enable-drop && crumb-drop.has-drag)) ? Tokens.on(Ground.background).hover : transparent;
                             border-radius: Tokens.corner-radius;
 
                             animate background { duration: 80ms; }
@@ -87,7 +91,7 @@ export component Breadcrumb inherits Rectangle {
                                 mouse-cursor: pointer;
                                 pointer-event(event) => {
                                     if (event.kind == PointerEventKind.down) {
-                                        fs.focus-by-pointer();
+                                        root.focus-by-pointer();
                                     }
                                 }
                                 clicked => { root.navigated(seg.path); }
@@ -97,7 +101,7 @@ export component Breadcrumb inherits Rectangle {
                                 width: 100%;
                                 height: 100%;
                                 text: seg.label;
-                                color: ((seg-touch.has-hover || (fs.has-focus && i == root.cursor)) || (root.enable-drop && crumb-drop.has-drag)) ? Tokens.accent : (i == root.segments.length - 1 ? Tokens.text-primary : Tokens.on(Ground.background).text-secondary);
+                                color: ((seg-touch.has-hover || (root.has-focus && i == root.cursor)) || (root.enable-drop && crumb-drop.has-drag)) ? Tokens.accent : (i == root.segments.length - 1 ? Tokens.text-primary : Tokens.on(Ground.background).text-secondary);
                                 font-size: Tokens.font-size-normal;
                                 font-weight: i == root.segments.length - 1 ? 600 : 400;
                                 vertical-alignment: center;
@@ -115,29 +119,5 @@ export component Breadcrumb inherits Rectangle {
                 }
             }
         }
-    }
-
-    fs := KeyFocusScope {
-        enabled: true;
-        key-pressed(event) => {
-            if (event.text == Key.LeftArrow) {
-                root.move-cursor(root.cursor - 1);
-                return accept;
-            }
-            if (event.text == Key.RightArrow) {
-                root.move-cursor(root.cursor + 1);
-                return accept;
-            }
-            if (event.text == Key.Return || event.text == Key.Space) {
-                root.activate(root.cursor);
-                return accept;
-            }
-            reject
-        }
-    }
-
-    FocusRing {
-        shown: fs.has-focus;
-        border-radius: Tokens.corner-radius;
     }
 }

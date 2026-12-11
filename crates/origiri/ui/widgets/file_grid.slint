@@ -1,9 +1,8 @@
 import { ListView } from "std-widgets.slint";
-import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { RubberBandArea } from "rubber_band_area.slint";
-import { FocusRing } from "@origiri/impl/focus_ring.slint";
+import { Navigable } from "@origiri/behavior/navigable.slint";
 
 // Slint port of origiri/qml/views/FileTile.qml and the catalogs grid view.
 //
@@ -180,117 +179,95 @@ export component FileGrid inherits Rectangle {
     // maps pointer positions to content (e.g. `RubberBandArea.content-y`) needs it.
     in-out property <length> viewport-y <=> list.content-y;
 
-    // Behind the list: it gets the presses that land on empty space between the tiles.
-    if root.external-selection: RubberBandArea {
-        width: parent.width;
-        height: parent.height;
-        require-shift: false;
-        content-y: -root.viewport-y;
-        marquee-started => { root.marquee-started(); }
-        selection-rect-changed(x, y, w, h, m) => { root.marquee-changed(x, y, w, h, m); }
-        selection-finished => { root.marquee-finished(); }
-        click-fallback(x, y, m) => { root.background-clicked(m); }
-    }
-
-    list := ListView {
-        width: parent.width;
-        height: parent.height;
-
-        for row in root.row-count: Rectangle {
-            height: root.cell-h;
-
-            for col in root.columns: Rectangle {
-                property <int> index: row * root.columns + col;
-
-                if self.index < root.cells.length: target := DropArea {
-                    x: col * root.cell-w + root.gap;
-                    y: root.gap;
-                    width: root.cell-w - root.gap * 2;
-                    height: root.cell-h - root.gap * 2;
-                    enabled: root.external-selection && root.cells[row * root.columns + col].is-dir;
-                    can-drop(event) => { return event.proposed-action; }
-                    dropped(event) => {
-                        root.tile-dropped(row * root.columns + col, event.proposed-action == DragAction.copy ? "copy" : (event.proposed-action == DragAction.link ? "link" : "move"));
-                        return event.proposed-action;
-                    }
-
-                    DragArea {
-                        enabled: root.external-selection;
-                        data: root.drag-data;
-                        allow-copy: true;
-                        allow-move: true;
-                        allow-link: true;
-
-                        FileTile {
-                            width: parent.width;
-                            height: parent.height;
-                            cell: root.cells[row * root.columns + col];
-                            highlighted: root.cells[row * root.columns + col].selected || (!root.external-selection && row * root.columns + col == root.selected-index);
-                            drop-hover: target.has-drag;
-
-                            pressed => {
-                                grid-fs.focus-by-pointer();
-                                root.tile-pressed(row * root.columns + col);
-                            }
-                            double-clicked => { root.tile-double-clicked(row * root.columns + col); }
-                            clicked(modifiers) => {
-                                root.tile-clicked(row * root.columns + col, modifiers);
-                                if (root.external-selection) {
-                                    // The caller owns the selection.
-                                } else if (root.selected-index == row * root.columns + col) {
-                                    root.activated(row * root.columns + col);
-                                } else {
-                                    root.selected-index = row * root.columns + col;
-                                }
-                            }
-                            // In the grid's own coordinates, so a caller can place a popup at the pointer.
-                            context-menu-requested(x, y) => {
-                                root.tile-context-menu-requested(row * root.columns + col, col * root.cell-w + root.gap + x, row * root.cell-h + root.gap + y + root.viewport-y);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    // One Tab stop: arrows move the selection (by a tile, or a row), Enter
+    // One Tab stop: arrows move the selection (by a tile, or a row), Return
     // opens it. With external selection the consumer owns the highlight, so
     // keys only open.
-    function move-selection(delta: int) {
-        if (!root.external-selection && root.cells.length > 0) {
-            root.selected-index = root.selected-index < 0 ? 0 : max(0, min(root.cells.length - 1, root.selected-index + delta));
-        }
-    }
-
-    grid-fs := KeyFocusScope {
+    nav := Navigable {
+        count: root.external-selection ? 0 : root.cells.length;
+        current: root.selected-index;
+        columns: root.columns;
+        border-radius: Tokens.corner-radius;
+        moved(index) => { root.selected-index = index; }
         key-pressed(event) => {
-            if (event.text == Key.LeftArrow) {
-                root.move-selection(-1);
-                return accept;
-            }
-            if (event.text == Key.RightArrow) {
-                root.move-selection(1);
-                return accept;
-            }
-            if (event.text == Key.UpArrow) {
-                root.move-selection(-root.columns);
-                return accept;
-            }
-            if (event.text == Key.DownArrow) {
-                root.move-selection(root.columns);
-                return accept;
-            }
             if (event.text == Key.Return && root.selected-index >= 0) {
                 root.activated(root.selected-index);
                 return accept;
             }
             reject
         }
-    }
 
-    FocusRing {
-        shown: grid-fs.has-focus;
-        border-radius: Tokens.corner-radius;
+        // Behind the list: it gets the presses that land on empty space between the tiles.
+        if root.external-selection: RubberBandArea {
+            width: parent.width;
+            height: parent.height;
+            require-shift: false;
+            content-y: -root.viewport-y;
+            marquee-started => { root.marquee-started(); }
+            selection-rect-changed(x, y, w, h, m) => { root.marquee-changed(x, y, w, h, m); }
+            selection-finished => { root.marquee-finished(); }
+            click-fallback(x, y, m) => { root.background-clicked(m); }
+        }
+
+        list := ListView {
+            width: parent.width;
+            height: parent.height;
+
+            for row in root.row-count: Rectangle {
+                height: root.cell-h;
+
+                for col in root.columns: Rectangle {
+                    property <int> index: row * root.columns + col;
+
+                    if self.index < root.cells.length: target := DropArea {
+                        x: col * root.cell-w + root.gap;
+                        y: root.gap;
+                        width: root.cell-w - root.gap * 2;
+                        height: root.cell-h - root.gap * 2;
+                        enabled: root.external-selection && root.cells[row * root.columns + col].is-dir;
+                        can-drop(event) => { return event.proposed-action; }
+                        dropped(event) => {
+                            root.tile-dropped(row * root.columns + col, event.proposed-action == DragAction.copy ? "copy" : (event.proposed-action == DragAction.link ? "link" : "move"));
+                            return event.proposed-action;
+                        }
+
+                        DragArea {
+                            enabled: root.external-selection;
+                            data: root.drag-data;
+                            allow-copy: true;
+                            allow-move: true;
+                            allow-link: true;
+
+                            FileTile {
+                                width: parent.width;
+                                height: parent.height;
+                                cell: root.cells[row * root.columns + col];
+                                highlighted: root.cells[row * root.columns + col].selected || (!root.external-selection && row * root.columns + col == root.selected-index);
+                                drop-hover: target.has-drag;
+
+                                pressed => {
+                                    nav.focus-by-pointer();
+                                    root.tile-pressed(row * root.columns + col);
+                                }
+                                double-clicked => { root.tile-double-clicked(row * root.columns + col); }
+                                clicked(modifiers) => {
+                                    root.tile-clicked(row * root.columns + col, modifiers);
+                                    if (root.external-selection) {
+                                        // The caller owns the selection.
+                                    } else if (root.selected-index == row * root.columns + col) {
+                                        root.activated(row * root.columns + col);
+                                    } else {
+                                        root.selected-index = row * root.columns + col;
+                                    }
+                                }
+                                // In the grid's own coordinates, so a caller can place a popup at the pointer.
+                                context-menu-requested(x, y) => {
+                                    root.tile-context-menu-requested(row * root.columns + col, col * root.cell-w + root.gap + x, row * root.cell-h + root.gap + y + root.viewport-y);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }

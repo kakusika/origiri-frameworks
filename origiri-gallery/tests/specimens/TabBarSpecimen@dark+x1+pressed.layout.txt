@@ -1,5 +1,6 @@
 VerticalLayout#1 VerticalLayout (0, 0) 360x68 layout=VerticalLayout
 TabBar#1 TabBar (16, 16) 328x36 role=TabList
+Navigable::fs KeyFocusScope (16, 16) 328x36 focused
 TabBar::indicator Rectangle (19, 19) 107.333336x30
 HorizontalLayout#1 HorizontalLayout (16, 16) 328x36 layout=HorizontalLayout
 Rectangle#1 Rectangle (19, 19) 107.333336x30 role=Tab label="Files"
@@ -20,5 +21,4 @@ Rectangle#4 Rectangle (233.66667, 19) 107.333336x30 role=Tab label="Outline"
 HorizontalLayout#4 HorizontalLayout (233.66667, 19) 107.333336x30 layout=HorizontalLayout
 Text#3 Text (261.33334, 19) 52x30 role=Text label="Outline"
 TabBar::tab-touch TouchArea (233.66667, 19) 107.333336x30
-TabBar::fs KeyFocusScope (16, 16) 328x36 focused
 #4  (16, 16) 0x0

@@ -1,10 +1,9 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { MenuButton } from "menu_button.slint";
 import { TablerIcons } from "@origiri-icons/icons.slint";
 import { MenuItemEntry } from "themed_menu.slint";
-import { FocusRing } from "@origiri/impl/focus_ring.slint";
+import { Navigable } from "@origiri/behavior/navigable.slint";
 
 // One row of the pane structure viewer. Mirrors `origiri_panes::outline::
 // OutlineRow` (plus `active`, which is view state the app fills in).
@@ -40,27 +39,32 @@ export struct PaneOutlineRow {
 //
 // Not ported: the "panes open in separate windows" list, which needs a
 // window registry this library does not have yet.
-export component PaneManager inherits Rectangle {
+export component PaneManager inherits Navigable {
     in property <[PaneOutlineRow]> rows: [];
     callback action(int, int, string);
 
     // Qualified: an element here is also called `list`.
     accessible-role: AccessibleRole.list;
 
-    // Keyboard cursor over the items (arrow keys), drawn like hover.
+    // Keyboard cursor over the items (arrow keys), drawn like hover;
+    // Return / Space activate the row under it.
     property <int> cursor: 0;
 
-    function move-cursor(index: int) {
-        if (index >= 0 && index < root.rows.length) {
-            root.cursor = index;
+    count: root.rows.length;
+    current: root.cursor;
+    orientation: Orientation.vertical;
+    moved(index) => { root.cursor = index; }
+    key-pressed(event) => {
+        if ((event.text == Key.Return || event.text == Key.Space) && root.cursor < root.rows.length) {
+            root.activate(root.cursor);
+            return accept;
         }
+        reject
     }
 
     function activate(index: int) {
-        if (true && index >= 0 && index < root.rows.length) {
-            if (root.rows[index].leaf-id >= 0) {
-                root.action(root.rows[index].node-id, root.rows[index].leaf-id, "activate");
-            }
+        if (root.rows[index].leaf-id >= 0) {
+            root.action(root.rows[index].node-id, root.rows[index].leaf-id, "activate");
         }
     }
 
@@ -95,13 +99,13 @@ export component PaneManager inherits Rectangle {
                 accessible-action-default => { root.activate(i); }
                 height: 28px;
                 border-radius: Tokens.corner-radius;
-                background: row.active ? Tokens.on(Ground.background).selected : ((touch.has-hover || (fs.has-focus && i == root.cursor)) ? Tokens.on(Ground.background).hover : transparent);
+                background: row.active ? Tokens.on(Ground.background).selected : ((touch.has-hover || (root.has-focus && i == root.cursor)) ? Tokens.on(Ground.background).hover : transparent);
 
                 touch := TouchArea {
                     mouse-cursor: row.leaf-id >= 0 ? pointer : default;
                     pointer-event(event) => {
                         if (event.kind == PointerEventKind.down) {
-                            fs.focus-by-pointer();
+                            root.focus-by-pointer();
                         }
                     }
                     clicked => {
@@ -248,29 +252,5 @@ export component PaneManager inherits Rectangle {
                 }
             }
         }
-    }
-
-    fs := KeyFocusScope {
-        enabled: true;
-        key-pressed(event) => {
-            if (event.text == Key.UpArrow) {
-                root.move-cursor(root.cursor - 1);
-                return accept;
-            }
-            if (event.text == Key.DownArrow) {
-                root.move-cursor(root.cursor + 1);
-                return accept;
-            }
-            if (event.text == Key.Return || event.text == Key.Space) {
-                root.activate(root.cursor);
-                return accept;
-            }
-            reject
-        }
-    }
-
-    FocusRing {
-        shown: fs.has-focus;
-        border-radius: Tokens.corner-radius;
     }
 }

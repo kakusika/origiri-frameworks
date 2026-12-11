@@ -1,7 +1,7 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
-import { FocusRing } from "@origiri/impl/focus_ring.slint";
+import { Navigable } from "@origiri/behavior/navigable.slint";
+import { Pressable } from "@origiri/behavior/pressable.slint";
 
 // Blender-UIList-style container: a list area + a side action column
 // (+/-/up/down) -- ported from origiri/qml/views/EditableListView.qml.
@@ -14,13 +14,38 @@ import { FocusRing } from "@origiri/impl/focus_ring.slint";
 // `label: string`) instead, matching the same "closed set, not truly
 // generic" simplification `ContentView`'s view-type dispatch and
 // `picker.slint`'s `PickerRow` already use.
-//
-// `origiri-slint`'s icon set has no dedicated up/down-arrow icons -- the
-// up button reuses `TablerIcons.chevron-down` rotated 180 degrees (a
-// chevron-down flipped vertically reads as a chevron-up) rather than
-// adding new icon assets for this one widget.
+
 export struct EditableListEntry {
     label: string,
+}
+
+// A square bordered icon button beside the list.
+component ListButton inherits Pressable {
+    in property <image> icon;
+    // Removes something: hovered, it turns the destructive color.
+    in property <bool> destructive: false;
+
+    width: 28px;
+    height: 28px;
+    border-radius: Tokens.corner-radius;
+    border-width: Tokens.border-width;
+    border-color: Tokens.on(Ground.surface).border;
+    background: !root.enabled ? Tokens.background
+        : root.has-hover ? (root.destructive ? Tokens.on(Ground.surface).destructive-soft : Tokens.on(Ground.surface).hover)
+        : Tokens.surface;
+
+    animate background { duration: 80ms; }
+
+    Icon {
+        source: root.icon;
+        color: !root.enabled ? Tokens.on(Ground.surface).text-disabled
+            : root.destructive && root.has-hover ? Tokens.destructive
+            : Tokens.text-primary;
+        width: 14px;
+        height: 14px;
+        x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
+    }
 }
 
 export component EditableListView inherits Rectangle {
@@ -37,9 +62,21 @@ export component EditableListView inherits Rectangle {
     HorizontalLayout {
         spacing: Tokens.spacing-small;
 
-        list-area := Rectangle {
-    accessible-role: list;
-    accessible-label: "Items";
+        // One Tab stop: Up / Down select, Delete asks to remove the current item.
+        list-area := Navigable {
+            accessible-role: list;
+            accessible-label: "Items";
+            count: root.items.length;
+            current: root.current-index;
+            orientation: Orientation.vertical;
+            moved(index) => { root.current-index = index; }
+            key-pressed(event) => {
+                if (event.text == Key.Delete && root.current-index >= 0) {
+                    root.remove-requested(root.current-index);
+                    return accept;
+                }
+                reject
+            }
             horizontal-stretch: 1;
             background: Tokens.background;
             border-width: Tokens.border-width;
@@ -87,7 +124,7 @@ export component EditableListView inherits Rectangle {
                             mouse-cursor: pointer;
                             pointer-event(event) => {
                                 if (event.kind == PointerEventKind.down) {
-                                    list-fs.focus-by-pointer();
+                                    list-area.focus-by-pointer();
                                 }
                             }
                             clicked => { root.current-index = i; }
@@ -95,138 +132,24 @@ export component EditableListView inherits Rectangle {
                     }
                 }
             }
-
-            list-fs := KeyFocusScope {
-                key-pressed(event) => {
-                    if (event.text == Key.UpArrow && root.current-index > 0) {
-                        root.current-index -= 1;
-                        return accept;
-                    }
-                    if (event.text == Key.DownArrow && root.current-index < root.items.length - 1) {
-                        root.current-index += 1;
-                        return accept;
-                    }
-                    if (event.text == Key.Delete && root.current-index >= 0) {
-                        root.remove-requested(root.current-index);
-                        return accept;
-                    }
-                    reject
-                }
-            }
-
-            FocusRing {
-                shown: list-fs.has-focus;
-                border-radius: Tokens.corner-radius;
-            }
         }
 
         VerticalLayout {
             alignment: start;
             spacing: Tokens.spacing-small / 2;
 
-            add-touch := TouchArea {
-    accessible-role: button;
-    accessible-label: "Add item";
-    accessible-enabled: self.enabled;
-    accessible-action-default => { if (self.enabled) { root.add-requested(); } }
-                width: 28px;
-                height: 28px;
-                mouse-cursor: pointer;
-                pointer-event(event) => {
-                    if (event.kind == PointerEventKind.down && self.enabled) {
-                        add-fs.focus-by-pointer();
-                    }
-                }
+            add-btn := ListButton {
+                icon: TablerIcons.plus;
+                accessible-label: "Add item";
                 clicked => { root.add-requested(); }
-
-                Rectangle {
-                    width: parent.width;
-                    height: parent.height;
-                    background: add-touch.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface;
-                    border-width: Tokens.border-width;
-                    border-color: Tokens.on(Ground.surface).border;
-                    border-radius: Tokens.corner-radius;
-
-                    animate background { duration: 80ms; }
-
-                    Icon {
-                        source: TablerIcons.plus;
-                        color: Tokens.text-primary;
-                        width: 14px;
-                        height: 14px;
-                        x: round(((parent.width - self.width) / 2) / 1px) * 1px;
-                        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
-                    }
-                }
-
-                add-fs := KeyFocusScope {
-                    enabled: parent.enabled;
-                    key-pressed(event) => {
-                        if (event.text == Key.Space || event.text == Key.Return) {
-                            root.add-requested();
-                            return accept;
-                        }
-                        reject
-                    }
-                }
-
-                FocusRing {
-                    shown: add-fs.has-focus;
-                    border-radius: Tokens.corner-radius;
-                }
             }
 
-            remove-touch := TouchArea {
-    accessible-role: button;
-    accessible-label: "Remove item";
-    accessible-enabled: self.enabled;
-    accessible-action-default => { if (self.enabled) { root.remove-requested(root.current-index); } }
-                width: 28px;
-                height: 28px;
+            remove-btn := ListButton {
+                icon: TablerIcons.x;
+                accessible-label: "Remove item";
                 enabled: root.current-index >= 0;
-                mouse-cursor: self.enabled ? pointer : default;
-                pointer-event(event) => {
-                    if (event.kind == PointerEventKind.down && self.enabled) {
-                        remove-fs.focus-by-pointer();
-                    }
-                }
+                destructive: true;
                 clicked => { root.remove-requested(root.current-index); }
-
-                Rectangle {
-                    width: parent.width;
-                    height: parent.height;
-                    background: !remove-touch.enabled ? Tokens.background : remove-touch.has-hover ? Tokens.on(Ground.surface).destructive-soft : Tokens.surface;
-                    border-width: Tokens.border-width;
-                    border-color: Tokens.on(Ground.surface).border;
-                    border-radius: Tokens.corner-radius;
-
-                    animate background { duration: 80ms; }
-
-                    Icon {
-                        source: TablerIcons.x;
-                        color: remove-touch.enabled ? (remove-touch.has-hover ? Tokens.destructive : Tokens.text-primary) : Tokens.on(Ground.surface).text-disabled;
-                        width: 14px;
-                        height: 14px;
-                        x: round(((parent.width - self.width) / 2) / 1px) * 1px;
-                        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
-                    }
-                }
-
-                remove-fs := KeyFocusScope {
-                    enabled: parent.enabled;
-                    key-pressed(event) => {
-                        if (event.text == Key.Space || event.text == Key.Return) {
-                            root.remove-requested(root.current-index);
-                            return accept;
-                        }
-                        reject
-                    }
-                }
-
-                FocusRing {
-                    shown: remove-fs.has-focus;
-                    border-radius: Tokens.corner-radius;
-                }
             }
 
             Rectangle {
@@ -234,110 +157,18 @@ export component EditableListView inherits Rectangle {
                 background: Tokens.on(Ground.background).divider;
             }
 
-            up-touch := TouchArea {
-    accessible-role: button;
-    accessible-label: "Move item up";
-    accessible-enabled: self.enabled;
-    accessible-action-default => { if (self.enabled) { root.move-up-requested(root.current-index); } }
-                width: 28px;
-                height: 28px;
+            up-btn := ListButton {
+                icon: TablerIcons.chevron-up;
+                accessible-label: "Move item up";
                 enabled: root.current-index > 0;
-                mouse-cursor: self.enabled ? pointer : default;
-                pointer-event(event) => {
-                    if (event.kind == PointerEventKind.down && self.enabled) {
-                        up-fs.focus-by-pointer();
-                    }
-                }
                 clicked => { root.move-up-requested(root.current-index); }
-
-                Rectangle {
-                    width: parent.width;
-                    height: parent.height;
-                    background: !up-touch.enabled ? Tokens.background : up-touch.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface;
-                    border-width: Tokens.border-width;
-                    border-color: Tokens.on(Ground.surface).border;
-                    border-radius: Tokens.corner-radius;
-
-                    animate background { duration: 80ms; }
-
-                    Icon {
-                        source: TablerIcons.chevron-up;
-                        color: up-touch.enabled ? Tokens.text-primary : Tokens.on(Ground.surface).text-disabled;
-                        width: 14px;
-                        height: 14px;
-                        x: round(((parent.width - self.width) / 2) / 1px) * 1px;
-                        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
-                    }
-                }
-
-                up-fs := KeyFocusScope {
-                    enabled: parent.enabled;
-                    key-pressed(event) => {
-                        if (event.text == Key.Space || event.text == Key.Return) {
-                            root.move-up-requested(root.current-index);
-                            return accept;
-                        }
-                        reject
-                    }
-                }
-
-                FocusRing {
-                    shown: up-fs.has-focus;
-                    border-radius: Tokens.corner-radius;
-                }
             }
 
-            down-touch := TouchArea {
-    accessible-role: button;
-    accessible-label: "Move item down";
-    accessible-enabled: self.enabled;
-    accessible-action-default => { if (self.enabled) { root.move-down-requested(root.current-index); } }
-                width: 28px;
-                height: 28px;
+            down-btn := ListButton {
+                icon: TablerIcons.chevron-down;
+                accessible-label: "Move item down";
                 enabled: root.current-index >= 0 && root.current-index < root.items.length - 1;
-                mouse-cursor: self.enabled ? pointer : default;
-                pointer-event(event) => {
-                    if (event.kind == PointerEventKind.down && self.enabled) {
-                        down-fs.focus-by-pointer();
-                    }
-                }
                 clicked => { root.move-down-requested(root.current-index); }
-
-                Rectangle {
-                    width: parent.width;
-                    height: parent.height;
-                    background: !down-touch.enabled ? Tokens.background : down-touch.has-hover ? Tokens.on(Ground.surface).hover : Tokens.surface;
-                    border-width: Tokens.border-width;
-                    border-color: Tokens.on(Ground.surface).border;
-                    border-radius: Tokens.corner-radius;
-
-                    animate background { duration: 80ms; }
-
-                    Icon {
-                        source: TablerIcons.chevron-down;
-                        color: down-touch.enabled ? Tokens.text-primary : Tokens.on(Ground.surface).text-disabled;
-                        width: 14px;
-                        height: 14px;
-                        x: round(((parent.width - self.width) / 2) / 1px) * 1px;
-                        y: round(((parent.height - self.height) / 2) / 1px) * 1px;
-                    }
-                }
-
-                down-fs := KeyFocusScope {
-                    enabled: parent.enabled;
-                    key-pressed(event) => {
-                        if (event.text == Key.Space || event.text == Key.Return) {
-                            root.move-down-requested(root.current-index);
-                            return accept;
-                        }
-                        reject
-                    }
-                }
-
-                FocusRing {
-                    shown: down-fs.has-focus;
-                    border-radius: Tokens.corner-radius;
-                }
             }
         }
     }

@@ -1,10 +1,9 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Raised } from "@origiri/ground/raised.slint";
-import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
 import { Icon } from "@origiri-icons/icons.slint";
 import { ThemedMenu, MenuItemEntry } from "themed_menu.slint";
 import { VerticalSeparator } from "vertical_separator.slint";
-import { FocusRing } from "@origiri/impl/focus_ring.slint";
+import { Navigable } from "@origiri/behavior/navigable.slint";
 
 export struct SideMenuEntry {
     text: string,
@@ -28,7 +27,7 @@ export struct SideMenuEntry {
 // - The name labels overflow the bar's right edge, so they draw under any
 //   sibling placed after the bar; give the bar its own layout slot with
 //   room to the right, or place it last.
-export component SideTitleBar inherits Rectangle {
+export component SideTitleBar inherits Navigable {
     in property <[SideMenuEntry]> menus: [];
     // Fired with (entry index, item index) for a `kind == "item"` row.
     callback triggered(int, int);
@@ -55,7 +54,19 @@ export component SideTitleBar inherits Rectangle {
     // Keyboard: one Tab stop; Up/Down move a cursor (drawn like hover),
     // Enter/Space open that entry's menu.
     property <int> cursor: 0;
-    property <bool> keyboard-shown: fs.has-focus && root.cursor >= 0 && root.cursor < root.menus.length;
+    property <bool> keyboard-shown: root.has-focus && root.cursor >= 0 && root.cursor < root.menus.length;
+
+    count: root.menus.length;
+    current: root.cursor;
+    orientation: Orientation.vertical;
+    moved(index) => { root.cursor = index; }
+    key-pressed(event) => {
+        if (event.text == Key.Return || event.text == Key.Space) {
+            root.open-menu(root.cursor);
+            return accept;
+        }
+        reject
+    }
 
     function open-menu(index: int) {
         if (index >= 0 && index < root.menus.length) {
@@ -95,7 +106,7 @@ export component SideTitleBar inherits Rectangle {
         mouse-cursor: root.hover-index >= 0 ? pointer : default;
         pointer-event(event) => {
             if (event.kind == PointerEventKind.down) {
-                fs.focus-by-pointer();
+                root.focus-by-pointer();
             }
         }
         clicked => {
@@ -123,28 +134,5 @@ export component SideTitleBar inherits Rectangle {
         y: root.pad + max(0, root.open-index) * root.step;
         items: root.open-index >= 0 ? root.menus[root.open-index].items : [];
         triggered(i) => { root.triggered(root.open-index, i); }
-    }
-
-    fs := KeyFocusScope {
-        key-pressed(event) => {
-            if (event.text == Key.UpArrow && root.cursor > 0) {
-                root.cursor -= 1;
-                return accept;
-            }
-            if (event.text == Key.DownArrow && root.cursor < root.menus.length - 1) {
-                root.cursor += 1;
-                return accept;
-            }
-            if (event.text == Key.Return || event.text == Key.Space) {
-                root.open-menu(root.cursor);
-                return accept;
-            }
-            reject
-        }
-    }
-
-    FocusRing {
-        shown: fs.has-focus;
-        border-radius: Tokens.corner-radius;
     }
 }

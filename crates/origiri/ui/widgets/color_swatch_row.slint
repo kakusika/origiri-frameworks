@@ -1,6 +1,5 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
-import { FocusRing } from "@origiri/impl/focus_ring.slint";
+import { Navigable } from "@origiri/behavior/navigable.slint";
 
 // A row of clickable color swatches (theme accent-color picker) -- plain
 // `TouchArea`-on-`Rectangle` idiom, same as every other control in this
@@ -26,12 +25,7 @@ export component ColorSwatchRow {
 
     accessible-role: radio-group;
 
-    function pick-by(delta: int) {
-        if (root.swatches.length == 0) {
-            return;
-        }
-        root.picked(root.selected-index < 0 ? 0 : max(0, min(root.swatches.length - 1, root.selected-index + delta)));
-    }
+    forward-focus: nav;
 
     property <length> swatch-size: 26px;
     property <length> swatch-gap: 6px;
@@ -48,63 +42,44 @@ export component ColorSwatchRow {
     preferred-width: root.row-width;
     min-width: root.swatch-size;
 
-    swatch-flow := FlexboxLayout {
-        spacing: root.swatch-gap;
-        // A fixed column count caps the row; otherwise wrap at the width given.
-        max-width: root.columns > 0 ? root.row-width : root.no-limit;
-
-        for c[i] in root.swatches: Rectangle {
-            width: root.swatch-size;
-            height: root.swatch-size;
-            border-radius: self.height / 2;
-            background: c;
-            border-width: Tokens.border-width;
-            border-color: i == root.selected-index ? Tokens.text-primary : (swatch-touch.has-hover ? Tokens.on(Ground.background).text-secondary : Tokens.on(Ground.background).border);
-
-            animate border-color { duration: 100ms; }
-
-            accessible-role: radio-button;
-            accessible-label: "Color " + (i + 1);
-            accessible-checkable: true;
-            accessible-checked: i == root.selected-index;
-            accessible-action-default => { root.picked(i); }
-
-            swatch-touch := TouchArea {
-                mouse-cursor: pointer;
-                pointer-event(event) => {
-                    if (event.kind == PointerEventKind.down) {
-                        fs.focus-by-pointer();
-                    }
-                }
-                clicked => { root.picked(i); }
-            }
-        }
-    }
-
-    fs := KeyFocusScope {
-        key-pressed(event) => {
-            if (event.text == Key.LeftArrow) {
-                root.pick-by(-1);
-                return accept;
-            }
-            if (event.text == Key.RightArrow) {
-                root.pick-by(1);
-                return accept;
-            }
-            if (event.text == Key.UpArrow) {
-                root.pick-by(-root.effective-columns);
-                return accept;
-            }
-            if (event.text == Key.DownArrow) {
-                root.pick-by(root.effective-columns);
-                return accept;
-            }
-            reject
-        }
-    }
-
-    FocusRing {
-        shown: fs.has-focus;
+    nav := Navigable {
+        count: root.swatches.length;
+        current: root.selected-index;
+        columns: root.effective-columns;
         border-radius: Tokens.corner-radius;
+        moved(index) => { root.picked(index); }
+
+        swatch-flow := FlexboxLayout {
+            spacing: root.swatch-gap;
+            // A fixed column count caps the row; otherwise wrap at the width given.
+            max-width: root.columns > 0 ? root.row-width : root.no-limit;
+
+            for c[i] in root.swatches: Rectangle {
+                width: root.swatch-size;
+                height: root.swatch-size;
+                border-radius: self.height / 2;
+                background: c;
+                border-width: Tokens.border-width;
+                border-color: i == root.selected-index ? Tokens.text-primary : (swatch-touch.has-hover ? Tokens.on(Ground.background).text-secondary : Tokens.on(Ground.background).border);
+
+                animate border-color { duration: 100ms; }
+
+                accessible-role: radio-button;
+                accessible-label: "Color " + (i + 1);
+                accessible-checkable: true;
+                accessible-checked: i == root.selected-index;
+                accessible-action-default => { root.picked(i); }
+
+                swatch-touch := TouchArea {
+                    mouse-cursor: pointer;
+                    pointer-event(event) => {
+                        if (event.kind == PointerEventKind.down) {
+                            nav.focus-by-pointer();
+                        }
+                    }
+                    clicked => { root.picked(i); }
+                }
+            }
+        }
     }
 }

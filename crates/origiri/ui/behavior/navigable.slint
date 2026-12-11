@@ -1,0 +1,98 @@
+import { KeyFocusScope } from "@origiri/impl/key_focus_scope.slint";
+import { FocusRing } from "@origiri/impl/focus_ring.slint";
+
+// A collection the keyboard moves through: one Tab stop for all its items,
+// arrow keys move from the `current` item to another. It keeps no state:
+// it reports the item to move to with `moved`, and the part decides what
+// moving means (a cursor drawn like hover, or the selection) and sets
+// `current` from it.
+//
+// Arrows follow `orientation` (Left / Right in a row, Up / Down in a
+// column); with `columns` the items form a grid (Left / Right by one,
+// Up / Down by a row). With no current item an arrow moves to the first;
+// a move stops at the ends, and an arrow that cannot move is not taken.
+// Other keys (what Return or Space does to the current item, if anything)
+// go to `key-pressed`.
+//
+// Tab focus shows the ring around the whole collection (`border-radius`
+// shapes it); the part draws the current item while `has-focus`. An item
+// that handles its own press calls `focus-by-pointer()`.
+export component Navigable inherits Rectangle {
+    in property <int> count;
+    in property <int> current: -1;
+    in property <Orientation> orientation: Orientation.horizontal;
+    // Items per row of a grid; 0: a single row or column.
+    in property <int> columns: 0;
+    // The focus ring is drawn inside the frame instead of around it, for a
+    // collection that sits flush in a clipping parent.
+    in property <bool> focus-ring-inset: false;
+    out property <bool> has-focus: fs.has-focus;
+
+    // The keys moved to this item.
+    callback moved(int);
+    // Keys other than the arrows that move; unhandled keys reject.
+    callback key-pressed(KeyEvent) -> EventResult;
+
+    forward-focus: fs;
+
+    // Focuses it for a pointer press (no focus ring).
+    public function focus-by-pointer() {
+        fs.focus-by-pointer();
+    }
+
+    // Moves by `delta` items; false if it cannot move.
+    function move-by(delta: int) -> bool {
+        if (root.count <= 0) {
+            return false;
+        }
+        let target = root.current < 0 ? 0 : max(0, min(root.count - 1, root.current + delta));
+        if (target == root.current) {
+            return false;
+        }
+        root.moved(target);
+        true
+    }
+
+    // The step of an arrow key, or 0 if it does not move here.
+    function step(key: string) -> int {
+        let grid = root.columns > 0;
+        let row = grid || root.orientation == Orientation.horizontal;
+        let column = grid || root.orientation == Orientation.vertical;
+        if (row && key == Key.LeftArrow) {
+            return -1;
+        }
+        if (row && key == Key.RightArrow) {
+            return 1;
+        }
+        if (column && key == Key.UpArrow) {
+            return grid ? -root.columns : -1;
+        }
+        if (column && key == Key.DownArrow) {
+            return grid ? root.columns : 1;
+        }
+        0
+    }
+
+    fs := KeyFocusScope {
+        key-pressed(event) => {
+            let delta = root.step(event.text);
+            if (delta != 0 && root.move-by(delta)) {
+                return accept;
+            }
+            if (delta != 0) {
+                return reject;
+            }
+            root.key-pressed(event)
+        }
+    }
+
+    @children
+
+    FocusRing {
+        width: parent.width;
+        height: parent.height;
+        shown: fs.has-focus;
+        inset: root.focus-ring-inset;
+        border-radius: root.border-radius;
+    }
+}
