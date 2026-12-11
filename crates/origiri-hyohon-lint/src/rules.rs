@@ -238,11 +238,11 @@ impl Rule for HorizontalLayoutCentering {
         "hl-centering"
     }
 
-    fn check(&self, file: &SourceFile, _: &[SourceFile], findings: &mut Vec<Finding>) {
+    fn check(&self, file: &SourceFile, files: &[SourceFile], findings: &mut Vec<Finding>) {
         file.walk(|element, _| {
             if element.is("HorizontalLayout") {
                 for child in &element.children {
-                    if !stretches_vertically(child) && child.binding("y").is_none() {
+                    if !stretches_vertically(child, files) && child.binding("y").is_none() {
                         findings.push(Finding::new(
                             self,
                             file,
@@ -290,13 +290,32 @@ fn has_fixed_height(element: &ElementNode) -> bool {
     })
 }
 
-fn stretches_vertically(element: &ElementNode) -> bool {
+fn stretches_vertically(element: &ElementNode, files: &[SourceFile]) -> bool {
     ["VerticalLayout", "HorizontalLayout", "Text", "TextInput"]
         .iter()
         .any(|t| element.is(t))
-        || (element.is("Rectangle") && !has_fixed_height(element))
+        || (is_rectangle(element, files, 0) && !has_fixed_height(element))
         || fills_height(element)
         || matches!(element.binding_text("vertical-stretch"), Some("1" | "1.0"))
+}
+
+/// A `Rectangle`, or an instance of a component that inherits one (through
+/// any number of components) without fixing its height on the way.
+fn is_rectangle(element: &ElementNode, files: &[SourceFile], depth: usize) -> bool {
+    let Some(name) = element.type_name.as_deref() else {
+        return false;
+    };
+    if name == "Rectangle" {
+        return true;
+    }
+    if depth > 16 {
+        return false;
+    }
+    files
+        .iter()
+        .flat_map(|f| &f.components)
+        .find(|c| !c.global && c.name == name)
+        .is_some_and(|c| !has_fixed_height(&c.root) && is_rectangle(&c.root, files, depth + 1))
 }
 
 /// `Text` that can be clipped horizontally must elide or wrap: inside a

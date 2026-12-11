@@ -12,6 +12,11 @@ component DragHandle inherits Rectangle {
     height: 16px;
 }
 
+// Rectangles at any depth of inheritance stretch like one.
+component Frame inherits Rectangle { }
+
+component Button inherits Frame { }
+
 export component Layout inherits Rectangle {
     HorizontalLayout {
         padding: Tokens.spacing;
@@ -41,6 +46,8 @@ export component Layout inherits Rectangle {
             height: 24px;
         }
         DragHandle { } // expect: hl-centering
+        Frame { }
+        Button { }
         VerticalLayout {
             alignment: center;
             DragHandle { }
