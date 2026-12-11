@@ -1,5 +1,6 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { Raised } from "@origiri/paint/raised.slint";
+import { FieldFace } from "@origiri/paint/field_face.slint";
+import { TextField } from "text_field.slint";
 import { Icon } from "@origiri-icons/icons.slint";
 import { PressableWash } from "@origiri/assembly/pressable_wash.slint";
 
@@ -8,24 +9,19 @@ import { PressableWash } from "@origiri/assembly/pressable_wash.slint";
 // an icon-only square once its allocated width drops at or below
 // `comfortable-width`; the collapsed square still opens a small popup
 // text field on click, same fallback the QML original used.
-export component CollapsibleTextField inherits Rectangle {
+export component CollapsibleTextField inherits FieldFace {
     in property <image> icon;
     in property <string> placeholder-text: "";
     in-out property <string> text: "";
     callback accepted();
     callback edited(string);
 
-    property <length> square-size: 32px;
+    property <length> square-size: Tokens.control-height;
     property <length> comfortable-width: 96px;
     property <bool> collapsed: root.width <= root.comfortable-width;
 
     height: root.square-size;
-    background: Tokens.background;
-    border-width: Tokens.border-width;
-    border-color: (!root.collapsed && input.has-focus) ? Tokens.accent : Tokens.on(Ground.background).border;
-    border-radius: Tokens.corner-radius;
-
-    animate border-color { duration: 100ms; }
+    focused: !root.collapsed && input.has-focus;
 
     HorizontalLayout {
         visible: !root.collapsed;
@@ -37,7 +33,7 @@ export component CollapsibleTextField inherits Rectangle {
             alignment: center;
             Icon {
                 source: root.icon;
-                color: input.has-focus ? Tokens.accent : Tokens.on(Ground.background).text-secondary;
+                color: input.has-focus ? Tokens.accent : Tokens.on(Ground.surface).text-secondary;
                 width: 16px;
                 height: 16px;
                 vertical-alignment: center;
@@ -51,7 +47,7 @@ export component CollapsibleTextField inherits Rectangle {
 
             if root.text == "" && root.placeholder-text != "": Text {
                 text: root.placeholder-text;
-                color: Tokens.on(Ground.background).text-disabled;
+                color: Tokens.on(Ground.surface).text-disabled;
                 font-size: Tokens.font-size-normal;
                 vertical-alignment: center;
                 width: parent.width;
@@ -77,7 +73,6 @@ export component CollapsibleTextField inherits Rectangle {
 
     // Collapsed to an icon, the field is a button that opens it in a popup.
     collapsed-button := PressableWash {
-        ground: Ground.background;
         visible: root.collapsed;
         enabled: root.collapsed;
         width: parent.width;
@@ -100,43 +95,20 @@ export component CollapsibleTextField inherits Rectangle {
         x: 0px;
         y: root.square-size + Tokens.spacing-small;
         width: 220px;
-        height: 36px;
+        height: Tokens.control-height;
         close-policy: PopupClosePolicy.close-on-click-outside;
+        init => { popup-input.focus(); }
 
-        Raised {
-            border-color: popup-input.has-focus ? Tokens.accent : Tokens.on(Ground.raised).border;
-
-            Rectangle {
-                x: Tokens.spacing-medium;
-                width: parent.width - Tokens.spacing-medium * 2;
-                height: parent.height;
-
-                if root.text == "" && root.placeholder-text != "": Text {
-                    text: root.placeholder-text;
-                    color: Tokens.on(Ground.raised).text-disabled;
-                    font-size: Tokens.font-size-normal;
-                    vertical-alignment: center;
-                    width: parent.width;
-                    height: 100%;
-                }
-
-                popup-input := TextInput {
-                    accessible-label: root.placeholder-text;
-                    width: parent.width;
-                    height: parent.height;
-                    text: root.text;
-                    color: Tokens.text-primary;
-                    font-size: Tokens.font-size-normal;
-                    vertical-alignment: center;
-                    edited => {
-                        root.text = self.text;
-                        root.edited(self.text);
-                    }
-                    accepted => {
-                        root.accepted();
-                        collapsed-popup.close();
-                    }
-                }
+        popup-input := TextField {
+            text: root.text;
+            placeholder-text: root.placeholder-text;
+            edited(text) => {
+                root.text = text;
+                root.edited(text);
+            }
+            accepted => {
+                root.accepted();
+                collapsed-popup.close();
             }
         }
     }

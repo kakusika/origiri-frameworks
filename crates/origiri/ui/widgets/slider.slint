@@ -2,7 +2,9 @@ import { Tokens, Ground } from "@origiri/tokens.slint";
 import { KeyFocusScope } from "@origiri/behavior/key_focus_scope.slint";
 import { FocusRing } from "@origiri/paint/focus_ring.slint";
 
-export component OptionSlider inherits Rectangle {
+// A value in a range, picked by eye: a knob on a track, its label above. A
+// precise value, scrubbed or typed in place, is a `ValueSlider`.
+export component Slider inherits Rectangle {
     in property <string> label;
     in property <float> minimum: 0;
     in property <float> maximum: 1;

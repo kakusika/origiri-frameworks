@@ -1,0 +1,38 @@
+// Specimens for FieldFace (run by origiri-hyohon): every state of a field's
+// face, side by side.
+
+import { Tokens, Ground } from "@origiri/tokens.slint";
+import { FieldFace } from "@origiri/paint/field_face.slint";
+
+export { Tokens }
+
+export component FieldFaceSpecimen inherits Window {
+    background: Tokens.background;
+
+    HorizontalLayout {
+        padding: Tokens.spacing-large;
+        spacing: Tokens.spacing-small;
+        alignment: start;
+
+        for state in [
+            { text: "Normal", hovered: false, focused: false, enabled: true },
+            { text: "Hover", hovered: true, focused: false, enabled: true },
+            { text: "Focused", hovered: false, focused: true, enabled: true },
+            { text: "Disabled", hovered: false, focused: false, enabled: false },
+        ]: FieldFace {
+            width: 88px;
+            height: Tokens.control-height;
+            hovered: state.hovered;
+            focused: state.focused;
+            enabled: state.enabled;
+
+            Text {
+                x: Tokens.spacing-medium;
+                text: state.text;
+                color: state.enabled ? Tokens.text-primary : Tokens.on(Ground.surface).text-disabled;
+                font-size: Tokens.font-size-normal;
+                vertical-alignment: center;
+            }
+        }
+    }
+}

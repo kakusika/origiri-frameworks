@@ -1,14 +1,16 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { KeyFocusScope } from "@origiri/behavior/key_focus_scope.slint";
+import { Scrubbable } from "@origiri/behavior/scrubbable.slint";
 import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
 import { FocusRing } from "@origiri/paint/focus_ring.slint";
+import { FieldFace } from "@origiri/paint/field_face.slint";
+import { Wash } from "@origiri/paint/wash.slint";
 
-// Blender-style number field: drag-to-scrub / click-to-edit + step arrows.
-// Full Slint port of origiri/qml/widgets/inputs/NumberInput.qml.
-//
-// Keyboard: one Tab stop (a spinbox). Left/Down and Right/Up step the value,
-// Enter or Space starts editing the number as text.
-export component NumberInput inherits Rectangle {
+// Blender-style number field -- ported from origiri/qml/widgets/inputs/
+// NumberInput.qml: the value (with a label, prefix and suffix) between two
+// step arrows. Dragging the middle scrubs it, a click or Return types it,
+// the arrows and arrow keys step it by `step` (`Scrubbable`). One Tab stop
+// (a spinbox).
+export component NumberInput inherits FieldFace {
     in-out property <float> value: 0;
     in property <float> minimum: 0;
     in property <float> maximum: 100;
@@ -17,14 +19,8 @@ export component NumberInput inherits Rectangle {
     in property <string> label: "";
     in property <string> prefix: "";
     in property <string> suffix: "";
-    in property <bool> enabled: true;
     callback value-changed(float);
 
-    property <bool> editing: false;
-    property <length> drag-threshold: 3px;
-    property <length> press-x: 0px;
-    property <float> start-value: 0;
-    property <bool> is-dragging: false;
     property <string> value-text: (root.prefix != "" ? root.prefix + " " : "") +
         (root.decimals > 0 ? (Math.round(root.value * Math.pow(10, root.decimals)) / Math.pow(10, root.decimals)) : Math.round(root.value)) +
         (root.suffix != "" ? " " + root.suffix : "");
@@ -35,41 +31,20 @@ export component NumberInput inherits Rectangle {
     accessible-value-minimum: root.minimum;
     accessible-value-maximum: root.maximum;
     accessible-value-step: root.step;
+    forward-focus: scrub;
     accessible-enabled: root.enabled;
-    accessible-action-increment => { root.step-up(); }
-    accessible-action-decrement => { root.step-down(); }
+    accessible-action-increment => { scrub.nudge(1); }
+    accessible-action-decrement => { scrub.nudge(-1); }
     accessible-action-set-value(text) => {
-        if (root.enabled && text.is-float()) {
-            root.value = max(root.minimum, min(root.maximum, text.to-float()));
-            root.value-changed(root.value);
+        if (root.enabled) {
+            scrub.commit(text);
         }
     }
 
-    function step-down() {
-        if (root.enabled && root.value > root.minimum) {
-            root.value = max(root.minimum, root.value - root.step);
-            root.value-changed(root.value);
-        }
-    }
-
-    function step-up() {
-        if (root.enabled && root.value < root.maximum) {
-            root.value = min(root.maximum, root.value + root.step);
-            root.value-changed(root.value);
-        }
-    }
-
-    height: 30px;
+    height: Tokens.control-height;
+    focused: scrub.editing;
+    hovered: scrub.has-hover;
     width: 140px;
-    background: root.enabled ? Tokens.surface : Tokens.background;
-    border-radius: Tokens.corner-radius;
-    border-width: Tokens.border-width;
-    border-color: root.editing ? Tokens.accent : (drag-touch.has-hover ? Tokens.on(Ground.surface).border-hover : Tokens.on(Ground.surface).border);
-
-    animate border-color {
-        duration: Tokens.anim-very-short * 1ms;
-        easing: ease-out;
-    }
 
     Rectangle {
         x: Tokens.border-width;
@@ -83,11 +58,12 @@ export component NumberInput inherits Rectangle {
             spacing: 0px;
 
         // Left Step Down Arrow Button (<)
-        step-down-rect := Rectangle {
+        step-down-rect := Wash {
             width: Tokens.target-min;
             height: 100%;
-            background: step-down-touch.has-hover ? Tokens.on(Ground.surface).hover : transparent;
-            animate background { duration: Tokens.anim-very-short * 1ms; }
+            border-radius: 0px;
+            highlighted: step-down-touch.has-hover;
+            pressed: step-down-touch.pressed;
 
             step-down-text := Icon {
                 source: TablerIcons.chevron-left;
@@ -99,14 +75,14 @@ export component NumberInput inherits Rectangle {
             }
 
             step-down-touch := TouchArea {
-                enabled: root.enabled && !root.editing && root.value > root.minimum;
+                enabled: root.enabled && !scrub.editing && root.value > root.minimum;
                 mouse-cursor: self.enabled ? pointer : default;
                 pointer-event(event) => {
                     if (event.kind == PointerEventKind.down) {
-                        fs.focus-by-pointer();
+                        scrub.focus-by-pointer();
                     }
                 }
-                clicked => { root.step-down(); }
+                clicked => { scrub.nudge(-1); }
             }
         }
 
@@ -116,7 +92,7 @@ export component NumberInput inherits Rectangle {
             height: 100%;
 
             // Display Label / Value when not editing
-            if !root.editing: display-text := Text {
+            if !scrub.editing: display-text := Text {
                 // The spinbox itself announces the value.
                 accessible-role: none;
                 width: 100%;
@@ -130,7 +106,7 @@ export component NumberInput inherits Rectangle {
             }
 
             // Text Input Field when in edit mode
-            if root.editing: edit-input := TextInput {
+            if scrub.editing: edit-input := TextInput {
                 // The spinbox is the one accessible node; assistive tech sets
                 // the value through its set-value action instead.
                 accessible-role: none;
@@ -149,72 +125,41 @@ export component NumberInput inherits Rectangle {
 
                 // Enter or clicking away commits what was typed (clamped,
                 // ignored if it is not a number); Escape cancels.
-                accepted => {
-                    if (self.text.is-float()) {
-                        root.value = max(root.minimum, min(root.maximum, self.text.to-float()));
-                        root.value-changed(root.value);
-                    }
-                    root.editing = false;
-                }
+                accepted => { scrub.commit(self.text); }
 
                 key-pressed(event) => {
                     if (event.text == Key.Escape) {
-                        root.editing = false;
+                        scrub.cancel();
                         return accept;
                     }
                     return reject;
                 }
 
                 changed has-focus => {
-                    if (!self.has-focus && root.editing) {
-                        if (self.text.is-float()) {
-                            root.value = max(root.minimum, min(root.maximum, self.text.to-float()));
-                            root.value-changed(root.value);
-                        }
-                        root.editing = false;
+                    if (!self.has-focus && scrub.editing) {
+                        scrub.commit(self.text);
                     }
                 }
             }
 
-            drag-touch := TouchArea {
-                enabled: root.enabled && !root.editing;
-                mouse-cursor: MouseCursor.ew-resize;
-
-                pointer-event(event) => {
-                    if (event.kind == PointerEventKind.down) {
-                        fs.focus-by-pointer();
-                        root.press-x = self.mouse-x;
-                        root.start-value = root.value;
-                        root.is-dragging = false;
-                    }
-                    if (event.kind == PointerEventKind.up) {
-                        if (!root.is-dragging) {
-                            root.editing = true;
-                        }
-                        root.is-dragging = false;
-                    }
-                }
-
-                moved => {
-                    if (self.pressed) {
-                        if (!root.is-dragging && Math.abs(self.mouse-x - root.press-x) >= root.drag-threshold) {
-                            root.is-dragging = true;
-                        }
-                        if (root.is-dragging && center-area.width > 0px) {
-                            root.value = max(root.minimum, min(root.maximum, root.start-value + ((self.mouse-x - root.press-x) / center-area.width) * (root.maximum - root.minimum)));
-                            root.value-changed(root.value);
-                        }
-                    }
-                }
+            // The middle: drag to scrub, click to type; the arrow keys.
+            scrub := Scrubbable {
+                value <=> root.value;
+                minimum: root.minimum;
+                maximum: root.maximum;
+                step: root.step;
+                enabled: root.enabled;
+                value-changed(value) => { root.value-changed(value); }
             }
         }
 
         // Right Step Up Arrow Button (>)
-        step-up-rect := Rectangle {
+        step-up-rect := Wash {
             width: Tokens.target-min;
             height: 100%;
-            background: step-up-touch.has-hover ? Tokens.on(Ground.surface).hover : transparent;
-            animate background { duration: Tokens.anim-very-short * 1ms; }
+            border-radius: 0px;
+            highlighted: step-up-touch.has-hover;
+            pressed: step-up-touch.pressed;
 
             step-up-text := Icon {
                 source: TablerIcons.chevron-right;
@@ -226,40 +171,21 @@ export component NumberInput inherits Rectangle {
             }
 
             step-up-touch := TouchArea {
-                enabled: root.enabled && !root.editing && root.value < root.maximum;
+                enabled: root.enabled && !scrub.editing && root.value < root.maximum;
                 mouse-cursor: self.enabled ? pointer : default;
                 pointer-event(event) => {
                     if (event.kind == PointerEventKind.down) {
-                        fs.focus-by-pointer();
+                        scrub.focus-by-pointer();
                     }
                 }
-                clicked => { root.step-up(); }
+                clicked => { scrub.nudge(1); }
             }
         }
-        }
-    }
-
-    fs := KeyFocusScope {
-        enabled: root.enabled && !root.editing;
-        key-pressed(event) => {
-            if (event.text == Key.LeftArrow || event.text == Key.DownArrow) {
-                root.step-down();
-                return accept;
-            }
-            if (event.text == Key.RightArrow || event.text == Key.UpArrow) {
-                root.step-up();
-                return accept;
-            }
-            if (event.text == Key.Return || event.text == Key.Space) {
-                root.editing = true;
-                return accept;
-            }
-            reject
         }
     }
 
     FocusRing {
-        shown: fs.focus-visible;
+        shown: scrub.focus-visible;
         border-radius: Tokens.corner-radius;
     }
 }

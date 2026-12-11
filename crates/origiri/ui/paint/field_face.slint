@@ -1,0 +1,26 @@
+import { Tokens, Ground } from "@origiri/tokens.slint";
+
+// The face of a field the user types or scrubs a value into: a bordered
+// surface (it is a surface of its own, so the tints on it are the
+// surface's). The accent border shows it is taking input (`focused`: the
+// caret is in it, or its value is being typed); hover only brightens the
+// border; a disabled face keeps its fill and dims its border. A field whose
+// content can outgrow it sets `clip: true` itself.
+export component FieldFace inherits Rectangle {
+    in property <bool> focused: false;
+    in property <bool> hovered: false;
+    in property <bool> enabled: true;
+
+    border-radius: Tokens.corner-radius;
+    border-width: Tokens.border-width;
+    border-color: !root.enabled ? Tokens.on(Ground.surface).border
+        : root.focused ? Tokens.accent
+        : root.hovered ? Tokens.on(Ground.surface).border-hover
+        : Tokens.on(Ground.surface).border;
+    background: Tokens.surface;
+
+    animate border-color {
+        duration: Tokens.anim-very-short * 1ms;
+        easing: ease-out;
+    }
+}

@@ -2,7 +2,7 @@ import { Tokens, Ground } from "@origiri/tokens.slint";
 import {
     ActionButton,
     ToggleSwitch,
-    OptionSlider,
+    Slider,
     Badge,
     Separator,
 } from "@origiri/widgets.slint";
@@ -162,7 +162,7 @@ export component ViewportPage inherits Rectangle {
                             font-size: Tokens.font-size-small;
                         }
 
-                        OptionSlider {
+                        Slider {
                             value: root.rotation-speed / 3.0;
                             value-changed(val) => {
                                 root.rotation-speed = val * 3.0;

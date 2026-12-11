@@ -1,80 +1,49 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
-import { KeyFocusScope } from "@origiri/behavior/key_focus_scope.slint";
+import { Scrubbable } from "@origiri/behavior/scrubbable.slint";
 import { FocusRing } from "@origiri/paint/focus_ring.slint";
+import { FieldFace } from "@origiri/paint/field_face.slint";
 
 // Blender-style value slider -- ported from origiri/qml/widgets/controls/
 // Slider.qml. A single filled bar with no knob and the current value as
-// centered text. Not to be confused with `OptionSlider` (components.slint),
-// the classic knob slider.
+// centered text: a precise value, scrubbed or typed. A value picked by
+// eye with a knob is a `Slider`.
 //
-// Interaction, same as the QML original:
-// - Dragging scrubs the value *relative* to where it was when the press
-//   started (crossing the whole bar sweeps the whole minimum..maximum range
-//   regardless of where the press landed), snapped to `step` when it is > 0.
-// - A press only becomes a drag once the pointer has moved `drag-threshold`;
-//   releasing before that opens an inline text field instead.
-// - Enter or losing focus commits what was typed (clamped to the range,
-//   ignored if it is not a number); Escape cancels.
-//
-// `value` is `in-out` like the other inputs, and `value-changed` fires on
-// every change the user makes.
-export component ValueSlider inherits Rectangle {
+// Dragging scrubs it, a click or Return types it, the arrows nudge it
+// (`Scrubbable`). `value` is `in-out` like the other inputs, and
+// `value-changed` fires on every change the user makes.
+export component ValueSlider inherits FieldFace {
     in-out property <float> value: 0;
     in property <float> minimum: 0;
     in property <float> maximum: 1;
     in property <float> step: 0;
     in property <int> decimals: 2;
     in property <string> label: "";
-    in property <bool> enabled: true;
     in property <length> drag-threshold: 3px;
     callback value-changed(float);
 
-    property <bool> editing: false;
-    out property <bool> is-editing: root.editing;
-    property <length> press-x: 0px;
-    property <float> start-value: 0;
-    property <bool> is-dragging: false;
+    out property <bool> is-editing: scrub.editing;
     property <float> progress: root.maximum > root.minimum ? max(0.0, min(1.0, (root.value - root.minimum) / (root.maximum - root.minimum))) : 0.0;
-
-    function clamp-value(v: float) -> float {
-        return max(root.minimum, min(root.maximum, v));
-    }
-
-    function set-value(v: float) {
-        root.value = root.clamp-value(v);
-        root.value-changed(root.value);
-    }
-
-    // Keyboard: one Tab stop; Left/Down and Right/Up step (by `step`, or a
-    // hundredth of the range), Enter or Space edits the number as text.
-    property <float> key-step: root.step > 0 ? root.step : (root.maximum - root.minimum) / 100;
 
     accessible-role: slider;
     accessible-label: root.label;
     accessible-value: root.value.to-fixed(root.decimals);
     accessible-value-minimum: root.minimum;
     accessible-value-maximum: root.maximum;
-    accessible-value-step: root.key-step;
+    accessible-value-step: scrub.key-step;
     accessible-enabled: root.enabled;
-    accessible-action-increment => { if (root.enabled) { root.set-value(root.value + root.key-step); } }
-    accessible-action-decrement => { if (root.enabled) { root.set-value(root.value - root.key-step); } }
+    accessible-action-increment => { scrub.nudge(1); }
+    accessible-action-decrement => { scrub.nudge(-1); }
     accessible-action-set-value(text) => {
-        if (root.enabled && text.is-float()) {
-            root.set-value(text.to-float());
+        if (root.enabled) {
+            scrub.commit(text);
         }
     }
+    forward-focus: scrub;
 
     height: Tokens.control-height;
+    focused: scrub.editing;
+    hovered: scrub.has-hover;
     min-width: 96px;
-    background: Tokens.surface;
-    border-radius: Tokens.corner-radius;
-    border-width: Tokens.border-width;
-    border-color: root.editing ? Tokens.accent : Tokens.on(Ground.surface).border;
-
-    animate border-color {
-        duration: Tokens.anim-very-short * 1ms;
-        easing: ease-out;
-    }
 
     // Clipped inner track so the fill follows the track's corner curve without
     // clipping the outer FocusRing.
@@ -91,11 +60,11 @@ export component ValueSlider inherits Rectangle {
             x: 0px;
             width: parent.width * root.progress;
             height: parent.height;
-            background: !root.enabled ? Tokens.on(Ground.background).border-hover : touch.pressed ? Tokens.accent-pressed : Tokens.accent;
+            background: !root.enabled ? Tokens.on(Ground.background).border-hover : scrub.pressed ? Tokens.accent-pressed : Tokens.accent;
         }
     }
 
-    if !root.editing: Text {
+    if !scrub.editing: Text {
         // The slider itself announces label and value.
         accessible-role: none;
         width: 100%;
@@ -108,7 +77,7 @@ export component ValueSlider inherits Rectangle {
         vertical-alignment: center;
     }
 
-    if root.editing: edit := TextInput {
+    if scrub.editing: edit := TextInput {
         // The slider is the one accessible node (it has a set-value action).
         accessible-role: none;
         width: 100%;
@@ -126,16 +95,11 @@ export component ValueSlider inherits Rectangle {
             self.select-all();
         }
 
-        accepted => {
-            if (self.text.is-float()) {
-                root.set-value(self.text.to-float());
-            }
-            root.editing = false;
-        }
+        accepted => { scrub.commit(self.text); }
 
         key-pressed(event) => {
             if (event.text == Key.Escape) {
-                root.editing = false;
+                scrub.cancel();
                 return accept;
             }
             return reject;
@@ -143,72 +107,24 @@ export component ValueSlider inherits Rectangle {
 
         changed has-focus => {
             // Clicking away commits, like the QML field's onEditingFinished.
-            if (!self.has-focus && root.editing) {
-                if (self.text.is-float()) {
-                    root.set-value(self.text.to-float());
-                }
-                root.editing = false;
+            if (!self.has-focus && scrub.editing) {
+                scrub.commit(self.text);
             }
         }
     }
 
-    touch := TouchArea {
-        enabled: root.enabled && !root.editing;
-        mouse-cursor: MouseCursor.ew-resize;
-
-        pointer-event(event) => {
-            if (event.kind == PointerEventKind.down) {
-                fs.focus-by-pointer();
-                root.press-x = self.mouse-x;
-                root.start-value = root.value;
-                root.is-dragging = false;
-            }
-            if (event.kind == PointerEventKind.up) {
-                if (!root.is-dragging) {
-                    root.editing = true;
-                }
-                root.is-dragging = false;
-            }
-        }
-
-        moved => {
-            if (self.pressed) {
-                if (!root.is-dragging && abs(self.mouse-x - root.press-x) >= root.drag-threshold) {
-                    root.is-dragging = true;
-                }
-                if (root.is-dragging && root.width > 0px) {
-                    // Relative to the value at press time, not the cursor's
-                    // absolute position over the bar.
-                    // `step` == 0 means continuous; a bare `round(x / step)`
-                    // would divide by zero.
-                    let raw = root.start-value + ((self.mouse-x - root.press-x) / root.width) * (root.maximum - root.minimum);
-                    root.set-value(root.step > 0 ? round(raw / root.step) * root.step : raw);
-                }
-            }
-        }
-    }
-
-    fs := KeyFocusScope {
-        enabled: root.enabled && !root.editing;
-        key-pressed(event) => {
-            if (event.text == Key.LeftArrow || event.text == Key.DownArrow) {
-                root.set-value(root.value - root.key-step);
-                return accept;
-            }
-            if (event.text == Key.RightArrow || event.text == Key.UpArrow) {
-                root.set-value(root.value + root.key-step);
-                return accept;
-            }
-            if (event.text == Key.Return || event.text == Key.Space) {
-                root.editing = true;
-                return accept;
-            }
-            reject
-        }
+    scrub := Scrubbable {
+        value <=> root.value;
+        minimum: root.minimum;
+        maximum: root.maximum;
+        step: root.step;
+        enabled: root.enabled;
+        drag-threshold: root.drag-threshold;
+        value-changed(value) => { root.value-changed(value); }
     }
 
     FocusRing {
-        shown: fs.focus-visible;
+        shown: scrub.focus-visible;
         border-radius: Tokens.corner-radius;
     }
 }

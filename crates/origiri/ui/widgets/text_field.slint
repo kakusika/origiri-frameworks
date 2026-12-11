@@ -1,27 +1,25 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
+import { FieldFace } from "@origiri/paint/field_face.slint";
 
-export component TextField inherits Rectangle {
+export component TextField inherits FieldFace {
     in-out property <string> text <=> input.text;
     in property <string> placeholder-text;
-    in property <bool> enabled: true;
     in property <bool> read-only: false;
     in property <InputType> input-type: InputType.text;
     out property <bool> has-focus: input.has-focus;
     callback accepted();
     callback edited(string);
 
-    height: 32px;
-    border-radius: Tokens.corner-radius;
-    border-width: Tokens.border-width;
-    border-color: !root.enabled ? Tokens.on(Ground.surface).border : input.has-focus ? Tokens.accent : (touch.has-hover ? Tokens.on(Ground.surface).border-hover : Tokens.on(Ground.surface).border);
-    background: !root.enabled ? Tokens.background : Tokens.surface;
-    clip: true;
+    forward-focus: input;
 
-    animate border-color {
-        duration: Tokens.anim-very-short * 1ms;
-        easing: ease-out;
+    public function select-all() {
+        input.select-all();
     }
-    animate background { duration: Tokens.anim-very-short * 1ms; }
+
+    height: Tokens.control-height;
+    focused: input.has-focus;
+    hovered: touch.has-hover;
+    clip: true;
 
     HorizontalLayout {
         padding-left: Tokens.spacing-medium;

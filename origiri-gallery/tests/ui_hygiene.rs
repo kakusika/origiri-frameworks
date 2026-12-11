@@ -130,18 +130,18 @@ fn headless_click_away_focus_dismissal() {
             "clicking ValueSlider should enter inline editing mode"
         );
 
-        // Click OptionSlider (another widget) -> ValueSlider must lose focus and exit editing.
-        let os_cx = h.get_option_slider_x() + h.get_option_slider_w() / 2.0;
-        let os_cy = h.get_option_slider_y() + h.get_option_slider_h() - 12.0;
+        // Click Slider (another widget) -> ValueSlider must lose focus and exit editing.
+        let os_cx = h.get_slider_x() + h.get_slider_w() / 2.0;
+        let os_cy = h.get_slider_y() + h.get_slider_h() - 12.0;
         dispatch_click(&window, os_cx, os_cy);
         let _ = snapshot::render_settled_frame(&window, win_w, win_h);
         assert!(
             !h.get_vs_is_editing(),
-            "clicking OptionSlider should dismiss ValueSlider editing/focus"
+            "clicking Slider should dismiss ValueSlider editing/focus"
         );
         assert!(
-            h.get_os_has_focus(),
-            "OptionSlider should receive focus when clicked"
+            h.get_slider_has_focus(),
+            "Slider should receive focus when clicked"
         );
 
         // Re-focus ValueSlider, then click empty background area to dismiss focus.

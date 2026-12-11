@@ -1,0 +1,120 @@
+import { KeyFocusScope } from "@origiri/behavior/key_focus_scope.slint";
+
+// Changes a number in place, the way a property editor does:
+//
+// - Dragging across it scrubs the value relative to where the press
+//   started (its whole width spans the whole range), snapped to `step` when
+//   it is > 0. A press only becomes a drag once it has moved
+//   `drag-threshold`.
+// - The arrow keys nudge it by `key-step` (Left / Down less, Right / Up
+//   more); so does `nudge()`, for step buttons beside it.
+// - A press that does not drag, or Return / Space, asks to type the number
+//   (`editing`); the field shows a text input that ends it with
+//   `commit(text)` (a number, clamped; anything else is ignored) or
+//   `cancel()`.
+//
+// It sets `value` itself, always within the range, and reports every change
+// the user makes with `value-changed`. It draws nothing and covers what it
+// is placed in.
+export component Scrubbable inherits KeyFocusScope {
+    in-out property <float> value: 0;
+    in property <float> minimum: 0;
+    in property <float> maximum: 1;
+    in property <float> step: 0;
+    in property <float> key-step: root.step > 0 ? root.step : (root.maximum - root.minimum) / 100;
+    in property <length> drag-threshold: 3px;
+    out property <bool> editing: false;
+    out property <bool> dragging: false;
+    out property <bool> has-hover <=> touch.has-hover;
+    out property <bool> pressed <=> touch.pressed;
+    callback value-changed(float);
+
+    property <length> press-x;
+    property <float> start-value;
+
+    // It covers what it is placed in. (The relative size also makes Slint
+    // inline it.)
+    width: 100%;
+    height: 100%;
+
+    // Sets the value (clamped to the range) and reports it if it changed.
+    public function set-value(v: float) {
+        let clamped = max(root.minimum, min(root.maximum, v));
+        if (clamped != root.value) {
+            root.value = clamped;
+            root.value-changed(clamped);
+        }
+    }
+
+    // Moves the value by `direction` key steps (-1 or 1).
+    public function nudge(direction: int) {
+        if (root.enabled) {
+            root.set-value(root.value + direction * root.key-step);
+        }
+    }
+
+    // Ends typing: a number becomes the value.
+    public function commit(text: string) {
+        if (text.is-float()) {
+            root.set-value(text.to-float());
+        }
+        root.editing = false;
+    }
+
+    // Ends typing without changing the value.
+    public function cancel() {
+        root.editing = false;
+    }
+
+    capture-key-pressed(event) => {
+        if (!root.has-focus || root.editing) {
+            return reject;
+        }
+        if (event.text == Key.LeftArrow || event.text == Key.DownArrow) {
+            root.nudge(-1);
+            return accept;
+        }
+        if (event.text == Key.RightArrow || event.text == Key.UpArrow) {
+            root.nudge(1);
+            return accept;
+        }
+        if (event.text == Key.Return || event.text == Key.Space) {
+            root.editing = true;
+            return accept;
+        }
+        reject
+    }
+
+    touch := TouchArea {
+        enabled: root.enabled && !root.editing;
+        mouse-cursor: MouseCursor.ew-resize;
+
+        pointer-event(event) => {
+            if (event.kind == PointerEventKind.down) {
+                root.focus-by-pointer();
+                root.press-x = self.mouse-x;
+                root.start-value = root.value;
+                root.dragging = false;
+            }
+            if (event.kind == PointerEventKind.up) {
+                if (!root.dragging) {
+                    root.editing = true;
+                }
+                root.dragging = false;
+            }
+        }
+
+        moved => {
+            if (!self.pressed) {
+                return;
+            }
+            if (!root.dragging && abs(self.mouse-x - root.press-x) >= root.drag-threshold) {
+                root.dragging = true;
+            }
+            if (root.dragging && root.width > 0px) {
+                let raw = root.start-value + ((self.mouse-x - root.press-x) / root.width) * (root.maximum - root.minimum);
+                root.set-value(root.step > 0 ? round(raw / root.step) * root.step : raw);
+            }
+        }
+    }
+}

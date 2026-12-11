@@ -1,6 +1,7 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { ActionButton } from "@origiri/widgets/action_button.slint";
 import { ModalDialog } from "modal_dialog.slint";
+import { TextField } from "text_field.slint";
 
 // PromptDialog: single-line text input modal dialog for rename, new item, or value prompts.
 export component PromptDialog inherits ModalDialog {
@@ -27,50 +28,12 @@ export component PromptDialog inherits ModalDialog {
         wrap: word-wrap;
     }
 
-    Rectangle {
-        height: 32px;
-        border-radius: Tokens.corner-radius;
-        border-width: Tokens.border-width;
-        border-color: text-field.has-focus ? Tokens.accent : (field-touch.has-hover ? Tokens.on(Ground.surface).border-hover : Tokens.on(Ground.surface).border);
-        background: Tokens.surface;
-
-        animate border-color {
-            duration: Tokens.anim-very-short * 1ms;
-            easing: ease-out;
-        }
-
-        field-touch := TouchArea {
-            mouse-cursor: MouseCursor.text;
-            clicked => { text-field.focus(); }
-        }
-
-        HorizontalLayout {
-            padding-left: Tokens.spacing-medium;
-            padding-right: Tokens.spacing-medium;
-
-            text-field := TextInput {
-                accessible-label: root.placeholder-text != "" ? root.placeholder-text : root.message;
-                text <=> root.value;
-                color: Tokens.text-primary;
-                font-size: Tokens.font-size-normal;
-                vertical-alignment: center;
-                single-line: true;
-                accepted => {
-                    root.confirmed(self.text);
-                    root.close();
-                }
-            }
-        }
-
-        if text-field.text == "" && root.placeholder-text != "" && !text-field.has-focus: Text {
-            x: Tokens.spacing-medium;
-            width: parent.width - Tokens.spacing-medium * 2;
-            height: 100%;
-            text: root.placeholder-text;
-            color: Tokens.on(Ground.surface).text-disabled;
-            font-size: Tokens.font-size-normal;
-            vertical-alignment: center;
-            overflow: elide;
+    text-field := TextField {
+        text <=> root.value;
+        placeholder-text: root.placeholder-text;
+        accepted => {
+            root.confirmed(self.text);
+            root.close();
         }
     }
 

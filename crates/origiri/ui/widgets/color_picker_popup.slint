@@ -1,13 +1,14 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Raised } from "@origiri/paint/raised.slint";
 import { ActionButton } from "@origiri/widgets/action_button.slint";
+import { TextField } from "@origiri/widgets/text_field.slint";
 import { ColorSwatchRow } from "@origiri/widgets/color_swatch_row.slint";
-import { OptionSlider } from "@origiri/widgets/option_slider.slint";
+import { Slider } from "@origiri/widgets/slider.slint";
 
 // Full color picker popup: preset swatch palette, HSV sliders, hex field,
 // and a live preview -- ported from origiri/qml/widgets/popups/
 // ColorPickerPopup.qml. Reuses `origiri-slint`'s existing `ColorSwatchRow`
-// (preset palette) and `OptionSlider` (H/S/V sliders) rather than
+// (preset palette) and `Slider` (H/S/V sliders) rather than
 // reinventing either.
 //
 // HSV state is tracked as its own `h`/`s`/`v` properties (mirroring the
@@ -178,7 +179,7 @@ export component ColorPickerPopup inherits PopupWindow {
                 background: Tokens.on(Ground.raised).divider;
             }
 
-            OptionSlider {
+            Slider {
                 label: "H";
                 minimum: 0;
                 maximum: 1;
@@ -191,7 +192,7 @@ export component ColorPickerPopup inherits PopupWindow {
                 }
             }
 
-            OptionSlider {
+            Slider {
                 label: "S";
                 minimum: 0;
                 maximum: 1;
@@ -204,7 +205,7 @@ export component ColorPickerPopup inherits PopupWindow {
                 }
             }
 
-            OptionSlider {
+            Slider {
                 label: "V";
                 minimum: 0;
                 maximum: 1;
@@ -219,7 +220,6 @@ export component ColorPickerPopup inherits PopupWindow {
 
             HorizontalLayout {
                 spacing: Tokens.spacing-medium;
-                alignment: center;
 
                 Text {
                     text: "Hex";
@@ -232,25 +232,10 @@ export component ColorPickerPopup inherits PopupWindow {
                 VerticalLayout {
                     alignment: center;
                     horizontal-stretch: 1;
-                    Rectangle {
-                        height: 28px;
-                        background: Tokens.background;
-                        border-width: Tokens.border-width;
-                        border-color: hex-input.has-focus ? Tokens.accent : Tokens.on(Ground.background).border;
-                        border-radius: Tokens.corner-radius;
-
-                        animate border-color { duration: 100ms; }
-
-                        hex-input := TextInput {
-                            x: Tokens.spacing-small;
-                            width: parent.width - Tokens.spacing-small * 2;
-                            height: parent.height;
-                            text: root.hex-text;
-                            color: Tokens.text-primary;
-                            font-size: Tokens.font-size-small;
-                            vertical-alignment: center;
-                            edited => { root.hex-edited(self.text); }
-                        }
+                    hex-input := TextField {
+                        text: root.hex-text;
+                        placeholder-text: "#rrggbb";
+                        edited(text) => { root.hex-edited(text); }
                     }
                 }
             }

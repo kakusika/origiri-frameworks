@@ -6,7 +6,7 @@ import {
     ToggleSwitch,
     DropdownButton,
     ColorSwatchRow,
-    OptionSlider,
+    Slider,
     Section,
     SidebarCategoryList,
     CheckBox,
@@ -212,24 +212,24 @@ export component FoundationPage inherits Rectangle {
                         }
                     }
 
-                    // OptionSlider
+                    // Slider
                     VerticalLayout {
                         spacing: Tokens.spacing-small;
                         Text {
-                            text: "OptionSlider (Left-to-Thumb Fill)";
+                            text: "Slider (Left-to-Thumb Fill)";
                             font-weight: 600;
                             font-size: Tokens.font-size-small;
                             color: Tokens.on(Ground.background).text-secondary;
                         }
 
-                        OptionSlider {
+                        Slider {
                             label: "Volume";
                             minimum: 0;
                             maximum: 1;
                             value: root.slider-value;
                             value-changed(v) => {
                                 root.slider-value = v;
-                                root.status = "OptionSlider: value-changed(" + Math.round(v * 100) / 100 + ")";
+                                root.status = "Slider: value-changed(" + Math.round(v * 100) / 100 + ")";
                             }
                         }
                     }

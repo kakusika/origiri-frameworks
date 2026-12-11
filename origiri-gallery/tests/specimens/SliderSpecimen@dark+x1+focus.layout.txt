@@ -1,15 +1,15 @@
 VerticalLayout#1 VerticalLayout (0, 0) 240x78 layout=VerticalLayout
-OptionSlider#1 OptionSlider (16, 16) 208x46 role=Slider label="Opacity"
-OptionSlider::fs KeyFocusScope (16, 16) 208x46 focused
+Slider#1 Slider (16, 16) 208x46 role=Slider label="Opacity"
+Slider::fs KeyFocusScope (16, 16) 208x46 focused
 VerticalLayout#2 VerticalLayout (16, 16) 208x46 layout=VerticalLayout
 HorizontalLayout#1 HorizontalLayout (16, 16) 208x18 layout=HorizontalLayout
 Text#1 Text (16, 16) 189x18 role=Text label="Opacity"
 Text#2 Text (205, 16) 19x18 role=Text label="0.4"
-OptionSlider::track Rectangle (16, 38) 208x24
+Slider::track Rectangle (16, 38) 208x24
 Rectangle#1 Rectangle (16, 47) 208x6
 Rectangle#2 Rectangle (16, 47) 85x6
-OptionSlider::handle Rectangle (93, 42) 16x16
-OptionSlider::slider-touch TouchArea (16, 38) 208x24
+Slider::handle Rectangle (93, 42) 16x16
+Slider::slider-touch TouchArea (16, 38) 208x24
 #1  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 208x46
 Rectangle#3 Rectangle (14, 14) 212x50

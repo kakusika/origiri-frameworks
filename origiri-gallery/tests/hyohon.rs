@@ -173,7 +173,7 @@ fn slot_widths() -> Vec<Only<Size>> {
         "ButtonGroup",
         "ColorSwatchRow",
         "DetailToggleButton",
-        "OptionSlider",
+        "Slider",
         "ToggleGroup",
         "ValueSlider",
     ];

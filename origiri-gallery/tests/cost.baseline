@@ -20,6 +20,9 @@
 #   MenuBarClearanceHarness properties +18 (accepted by the author): its 3
 #   IconButtons lost the background animation that made Slint inline them,
 #   so each is now a sub-component holding its own position and size.
-AppWindow: items=3494 properties=5558 bindings=17652 two_way_bindings=12 change_callbacks=95 animations=326
+# 2026-12-12 items +16, bindings +80: PromptDialog, ColorPickerPopup's hex
+#   and ViewTypePicker's filter use TextField / SearchField instead of their
+#   own bare inputs (placeholder and clear-button templates come with them).
+AppWindow: items=3510 properties=5511 bindings=17732 two_way_bindings=12 change_callbacks=95 animations=290
 MenuBarClearanceHarness: items=360 properties=799 bindings=1942 two_way_bindings=0 change_callbacks=43 animations=2
-SliderFocusHarness: items=28 properties=53 bindings=158 two_way_bindings=0 change_callbacks=1 animations=3
+SliderFocusHarness: items=28 properties=48 bindings=153 two_way_bindings=0 change_callbacks=1 animations=3

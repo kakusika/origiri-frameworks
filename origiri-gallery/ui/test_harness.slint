@@ -5,7 +5,7 @@ import {
     BarStart,
     HeaderMenuBar,
     MenuBar,
-    OptionSlider,
+    Slider,
     PaneHost,
     ToolBar,
     ValueSlider,
@@ -15,10 +15,10 @@ export component SliderFocusHarness inherits Window {
     in property <length> container-width: 240px;
     in property <length> container-height: 160px;
     in-out property <float> value-slider-val: 0.5;
-    in-out property <float> option-slider-val: 0.5;
+    in-out property <float> slider-val: 0.5;
     out property <bool> bg-has-focus: bg-focus.has-focus;
     out property <bool> vs-is-editing: vs.is-editing;
-    out property <bool> os-has-focus: os.has-focus;
+    out property <bool> slider-has-focus: slider.has-focus;
     out property <length> container-x: 32px;
     out property <length> container-y: 32px;
     out property <length> container-w: container.width;
@@ -27,10 +27,10 @@ export component SliderFocusHarness inherits Window {
     out property <length> value-slider-y: 32px + vs.y;
     out property <length> value-slider-w: vs.width;
     out property <length> value-slider-h: vs.height;
-    out property <length> option-slider-x: 32px + os.x;
-    out property <length> option-slider-y: 32px + os.y;
-    out property <length> option-slider-w: os.width;
-    out property <length> option-slider-h: os.height;
+    out property <length> slider-x: 32px + slider.x;
+    out property <length> slider-y: 32px + slider.y;
+    out property <length> slider-w: slider.width;
+    out property <length> slider-h: slider.height;
 
     background: #ff00ff;
     width: root.container-width + 64px;
@@ -64,12 +64,12 @@ export component SliderFocusHarness inherits Window {
             value <=> root.value-slider-val;
         }
 
-        os := OptionSlider {
+        slider := Slider {
             x: 12px;
             y: 56px;
             width: parent.width - 24px;
             label: "Option";
-            value <=> root.option-slider-val;
+            value <=> root.slider-val;
         }
     }
 }

@@ -1,6 +1,7 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import { Wash } from "@origiri/paint/wash.slint";
 import { Raised } from "@origiri/paint/raised.slint";
+import { SearchField } from "@origiri/widgets/search_field.slint";
 
 // Slint port of origiri/qml/pane/picker/ViewTypePickerButton.qml +
 // ViewTypePickerPopup.qml. The registry itself (which view types exist,
@@ -47,53 +48,26 @@ export component ViewTypePicker inherits PopupWindow {
             padding: Tokens.spacing-medium;
             spacing: Tokens.spacing-small;
 
-            // Search input field
-            Rectangle {
-                height: 28px;
-                background: Tokens.background;
-                border-width: Tokens.border-width;
-                border-color: search-input.has-focus ? Tokens.accent : Tokens.on(Ground.background).border;
-                border-radius: Tokens.corner-radius;
-
-                animate border-color { duration: 100ms; }
-
-                search-input := TextInput {
-                    accessible-label: "Search view types";
-                    x: Tokens.spacing-small;
-                    width: parent.width - Tokens.spacing-small * 2;
-                    height: parent.height;
-                    font-size: Tokens.font-size-small;
-                    color: Tokens.text-primary;
-                    vertical-alignment: center;
-                    edited => {
-                        root.cursor = -1;
-                        root.search-changed(self.text);
-                    }
-                    key-pressed(event) => {
-                        if (event.text == Key.DownArrow) {
-                            root.step-cursor(1);
-                            return accept;
-                        }
-                        if (event.text == Key.UpArrow) {
-                            root.step-cursor(-1);
-                            return accept;
-                        }
-                        if (event.text == Key.Return && root.cursor >= 0) {
-                            root.picked(root.rows[root.cursor].view-type, root.rows[root.cursor].label);
-                            return accept;
-                        }
-                        reject
-                    }
+            search-input := SearchField {
+                placeholder-text: "Search view types...";
+                edited(text) => {
+                    root.cursor = -1;
+                    root.search-changed(text);
                 }
-
-                if search-input.text == "" && !search-input.has-focus: Text {
-                    x: Tokens.spacing-small;
-                    width: parent.width - Tokens.spacing-small * 2;
-                    height: parent.height;
-                    text: "Search view types...";
-                    color: Tokens.on(Ground.background).text-disabled;
-                    font-size: Tokens.font-size-small;
-                    vertical-alignment: center;
+                key-pressed(event) => {
+                    if (event.text == Key.DownArrow) {
+                        root.step-cursor(1);
+                        return accept;
+                    }
+                    if (event.text == Key.UpArrow) {
+                        root.step-cursor(-1);
+                        return accept;
+                    }
+                    if (event.text == Key.Return && root.cursor >= 0) {
+                        root.picked(root.rows[root.cursor].view-type, root.rows[root.cursor].label);
+                        return accept;
+                    }
+                    reject
                 }
             }
 
