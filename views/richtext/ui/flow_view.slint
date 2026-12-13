@@ -1,104 +1,47 @@
-// Generic renderer for lines of mixed text + embedded-element fragments,
-// as produced by `origiri-richtext-flow::layout::layout_block`.
+// Parley-backed rich-text view: renders styled text runs as a crisp
+// rasterized `text-layer` image and overlays real Slint widgets at the exact
+// `(x, y, width, height)` coordinates computed by `parley::InlineBox`.
 //
-// Ships as `.slint` source only -- the importing app compiles this file
-// together with its own tree (see `src/lib.rs`'s doc comment for why).
-// `RichTextFragment`/`RichTextLine` here are placeholders the app's own
-// seam code (its `render.rs`-equivalent) must construct from
-// `origiri-richtext-flow`'s `Fragment`/`Line` on every change.
-//
-// A resolved line's fragments are positioned by Slint's own
-// `HorizontalLayout`, not by any coordinate carried on `RichTextFragment`:
-// `origiri-richtext-flow::layout::Fragment`'s `x` is bookkeeping for the
-// Rust-side line-breaking *decision* (which fragments end up on which
-// line), not a pixel position this component needs to consume -- a line,
-// once resolved, lays its fragments out left to right exactly like any
-// other row of mixed `Text`/widget elements would.
+// Because embedded elements sit in a flat overlay model whose order stays
+// fixed across resizes (only `x` and `y` update in place), widgets never
+// reorder or lose internal state when the container is resized.
 
-export struct RichTextFragment {
-    // Text fragments render `text`; element fragments instantiate `factory`.
-    // Slint has no tagged-union property type, so this flag picks the arm
-    // instead of e.g. an `enum` discriminant on the struct.
-    is-element: bool,
-    text: string,
+export struct PlacedElement {
+    x: length,
+    y: length,
+    width: length,
+    height: length,
     factory: component-factory,
-    // `origiri-richtext-flow::TextStyle`, pre-decoded by the caller's own
-    // seam: Slint's expression language has no bitwise operators to
-    // decode a packed `StyleId` here, so the unpacked booleans travel
-    // instead. Unused when `is-element` is true.
-    bold: bool,
-    italic: bool,
-    mark: bool,
-    strikeout: bool,
 }
 
-export struct RichTextLine {
-    fragments: [RichTextFragment],
-}
+export component FlowView inherits Rectangle {
+    in property <image> text-layer;
+    in property <length> content-width: 0px;
+    in property <length> content-height: 0px;
+    in property <[PlacedElement]> elements: [];
 
-export component FlowView {
-    in property <[RichTextLine]> lines;
-    // No default: the caller's text fragments must render at the same
-    // size the caller measured them at (see `origiri-richtext-flow`'s
-    // `Measure` trait) -- a silent mismatched default would make wrap
-    // decisions subtly wrong rather than obviously unset.
-    in property <length> font-size;
-    // Themeable: this crate has no theme tokens of its own to pull a
-    // highlight color from, so a caller with real design tokens should
-    // override this rather than live with the plain default.
-    in property <brush> mark-background: #fff59d80;
-    // No theme of its own (see `mark-background`'s doc) -- a caller with
-    // real design tokens should override this to match its own body text
-    // color instead of this plain default.
-    in property <brush> text-color: #000000;
+    width: root.content-width;
+    height: root.content-height;
 
-    VerticalLayout {
-        alignment: start;
+    Image {
+        x: 0px;
+        y: 0px;
+        width: root.content-width;
+        height: root.content-height;
+        source: root.text-layer;
+        image-fit: fill;
+    }
 
-        for line in root.lines: HorizontalLayout {
-            alignment: start;
+    for elem in root.elements: Rectangle {
+        x: elem.x;
+        y: elem.y;
+        width: elem.width;
+        height: elem.height;
 
-            // The wrapper here must stay `HorizontalLayout`, not a bare
-            // `Rectangle`: a `Rectangle` sitting directly in the outer
-            // per-line `HorizontalLayout` does not reliably report a
-            // single conditional child's size back up for positioning the
-            // next fragment (discovered the hard way -- fragments
-            // overlapped at the origin instead of flowing left to right).
-            // A nested nested `HorizontalLayout` does, the same way the
-            // proven `Rectangle { HorizontalLayout { Text {...} } }` chip
-            // pattern elsewhere in this ecosystem never puts `Text`
-            // directly inside a bare `Rectangle` either.
-            for frag in line.fragments: HorizontalLayout {
-                if !frag.is-element: Rectangle {
-                    background: frag.mark ? root.mark-background : transparent;
-
-                    HorizontalLayout {
-                        text-item := Text {
-                            text: frag.text;
-                            font-size: root.font-size;
-                            font-weight: frag.bold ? 700 : 400;
-                            font-italic: frag.italic;
-                            color: root.text-color;
-                        }
-                    }
-
-                    if frag.strikeout: Rectangle {
-                        y: round((parent.height / 2) / 1px) * 1px;
-                        width: text-item.preferred-width;
-                        height: 1px;
-                        background: root.text-color;
-                    }
-                }
-
-                // Centered on the line when it is shorter than the text.
-                if frag.is-element: VerticalLayout {
-                    alignment: center;
-
-                    ComponentContainer {
-                        component-factory: frag.factory;
-                    }
-                }
-            }
+        ComponentContainer {
+            width: 100%;
+            height: 100%;
+            component-factory: elem.factory;
         }
     }
 }

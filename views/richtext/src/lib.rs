@@ -21,4 +21,7 @@
 //! reason, which lines up with each app owning its own element vocabulary
 //! anyway (see `origiri-richtext-flow`'s README).
 
+pub mod engine;
+
+pub use engine::{PlacedBox, RenderOptions, RenderedDocument, RichTextEngine};
 pub use origiri_richtext_flow as flow;

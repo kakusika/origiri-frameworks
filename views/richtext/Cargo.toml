@@ -10,3 +10,5 @@ build = "build.rs"
 
 [dependencies]
 origiri-richtext-flow = { workspace = true }
+parley                = { workspace = true }
+swash                 = { workspace = true }

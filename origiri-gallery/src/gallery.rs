@@ -15,7 +15,8 @@ use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 use crate::{
     AppWindow, BreadcrumbSegment, EditableListEntry, ExplorerPlace, ExplorerTreeRow, FileGridCell,
     KeyboardKey, OverlayDemoIcons, PaletteSlotData, PaneCell, PaneOutlineRow, PieItemData,
-    RadialItemData, theme, viewport_demo,
+    PlacedElement, RadialItemData, RichTextActionChip, RichTextTagChip, RichTextTallCard, Tokens,
+    theme, viewport_demo,
 };
 
 /// Holds long-lived resources (such as repeating timers) required by the
@@ -31,7 +32,8 @@ pub fn setup_app(app: &AppWindow) -> GalleryContext {
     setup_pane_tree(app);
     setup_editable_list(app);
     let redraw_timer = setup_viewport_demo(app);
-    setup_settings(app);
+    let richtext_refresh = setup_richtext(app);
+    setup_settings(app, richtext_refresh);
     setup_keyboard(app);
     setup_overlay(app);
     setup_explorer(app);
@@ -578,7 +580,7 @@ fn apply_window_backdrop(
     });
 }
 
-fn setup_settings(app: &AppWindow) {
+fn setup_settings(app: &AppWindow, on_theme_changed: Rc<dyn Fn()>) {
     let theme_settings = Rc::new(RefCell::new(ThemeSettings::default()));
     let current_scheme = Rc::new(RefCell::new("origiri".to_string()));
     let current_is_dark = Rc::new(RefCell::new(true));
@@ -599,10 +601,12 @@ fn setup_settings(app: &AppWindow) {
     let apply_theme_fn = {
         let theme_settings = theme_settings.clone();
         let app_weak = app.as_weak();
+        let on_theme_changed = on_theme_changed.clone();
         Rc::new(move || {
             if let Some(app) = app_weak.upgrade() {
                 let st = theme_settings.borrow();
                 theme::apply_settings(&app, &st);
+                on_theme_changed();
             }
         })
     };
@@ -2149,4 +2153,555 @@ fn setup_explorer(app: &AppWindow) {
             d.result = "Cancelled.".into();
         }
     });
+}
+
+const RICHTEXT_EL_TAG_INLINE: origiri_richtext_flow::ElementId = 1;
+const RICHTEXT_EL_TAG_ATOM: origiri_richtext_flow::ElementId = 2;
+const RICHTEXT_EL_ACTION_PING: origiri_richtext_flow::ElementId = 3;
+const RICHTEXT_EL_ACTION_INSPECT: origiri_richtext_flow::ElementId = 4;
+const RICHTEXT_EL_TALL_CARD_A: origiri_richtext_flow::ElementId = 5;
+const RICHTEXT_EL_TALL_CARD_B: origiri_richtext_flow::ElementId = 6;
+
+fn measure_richtext_element(id: origiri_richtext_flow::ElementId, count: i32) -> (f32, f32) {
+    match id {
+        RICHTEXT_EL_TAG_INLINE => {
+            if let Ok(chip) = RichTextTagChip::new() {
+                chip.set_label("#inline".into());
+                chip.set_variant("accent".into());
+                return (
+                    chip.get_intrinsic_width().ceil(),
+                    chip.get_intrinsic_height().ceil(),
+                );
+            }
+            (56.0, 20.0)
+        }
+        RICHTEXT_EL_TAG_ATOM => {
+            if let Ok(chip) = RichTextTagChip::new() {
+                chip.set_label("atomic".into());
+                chip.set_variant("neutral".into());
+                return (
+                    chip.get_intrinsic_width().ceil(),
+                    chip.get_intrinsic_height().ceil(),
+                );
+            }
+            (54.0, 20.0)
+        }
+        RICHTEXT_EL_ACTION_PING => {
+            if let Ok(chip) = RichTextActionChip::new() {
+                chip.set_label("Ping".into());
+                chip.set_count(count);
+                return (
+                    chip.get_intrinsic_width().ceil(),
+                    chip.get_intrinsic_height().ceil(),
+                );
+            }
+            (64.0, 28.0)
+        }
+        RICHTEXT_EL_ACTION_INSPECT => {
+            if let Ok(chip) = RichTextActionChip::new() {
+                chip.set_label("Inspect".into());
+                chip.set_count(count);
+                return (
+                    chip.get_intrinsic_width().ceil(),
+                    chip.get_intrinsic_height().ceil(),
+                );
+            }
+            (78.0, 28.0)
+        }
+        RICHTEXT_EL_TALL_CARD_A => {
+            if let Ok(card) = RichTextTallCard::new() {
+                card.set_heading("Embed Card A".into());
+                card.set_subtitle("44px tall".into());
+                return (
+                    card.get_intrinsic_width().ceil(),
+                    card.get_intrinsic_height().ceil(),
+                );
+            }
+            (116.0, 44.0)
+        }
+        RICHTEXT_EL_TALL_CARD_B => {
+            if let Ok(card) = RichTextTallCard::new() {
+                card.set_heading("Embed Card B".into());
+                card.set_subtitle("44px tall".into());
+                return (
+                    card.get_intrinsic_width().ceil(),
+                    card.get_intrinsic_height().ceil(),
+                );
+            }
+            (116.0, 44.0)
+        }
+        _ => (64.0, 24.0),
+    }
+}
+
+struct RichTextDemoState {
+    engine: origiri_richtext::RichTextEngine,
+    preset: String,
+    wrap_width: f32,
+    font_size: f32,
+    elements_model: Rc<VecModel<PlacedElement>>,
+    active_element_ids: Vec<origiri_richtext_flow::ElementId>,
+    element_sizes: std::collections::HashMap<origiri_richtext_flow::ElementId, (f32, f32)>,
+}
+
+impl RichTextDemoState {
+    fn size_of(&mut self, id: origiri_richtext_flow::ElementId) -> (f32, f32) {
+        *self
+            .element_sizes
+            .entry(id)
+            .or_insert_with(|| measure_richtext_element(id, 0))
+    }
+}
+
+fn richtext_text(
+    content: &str,
+    style: origiri_richtext_flow::TextStyle,
+) -> origiri_richtext_flow::Inline {
+    origiri_richtext_flow::Inline::Text {
+        content: content.to_owned(),
+        style: style.to_style_id(),
+    }
+}
+
+fn build_richtext_blocks(preset: &str) -> Vec<origiri_richtext_flow::Block> {
+    use origiri_richtext_flow::{Block, Inline, TextStyle};
+
+    let plain = TextStyle::default();
+    let bold = TextStyle {
+        bold: true,
+        ..plain
+    };
+    let italic = TextStyle {
+        italic: true,
+        ..plain
+    };
+    let mark = TextStyle {
+        mark: true,
+        ..plain
+    };
+    let strikeout = TextStyle {
+        strikeout: true,
+        ..plain
+    };
+    let bold_italic = TextStyle {
+        bold: true,
+        italic: true,
+        ..plain
+    };
+    let mark_bold = TextStyle {
+        bold: true,
+        mark: true,
+        ..plain
+    };
+
+    match preset {
+        "prose" => vec![
+            Block {
+                kind: "heading",
+                content: vec![richtext_text(
+                    "Parley ベースの構造化リッチテキスト描画",
+                    plain,
+                )],
+            },
+            Block {
+                kind: "paragraph",
+                content: vec![
+                    richtext_text(
+                        "日本語の文章は英語のように単語の間にスペースが入らないため、単純な空白分割では自然な折り返しができません。",
+                        plain,
+                    ),
+                    richtext_text("Parley の Unicode Line Breaking", bold),
+                    richtext_text(
+                        " を使うことで、日本語と English prose が混在する長文でも、句読点や約物を考慮した自然な位置で折り返されます。さらに ",
+                        plain,
+                    ),
+                    richtext_text("強調ハイライト（mark）", mark),
+                    richtext_text(" や ", plain),
+                    richtext_text("取り消し線（strikeout）", strikeout),
+                    richtext_text("、", plain),
+                    richtext_text("italic & bold", bold_italic),
+                    richtext_text(" といった装飾も正確なフォントメトリクスに基づいて描画されます。", plain),
+                ],
+            },
+            Block {
+                kind: "subheading",
+                content: vec![richtext_text("Typography & Multi-Paragraph Flow", plain)],
+            },
+            Block {
+                kind: "paragraph",
+                content: vec![
+                    richtext_text(
+                        "A real document editor routinely displays multi-paragraph technical notes, design specifications, and bilingual annotations at comfortable reading sizes (16px to 28px). ",
+                        plain,
+                    ),
+                    richtext_text(
+                        "Unlike splitting every word into a separate Slint Text element inside a HorizontalLayout, ",
+                        italic,
+                    ),
+                    richtext_text(
+                        "rasterizing shaped glyph runs preserves kerning, ligatures, system font fallback, and consistent baseline rhythm across lines. ",
+                        plain,
+                    ),
+                    richtext_text("Marked bold callouts", mark_bold),
+                    richtext_text(
+                        " stand out cleanly without shifting line height or colliding with adjacent glyphs.",
+                        plain,
+                    ),
+                ],
+            },
+        ],
+        "tall" => vec![
+            Block {
+                kind: "heading",
+                content: vec![richtext_text(
+                    "背の高いインライン要素とリサイズ耐性の検証",
+                    plain,
+                )],
+            },
+            Block {
+                kind: "paragraph",
+                content: vec![
+                    richtext_text(
+                        "文字サイズ（16px〜28px）より明らかに背が高い 44px のインラインカード",
+                        plain,
+                    ),
+                    Inline::Element {
+                        id: RICHTEXT_EL_TALL_CARD_A,
+                    },
+                    richtext_text("を文章の途中に埋め込んでも、Parley の ", plain),
+                    richtext_text("VerticalAlign::MIDDLE", bold),
+                    richtext_text(
+                        " がその行の高さを自動拡張し、前後のテキストと垂直中央で揃えます。要素が下に突き出たり、リサイズ時に",
+                        plain,
+                    ),
+                    Inline::Element {
+                        id: RICHTEXT_EL_ACTION_PING,
+                    },
+                    richtext_text("や", plain),
+                    Inline::Element {
+                        id: RICHTEXT_EL_TALL_CARD_B,
+                    },
+                    richtext_text(
+                        "と順序が入れ替わったりすることはありません。ボタンやカードをクリックして状態を変えたまま、ウィンドウ幅を変えて確認してみてください。",
+                        plain,
+                    ),
+                ],
+            },
+            Block {
+                kind: "paragraph",
+                content: vec![
+                    richtext_text("さらにコンパクトなタグ", plain),
+                    Inline::Element {
+                        id: RICHTEXT_EL_TAG_INLINE,
+                    },
+                    richtext_text("と", plain),
+                    Inline::Element {
+                        id: RICHTEXT_EL_TAG_ATOM,
+                    },
+                    richtext_text("、インタラクティブな", plain),
+                    Inline::Element {
+                        id: RICHTEXT_EL_ACTION_INSPECT,
+                    },
+                    richtext_text(
+                        "を混在させても、すべての要素が実測幅の固定順オーバーレイとして座標のみ更新されるため、左右余白・状態・並び順が完全に保たれます。",
+                        plain,
+                    ),
+                ],
+            },
+        ],
+        _ => vec![
+            Block {
+                kind: "heading",
+                content: vec![richtext_text(
+                    "Mixed Bilingual Text & Real Embedded Widgets",
+                    plain,
+                )],
+            },
+            Block {
+                kind: "paragraph",
+                content: vec![
+                    richtext_text("ドキュメント本文の途中に", plain),
+                    Inline::Element {
+                        id: RICHTEXT_EL_TAG_INLINE,
+                    },
+                    richtext_text("や", plain),
+                    Inline::Element {
+                        id: RICHTEXT_EL_TAG_ATOM,
+                    },
+                    richtext_text(
+                        "のようなインライン要素を自然に流し込みつつ、クリック可能な実 Slint ウィジェット",
+                        plain,
+                    ),
+                    Inline::Element {
+                        id: RICHTEXT_EL_ACTION_PING,
+                    },
+                    richtext_text("や背の高いカード", plain),
+                    Inline::Element {
+                        id: RICHTEXT_EL_TALL_CARD_A,
+                    },
+                    richtext_text(
+                        "を同じ段落に混在させることができます。行の高さは要素に合わせて自動調整され、テキストは常に中央揃えで追従します。",
+                        plain,
+                    ),
+                ],
+            },
+            Block {
+                kind: "paragraph",
+                content: vec![
+                    richtext_text("Because each embedded widget sits in a ", plain),
+                    richtext_text("stable-order overlay", bold),
+                    richtext_text(
+                        " driven by Parley's InlineBox coordinates, resizing the window only moves",
+                        plain,
+                    ),
+                    Inline::Element {
+                        id: RICHTEXT_EL_ACTION_INSPECT,
+                    },
+                    richtext_text(
+                        "smoothly across lines -- its click counter never resets, and neighboring elements never swap places. Styled runs like ",
+                        plain,
+                    ),
+                    richtext_text("highlighted notes", mark),
+                    richtext_text(", ", plain),
+                    richtext_text("italicized remarks", italic),
+                    richtext_text(", and ", plain),
+                    richtext_text("deprecated spans", strikeout),
+                    richtext_text(" stay crisp at any width or theme.", plain),
+                ],
+            },
+        ],
+    }
+}
+
+fn make_richtext_factory(
+    id: origiri_richtext_flow::ElementId,
+    weak: slint::Weak<AppWindow>,
+    state: Rc<RefCell<RichTextDemoState>>,
+) -> slint::ComponentFactory {
+    match id {
+        RICHTEXT_EL_TAG_INLINE => slint::ComponentFactory::new(|_ctx| {
+            let chip = RichTextTagChip::new().ok()?;
+            chip.set_label("#inline".into());
+            chip.set_variant("accent".into());
+            Some(chip)
+        }),
+        RICHTEXT_EL_TAG_ATOM => slint::ComponentFactory::new(|_ctx| {
+            let chip = RichTextTagChip::new().ok()?;
+            chip.set_label("atomic".into());
+            chip.set_variant("neutral".into());
+            Some(chip)
+        }),
+        RICHTEXT_EL_ACTION_PING => slint::ComponentFactory::new(move |_ctx| {
+            let chip = RichTextActionChip::new().ok()?;
+            chip.set_label("Ping".into());
+            let weak = weak.clone();
+            let state = state.clone();
+            chip.on_activated(move |count| {
+                let new_size = measure_richtext_element(RICHTEXT_EL_ACTION_PING, count);
+                state
+                    .borrow_mut()
+                    .element_sizes
+                    .insert(RICHTEXT_EL_ACTION_PING, new_size);
+                if let Some(app) = weak.upgrade() {
+                    app.set_richtext_status_text(
+                        format!("Clicked 'Ping' widget ({count}x) -- try resizing; count persists.").into(),
+                    );
+                    sync_richtext(&app, &state);
+                }
+            });
+            Some(chip)
+        }),
+        RICHTEXT_EL_ACTION_INSPECT => slint::ComponentFactory::new(move |_ctx| {
+            let chip = RichTextActionChip::new().ok()?;
+            chip.set_label("Inspect".into());
+            let weak = weak.clone();
+            let state = state.clone();
+            chip.on_activated(move |count| {
+                let new_size = measure_richtext_element(RICHTEXT_EL_ACTION_INSPECT, count);
+                state
+                    .borrow_mut()
+                    .element_sizes
+                    .insert(RICHTEXT_EL_ACTION_INSPECT, new_size);
+                if let Some(app) = weak.upgrade() {
+                    app.set_richtext_status_text(
+                        format!("Clicked 'Inspect' widget ({count}x) -- try resizing; count persists.").into(),
+                    );
+                    sync_richtext(&app, &state);
+                }
+            });
+            Some(chip)
+        }),
+        RICHTEXT_EL_TALL_CARD_A => slint::ComponentFactory::new(move |_ctx| {
+            let card = RichTextTallCard::new().ok()?;
+            card.set_heading("Embed Card A".into());
+            card.set_subtitle("44px tall".into());
+            let weak = weak.clone();
+            card.on_toggled(move |active| {
+                if let Some(app) = weak.upgrade() {
+                    let state = if active { "active" } else { "inactive" };
+                    app.set_richtext_status_text(
+                        format!("Toggled 'Embed Card A' -> {state} (state survives resize).").into(),
+                    );
+                }
+            });
+            Some(card)
+        }),
+        RICHTEXT_EL_TALL_CARD_B => slint::ComponentFactory::new(move |_ctx| {
+            let card = RichTextTallCard::new().ok()?;
+            card.set_heading("Embed Card B".into());
+            card.set_subtitle("44px tall".into());
+            let weak = weak.clone();
+            card.on_toggled(move |active| {
+                if let Some(app) = weak.upgrade() {
+                    let state = if active { "active" } else { "inactive" };
+                    app.set_richtext_status_text(
+                        format!("Toggled 'Embed Card B' -> {state} (state survives resize).").into(),
+                    );
+                }
+            });
+            Some(card)
+        }),
+        _ => slint::ComponentFactory::default(),
+    }
+}
+
+fn color_to_rgba(c: slint::Color) -> [u8; 4] {
+    [c.red(), c.green(), c.blue(), c.alpha()]
+}
+
+fn sync_richtext(app: &AppWindow, state: &Rc<RefCell<RichTextDemoState>>) {
+    let tokens = app.global::<Tokens>();
+    let text_color = color_to_rgba(tokens.get_text_primary());
+    let mark_color = color_to_rgba(tokens.get_on_surface().accent_soft);
+
+    let (doc, same_elements, elements_model) = {
+        let mut s = state.borrow_mut();
+        let blocks = build_richtext_blocks(&s.preset);
+        for block in &blocks {
+            for inline in &block.content {
+                if let origiri_richtext_flow::Inline::Element { id } = inline {
+                    let _ = s.size_of(*id);
+                }
+            }
+        }
+        let sizes = s.element_sizes.clone();
+        let inner_width = (s.wrap_width - 32.0).max(120.0);
+        let font_size = s.font_size;
+        let doc = s.engine.render(
+            &blocks,
+            origiri_richtext::RenderOptions {
+                max_width: inner_width,
+                font_size,
+                scale: 2.0,
+                text_color,
+                mark_color,
+            },
+            |id| sizes.get(&id).copied().unwrap_or((64.0, 24.0)),
+        );
+        let new_ids: Vec<_> = doc.placed_elements.iter().map(|p| p.id).collect();
+        let same = new_ids == s.active_element_ids;
+        if !same {
+            s.active_element_ids = new_ids;
+        }
+        (doc, same, s.elements_model.clone())
+    };
+
+    let pixel_buf = slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(
+        &doc.rgba,
+        doc.pixel_width,
+        doc.pixel_height,
+    );
+    app.set_richtext_text_layer(slint::Image::from_rgba8(pixel_buf));
+    app.set_richtext_content_width(doc.logical_width);
+    app.set_richtext_content_height(doc.logical_height);
+    app.set_richtext_line_count(doc.line_count as i32);
+    app.set_richtext_block_count(doc.block_count as i32);
+
+    if same_elements && elements_model.row_count() == doc.placed_elements.len() {
+        // Update coordinates in place so existing `ComponentContainer` instances
+        // keep their exact order and internal state across resizes.
+        for (idx, placed) in doc.placed_elements.iter().enumerate() {
+            if let Some(mut row) = elements_model.row_data(idx) {
+                row.x = placed.x;
+                row.y = placed.y;
+                row.width = placed.width;
+                row.height = placed.height;
+                elements_model.set_row_data(idx, row);
+            }
+        }
+    } else {
+        let weak = app.as_weak();
+        let rows: Vec<PlacedElement> = doc
+            .placed_elements
+            .iter()
+            .map(|placed| PlacedElement {
+                x: placed.x,
+                y: placed.y,
+                width: placed.width,
+                height: placed.height,
+                factory: make_richtext_factory(placed.id, weak.clone(), state.clone()),
+            })
+            .collect();
+        elements_model.set_vec(rows);
+    }
+}
+
+fn setup_richtext(app: &AppWindow) -> Rc<dyn Fn()> {
+    let elements_model = Rc::new(VecModel::<PlacedElement>::default());
+    app.set_richtext_elements(ModelRc::from(elements_model.clone()));
+
+    let state = Rc::new(RefCell::new(RichTextDemoState {
+        engine: origiri_richtext::RichTextEngine::new(),
+        preset: "mixed".to_owned(),
+        wrap_width: 720.0,
+        font_size: 18.0,
+        elements_model,
+        active_element_ids: Vec::new(),
+        element_sizes: std::collections::HashMap::new(),
+    }));
+
+    sync_richtext(app, &state);
+
+    let weak = app.as_weak();
+    let st = state.clone();
+    app.on_richtext_select_preset(move |id| {
+        st.borrow_mut().preset = id.to_string();
+        if let Some(app) = weak.upgrade() {
+            sync_richtext(&app, &st);
+        }
+    });
+
+    let weak = app.as_weak();
+    let st = state.clone();
+    app.on_richtext_set_wrap_width(move |width| {
+        {
+            let mut s = st.borrow_mut();
+            if (s.wrap_width - width).abs() < 0.5 {
+                return;
+            }
+            s.wrap_width = width;
+        }
+        if let Some(app) = weak.upgrade() {
+            sync_richtext(&app, &st);
+        }
+    });
+
+    let weak = app.as_weak();
+    let st = state.clone();
+    app.on_richtext_select_font_size(move |id| {
+        let parsed = id.parse::<f32>().unwrap_or(18.0);
+        st.borrow_mut().font_size = parsed;
+        if let Some(app) = weak.upgrade() {
+            sync_richtext(&app, &st);
+        }
+    });
+
+    let weak = app.as_weak();
+    let st = state.clone();
+    Rc::new(move || {
+        st.borrow_mut().element_sizes.clear();
+        if let Some(app) = weak.upgrade() {
+            sync_richtext(&app, &st);
+        }
+    })
 }

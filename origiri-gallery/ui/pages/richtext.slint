@@ -1,0 +1,264 @@
+import { Tokens, Ground } from "@origiri/tokens.slint";
+import {
+    Badge,
+    PropertyRow,
+    Section,
+    StatusBar,
+    ToggleGroup,
+} from "@origiri/widgets.slint";
+import { FlowView, PlacedElement } from "@origiri-richtext/flow_view.slint";
+import { PageHeader } from "../page_header.slint";
+
+// Compact inline tag chip instantiated via `ComponentFactory`.
+export component RichTextTagChip inherits Window {
+    in property <string> label: "tag";
+    in property <string> variant: "accent";
+    out property <length> intrinsic-width: badge.preferred-width;
+    out property <length> intrinsic-height: badge.preferred-height;
+
+    background: transparent;
+
+    VerticalLayout {
+        alignment: center;
+        badge := Badge {
+            text: root.label;
+            variant: root.variant;
+        }
+    }
+}
+
+// Interactive inline action button whose internal click counter survives
+// container resizes without reordering or losing state.
+export component RichTextActionChip inherits Window {
+    in property <string> label: "Action";
+    in-out property <int> count: 0;
+    out property <length> intrinsic-width: content-row.preferred-width + Tokens.border-width * 2;
+    out property <length> intrinsic-height: 28px;
+    callback activated(int);
+
+    background: transparent;
+
+    Rectangle {
+        width: 100%;
+        height: 100%;
+        border-radius: Tokens.corner-radius;
+        border-width: Tokens.border-width;
+        border-color: ta.has-hover ? Tokens.accent : Tokens.on(Ground.surface).border;
+        background: ta.pressed ? Tokens.accent-pressed
+            : ta.has-hover ? Tokens.on(Ground.surface).accent-soft
+            : Tokens.surface-raised;
+
+        content-row := HorizontalLayout {
+            alignment: center;
+            padding-left: Tokens.spacing-medium;
+            padding-right: Tokens.spacing-medium;
+
+            Text {
+                text: root.count > 0 ? root.label + " (" + root.count + ")" : root.label;
+                font-size: Tokens.font-size-small;
+                font-weight: 600;
+                color: ta.pressed ? Tokens.text-on-accent : Tokens.text-primary;
+                vertical-alignment: center;
+                overflow: elide;
+            }
+        }
+
+        ta := TouchArea {
+            mouse-cursor: pointer;
+            clicked => {
+                root.count += 1;
+                root.activated(root.count);
+            }
+        }
+    }
+}
+
+// Intentionally tall (44px) inline card widget to verify that Parley expands
+// the line height and keeps surrounding text vertically centered instead of
+// letting the widget overflow below the line.
+export component RichTextTallCard inherits Window {
+    in property <string> heading: "Node";
+    in property <string> subtitle: "inline";
+    in-out property <bool> active: false;
+    out property <length> intrinsic-width: content-col.preferred-width + Tokens.border-width * 2;
+    out property <length> intrinsic-height: 44px;
+    callback toggled(bool);
+
+    background: transparent;
+
+    Rectangle {
+        width: 100%;
+        height: 100%;
+        border-radius: Tokens.corner-radius-large;
+        border-width: Tokens.border-width;
+        border-color: root.active ? Tokens.accent : Tokens.on(Ground.surface).border;
+        background: root.active ? Tokens.on(Ground.surface).accent-soft : Tokens.surface-raised;
+
+        content-col := VerticalLayout {
+            alignment: center;
+            padding-left: Tokens.spacing-medium;
+            padding-right: Tokens.spacing-medium;
+
+            Text {
+                text: root.heading;
+                font-size: Tokens.font-size-small;
+                font-weight: 700;
+                color: Tokens.text-primary;
+                overflow: elide;
+            }
+
+            Text {
+                text: root.active ? "Active" : root.subtitle;
+                font-size: Tokens.font-size-small;
+                color: Tokens.on(Ground.surface).text-secondary;
+                overflow: elide;
+            }
+        }
+
+        TouchArea {
+            mouse-cursor: pointer;
+            clicked => {
+                root.active = !root.active;
+                root.toggled(root.active);
+            }
+        }
+    }
+}
+
+// Interactive showcase of Parley-backed `origiri-richtext` (`FlowView`).
+export component RichTextPage inherits Rectangle {
+    in property <image> text-layer;
+    in property <length> content-width: 0px;
+    in property <length> content-height: 0px;
+    in property <[PlacedElement]> elements: [];
+    in-out property <string> preset: "mixed";
+    in-out property <string> font-size-id: "18";
+    in property <int> line-count: 0;
+    in property <int> block-count: 0;
+    in property <string> status-text: "Resize the window or click any embedded widget; widget state and order stay intact across resizes.";
+
+    callback select-preset(string);
+    callback set-wrap-width(float);
+    callback select-font-size(string);
+
+    VerticalLayout {
+        x: 0px;
+        y: 0px;
+        width: 100%;
+        height: 100%;
+
+        flick := Flickable {
+            width: 100%;
+            vertical-stretch: 1;
+            content-width: self.width;
+            content-height: content.preferred-height + Tokens.spacing-large;
+
+            content := VerticalLayout {
+                x: 0px;
+                y: 0px;
+                width: flick.width;
+                padding: Tokens.spacing-large;
+                spacing: Tokens.spacing-medium;
+
+                PageHeader {
+                    title: "Rich Text Flow (Parley + InlineBox)";
+                    description: "Parley Unicode/CJK line breaking with VerticalAlign::MIDDLE InlineBox layout and stable-order Slint widget overlays.";
+
+                    VerticalLayout {
+                        alignment: center;
+                        Badge {
+                            text: root.block-count + " blocks";
+                            variant: "neutral";
+                        }
+                    }
+
+                    VerticalLayout {
+                        alignment: center;
+                        Badge {
+                            text: root.line-count + " lines";
+                            variant: "accent";
+                        }
+                    }
+                }
+
+                Section {
+                    title: "Controls";
+
+                    PropertyRow {
+                        label: "Preset";
+
+                        ToggleGroup {
+                            items: [
+                                { id: "mixed", label: "JA/EN + Widgets" },
+                                { id: "prose", label: "Long Prose" },
+                                { id: "tall", label: "Tall Elements Stress" },
+                            ];
+                            selected-id <=> root.preset;
+                            selected(id) => { root.select-preset(id); }
+                        }
+                    }
+
+                    PropertyRow {
+                        label: "Font Size";
+
+                        ToggleGroup {
+                            items: [
+                                { id: "16", label: "16px" },
+                                { id: "18", label: "18px" },
+                                { id: "22", label: "22px" },
+                                { id: "28", label: "28px" },
+                            ];
+                            selected-id <=> root.font-size-id;
+                            selected(id) => { root.select-font-size(id); }
+                        }
+                    }
+                }
+
+                Section {
+                    title: "FlowView Preview";
+
+                    preview-frame := Rectangle {
+                        width: 100%;
+                        background: Tokens.surface;
+                        border-radius: Tokens.corner-radius-large;
+                        border-width: Tokens.border-width;
+                        border-color: Tokens.on(Ground.surface).border;
+
+                        changed width => {
+                            if (self.width > 0px) {
+                                root.set-wrap-width(self.width / 1px);
+                            }
+                        }
+
+                        init => {
+                            if (self.width > 0px) {
+                                root.set-wrap-width(self.width / 1px);
+                            }
+                        }
+
+                        VerticalLayout {
+                            padding: Tokens.spacing-large;
+
+                            FlowView {
+                                text-layer: root.text-layer;
+                                content-width: root.content-width;
+                                content-height: root.content-height;
+                                elements: root.elements;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        StatusBar {
+            Text {
+                text: root.status-text;
+                color: Tokens.on(Ground.surface).text-secondary;
+                font-size: Tokens.font-size-small;
+                vertical-alignment: center;
+                overflow: elide;
+            }
+        }
+    }
+}

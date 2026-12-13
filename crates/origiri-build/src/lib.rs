@@ -129,9 +129,24 @@ pub fn explorer_ui_dir() -> Option<PathBuf> {
     )
 }
 
+/// Returns the path to the `@origiri-richtext` Slint UI library directory,
+/// or `None` if unavailable.
+pub fn richtext_ui_dir() -> Option<PathBuf> {
+    optional_ui_dir(
+        "DEP_ORIGIRI_RICHTEXT_UI_DIR",
+        "../../views/richtext/ui",
+        &[
+            "../views/richtext/ui",
+            "../../views/richtext/ui",
+            "../../../origiri-frameworks/views/richtext/ui",
+        ],
+    )
+}
+
 /// Returns a HashMap mapping `"origiri"` and `"origiri-icons"` to their UI
-/// directory paths, plus `"origiri-mobile"`, `"origiri-keyboard"`, and
-/// `"origiri-overlay"`, and `"origiri-explorer"` when those are also available.
+/// directory paths, plus `"origiri-mobile"`, `"origiri-keyboard"`,
+/// `"origiri-overlay"`, `"origiri-explorer"`, and `"origiri-richtext"` when
+/// those are also available.
 pub fn library_paths() -> HashMap<String, PathBuf> {
     let mut paths = HashMap::new();
     paths.insert("origiri".to_string(), ui_dir());
@@ -147,6 +162,9 @@ pub fn library_paths() -> HashMap<String, PathBuf> {
     }
     if let Some(explorer_dir) = explorer_ui_dir() {
         paths.insert("origiri-explorer".to_string(), explorer_dir);
+    }
+    if let Some(richtext_dir) = richtext_ui_dir() {
+        paths.insert("origiri-richtext".to_string(), richtext_dir);
     }
     paths
 }
@@ -185,5 +203,14 @@ mod tests {
 
         let paths = library_paths();
         assert_eq!(paths.get("origiri-overlay"), Some(&dir));
+    }
+
+    #[test]
+    fn discovers_richtext_ui_dir_and_registers_library_path() {
+        let dir = richtext_ui_dir().expect("views/richtext/ui should be discoverable");
+        assert!(dir.join("flow_view.slint").is_file());
+
+        let paths = library_paths();
+        assert_eq!(paths.get("origiri-richtext"), Some(&dir));
     }
 }

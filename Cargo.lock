@@ -3712,6 +3712,8 @@ dependencies = [
  "origiri-mobile",
  "origiri-overlay",
  "origiri-panes",
+ "origiri-richtext",
+ "origiri-richtext-flow",
  "origiri-theme",
  "origiri-viewport",
  "origiri-windows",
@@ -3777,6 +3779,8 @@ name = "origiri-richtext"
 version = "0.1.0"
 dependencies = [
  "origiri-richtext-flow",
+ "parley",
+ "swash",
 ]
 
 [[package]]

@@ -21,7 +21,9 @@ import { KeyboardPage } from "pages/keyboard.slint";
 import { KeyboardKey } from "@origiri-keyboard/keyboard_view.slint";
 import { OverlayPage, OverlayDemoIcons } from "pages/overlay.slint";
 import { ExplorerPage } from "pages/explorer.slint";
+import { RichTextPage, RichTextTagChip, RichTextActionChip, RichTextTallCard } from "pages/richtext.slint";
 import { ExplorerPlace, ExplorerTreeRow, FileGridCell, BreadcrumbSegment } from "@origiri-explorer/file_picker.slint";
+import { PlacedElement } from "@origiri-richtext/flow_view.slint";
 import { RadialItemData } from "@origiri-overlay/radial_menu.slint";
 import { PieItemData } from "@origiri-overlay/pie_menu.slint";
 import { PaletteSlotData } from "@origiri-overlay/radial_palette.slint";
@@ -36,6 +38,10 @@ export {
     PieItemData,
     PaletteSlotData,
     OverlayDemoIcons,
+    PlacedElement,
+    RichTextTagChip,
+    RichTextActionChip,
+    RichTextTallCard,
 }
 
 export {
@@ -63,6 +69,7 @@ export component AppWindow inherits Window {
         { id: "overlay", title: "Overlay", icon: @image-url(""), has-icon: false, badge: "" },
         { id: "explorer", title: "Explorer", icon: @image-url(""), has-icon: false, badge: "" },
         { id: "platform", title: "Platform", icon: @image-url(""), has-icon: false, badge: "" },
+        { id: "richtext", title: "RichText", icon: @image-url(""), has-icon: false, badge: "" },
     ];
 
     // OrigiriPage property forwardings
@@ -284,6 +291,21 @@ export component AppWindow inherits Window {
     callback explorer-select-all();
     callback explorer-confirmed();
     callback explorer-cancelled();
+
+    // RichTextPage property forwardings
+    in-out property <image> richtext-text-layer;
+    in-out property <length> richtext-content-width: 0px;
+    in-out property <length> richtext-content-height: 0px;
+    in-out property <[PlacedElement]> richtext-elements: [];
+    in-out property <string> richtext-preset: "mixed";
+    in-out property <string> richtext-font-size-id: "18";
+    in-out property <int> richtext-line-count: 0;
+    in-out property <int> richtext-block-count: 0;
+    in-out property <string> richtext-status-text: "Resize the window or click any embedded widget; widget state and order stay intact across resizes.";
+
+    callback richtext-select-preset(string);
+    callback richtext-set-wrap-width(float);
+    callback richtext-select-font-size(string);
 
     property <bool> compact-header: root.width < 980px;
     out property <bool> bg-has-focus: root-focus.has-focus;
@@ -654,6 +676,24 @@ export component AppWindow inherits Window {
             system-scheme-available: root.platform-system-scheme-available;
             os-color-scheme: root.platform-os-color-scheme;
             set-backdrop(m) => { root.set-backdrop(m); }
+        }
+        if root.current-tab == 11: RichTextPage {
+            horizontal-stretch: 1;
+            vertical-stretch: 1;
+            min-width: 0px;
+            text-layer: root.richtext-text-layer;
+            content-width: root.richtext-content-width;
+            content-height: root.richtext-content-height;
+            elements: root.richtext-elements;
+            preset <=> root.richtext-preset;
+            font-size-id <=> root.richtext-font-size-id;
+            line-count: root.richtext-line-count;
+            block-count: root.richtext-block-count;
+            status-text: root.richtext-status-text;
+
+            select-preset(id) => { root.richtext-select-preset(id); }
+            set-wrap-width(w) => { root.richtext-set-wrap-width(w); }
+            select-font-size(id) => { root.richtext-select-font-size(id); }
         }
         }
     }

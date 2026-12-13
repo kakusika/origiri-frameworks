@@ -4,7 +4,23 @@ use std::path::PathBuf;
 /// check that the interpreter renders them exactly like generated code.
 const PARITY_SPECIMENS: &[&str] = &["action_button", "toggle_group", "text_field"];
 
+fn enable_component_container() {
+    // `views/richtext/ui/flow_view.slint` uses `ComponentContainer` /
+    // `component-factory`, which Slint 1.19 gates behind the
+    // `component-container` experimental feature.
+    let updated = match std::env::var("SLINT_ENABLE_EXPERIMENTAL_FEATURES") {
+        Ok(existing) if existing.split(',').any(|f| f.trim() == "component-container") => return,
+        Ok(existing) if !existing.trim().is_empty() => format!("{existing},component-container"),
+        _ => "component-container".to_string(),
+    };
+    // SAFETY: build scripts run single-threaded at the start of `main()`.
+    unsafe {
+        std::env::set_var("SLINT_ENABLE_EXPERIMENTAL_FEATURES", updated);
+    }
+}
+
 fn main() {
+    enable_component_container();
     let config = origiri_build::configure(slint_build::CompilerConfiguration::new());
     slint_build::compile_with_config("ui/app.slint", config).unwrap();
 
