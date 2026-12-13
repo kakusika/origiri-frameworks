@@ -50,6 +50,7 @@ component ColorPickerState {
 
 // A hue ring around a saturation-value square, as large as fits its box.
 export component ColorWheel inherits ColorPickerState {
+    out property <bool> dragging: ring.dragging || sv.dragging;
     property <length> size: min(self.width, self.height);
     property <length> thickness: 16px;
     // The square inscribed in the ring's inner circle, clear of the ring.
@@ -58,13 +59,13 @@ export component ColorWheel inherits ColorPickerState {
     preferred-width: 200px;
     preferred-height: 200px;
 
-    HueRing {
+    ring := HueRing {
         thickness: root.thickness;
         hue <=> root.hue;
         edited => { root.write(); }
     }
 
-    SaturationValueSquare {
+    sv := SaturationValueSquare {
         x: round((parent.width - self.width) / 2 / 1px) * 1px;
         y: round((parent.height - self.height) / 2 / 1px) * 1px;
         width: root.square;
@@ -78,6 +79,7 @@ export component ColorWheel inherits ColorPickerState {
 
 // A hue ring around a saturation-value triangle, as large as fits its box.
 export component ColorTriangle inherits ColorPickerState {
+    out property <bool> dragging: ring.dragging || sv.dragging;
     property <length> size: min(self.width, self.height);
     property <length> thickness: 16px;
     // The radius of the circle the triangle is inscribed in, clear of the
@@ -87,7 +89,7 @@ export component ColorTriangle inherits ColorPickerState {
     preferred-width: 200px;
     preferred-height: 200px;
 
-    HueRing {
+    ring := HueRing {
         thickness: root.thickness;
         hue <=> root.hue;
         edited => { root.write(); }
@@ -95,7 +97,7 @@ export component ColorTriangle inherits ColorPickerState {
 
     // Its box: from half a radius left of the center to a radius right of
     // it, as tall as the triangle's vertical side.
-    SaturationValueTriangle {
+    sv := SaturationValueTriangle {
         x: round((parent.width / 2 - root.radius / 2) / 1px) * 1px;
         y: round((parent.height / 2 - root.radius * sqrt(3) / 2) / 1px) * 1px;
         width: root.radius * 1.5;
@@ -110,12 +112,13 @@ export component ColorTriangle inherits ColorPickerState {
 // A saturation-value square above a hue slider, the square as large as
 // fits above it (centered), the slider as wide as the picker.
 export component ColorSquare inherits ColorPickerState {
+    out property <bool> dragging: sv.dragging || slider.dragging;
     property <length> side: max(0px, min(self.width, self.height - Tokens.spacing-small - slider.height));
 
     preferred-width: 200px;
     preferred-height: 200px + Tokens.spacing-small + slider.height;
 
-    SaturationValueSquare {
+    sv := SaturationValueSquare {
         x: round((parent.width - root.side) / 2 / 1px) * 1px;
         y: 0px;
         width: root.side;
@@ -140,12 +143,13 @@ export component ColorSquare inherits ColorPickerState {
 
 // A slider for each of hue, saturation and value.
 export component ColorSliders inherits ColorPickerState {
+    out property <bool> dragging: h.dragging || s.dragging || v.dragging;
     preferred-width: 200px;
 
     VerticalLayout {
         spacing: Tokens.spacing-small;
 
-        ColorChannelSlider {
+        h := ColorChannelSlider {
             channel: ColorChannel.hue;
             hue <=> root.hue;
             saturation: root.saturation;
@@ -153,7 +157,7 @@ export component ColorSliders inherits ColorPickerState {
             edited => { root.write(); }
         }
 
-        ColorChannelSlider {
+        s := ColorChannelSlider {
             channel: ColorChannel.saturation;
             hue: root.hue;
             saturation <=> root.saturation;
@@ -161,7 +165,7 @@ export component ColorSliders inherits ColorPickerState {
             edited => { root.write(); }
         }
 
-        ColorChannelSlider {
+        v := ColorChannelSlider {
             channel: ColorChannel.value;
             hue: root.hue;
             saturation: root.saturation;

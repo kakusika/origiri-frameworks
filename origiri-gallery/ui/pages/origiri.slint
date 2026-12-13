@@ -114,6 +114,7 @@ export component OrigiriPage inherits Rectangle {
         flick := Flickable {
             width: 100%;
             vertical-stretch: 1;
+            interactive: false;
             content-width: self.width;
             content-height: content.preferred-height + Tokens.spacing-large;
 
@@ -664,13 +665,13 @@ export component OrigiriPage inherits Rectangle {
                             spacing: Tokens.spacing-large;
                             alignment: start;
 
-                            ColorWheel {
+                            wheel-picker := ColorWheel {
                                 width: 180px;
                                 height: 100%;
                                 color <=> root.demo-color;
                             }
 
-                            ColorTriangle {
+                            tri-picker := ColorTriangle {
                                 width: 180px;
                                 height: 100%;
                                 color <=> root.demo-color;
@@ -682,13 +683,13 @@ export component OrigiriPage inherits Rectangle {
                             spacing: Tokens.spacing-large;
                             alignment: start;
 
-                            ColorSquare {
+                            sq-picker := ColorSquare {
                                 width: 180px;
                                 height: 100%;
                                 color <=> root.demo-color;
                             }
 
-                            ColorSliders {
+                            sliders-picker := ColorSliders {
                                 width: 180px;
                                 height: 100%;
                                 color <=> root.demo-color;

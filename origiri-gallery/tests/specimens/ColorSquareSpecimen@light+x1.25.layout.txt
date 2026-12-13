@@ -1,6 +1,6 @@
 VerticalLayout#1 VerticalLayout (0, 0) 232x260 layout=VerticalLayout
 ColorSquare#1 ColorSquare (16, 16) 200x228
-SaturationValueSquare#1 SaturationValueSquare (16, 16) 200x200 role=Slider label="Saturation and value"
+ColorSquare::sv SaturationValueSquare (16, 16) 200x200 role=Slider label="Saturation and value"
 SaturationValueSquareFace#1 SaturationValueSquareFace (16, 16) 200x200
 Rectangle#1 Rectangle (16, 16) 200x200
 SaturationValueSquare::pad PointerPad (16, 16) 200x200

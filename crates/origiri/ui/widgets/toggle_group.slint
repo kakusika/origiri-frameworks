@@ -35,7 +35,7 @@ export component ToggleGroup inherits NavigableFrame {
     }
 
     property <length> pad: Tokens.spacing-small / 2 + Tokens.border-width;
-    height: 32px;
+    height: Tokens.control-height;
     // As wide as its segments; a narrower group elides the labels.
     preferred-width: row.preferred-width;
     min-width: 0px;

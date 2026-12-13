@@ -3,6 +3,7 @@ import {
     ActionButton,
     AdaptiveToggleGroup,
     Section,
+    SectionLabel,
     ColorSwatchRow,
     StatusBar,
     ToggleGroup,
@@ -72,9 +73,11 @@ export component SettingsPage inherits Rectangle {
                 }
             }
 
-            // Section 1: Theme Scheme
+            // Section 1: Color & Theme (Scheme, Variant, Accent)
             Section {
-                title: "1. カラーテーマ (Scheme)";
+                title: "1. カラー設定 (Color & Theme)";
+
+                SectionLabel { text: "カラーテーマ (Scheme)"; }
 
                 AdaptiveToggleGroup {
                     width: 100%;
@@ -135,11 +138,7 @@ export component SettingsPage inherits Rectangle {
                         }
                     }
                 }
-            }
-
-            // Section 2: Variant (Light / Dark)
-            Section {
-                title: "2. バリエーション (Variant)";
+                SectionLabel { text: "バリエーション (Variant)"; }
 
                 ToggleGroup {
                     items: root.current-scheme == "origiri"
@@ -151,11 +150,7 @@ export component SettingsPage inherits Rectangle {
                         root.status = "Variant: " + id;
                     }
                 }
-            }
-
-            // Section 3: Accent Color
-            Section {
-                title: "3. アクセントカラー (Accent Color)";
+                SectionLabel { text: "アクセントカラー (Accent Color)"; }
 
                 HorizontalLayout {
                     spacing: Tokens.spacing-medium;
@@ -192,9 +187,9 @@ export component SettingsPage inherits Rectangle {
                 }
             }
 
-            // Section 4: Corner Radius
+            // Section 2: Corner Radius
             Section {
-                title: "4. コーナー半径 (Corner Radius)";
+                title: "2. コーナー半径 (Corner Radius)";
 
                 Text {
                     text: "※ Blenderらしさを出すには「なし (0px)」または「小 (4px)」が最適です。";
@@ -212,9 +207,9 @@ export component SettingsPage inherits Rectangle {
                 }
             }
 
-            // Section 5: Border Width
+            // Section 3: Border Width
             Section {
-                title: "5. ボーダー幅 (Border Width)";
+                title: "3. ボーダー幅 (Border Width)";
 
                 Text {
                     text: "※ Blenderらしさを出すには「細 (0.5px)」または「標準 (1px)」が最適です。";
@@ -232,9 +227,9 @@ export component SettingsPage inherits Rectangle {
                 }
             }
 
-            // Section 6: UI Scale
+            // Section 4: UI Scale
             Section {
-                title: "6. UI スケール (余白・サイズ)";
+                title: "4. UI スケール (余白・サイズ)";
 
                 ToggleGroup {
                     items: [{ id: "0.8", label: "0.8x" }, { id: "1.0", label: "1.0x" }, { id: "1.2", label: "1.2x" }, { id: "1.5", label: "1.5x" }];
@@ -246,9 +241,9 @@ export component SettingsPage inherits Rectangle {
                 }
             }
 
-            // Section 7: Animation Speed
+            // Section 5: Animation Speed
             Section {
-                title: "7. アニメーション速度";
+                title: "5. アニメーション速度";
 
                 ToggleGroup {
                     items: [{ id: "none", label: "なし (0ms)" }, { id: "fast", label: "速い (Fast)" }, { id: "normal", label: "標準 (Normal)" }, { id: "slow", label: "遅い (Slow)" }];

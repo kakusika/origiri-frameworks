@@ -1,6 +1,6 @@
 VerticalLayout#1 VerticalLayout (0, 0) 232x232 layout=VerticalLayout
 ColorTriangle#1 ColorTriangle (16, 16) 200x200
-HueRing#1 HueRing (16, 16) 200x200 role=Slider label="Hue"
+ColorTriangle::ring HueRing (16, 16) 200x200 role=Slider label="Hue"
 HueRing::face HueRingFace (16, 16) 200x200
 HueRing::pad PointerPad (16, 16) 200x200 focused
 PointerPad::touch TouchArea (16, 16) 200x200
@@ -9,7 +9,7 @@ Rectangle#1 Rectangle (51, 180) 18x18
 #1  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 200x200
 Rectangle#2 Rectangle (14, 14) 204x204
-SaturationValueTriangle#1 SaturationValueTriangle (78, 50) 114x131.63586 role=Slider label="Saturation and value"
+ColorTriangle::sv SaturationValueTriangle (78, 50) 114x131.63586 role=Slider label="Saturation and value"
 SaturationValueTriangle::face SaturationValueTriangleFace (78, 50) 114x131.63586
 Rectangle#3 Rectangle (78, 50) 0.8636355x1
 Rectangle#4 Rectangle (78, 51) 2.5909066x1

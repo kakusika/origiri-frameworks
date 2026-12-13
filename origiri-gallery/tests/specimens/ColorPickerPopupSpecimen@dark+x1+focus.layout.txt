@@ -3,7 +3,7 @@ Raised#1 Raised (0, 0) 220x422
 #1  (0, 0) 220x422
 VerticalLayout#2 VerticalLayout (0, 0) 220x422 layout=VerticalLayout
 ColorWheel#1 ColorWheel (8, 8) 204x204
-HueRing#1 HueRing (8, 8) 204x204 role=Slider label="Hue"
+ColorWheel::ring HueRing (8, 8) 204x204 role=Slider label="Hue"
 HueRing::face HueRingFace (8, 8) 204x204
 HueRing::pad PointerPad (8, 8) 204x204 focused
 PointerPad::touch TouchArea (8, 8) 204x204
@@ -12,7 +12,7 @@ Rectangle#1 Rectangle (44, 176) 18x18
 #2  (8, 8) 0x0
 FocusRing#1 FocusRing (8, 8) 204x204
 Rectangle#2 Rectangle (6, 6) 208x208
-SaturationValueSquare#1 SaturationValueSquare (55, 55) 110x110 role=Slider label="Saturation and value"
+ColorWheel::sv SaturationValueSquare (55, 55) 110x110 role=Slider label="Saturation and value"
 SaturationValueSquareFace#1 SaturationValueSquareFace (55, 55) 110x110
 Rectangle#3 Rectangle (55, 55) 110x110
 SaturationValueSquare::pad PointerPad (55, 55) 110x110

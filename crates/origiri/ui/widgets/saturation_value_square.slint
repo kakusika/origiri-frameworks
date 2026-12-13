@@ -13,6 +13,7 @@ export component SaturationValueSquare inherits Rectangle {
     in-out property <float> value: 1;
     // The user changed `saturation` or `value`.
     callback edited();
+    out property <bool> dragging: pad.pressed;
 
     property <float> key-step: 0.02;
 

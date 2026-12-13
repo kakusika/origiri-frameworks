@@ -7,6 +7,7 @@ import {
     OverflowTabBar,
     TabBar,
     TabItem,
+    VerticalTabBar,
 } from "@origiri/widgets.slint";
 import { OrigiriPage } from "pages/origiri.slint";
 import { RegionsPage } from "pages/regions.slint";
@@ -305,6 +306,11 @@ export component AppWindow inherits Window {
     }
 
     VerticalLayout {
+        x: 0px;
+        y: 0px;
+        width: 100%;
+        height: 100%;
+
         // Top navigation bar
         Rectangle {
             height: header-layout.preferred-height;
@@ -362,19 +368,6 @@ export component AppWindow inherits Window {
                     Rectangle {
                         horizontal-stretch: 1;
                     }
-
-                    if !root.compact-header: VerticalLayout {
-                        alignment: center;
-                        horizontal-stretch: 1;
-                        min-width: 0px;
-                        max-width: wide-tabs.preferred-width;
-
-                        wide-tabs := OverflowTabBar {
-                            width: 100%;
-                            tabs: root.nav-tabs;
-                            current-index <=> root.current-tab;
-                        }
-                    }
                 }
 
                 if root.compact-header: OverflowTabBar {
@@ -385,9 +378,38 @@ export component AppWindow inherits Window {
             }
         }
 
+        HorizontalLayout {
+            width: 100%;
+            vertical-stretch: 1;
+            min-height: 0px;
+
+            if !root.compact-header: Rectangle {
+                width: 180px;
+                background: Tokens.surface;
+
+                Flickable {
+                    x: 0px;
+                    y: 0px;
+                    width: 100%;
+                    height: 100%;
+                    interactive: false;
+                    content-width: self.width;
+                    content-height: side-tabs.preferred-height + Tokens.spacing-medium * 2;
+
+                    side-tabs := VerticalTabBar {
+                        x: Tokens.spacing-small;
+                        y: Tokens.spacing-medium;
+                        width: parent.width - Tokens.spacing-small * 2;
+                        tabs: root.nav-tabs;
+                        current-index <=> root.current-tab;
+                    }
+                }
+            }
+
         if root.current-tab == 0: OrigiriPage {
             horizontal-stretch: 1;
             vertical-stretch: 1;
+            min-width: 0px;
             editable-items: root.editable-items;
             list-add-requested => { root.list-add-requested(); }
             list-remove-requested(i) => { root.list-remove-requested(i); }
@@ -397,10 +419,12 @@ export component AppWindow inherits Window {
         if root.current-tab == 1: RegionsPage {
             horizontal-stretch: 1;
             vertical-stretch: 1;
+            min-width: 0px;
         }
         if root.current-tab == 2: PanePage {
             horizontal-stretch: 1;
             vertical-stretch: 1;
+            min-width: 0px;
             cells: root.pane-cells;
             outline: root.pane-outline;
             maximized-leaf-id: root.maximized-leaf-id;
@@ -424,10 +448,12 @@ export component AppWindow inherits Window {
         if root.current-tab == 3: FoundationPage {
             horizontal-stretch: 1;
             vertical-stretch: 1;
+            min-width: 0px;
         }
         if root.current-tab == 4: ViewportPage {
             horizontal-stretch: 1;
             vertical-stretch: 1;
+            min-width: 0px;
             viewport-image: root.viewport-image;
             viewport-width: root.viewport-width;
             viewport-height: root.viewport-height;
@@ -441,10 +467,12 @@ export component AppWindow inherits Window {
         if root.current-tab == 5: MobilePage {
             horizontal-stretch: 1;
             vertical-stretch: 1;
+            min-width: 0px;
         }
         if root.current-tab == 6: SettingsPage {
             horizontal-stretch: 1;
             vertical-stretch: 1;
+            min-width: 0px;
             current-scheme <=> root.settings-scheme;
             current-variant <=> root.settings-variant;
             current-accent-mode <=> root.settings-accent-mode;
@@ -467,6 +495,7 @@ export component AppWindow inherits Window {
         if root.current-tab == 7: KeyboardPage {
             horizontal-stretch: 1;
             vertical-stretch: 1;
+            min-width: 0px;
             keys: root.keyboard-keys;
             width-u: root.keyboard-width-u;
             height-u: root.keyboard-height-u;
@@ -482,6 +511,7 @@ export component AppWindow inherits Window {
         if root.current-tab == 8: OverlayPage {
             horizontal-stretch: 1;
             vertical-stretch: 1;
+            min-width: 0px;
             mode: root.overlay-mode;
             items: root.overlay-items;
             current: root.overlay-current;
@@ -572,6 +602,7 @@ export component AppWindow inherits Window {
         if root.current-tab == 9: ExplorerPage {
             horizontal-stretch: 1;
             vertical-stretch: 1;
+            min-width: 0px;
             mode-id <=> root.explorer-mode-id;
             places: root.explorer-places;
             tree-rows: root.explorer-tree-rows;
@@ -617,11 +648,13 @@ export component AppWindow inherits Window {
         if root.current-tab == 10: PlatformPage {
             horizontal-stretch: 1;
             vertical-stretch: 1;
+            min-width: 0px;
             current-backdrop <=> root.platform-backdrop;
             backdrop-supported: root.platform-backdrop-supported;
             system-scheme-available: root.platform-system-scheme-available;
             os-color-scheme: root.platform-os-color-scheme;
             set-backdrop(m) => { root.set-backdrop(m); }
+        }
         }
     }
 }

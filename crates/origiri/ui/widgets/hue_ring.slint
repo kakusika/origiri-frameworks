@@ -13,6 +13,7 @@ export component HueRing inherits Rectangle {
     in property <length> thickness: 16px;
     // The user changed `hue`.
     callback edited();
+    out property <bool> dragging: pad.pressed;
 
     property <angle> key-step: 5deg;
     property <length> size: min(self.width, self.height);
