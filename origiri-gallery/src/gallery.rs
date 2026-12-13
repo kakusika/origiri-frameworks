@@ -7,7 +7,9 @@ use origiri_panes::outline::{OutlineKind, OutlineRow, outline};
 use origiri_panes::pane_tree::{GroupChild, PaneNode, PaneTree, SplitChild};
 use origiri_theme::palette::RgbColor;
 use origiri_theme::{AnimationSpeed, BorderWidth, CornerRadius, ThemeSettings};
+use origiri_windows::backdrop::{self, Backdrop};
 use serde_json::json;
+use slint::winit_030::WinitWindowAccessor;
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 
 use crate::{
@@ -542,12 +544,57 @@ fn setup_viewport_demo(app: &AppWindow) -> slint::Timer {
     redraw_timer
 }
 
+fn parse_backdrop(mode: &str) -> Option<Backdrop> {
+    match mode {
+        "mica" => Some(Backdrop::Mica),
+        "mica-alt" => Some(Backdrop::MicaAlt),
+        "acrylic" => Some(Backdrop::Acrylic),
+        _ => None,
+    }
+}
+
+fn apply_window_backdrop(
+    app_weak: &slint::Weak<AppWindow>,
+    material: Option<Backdrop>,
+    is_dark: bool,
+) {
+    if !backdrop::is_supported() {
+        return;
+    }
+    let weak = app_weak.clone();
+    let _ = slint::spawn_local(async move {
+        let Some(app) = weak.upgrade() else {
+            return;
+        };
+        if let Ok(native) = app.window().winit_window().await {
+            let res = match material {
+                Some(b) => backdrop::apply(&*native, b, is_dark),
+                None => backdrop::clear(&*native),
+            };
+            if let Err(err) = res {
+                eprintln!("origiri-gallery: system backdrop: {err}");
+            }
+        }
+    });
+}
+
 fn setup_settings(app: &AppWindow) {
     let theme_settings = Rc::new(RefCell::new(ThemeSettings::default()));
     let current_scheme = Rc::new(RefCell::new("origiri".to_string()));
     let current_is_dark = Rc::new(RefCell::new(true));
+    let current_backdrop: Rc<RefCell<Option<Backdrop>>> = Rc::new(RefCell::new(None));
 
-    app.set_settings_system_scheme_available(origiri_theme::os::detect().full_palette.is_some());
+    let os_theme = origiri_theme::os::detect();
+    let full_palette_available = os_theme.full_palette.is_some();
+    let os_scheme_label = match os_theme.color_scheme {
+        origiri_theme::os::ColorScheme::Dark => "Dark",
+        origiri_theme::os::ColorScheme::Light => "Light",
+    };
+
+    app.set_settings_system_scheme_available(full_palette_available);
+    app.set_platform_system_scheme_available(full_palette_available);
+    app.set_platform_os_color_scheme(os_scheme_label.into());
+    app.set_platform_backdrop_supported(backdrop::is_supported());
 
     let apply_theme_fn = {
         let theme_settings = theme_settings.clone();
@@ -563,6 +610,7 @@ fn setup_settings(app: &AppWindow) {
     {
         let current_scheme = current_scheme.clone();
         let current_is_dark = current_is_dark.clone();
+        let current_backdrop = current_backdrop.clone();
         let theme_settings = theme_settings.clone();
         let apply_fn = apply_theme_fn.clone();
         let app_weak = app.as_weak();
@@ -576,7 +624,8 @@ fn setup_settings(app: &AppWindow) {
             } else {
                 (None, None)
             };
-            let var = resolve_variant(&scheme, *current_is_dark.borrow());
+            let is_dark = *current_is_dark.borrow();
+            let var = resolve_variant(&scheme, is_dark);
             let mut st = theme_settings.borrow_mut();
             st.variant = var.to_string();
             st.preset_override = os_full_palette;
@@ -586,7 +635,7 @@ fn setup_settings(app: &AppWindow) {
             drop(st);
             if let Some(app) = app_weak.upgrade() {
                 app.set_settings_scheme(scheme);
-                app.set_settings_variant(if *current_is_dark.borrow() {
+                app.set_settings_variant(if is_dark {
                     "dark".into()
                 } else {
                     "light".into()
@@ -596,12 +645,16 @@ fn setup_settings(app: &AppWindow) {
                 }
             }
             apply_fn();
+            if let Some(b) = *current_backdrop.borrow() {
+                apply_window_backdrop(&app_weak, Some(b), is_dark);
+            }
         });
     }
 
     {
         let current_scheme = current_scheme.clone();
         let current_is_dark = current_is_dark.clone();
+        let current_backdrop = current_backdrop.clone();
         let theme_settings = theme_settings.clone();
         let apply_fn = apply_theme_fn.clone();
         let app_weak = app.as_weak();
@@ -619,6 +672,9 @@ fn setup_settings(app: &AppWindow) {
                 app.set_settings_variant(variant_type);
             }
             apply_fn();
+            if let Some(b) = *current_backdrop.borrow() {
+                apply_window_backdrop(&app_weak, Some(b), *current_is_dark.borrow());
+            }
         });
     }
 
@@ -741,14 +797,34 @@ fn setup_settings(app: &AppWindow) {
     }
 
     {
+        let current_is_dark = current_is_dark.clone();
+        let current_backdrop = current_backdrop.clone();
+        let theme_settings = theme_settings.clone();
+        let apply_fn = apply_theme_fn.clone();
+        let app_weak = app.as_weak();
+        app.on_set_backdrop(move |mode| {
+            let material = parse_backdrop(mode.as_str());
+            *current_backdrop.borrow_mut() = material;
+            theme_settings.borrow_mut().backdrop = material.is_some();
+            if let Some(app) = app_weak.upgrade() {
+                app.set_platform_backdrop(mode);
+            }
+            apply_fn();
+            apply_window_backdrop(&app_weak, material, *current_is_dark.borrow());
+        });
+    }
+
+    {
         let current_scheme = current_scheme.clone();
         let current_is_dark = current_is_dark.clone();
+        let current_backdrop = current_backdrop.clone();
         let theme_settings = theme_settings.clone();
         let apply_fn = apply_theme_fn.clone();
         let app_weak = app.as_weak();
         app.on_reset_settings_defaults(move || {
             *current_scheme.borrow_mut() = "origiri".to_string();
             *current_is_dark.borrow_mut() = true;
+            *current_backdrop.borrow_mut() = None;
             *theme_settings.borrow_mut() = ThemeSettings::default();
             if let Some(app) = app_weak.upgrade() {
                 app.set_settings_scheme("origiri".into());
@@ -758,8 +834,10 @@ fn setup_settings(app: &AppWindow) {
                 app.set_settings_border_width("default".into());
                 app.set_settings_ui_scale("1.0".into());
                 app.set_settings_anim_speed("normal".into());
+                app.set_platform_backdrop("none".into());
             }
             apply_fn();
+            apply_window_backdrop(&app_weak, None, true);
         });
     }
 }

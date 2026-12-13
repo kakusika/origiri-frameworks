@@ -43,3 +43,23 @@ ui-check:
     cargo test -p origiri-gallery --test hyohon
     cargo test -p origiri-hyohon -p origiri-hyohon-lint
     cargo check --workspace
+
+#[ Build & Distribution ]
+
+# Type-check the Windows build of `origiri-gallery` via cargo-xwin.
+check-windows: (_xwin-cargo "check --target x86_64-pc-windows-msvc -p origiri-gallery")
+
+# Build the Windows release binary of `origiri-gallery` into `dist/windows/`.
+dist-windows: (_xwin-cargo "build --release --target x86_64-pc-windows-msvc -p origiri-gallery")
+    mkdir -p dist/windows
+    cp -f target/x86_64-pc-windows-msvc/release/origiri-gallery.exe dist/windows/
+
+[private]
+_xwin-cargo args:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export XWIN_CACHE_DIR="{{justfile_directory()}}/target/xwin-cache"
+    eval "$(cargo xwin env --target x86_64-pc-windows-msvc)"
+    unset RUSTFLAGS BINDGEN_EXTRA_CLANG_ARGS PKG_CONFIG_PATH
+    export CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS="${CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS/-C linker-flavor=lld-link /}"
+    cargo {{args}}

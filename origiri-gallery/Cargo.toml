@@ -15,11 +15,12 @@ origiri-overlay  = { workspace = true }
 origiri-panes    = { workspace = true }
 origiri-theme    = { workspace = true, features = ["os"] }
 origiri-viewport = { workspace = true }
+origiri-windows  = { workspace = true, features = ["backdrop"] }
 
 # --- Crates.io ---
 png        = { workspace = true }
 serde_json = { workspace = true }
-slint      = { workspace = true, features = ["renderer-software"] }
+slint      = { workspace = true, features = ["raw-window-handle-06", "renderer-software", "unstable-winit-030"] }
 wgpu       = { workspace = true }
 
 [dev-dependencies]

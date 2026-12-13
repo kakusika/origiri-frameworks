@@ -14,6 +14,7 @@ import { FoundationPage } from "pages/foundation.slint";
 import { ViewportPage } from "pages/viewport.slint";
 import { MobilePage } from "pages/mobile.slint";
 import { SettingsPage } from "pages/settings.slint";
+import { PlatformPage } from "pages/platform.slint";
 import { KeyboardPage } from "pages/keyboard.slint";
 import { KeyboardKey } from "@origiri-keyboard/keyboard_view.slint";
 import { OverlayPage, OverlayDemoIcons } from "pages/overlay.slint";
@@ -45,7 +46,7 @@ export component AppWindow inherits Window {
     title: "Origiri Slint Component Showcase";
     preferred-width: 1040px;
     preferred-height: 760px;
-    background: Tokens.background;
+    background: Tokens.window-background;
 
     in-out property <int> current-tab: 0;
     property <[TabItem]> nav-tabs: [
@@ -59,6 +60,7 @@ export component AppWindow inherits Window {
         { id: "keyboard", title: "Keyboard", icon: @image-url(""), has-icon: false, badge: "" },
         { id: "overlay", title: "Overlay", icon: @image-url(""), has-icon: false, badge: "" },
         { id: "explorer", title: "Explorer", icon: @image-url(""), has-icon: false, badge: "" },
+        { id: "platform", title: "Platform", icon: @image-url(""), has-icon: false, badge: "" },
     ];
 
     // OrigiriPage property forwardings
@@ -118,6 +120,12 @@ export component AppWindow inherits Window {
     in-out property <string> settings-anim-speed: "normal";
     in-out property <bool> settings-system-scheme-available: false;
 
+    // PlatformPage property forwardings
+    in-out property <string> platform-backdrop: "none";
+    in-out property <bool> platform-backdrop-supported: false;
+    in-out property <bool> platform-system-scheme-available: false;
+    in-out property <string> platform-os-color-scheme: "Unknown";
+
     callback set-scheme(string);
     callback set-variant(string);
     callback set-accent(string);
@@ -126,6 +134,7 @@ export component AppWindow inherits Window {
     callback set-border-width(string);
     callback set-ui-scale(string);
     callback set-anim-speed(string);
+    callback set-backdrop(string);
     callback reset-settings-defaults();
 
     // KeyboardPage property forwardings
@@ -609,6 +618,15 @@ export component AppWindow inherits Window {
             select-all => { root.explorer-select-all(); }
             confirmed => { root.explorer-confirmed(); }
             cancelled => { root.explorer-cancelled(); }
+        }
+        if root.current-tab == 10: PlatformPage {
+            horizontal-stretch: 1;
+            vertical-stretch: 1;
+            current-backdrop <=> root.platform-backdrop;
+            backdrop-supported: root.platform-backdrop-supported;
+            system-scheme-available: root.platform-system-scheme-available;
+            os-color-scheme: root.platform-os-color-scheme;
+            set-backdrop(m) => { root.set-backdrop(m); }
         }
     }
 }

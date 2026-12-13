@@ -20,6 +20,8 @@ let
     # Linux: `cargo check --target aarch64-apple-darwin`. Checking needs only
     # the target's std, not the macOS SDK.
     fenix.targets.aarch64-apple-darwin.stable.rust-std
+    # Cross-check and cross-build Windows binaries via cargo-xwin.
+    fenix.targets.x86_64-pc-windows-msvc.stable.rust-std
   ];
 in
 mkShell rec {
@@ -38,6 +40,8 @@ mkShell rec {
     cmake
     ninja
     llvmPackages.libclang
+    llvmPackages.lld
+    llvmPackages.llvm
     python3
     uv
     #== Rust
@@ -45,6 +49,7 @@ mkShell rec {
     cargo-edit
     cargo-outdated
     cargo-nextest
+    cargo-xwin
     wasm-bindgen-cli
     mold
     stdenv.cc.cc.lib # Skia's prebuilt binary links against libstdc++
