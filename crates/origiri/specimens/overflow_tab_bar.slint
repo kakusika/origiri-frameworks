@@ -1,0 +1,35 @@
+// Specimens for OverflowTabBar (run by origiri-hyohon).
+
+import { Tokens } from "@origiri/tokens.slint";
+import { TabItem } from "@origiri/paint/tab_label.slint";
+import { OverflowTabBar } from "@origiri/widgets/overflow_tab_bar.slint";
+
+export { Tokens }
+
+export component OverflowTabBarSpecimen inherits Window {
+    in property <[TabItem]> tabs: [
+        { id: "files", title: "Files" },
+        { id: "search", title: "Search", badge: "3" },
+        { id: "outline", title: "Outline" },
+        { id: "problems", title: "Problems" },
+        { id: "terminal", title: "Terminal" },
+    ];
+    in property <int> current-index: 0;
+
+    preferred-width: 540px;
+    background: Tokens.background;
+
+    VerticalLayout {
+        padding: Tokens.spacing-large;
+        alignment: start;
+
+        OverflowTabBar {
+            tabs: root.tabs;
+            current-index: root.current-index;
+        }
+    }
+}
+
+export component OverflowTabBarOverflow inherits OverflowTabBarSpecimen {
+    preferred-width: 300px;
+}

@@ -4,6 +4,7 @@ import {
     PaneCell,
     PaneOutlineRow,
     EditableListEntry,
+    OverflowTabBar,
     TabBar,
     TabItem,
 } from "@origiri/widgets.slint";
@@ -364,28 +365,22 @@ export component AppWindow inherits Window {
 
                     if !root.compact-header: VerticalLayout {
                         alignment: center;
+                        horizontal-stretch: 1;
+                        min-width: 0px;
+                        max-width: wide-tabs.preferred-width;
 
-                        TabBar {
-                            // As wide as its tabs: the header's free space stays free.
-                            max-width: self.preferred-width;
+                        wide-tabs := OverflowTabBar {
+                            width: 100%;
                             tabs: root.nav-tabs;
                             current-index <=> root.current-tab;
                         }
                     }
                 }
 
-                if root.compact-header: Flickable {
-                    height: 36px;
+                if root.compact-header: OverflowTabBar {
                     width: 100%;
-                    interactive: true;
-                    content-width: narrow-tabs.width;
-                    content-height: 36px;
-
-                    narrow-tabs := TabBar {
-                        width: self.preferred-width;
-                        tabs: root.nav-tabs;
-                        current-index <=> root.current-tab;
-                    }
+                    tabs: root.nav-tabs;
+                    current-index <=> root.current-tab;
                 }
             }
         }

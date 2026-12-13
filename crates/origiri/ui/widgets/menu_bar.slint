@@ -855,14 +855,17 @@ export component MenuBar inherits Rectangle {
     // then the open menu's entries, one column per open submenu level.
     if root.any-open: popover := Rectangle {
         property <bool> ov: root.overflow-open;
+        property <length> overlap: Tokens.spacing-small;
         property <length> nested-width: 220px;
         property <length> first-width: popover.ov ? max(160px, ovcol.content-width) : max(160px, col0.content-width);
         // Entry columns shown (0 in the overflow menu before a pick).
         property <int> levels: root.shown-menu < 0 ? 0 : (MenuState.sub0 < 0 ? 1 : (MenuState.sub1 < 0 ? 2 : (MenuState.sub2 < 0 || popover.ov ? 3 : 4)));
-        property <length> total-width: popover.ov ? popover.first-width + popover.levels * popover.nested-width : popover.first-width + (popover.levels - 1) * popover.nested-width;
+        property <length> total-width: popover.ov
+            ? popover.first-width + popover.levels * (popover.nested-width - popover.overlap)
+            : popover.first-width + (popover.levels - 1) * (popover.nested-width - popover.overlap);
         // x of entry level 0 / of deeper level n.
-        property <length> level0-x: popover.ov ? popover.first-width : 0px;
-        property <length> nested-x: popover.ov ? popover.first-width + popover.nested-width : popover.first-width;
+        property <length> level0-x: popover.ov ? popover.first-width - popover.overlap : 0px;
+        property <length> nested-x: popover.ov ? popover.first-width + popover.nested-width - popover.overlap * 2 : popover.first-width - popover.overlap;
 
         // Pulled back left to stay within `container-right`, but never
         // past the window's left edge.
@@ -932,7 +935,7 @@ export component MenuBar inherits Rectangle {
         }
 
         if root.shown-menu >= 0 && MenuState.sub0 >= 0 && MenuState.sub1 >= 0: MenuColumn {
-            x: popover.nested-x + popover.nested-width;
+            x: popover.nested-x + popover.nested-width - popover.overlap;
             y: 0px;
             width: popover.nested-width;
             items: root.shown-items;
@@ -947,7 +950,7 @@ export component MenuBar inherits Rectangle {
         }
 
         if !popover.ov && root.shown-menu >= 0 && MenuState.sub0 >= 0 && MenuState.sub1 >= 0 && MenuState.sub2 >= 0: MenuColumn {
-            x: popover.nested-x + popover.nested-width * 2;
+            x: popover.nested-x + (popover.nested-width - popover.overlap) * 2;
             y: 0px;
             width: popover.nested-width;
             items: root.shown-items;

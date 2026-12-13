@@ -1,0 +1,77 @@
+import { Tokens, Ground } from "@origiri/tokens.slint";
+import { TabItem } from "@origiri/paint/tab_label.slint";
+import { IconButton } from "@origiri/widgets/icon_button.slint";
+import { TabBar } from "@origiri/widgets/tab_bar.slint";
+import { TablerIcons } from "@origiri-icons/icons.slint";
+
+// A horizontal tab bar that scrolls horizontally with left/right arrow
+// buttons when its tabs exceed `width`, keeping tab order intact without
+// eliding labels.
+export component ScrollableTabBar inherits Rectangle {
+    in property <Ground> ground: Ground.surface;
+    in property <[TabItem]> tabs: [];
+    in-out property <int> current-index: 0;
+    callback tab-selected(int, string);
+
+    height: 36px;
+    preferred-width: inner.preferred-width;
+    min-width: 64px;
+
+    property <length> step: 140px;
+    property <length> arrow-width: 28px;
+    property <bool> overflowing: inner.preferred-width > root.width + 1px;
+    property <length> max-scroll: max(0px, inner.width - flick.width);
+    property <bool> can-scroll-left: root.overflowing && flick.content-x < -1px;
+    property <bool> can-scroll-right: root.overflowing && flick.content-x > -(root.max-scroll - 1px);
+
+    HorizontalLayout {
+        x: 0px;
+        y: 0px;
+        width: 100%;
+        height: 100%;
+        spacing: 0px;
+
+        if root.overflowing: IconButton {
+            ground: root.ground;
+            width: root.arrow-width;
+            height: 100%;
+            icon: TablerIcons.chevron-left;
+            icon-size: Tokens.mark-size;
+            enabled: root.can-scroll-left;
+            accessible-label: "Scroll tabs left";
+            clicked => {
+                flick.content-x = min(0px, flick.content-x + root.step);
+            }
+        }
+
+        flick := Flickable {
+            horizontal-stretch: 1;
+            min-width: 0px;
+            height: 100%;
+            interactive: true;
+            content-width: inner.width;
+            content-height: 36px;
+
+            inner := TabBar {
+                width: max(flick.width, self.preferred-width);
+                ground: root.ground;
+                tabs: root.tabs;
+                current-index <=> root.current-index;
+                tab-selected(i, id) => { root.tab-selected(i, id); }
+            }
+        }
+
+        if root.overflowing: IconButton {
+            ground: root.ground;
+            width: root.arrow-width;
+            height: 100%;
+            icon: TablerIcons.chevron-right;
+            icon-size: Tokens.mark-size;
+            enabled: root.can-scroll-right;
+            accessible-label: "Scroll tabs right";
+            clicked => {
+                flick.content-x = max(-root.max-scroll, flick.content-x - root.step);
+            }
+        }
+    }
+}

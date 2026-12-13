@@ -19,8 +19,8 @@ MenuBar::fs KeyFocusScope (16, 16) 448x24 focused
 #5  (16, 16) 0x0
 FocusRing#1 FocusRing (16, 16) 448x24
 Rectangle#1 Rectangle (14, 14) 452x28
-MenuBar::popover Rectangle (16, 42) 380x95
-MenuBar::pfs KeyFocusScope (16, 42) 380x95
+MenuBar::popover Rectangle (16, 42) 376x95
+MenuBar::pfs KeyFocusScope (16, 42) 376x95
 #6  (16, 42) 0x0
 #7  (16, 42) 0x0
 MenuBar::col0 MenuColumn (16, 42) 160x95 role=List
@@ -55,25 +55,25 @@ Image#3 Image (28, 114) 12x12 role=Image
 HorizontalLayout#3 HorizontalLayout (20, 107) 152x26 layout=HorizontalLayout
 Text#5 Text (44, 107) 120x26 role=Text label="Quit"
 MenuColumn::entry-touch TouchArea (20, 107) 152x26
-MenuColumn#1 MenuColumn (176, 42) 220x60 role=List
-MenuColumn::flick Flickable (176, 42) 220x60
-#15  (176, 42) 220x60
-MenuColumn::entries VerticalLayout (176, 42) 220x60 layout=VerticalLayout
-#16  (180, 46) 0x0
-#17  (180, 46) 0x0
-#18  (180, 46) 0x0
-MenuColumn::row Rectangle (180, 46) 212x26
-Wash#4 Wash (180, 46) 212x26 role=ListItem label="notes.md"
-Image#4 Image (188, 53) 12x12 role=Image
-HorizontalLayout#4 HorizontalLayout (180, 46) 212x26 layout=HorizontalLayout
-Text#6 Text (204, 46) 180x26 role=Text label="notes.md"
-MenuColumn::entry-touch TouchArea (180, 46) 212x26
-#19  (180, 72) 0x0
-MenuColumn::row Rectangle (180, 72) 212x26
-Wash#5 Wash (180, 72) 212x26 role=ListItem label="todo.md"
-Image#5 Image (188, 79) 12x12 role=Image
-HorizontalLayout#5 HorizontalLayout (180, 72) 212x26 layout=HorizontalLayout
-Text#7 Text (204, 72) 180x26 role=Text label="todo.md"
-MenuColumn::entry-touch TouchArea (180, 72) 212x26
-#20  (180, 98) 0x0
-#21  (180, 98) 0x0
+MenuColumn#1 MenuColumn (172, 42) 220x60 role=List
+MenuColumn::flick Flickable (172, 42) 220x60
+#15  (172, 42) 220x60
+MenuColumn::entries VerticalLayout (172, 42) 220x60 layout=VerticalLayout
+#16  (176, 46) 0x0
+#17  (176, 46) 0x0
+#18  (176, 46) 0x0
+MenuColumn::row Rectangle (176, 46) 212x26
+Wash#4 Wash (176, 46) 212x26 role=ListItem label="notes.md"
+Image#4 Image (184, 53) 12x12 role=Image
+HorizontalLayout#4 HorizontalLayout (176, 46) 212x26 layout=HorizontalLayout
+Text#6 Text (200, 46) 180x26 role=Text label="notes.md"
+MenuColumn::entry-touch TouchArea (176, 46) 212x26
+#19  (176, 72) 0x0
+MenuColumn::row Rectangle (176, 72) 212x26
+Wash#5 Wash (176, 72) 212x26 role=ListItem label="todo.md"
+Image#5 Image (184, 79) 12x12 role=Image
+HorizontalLayout#5 HorizontalLayout (176, 72) 212x26 layout=HorizontalLayout
+Text#7 Text (200, 72) 180x26 role=Text label="todo.md"
+MenuColumn::entry-touch TouchArea (176, 72) 212x26
+#20  (176, 98) 0x0
+#21  (176, 98) 0x0

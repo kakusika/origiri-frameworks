@@ -1,6 +1,7 @@
 import { Tokens, Ground } from "@origiri/tokens.slint";
 import {
     ActionButton,
+    AdaptiveToggleGroup,
     Section,
     ColorSwatchRow,
     StatusBar,
@@ -75,7 +76,8 @@ export component SettingsPage inherits Rectangle {
             Section {
                 title: "1. カラーテーマ (Scheme)";
 
-                ToggleGroup {
+                AdaptiveToggleGroup {
+                    width: 100%;
                     items: root.system-scheme-available
                         ? [{ id: "system", label: "システム (System)" }, { id: "origiri", label: "Origiri" }, { id: "fluent", label: "Fluent" }, { id: "blender", label: "Blender" }, { id: "tokyonight", label: "TokyoNight" }, { id: "catppuccin", label: "Catppuccin" }, { id: "flexoki", label: "Flexoki" }]
                         : [{ id: "origiri", label: "Origiri" }, { id: "fluent", label: "Fluent" }, { id: "blender", label: "Blender" }, { id: "tokyonight", label: "TokyoNight" }, { id: "catppuccin", label: "Catppuccin" }, { id: "flexoki", label: "Flexoki" }];

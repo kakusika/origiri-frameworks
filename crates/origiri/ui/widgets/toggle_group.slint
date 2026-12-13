@@ -57,6 +57,10 @@ export component ToggleGroup inherits NavigableFrame {
         y: root.pad;
         width: root.selected-width;
         height: parent.height - root.pad * 2;
+        // The group itself carries the outer border; keep the active pill
+        // borderless and tinted with the theme's `selected` surface token.
+        border-width: 0px;
+        background: Tokens.on(Ground.surface).selected;
 
         animate x {
             duration: Tokens.anim-short * 1ms;

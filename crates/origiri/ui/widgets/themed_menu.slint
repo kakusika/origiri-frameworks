@@ -113,7 +113,9 @@ export component ThemedMenu inherits PopupWindow {
     // The popup needs a size of its own: on close, Slint repaints only the
     // area the popup covered, and an unsized popup covers nothing, leaving a
     // stale image of the menu behind.
-    width: root.open-submenu-index >= 0 ? root.col0-width + 4px + root.col1-width : root.col0-width;
+    // Overlap child submenus by the menu's outer item padding so the cascade
+    // hierarchy reads clearly without covering row content.
+    width: root.open-submenu-index >= 0 ? root.col0-width - Tokens.spacing-small + root.col1-width : root.col0-width;
     height: root.open-submenu-index >= 0 ? max(root.col0-height, root.open-submenu-y + sub-panel.height) : root.col0-height;
 
     // Close when clicking transparent slack around the submenu column.
@@ -331,7 +333,7 @@ export component ThemedMenu inherits PopupWindow {
 
     sub-panel := Raised {
         visible: root.open-submenu-index >= 0;
-        x: root.col0-width + 4px;
+        x: root.col0-width - Tokens.spacing-small;
         y: root.open-submenu-y;
         width: root.col1-width;
         height: sub-layout.preferred-height;

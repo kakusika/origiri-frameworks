@@ -33,6 +33,7 @@ import {
     RoundButton,
     ToggleButton,
     DetailToggleButton,
+    AdaptiveToggleGroup,
     ToggleGroup,
     ToggleItem,
     NumberInput,
@@ -309,6 +310,54 @@ export component OrigiriPage inherits Rectangle {
                             selected-id <=> root.view-type;
                             selected(id) => {
                                 root.status = "ToggleGroup: selected " + id;
+                            }
+                        }
+                    }
+
+                    // AdaptiveToggleGroup
+                    VerticalLayout {
+                        spacing: Tokens.spacing-small;
+                        Text {
+                            text: "AdaptiveToggleGroup (wide vs narrow -> DropdownButton)";
+                            font-weight: 600;
+                            font-size: Tokens.font-size-small;
+                            color: Tokens.on(Ground.background).text-secondary;
+                        }
+
+                        HorizontalLayout {
+                            spacing: Tokens.spacing-large;
+                            alignment: start;
+
+                            VerticalLayout {
+                                alignment: center;
+                                AdaptiveToggleGroup {
+                                    width: 320px;
+                                    items: [
+                                        { id: "grid", label: "Grid View" },
+                                        { id: "list", label: "List View" },
+                                        { id: "tree", label: "Tree View" },
+                                    ];
+                                    selected-id <=> root.view-type;
+                                    selected(id) => {
+                                        root.status = "AdaptiveToggleGroup (wide): " + id;
+                                    }
+                                }
+                            }
+
+                            VerticalLayout {
+                                alignment: center;
+                                AdaptiveToggleGroup {
+                                    width: 160px;
+                                    items: [
+                                        { id: "grid", label: "Grid View" },
+                                        { id: "list", label: "List View" },
+                                        { id: "tree", label: "Tree View" },
+                                    ];
+                                    selected-id <=> root.view-type;
+                                    selected(id) => {
+                                        root.status = "AdaptiveToggleGroup (narrow): " + id;
+                                    }
+                                }
                             }
                         }
                     }

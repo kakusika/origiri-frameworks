@@ -1,0 +1,226 @@
+import { Tokens, Ground } from "@origiri/tokens.slint";
+import { Wash } from "@origiri/paint/wash.slint";
+import { Raised } from "@origiri/paint/raised.slint";
+import { TabItem, TabLabel } from "@origiri/paint/tab_label.slint";
+import { Icon, TablerIcons } from "@origiri-icons/icons.slint";
+import { NavigableFrame } from "@origiri/assembly/navigable_frame.slint";
+
+// A horizontal tab bar that moves tabs that do not fit within `width` into a
+// trailing "..." overflow menu, keeping every tab label readable without
+// elision.
+export component OverflowTabBar inherits NavigableFrame {
+    in property <Ground> ground: Ground.surface;
+    in property <[TabItem]> tabs: [];
+    in-out property <int> current-index: 0;
+    callback tab-selected(int, string);
+
+    accessible-role: tab-list;
+
+    count: root.hidden-from;
+    current: root.current-index < root.hidden-from ? root.current-index : -1;
+    moved(index) => { root.select(index); }
+
+    function select(index: int) {
+        if (index >= 0 && index < root.tabs.length) {
+            root.current-index = index;
+            root.tab-selected(index, root.tabs[index].id);
+        }
+    }
+
+    height: 36px;
+    border-radius: Tokens.corner-radius;
+    preferred-width: row.preferred-width;
+    min-width: root.more-width;
+
+    property <length> more-width: 32px;
+    property <bool> overflowing: row.preferred-width > root.width + 1px;
+    property <length> limit: root.width - root.more-width - Tokens.spacing-small;
+    property <int> first-hidden: root.tabs.length;
+    property <length> more-x: 0px;
+    property <int> hidden-from: root.overflowing ? root.first-hidden : root.tabs.length;
+
+    property <length> current-x;
+    property <length> current-width;
+    property <bool> current-in-overflow: root.overflowing && root.current-index >= root.hidden-from;
+
+    if root.current-index >= 0 && root.current-index < root.hidden-from: underline := Rectangle {
+        x: root.current-x;
+        y: parent.height - self.height;
+        width: root.current-width;
+        height: 2px;
+        border-radius: 1px;
+        background: Tokens.accent;
+
+        animate x {
+            duration: Tokens.anim-short * 1ms;
+            easing: cubic-bezier(0.2, 0.9, 0.3, 1.0);
+        }
+        animate width { duration: Tokens.anim-very-short * 1ms; }
+    }
+
+    strip := Rectangle {
+        x: 0px;
+        y: 0px;
+        width: root.width;
+        height: root.height;
+        clip: true;
+
+        row := HorizontalLayout {
+            x: 0px;
+            y: 0px;
+            width: max(parent.width, self.preferred-width);
+            height: parent.height;
+            alignment: start;
+
+            for tab[i] in root.tabs: tab-item := Wash {
+                ground: root.ground;
+                highlighted: i != root.current-index && tab-touch.has-hover;
+                property <bool> fits: !root.overflowing || self.x + self.width <= root.limit;
+                property <length> cut-x: (root.overflowing && !self.fits && self.x <= root.limit) ? self.x : -1px;
+                visible: self.fits;
+                min-width: self.preferred-width;
+                accessible-role: AccessibleRole.tab;
+                accessible-label: tab.title;
+                accessible-item-selectable: true;
+                accessible-item-selected: i == root.current-index;
+                accessible-item-index: i;
+                accessible-item-count: root.hidden-from;
+                accessible-action-default => { root.select(i); }
+
+                property <{x: length, width: length}> place: i == root.current-index ? { x: self.x, width: self.width } : { x: -1px, width: 0px };
+
+                function report-place() {
+                    if (i == root.current-index) {
+                        root.current-x = self.place.x;
+                        root.current-width = self.place.width;
+                    }
+                }
+
+                function report-cut() {
+                    if (self.cut-x >= 0px) {
+                        root.first-hidden = i;
+                        root.more-x = self.cut-x;
+                    }
+                }
+
+                init => {
+                    self.report-place();
+                    self.report-cut();
+                }
+                changed place => { self.report-place(); }
+                changed cut-x => { self.report-cut(); }
+
+                TabLabel {
+                    padding-left: Tokens.spacing-medium;
+                    padding-right: Tokens.spacing-medium;
+                    alignment: center;
+                    ground: root.ground;
+                    tab: tab;
+                    current: i == root.current-index;
+                    hovered: tab-touch.has-hover;
+                }
+
+                tab-touch := TouchArea {
+                    mouse-cursor: pointer;
+                    clicked => {
+                        root.focus-by-pointer();
+                        root.select(i);
+                    }
+                }
+            }
+        }
+    }
+
+    if root.overflowing && root.width >= root.more-width: more-btn := Wash {
+        ground: root.ground;
+        x: max(0px, min(root.more-x, root.width - root.more-width));
+        y: 0px;
+        width: root.more-width;
+        height: root.height;
+        highlighted: more-touch.has-hover;
+        accessible-role: button;
+        accessible-label: "More tabs";
+        accessible-expandable: true;
+        accessible-action-default => { more-popup.show(); }
+
+        Icon {
+            x: round(((parent.width - self.width) / 2) / 1px) * 1px;
+            y: round(((parent.height - self.height) / 2) / 1px) * 1px;
+            source: TablerIcons.dots;
+            colorize: root.current-in-overflow || more-touch.has-hover
+                ? Tokens.text-primary
+                : Tokens.on(root.ground).text-secondary;
+            width: Tokens.mark-size;
+            height: Tokens.mark-size;
+        }
+
+        if root.current-in-overflow: Rectangle {
+            x: 0px;
+            y: parent.height - self.height;
+            width: parent.width;
+            height: 2px;
+            border-radius: 1px;
+            background: Tokens.accent;
+        }
+
+        more-touch := TouchArea {
+            mouse-cursor: pointer;
+            clicked => { more-popup.show(); }
+        }
+    }
+
+    more-popup := PopupWindow {
+        x: min(root.more-x, root.width - self.width);
+        y: root.height + 2px;
+        width: max(180px, popup-layout.preferred-width + Tokens.spacing-small * 2);
+        close-policy: PopupClosePolicy.close-on-click-outside;
+
+        Raised {
+            popup-layout := VerticalLayout {
+                padding: Tokens.spacing-small;
+                spacing: Tokens.spacing-small / 2;
+
+                for tab[i] in root.tabs: Rectangle {
+                    visible: i >= root.hidden-from;
+                    height: i >= root.hidden-from ? 28px : 0px;
+
+                    if i >= root.hidden-from: Wash {
+                        ground: Ground.raised;
+                        selected: i == root.current-index;
+                        highlighted: item-touch.has-hover;
+                        width: 100%;
+                        height: 28px;
+
+                        Icon {
+                            source: TablerIcons.check;
+                            colorize: i == root.current-index ? Tokens.accent : transparent;
+                            x: Tokens.spacing-medium;
+                            y: round(((parent.height - self.height) / 2) / 1px) * 1px;
+                            width: Tokens.mark-size;
+                            height: Tokens.mark-size;
+                        }
+
+                        Text {
+                            text: tab.title;
+                            color: Tokens.text-primary;
+                            font-size: Tokens.font-size-normal;
+                            vertical-alignment: center;
+                            x: Tokens.spacing-medium + Tokens.mark-size + Tokens.spacing-small;
+                            width: parent.width - Tokens.spacing-medium * 2 - Tokens.mark-size - Tokens.spacing-small;
+                            height: 100%;
+                            overflow: elide;
+                        }
+
+                        item-touch := TouchArea {
+                            mouse-cursor: pointer;
+                            clicked => {
+                                root.select(i);
+                                more-popup.close();
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

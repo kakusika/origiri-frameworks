@@ -9,6 +9,8 @@ import {
     Slider,
     Section,
     VerticalTabBar,
+    OverflowTabBar,
+    ScrollableTabBar,
     CheckBox,
     Chip,
     RadioButton,
@@ -39,6 +41,8 @@ export component FoundationPage inherits Rectangle {
     property <string> selected-chip: "Notes";
     property <int> demo-tab: 0;
     property <int> demo-vertical-tab: 0;
+    property <int> demo-overflow-tab: 0;
+    property <int> demo-scrollable-tab: 0;
 
     VerticalLayout {
         x: 0px;
@@ -380,6 +384,60 @@ export component FoundationPage inherits Rectangle {
                             current-index <=> root.demo-vertical-tab;
                             tab-selected(idx, id) => {
                                 root.status = "VerticalTabBar: selected " + id + " (index " + idx + ")";
+                            }
+                        }
+                    }
+
+                    // OverflowTabBar
+                    VerticalLayout {
+                        spacing: Tokens.spacing-small;
+                        Text {
+                            text: "OverflowTabBar (320px constrained -> \"...\" menu)";
+                            font-weight: 600;
+                            font-size: Tokens.font-size-small;
+                            color: Tokens.on(Ground.background).text-secondary;
+                        }
+
+                        OverflowTabBar {
+                            width: 320px;
+                            tabs: [
+                                { id: "overview", title: "Overview" },
+                                { id: "metrics", title: "Metrics", badge: "LIVE" },
+                                { id: "logs", title: "Logs", badge: "9+" },
+                                { id: "network", title: "Network" },
+                                { id: "storage", title: "Storage" },
+                                { id: "settings", title: "Settings" },
+                            ];
+                            current-index <=> root.demo-overflow-tab;
+                            tab-selected(idx, id) => {
+                                root.status = "OverflowTabBar: selected " + id + " (index " + idx + ")";
+                            }
+                        }
+                    }
+
+                    // ScrollableTabBar
+                    VerticalLayout {
+                        spacing: Tokens.spacing-small;
+                        Text {
+                            text: "ScrollableTabBar (320px constrained -> arrow scroll)";
+                            font-weight: 600;
+                            font-size: Tokens.font-size-small;
+                            color: Tokens.on(Ground.background).text-secondary;
+                        }
+
+                        ScrollableTabBar {
+                            width: 320px;
+                            tabs: [
+                                { id: "overview", title: "Overview" },
+                                { id: "metrics", title: "Metrics", badge: "LIVE" },
+                                { id: "logs", title: "Logs", badge: "9+" },
+                                { id: "network", title: "Network" },
+                                { id: "storage", title: "Storage" },
+                                { id: "settings", title: "Settings" },
+                            ];
+                            current-index <=> root.demo-scrollable-tab;
+                            tab-selected(idx, id) => {
+                                root.status = "ScrollableTabBar: selected " + id + " (index " + idx + ")";
                             }
                         }
                     }
