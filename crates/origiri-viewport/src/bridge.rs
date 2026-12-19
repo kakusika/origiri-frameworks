@@ -1,14 +1,43 @@
-//! Lifecycle bridge connecting Slint's rendering notifier to offscreen textures.
+//! Hands an offscreen texture an app renders into to Slint as an `Image`.
+//!
+//! Each frame goes through a [`ViewportFrame`]: [`ViewportBridge::begin_frame`]
+//! makes sure the texture exists at the current size, the app renders into
+//! [`ViewportFrame::texture`], and [`ViewportFrame::submit`] (wgpu) or
+//! [`ViewportFrame::finish`] (rendered and submitted by the app itself) ends
+//! the frame.
+//!
+//! Two things are easy to get wrong when feeding Slint the same texture every
+//! frame, so the frame API owns them:
+//!
+//! - **Layout.** Slint moves a wgpu texture to a sampling layout only when it
+//!   first imports it; for an image wrapping the same texture again it reuses
+//!   that import. A texture just rendered to is still a color target, so
+//!   [`ViewportFrame::submit`] transitions it for sampling before submitting.
+//! - **The `Image` itself.** It wraps the texture, not a snapshot, so it only
+//!   changes when the texture is (re)created: the frame returns it only then,
+//!   and the UI property is set once per texture rather than every frame.
+//!
+//! What the bridge cannot know is whether Slint will repaint. Rendering inside
+//! Slint's rendering notifier (`BeforeRendering`) lands in the frame being
+//! drawn. Rendering at any other time (a timer, an input event) changes pixels
+//! Slint has no way to notice, so the caller must `request_redraw()` the window.
 
 use anyhow::{Context, Result};
 use slint::wgpu_30::wgpu;
 
-/// Bridges Slint's wgpu rendering notifier to an offscreen render texture.
+/// An offscreen texture an app renders into and Slint displays as an `Image`.
 pub struct ViewportBridge {
     width: u32,
     height: u32,
     texture: Option<wgpu::Texture>,
     needs_recreate: bool,
+}
+
+/// One frame of rendering into a [`ViewportBridge`]'s texture; see the module docs.
+#[must_use = "end the frame with `submit` or `finish`"]
+pub struct ViewportFrame<'a> {
+    texture: &'a wgpu::Texture,
+    recreated: bool,
 }
 
 impl ViewportBridge {
@@ -39,12 +68,7 @@ impl ViewportBridge {
         self.height
     }
 
-    /// Returns the current active texture, if created.
-    pub fn texture(&self) -> Option<&wgpu::Texture> {
-        self.texture.as_ref()
-    }
-
-    /// Requests resizing the viewport on the next frame.
+    /// Requests resizing the viewport; the next [`begin_frame`](Self::begin_frame) recreates the texture.
     pub fn resize(&mut self, width: u32, height: u32) {
         let w = width.max(1);
         let h = height.max(1);
@@ -55,11 +79,11 @@ impl ViewportBridge {
         }
     }
 
-    /// Ensures the render target texture is created and up to date for the given device.
-    /// Returns `(texture, was_recreated)`.
-    pub fn ensure_texture(&mut self, device: &wgpu::Device) -> Result<(&wgpu::Texture, bool)> {
-        let recreated = if self.needs_recreate || self.texture.is_none() {
-            let texture = device.create_texture(&wgpu::TextureDescriptor {
+    /// Starts a frame, (re)creating the texture first when it is missing or the size changed.
+    pub fn begin_frame(&mut self, device: &wgpu::Device) -> ViewportFrame<'_> {
+        let recreated = self.needs_recreate || self.texture.is_none();
+        if recreated {
+            self.texture = Some(device.create_texture(&wgpu::TextureDescriptor {
                 label: Some("origiri_viewport_target"),
                 size: wgpu::Extent3d {
                     width: self.width,
@@ -74,26 +98,13 @@ impl ViewportBridge {
                     | wgpu::TextureUsages::TEXTURE_BINDING
                     | wgpu::TextureUsages::COPY_SRC,
                 view_formats: &[],
-            });
-            self.texture = Some(texture);
+            }));
             self.needs_recreate = false;
-            true
-        } else {
-            false
-        };
-
-        Ok((self.texture.as_ref().unwrap(), recreated))
-    }
-
-    /// Converts the current texture into a `slint::Image`.
-    /// Note: This only works with hardware-accelerated Slint backends (wgpu renderer).
-    pub fn to_slint_image(&self) -> Result<slint::Image> {
-        let texture = self
-            .texture
-            .as_ref()
-            .context("texture has not been initialized yet")?;
-        slint::Image::try_from(texture.clone())
-            .map_err(|e| anyhow::anyhow!("failed to import texture into Slint Image: {e:?}"))
+        }
+        ViewportFrame {
+            texture: self.texture.as_ref().expect("texture was just ensured"),
+            recreated,
+        }
     }
 
     /// Reads back the rendered texture into a CPU-backed Slint `Image`.
@@ -185,6 +196,53 @@ impl ViewportBridge {
         pixel_buffer.make_mut_bytes().copy_from_slice(&pixels);
 
         Ok(slint::Image::from_rgba8_premultiplied(pixel_buffer))
+    }
+}
+
+impl ViewportFrame<'_> {
+    /// The texture to render into (`Rgba8Unorm`, the bridge's current size).
+    pub fn texture(&self) -> &wgpu::Texture {
+        self.texture
+    }
+
+    /// A default view of [`texture`](Self::texture), for use as a render pass attachment.
+    pub fn view(&self) -> wgpu::TextureView {
+        self.texture
+            .create_view(&wgpu::TextureViewDescriptor::default())
+    }
+
+    /// Ends a frame recorded into `encoder`: transitions the texture for sampling, then submits.
+    ///
+    /// Returns the `Image` to give the UI when the texture was (re)created, `None` otherwise.
+    pub fn submit(
+        self,
+        mut encoder: wgpu::CommandEncoder,
+        queue: &wgpu::Queue,
+    ) -> Result<Option<slint::Image>> {
+        encoder.transition_resources(
+            std::iter::empty(),
+            std::iter::once(wgpu::TextureTransition {
+                texture: self.texture,
+                selector: None,
+                state: wgpu::TextureUses::RESOURCE,
+            }),
+        );
+        queue.submit(std::iter::once(encoder.finish()));
+        self.finish()
+    }
+
+    /// Ends a frame the caller rendered and submitted itself, leaving the texture
+    /// in a sampling layout (as [`OffscreenPass`](crate::OffscreenPass) does with
+    /// `SHADER_READ_ONLY_OPTIMAL`).
+    ///
+    /// Returns the `Image` to give the UI when the texture was (re)created, `None` otherwise.
+    pub fn finish(self) -> Result<Option<slint::Image>> {
+        if !self.recreated {
+            return Ok(None);
+        }
+        slint::Image::try_from(self.texture.clone())
+            .map(Some)
+            .map_err(|e| anyhow::anyhow!("failed to import texture into Slint Image: {e:?}"))
     }
 }
 

@@ -57,6 +57,8 @@ struct GpuPipeline {
 
 pub struct ViewportDemo {
     bridge: ViewportBridge,
+    /// The bridge's current image; it only changes when the texture is recreated.
+    image: Option<Image>,
     gpu: Option<GpuPipeline>,
     time: f32,
     speed: f32,
@@ -70,6 +72,7 @@ impl ViewportDemo {
     pub fn new() -> Self {
         Self {
             bridge: ViewportBridge::new(640, 480),
+            image: None,
             gpu: None,
             time: 0.0,
             speed: 1.0,
@@ -100,7 +103,7 @@ impl ViewportDemo {
     ) -> Option<(Image, u32, u32, Option<f32>)> {
         let width = self.bridge.width();
         let height = self.bridge.height();
-        self.bridge.ensure_texture(device).ok()?;
+        let frame = self.bridge.begin_frame(device);
 
         if self.gpu.is_none() {
             let module = device.create_shader_module(wgpu::ShaderModuleDescriptor {
@@ -195,10 +198,7 @@ impl ViewportDemo {
         let gpu = self.gpu.as_ref()?;
         queue.write_buffer(&gpu.uniform_buf, 0, bytemuck_cast(&uniforms));
 
-        let view = self
-            .bridge
-            .texture()?
-            .create_view(&wgpu::TextureViewDescriptor::default());
+        let view = frame.view();
         let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
             label: Some("viewport_demo_encoder"),
         });
@@ -231,7 +231,9 @@ impl ViewportDemo {
             pass.draw(0..3, 0..1);
         }
 
-        queue.submit([encoder.finish()]);
+        if let Some(image) = frame.submit(encoder, queue).ok()? {
+            self.image = Some(image);
+        }
 
         // FPS calculation
         self.frame_count += 1;
@@ -244,8 +246,7 @@ impl ViewportDemo {
             self.fps_timer = now;
         }
 
-        let img = self.bridge.to_slint_image().ok()?;
-        Some((img, width, height, fps_update))
+        Some((self.image.clone()?, width, height, fps_update))
     }
 }
 
